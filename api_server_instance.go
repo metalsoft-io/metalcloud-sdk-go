@@ -255,6 +255,7 @@ type ServerInstanceAPIGetInfrastructureServerInstancesRequest struct {
 	filterConfigServerId *[]string
 	filterConfigDeployStatus *[]string
 	filterConfigDeployType *[]string
+	filterConfigDeploySkip *[]string
 	sortBy *[]string
 	search *string
 	searchBy *[]string
@@ -311,6 +312,12 @@ func (r ServerInstanceAPIGetInfrastructureServerInstancesRequest) FilterConfigDe
 // Filter by config.deployType query param.  **Format:** filter.config.deployType&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deployType&#x3D;$eq:John Doe&amp;filter.config.deployType&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r ServerInstanceAPIGetInfrastructureServerInstancesRequest) FilterConfigDeployType(filterConfigDeployType []string) ServerInstanceAPIGetInfrastructureServerInstancesRequest {
 	r.filterConfigDeployType = &filterConfigDeployType
+	return r
+}
+
+// Filter by config.deploySkip query param.  **Format:** filter.config.deploySkip&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deploySkip&#x3D;$null:John Doe  **Available Operations** - $null  - $not  - $and  - $or
+func (r ServerInstanceAPIGetInfrastructureServerInstancesRequest) FilterConfigDeploySkip(filterConfigDeploySkip []string) ServerInstanceAPIGetInfrastructureServerInstancesRequest {
+	r.filterConfigDeploySkip = &filterConfigDeploySkip
 	return r
 }
 
@@ -456,6 +463,17 @@ func (a *ServerInstanceAPIService) GetInfrastructureServerInstancesExecute(r Ser
 			}
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deployType", t, "form", "multi")
+		}
+	}
+	if r.filterConfigDeploySkip != nil {
+		t := *r.filterConfigDeploySkip
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deploySkip", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deploySkip", t, "form", "multi")
 		}
 	}
 	if r.sortBy != nil {
@@ -653,7 +671,7 @@ func (r ServerInstanceAPIGetPowerStatusBatchRequest) RequestBody(requestBody []s
 	return r
 }
 
-func (r ServerInstanceAPIGetPowerStatusBatchRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ServerInstanceAPIGetPowerStatusBatchRequest) Execute() (map[string]string, *http.Response, error) {
 	return r.ApiService.GetPowerStatusBatchExecute(r)
 }
 
@@ -675,13 +693,13 @@ func (a *ServerInstanceAPIService) GetPowerStatusBatch(ctx context.Context, infr
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
-func (a *ServerInstanceAPIService) GetPowerStatusBatchExecute(r ServerInstanceAPIGetPowerStatusBatchRequest) (map[string]interface{}, *http.Response, error) {
+//  @return map[string]string
+func (a *ServerInstanceAPIService) GetPowerStatusBatchExecute(r ServerInstanceAPIGetPowerStatusBatchRequest) (map[string]string, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
+		localVarReturnValue  map[string]string
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ServerInstanceAPIService.GetPowerStatusBatch")
@@ -1519,19 +1537,19 @@ type ServerInstanceAPIGetServerInstanceOSInstallationDataRequest struct {
 	ctx context.Context
 	ApiService *ServerInstanceAPIService
 	serverInstanceId int64
-	usage *VariableUsageType
 	removeEmpty *int32
-}
-
-// Filter by variable usage
-func (r ServerInstanceAPIGetServerInstanceOSInstallationDataRequest) Usage(usage VariableUsageType) ServerInstanceAPIGetServerInstanceOSInstallationDataRequest {
-	r.usage = &usage
-	return r
+	usage *VariableUsageType
 }
 
 // Remove empty fields from the response
 func (r ServerInstanceAPIGetServerInstanceOSInstallationDataRequest) RemoveEmpty(removeEmpty int32) ServerInstanceAPIGetServerInstanceOSInstallationDataRequest {
 	r.removeEmpty = &removeEmpty
+	return r
+}
+
+// Filter by variable usage
+func (r ServerInstanceAPIGetServerInstanceOSInstallationDataRequest) Usage(usage VariableUsageType) ServerInstanceAPIGetServerInstanceOSInstallationDataRequest {
+	r.usage = &usage
 	return r
 }
 
@@ -1576,11 +1594,11 @@ func (a *ServerInstanceAPIService) GetServerInstanceOSInstallationDataExecute(r 
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
-	if r.usage != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "usage", r.usage, "form", "")
-	}
 	if r.removeEmpty != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "removeEmpty", r.removeEmpty, "form", "")
+	}
+	if r.usage != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "usage", r.usage, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1858,6 +1876,7 @@ type ServerInstanceAPIGetServerInstancesRequest struct {
 	filterConfigServerId *[]string
 	filterConfigDeployStatus *[]string
 	filterConfigDeployType *[]string
+	filterConfigDeploySkip *[]string
 	sortBy *[]string
 	search *string
 	searchBy *[]string
@@ -1914,6 +1933,12 @@ func (r ServerInstanceAPIGetServerInstancesRequest) FilterConfigDeployStatus(fil
 // Filter by config.deployType query param.  **Format:** filter.config.deployType&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deployType&#x3D;$eq:John Doe&amp;filter.config.deployType&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r ServerInstanceAPIGetServerInstancesRequest) FilterConfigDeployType(filterConfigDeployType []string) ServerInstanceAPIGetServerInstancesRequest {
 	r.filterConfigDeployType = &filterConfigDeployType
+	return r
+}
+
+// Filter by config.deploySkip query param.  **Format:** filter.config.deploySkip&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deploySkip&#x3D;$null:John Doe  **Available Operations** - $null  - $not  - $and  - $or
+func (r ServerInstanceAPIGetServerInstancesRequest) FilterConfigDeploySkip(filterConfigDeploySkip []string) ServerInstanceAPIGetServerInstancesRequest {
+	r.filterConfigDeploySkip = &filterConfigDeploySkip
 	return r
 }
 
@@ -2056,6 +2081,17 @@ func (a *ServerInstanceAPIService) GetServerInstancesExecute(r ServerInstanceAPI
 			}
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deployType", t, "form", "multi")
+		}
+	}
+	if r.filterConfigDeploySkip != nil {
+		t := *r.filterConfigDeploySkip
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deploySkip", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deploySkip", t, "form", "multi")
 		}
 	}
 	if r.sortBy != nil {

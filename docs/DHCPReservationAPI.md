@@ -73,7 +73,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -87,7 +87,7 @@ Name | Type | Description  | Notes
 
 ## DeleteDhcpReservation
 
-> DeleteDhcpReservation(ctx, siteId, ipVersion, id).IfMatch(ifMatch).Execute()
+> DeleteDhcpReservation(ctx, siteId, id, ipVersion).IfMatch(ifMatch).Execute()
 
 Delete a DHCP reservation
 
@@ -105,13 +105,13 @@ import (
 
 func main() {
 	siteId := int64(789) // int64 | 
-	ipVersion := "ipVersion_example" // string | 
 	id := int64(789) // int64 | 
+	ipVersion := "ipVersion_example" // string | 
 	ifMatch := "ifMatch_example" // string | Entity tag (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.DHCPReservationAPI.DeleteDhcpReservation(context.Background(), siteId, ipVersion, id).IfMatch(ifMatch).Execute()
+	r, err := apiClient.DHCPReservationAPI.DeleteDhcpReservation(context.Background(), siteId, id, ipVersion).IfMatch(ifMatch).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DHCPReservationAPI.DeleteDhcpReservation``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -126,8 +126,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **siteId** | **int64** |  | 
-**ipVersion** | **string** |  | 
 **id** | **int64** |  | 
+**ipVersion** | **string** |  | 
 
 ### Other Parameters
 
@@ -147,7 +147,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -161,7 +161,7 @@ Name | Type | Description  | Notes
 
 ## GetDhcpReservation
 
-> DhcpReservation GetDhcpReservation(ctx, siteId, ipVersion, id).Execute()
+> DhcpReservation GetDhcpReservation(ctx, siteId, id, ipVersion).Execute()
 
 Get a DHCP reservation
 
@@ -179,12 +179,12 @@ import (
 
 func main() {
 	siteId := int64(789) // int64 | 
-	ipVersion := "ipVersion_example" // string | 
 	id := int64(789) // int64 | 
+	ipVersion := "ipVersion_example" // string | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DHCPReservationAPI.GetDhcpReservation(context.Background(), siteId, ipVersion, id).Execute()
+	resp, r, err := apiClient.DHCPReservationAPI.GetDhcpReservation(context.Background(), siteId, id, ipVersion).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DHCPReservationAPI.GetDhcpReservation``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -201,8 +201,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **siteId** | **int64** |  | 
-**ipVersion** | **string** |  | 
 **id** | **int64** |  | 
+**ipVersion** | **string** |  | 
 
 ### Other Parameters
 
@@ -221,7 +221,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -318,7 +318,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -332,7 +332,7 @@ Name | Type | Description  | Notes
 
 ## UpdateDhcpReservation
 
-> DhcpReservation UpdateDhcpReservation(ctx, siteId, ipVersion, id).DhcpReservationUpdate(dhcpReservationUpdate).IfMatch(ifMatch).Execute()
+> DhcpReservation UpdateDhcpReservation(ctx, siteId, id, ipVersion).DhcpReservationUpdate(dhcpReservationUpdate).IfMatch(ifMatch).Execute()
 
 Update a DHCP reservation
 
@@ -350,14 +350,14 @@ import (
 
 func main() {
 	siteId := int64(789) // int64 | 
-	ipVersion := "ipVersion_example" // string | 
 	id := int64(789) // int64 | 
+	ipVersion := "ipVersion_example" // string | 
 	dhcpReservationUpdate := *openapiclient.NewDhcpReservationUpdate() // DhcpReservationUpdate | The DHCP reservation update
 	ifMatch := "ifMatch_example" // string | Entity tag (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DHCPReservationAPI.UpdateDhcpReservation(context.Background(), siteId, ipVersion, id).DhcpReservationUpdate(dhcpReservationUpdate).IfMatch(ifMatch).Execute()
+	resp, r, err := apiClient.DHCPReservationAPI.UpdateDhcpReservation(context.Background(), siteId, id, ipVersion).DhcpReservationUpdate(dhcpReservationUpdate).IfMatch(ifMatch).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DHCPReservationAPI.UpdateDhcpReservation``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -374,8 +374,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **siteId** | **int64** |  | 
-**ipVersion** | **string** |  | 
 **id** | **int64** |  | 
+**ipVersion** | **string** |  | 
 
 ### Other Parameters
 
@@ -396,7 +396,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 

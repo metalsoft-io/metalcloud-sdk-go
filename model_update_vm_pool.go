@@ -22,6 +22,8 @@ var _ MappedNullable = &UpdateVMPool{}
 type UpdateVMPool struct {
 	// Description of the VM Pool
 	Description *string `json:"description,omitempty"`
+	// Whether health monitoring is enabled for this VM Pool. Combined with the site policy: the VM Pool is checked only when both allow it. Defaults to true.
+	HealthMonitoringEnabled *bool `json:"healthMonitoringEnabled,omitempty"`
 	// Flag to indicate if the VM Pool is in maintenance mode. 1 for true, 0 for false. Default is 0.
 	InMaintenance *float32 `json:"inMaintenance,omitempty"`
 	// Flag to indicate if the VM Pool is experimental. 1 for true, 0 for false. Default is 0.
@@ -55,6 +57,8 @@ type _UpdateVMPool UpdateVMPool
 // will change when the set of required properties is changed
 func NewUpdateVMPool() *UpdateVMPool {
 	this := UpdateVMPool{}
+	var healthMonitoringEnabled bool = true
+	this.HealthMonitoringEnabled = &healthMonitoringEnabled
 	return &this
 }
 
@@ -63,6 +67,8 @@ func NewUpdateVMPool() *UpdateVMPool {
 // but it doesn't guarantee that properties required by API are set
 func NewUpdateVMPoolWithDefaults() *UpdateVMPool {
 	this := UpdateVMPool{}
+	var healthMonitoringEnabled bool = true
+	this.HealthMonitoringEnabled = &healthMonitoringEnabled
 	return &this
 }
 
@@ -96,6 +102,38 @@ func (o *UpdateVMPool) HasDescription() bool {
 // SetDescription gets a reference to the given string and assigns it to the Description field.
 func (o *UpdateVMPool) SetDescription(v string) {
 	o.Description = &v
+}
+
+// GetHealthMonitoringEnabled returns the HealthMonitoringEnabled field value if set, zero value otherwise.
+func (o *UpdateVMPool) GetHealthMonitoringEnabled() bool {
+	if o == nil || IsNil(o.HealthMonitoringEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.HealthMonitoringEnabled
+}
+
+// GetHealthMonitoringEnabledOk returns a tuple with the HealthMonitoringEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateVMPool) GetHealthMonitoringEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.HealthMonitoringEnabled) {
+		return nil, false
+	}
+	return o.HealthMonitoringEnabled, true
+}
+
+// HasHealthMonitoringEnabled returns a boolean if a field has been set.
+func (o *UpdateVMPool) HasHealthMonitoringEnabled() bool {
+	if o != nil && !IsNil(o.HealthMonitoringEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetHealthMonitoringEnabled gets a reference to the given bool and assigns it to the HealthMonitoringEnabled field.
+func (o *UpdateVMPool) SetHealthMonitoringEnabled(v bool) {
+	o.HealthMonitoringEnabled = &v
 }
 
 // GetInMaintenance returns the InMaintenance field value if set, zero value otherwise.
@@ -463,6 +501,9 @@ func (o UpdateVMPool) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
+	if !IsNil(o.HealthMonitoringEnabled) {
+		toSerialize["healthMonitoringEnabled"] = o.HealthMonitoringEnabled
+	}
 	if !IsNil(o.InMaintenance) {
 		toSerialize["inMaintenance"] = o.InMaintenance
 	}
@@ -519,6 +560,7 @@ func (o *UpdateVMPool) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "description")
+		delete(additionalProperties, "healthMonitoringEnabled")
 		delete(additionalProperties, "inMaintenance")
 		delete(additionalProperties, "isExperimental")
 		delete(additionalProperties, "tags")

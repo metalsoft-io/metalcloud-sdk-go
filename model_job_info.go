@@ -13,7 +13,6 @@ package sdk
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the JobInfo type satisfies the MappedNullable interface at compile time
@@ -24,7 +23,7 @@ type JobInfo struct {
 	// The id of the job.
 	JobId *int64 `json:"jobId,omitempty"`
 	// The id of the job group.
-	JobGroupId int64 `json:"jobGroupId"`
+	JobGroupId *int64 `json:"jobGroupId,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -34,9 +33,8 @@ type _JobInfo JobInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewJobInfo(jobGroupId int64) *JobInfo {
+func NewJobInfo() *JobInfo {
 	this := JobInfo{}
-	this.JobGroupId = jobGroupId
 	return &this
 }
 
@@ -80,28 +78,36 @@ func (o *JobInfo) SetJobId(v int64) {
 	o.JobId = &v
 }
 
-// GetJobGroupId returns the JobGroupId field value
+// GetJobGroupId returns the JobGroupId field value if set, zero value otherwise.
 func (o *JobInfo) GetJobGroupId() int64 {
-	if o == nil {
+	if o == nil || IsNil(o.JobGroupId) {
 		var ret int64
 		return ret
 	}
-
-	return o.JobGroupId
+	return *o.JobGroupId
 }
 
-// GetJobGroupIdOk returns a tuple with the JobGroupId field value
+// GetJobGroupIdOk returns a tuple with the JobGroupId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *JobInfo) GetJobGroupIdOk() (*int64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.JobGroupId) {
 		return nil, false
 	}
-	return &o.JobGroupId, true
+	return o.JobGroupId, true
 }
 
-// SetJobGroupId sets field value
+// HasJobGroupId returns a boolean if a field has been set.
+func (o *JobInfo) HasJobGroupId() bool {
+	if o != nil && !IsNil(o.JobGroupId) {
+		return true
+	}
+
+	return false
+}
+
+// SetJobGroupId gets a reference to the given int64 and assigns it to the JobGroupId field.
 func (o *JobInfo) SetJobGroupId(v int64) {
-	o.JobGroupId = v
+	o.JobGroupId = &v
 }
 
 func (o JobInfo) MarshalJSON() ([]byte, error) {
@@ -117,7 +123,9 @@ func (o JobInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.JobId) {
 		toSerialize["jobId"] = o.JobId
 	}
-	toSerialize["jobGroupId"] = o.JobGroupId
+	if !IsNil(o.JobGroupId) {
+		toSerialize["jobGroupId"] = o.JobGroupId
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -127,27 +135,6 @@ func (o JobInfo) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *JobInfo) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"jobGroupId",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
 	varJobInfo := _JobInfo{}
 
 	err = json.Unmarshal(data, &varJobInfo)

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **ServerTypeId** | Pointer to **int64** | The id of the server type. | [optional] 
 **ManagementAddress** | Pointer to **string** | The Management Address of the server. | [optional] 
 **Username** | Pointer to **string** | The username to use. | [optional] 
+**Vendor** | Pointer to **string** | The vendor of the server. | [optional] 
 **ServerCleanupPolicyId** | Pointer to **NullableInt64** | The cleanup policy id of the server. | [optional] 
 **TargetFirmwareBaselineId** | Pointer to **NullableInt64** | The target firmware baseline id on the server. | [optional] 
 **FirmwareBackupEnabled** | Pointer to **bool** | Whether firmware backup is enabled for this server. Combined with the site policy: the backup runs only when both allow it. Disabling it also stops drift detection. Defaults to true. | [optional] [default to true]
@@ -20,6 +21,8 @@ Name | Type | Description | Notes
 **InventoryId** | Pointer to **string** | The inventory id of the server. | [optional] 
 **Tags** | Pointer to **[]string** | Tags for the Server. | [optional] 
 **ResourcePoolId** | Pointer to **NullableInt64** | Resource Pool ID | [optional] 
+**HealthMonitoringEnabled** | Pointer to **bool** | Whether health monitoring is enabled for this server. Combined with the site policy: the server is polled only when both allow it. Defaults to true. | [optional] [default to true]
+**FirmwareScheduledUpgradesEnabled** | Pointer to **bool** | Whether scheduled firmware upgrades are enabled for this server. Combined with the site policy: the server is upgraded automatically only when both allow it. Defaults to true. | [optional] [default to true]
 **Password** | Pointer to **string** | The password to use. | [optional] 
 **ServerStatus** | Pointer to **string** | The status of the server. | [optional] 
 **ServerClass** | Pointer to **string** | The server class. | [optional] 
@@ -118,6 +121,31 @@ SetUsername sets Username field to given value.
 `func (o *UpdateServer) HasUsername() bool`
 
 HasUsername returns a boolean if a field has been set.
+
+### GetVendor
+
+`func (o *UpdateServer) GetVendor() string`
+
+GetVendor returns the Vendor field if non-nil, zero value otherwise.
+
+### GetVendorOk
+
+`func (o *UpdateServer) GetVendorOk() (*string, bool)`
+
+GetVendorOk returns a tuple with the Vendor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVendor
+
+`func (o *UpdateServer) SetVendor(v string)`
+
+SetVendor sets Vendor field to given value.
+
+### HasVendor
+
+`func (o *UpdateServer) HasVendor() bool`
+
+HasVendor returns a boolean if a field has been set.
 
 ### GetServerCleanupPolicyId
 
@@ -484,6 +512,56 @@ HasResourcePoolId returns a boolean if a field has been set.
 `func (o *UpdateServer) UnsetResourcePoolId()`
 
 UnsetResourcePoolId ensures that no value is present for ResourcePoolId, not even an explicit nil
+### GetHealthMonitoringEnabled
+
+`func (o *UpdateServer) GetHealthMonitoringEnabled() bool`
+
+GetHealthMonitoringEnabled returns the HealthMonitoringEnabled field if non-nil, zero value otherwise.
+
+### GetHealthMonitoringEnabledOk
+
+`func (o *UpdateServer) GetHealthMonitoringEnabledOk() (*bool, bool)`
+
+GetHealthMonitoringEnabledOk returns a tuple with the HealthMonitoringEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHealthMonitoringEnabled
+
+`func (o *UpdateServer) SetHealthMonitoringEnabled(v bool)`
+
+SetHealthMonitoringEnabled sets HealthMonitoringEnabled field to given value.
+
+### HasHealthMonitoringEnabled
+
+`func (o *UpdateServer) HasHealthMonitoringEnabled() bool`
+
+HasHealthMonitoringEnabled returns a boolean if a field has been set.
+
+### GetFirmwareScheduledUpgradesEnabled
+
+`func (o *UpdateServer) GetFirmwareScheduledUpgradesEnabled() bool`
+
+GetFirmwareScheduledUpgradesEnabled returns the FirmwareScheduledUpgradesEnabled field if non-nil, zero value otherwise.
+
+### GetFirmwareScheduledUpgradesEnabledOk
+
+`func (o *UpdateServer) GetFirmwareScheduledUpgradesEnabledOk() (*bool, bool)`
+
+GetFirmwareScheduledUpgradesEnabledOk returns a tuple with the FirmwareScheduledUpgradesEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFirmwareScheduledUpgradesEnabled
+
+`func (o *UpdateServer) SetFirmwareScheduledUpgradesEnabled(v bool)`
+
+SetFirmwareScheduledUpgradesEnabled sets FirmwareScheduledUpgradesEnabled field to given value.
+
+### HasFirmwareScheduledUpgradesEnabled
+
+`func (o *UpdateServer) HasFirmwareScheduledUpgradesEnabled() bool`
+
+HasFirmwareScheduledUpgradesEnabled returns a boolean if a field has been set.
+
 ### GetPassword
 
 `func (o *UpdateServer) GetPassword() string`

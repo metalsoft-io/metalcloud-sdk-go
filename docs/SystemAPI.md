@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**GetLicenseRequest**](SystemAPI.md#GetLicenseRequest) | **Get** /api/v2/license/request | Get the license request
 [**GetLicenseStatus**](SystemAPI.md#GetLicenseStatus) | **Get** /api/v2/license/status | Get the license status
 [**GetLicensedProducts**](SystemAPI.md#GetLicensedProducts) | **Get** /api/v2/licensed-products | Get licensed products
+[**GetServiceMonitor**](SystemAPI.md#GetServiceMonitor) | **Get** /api/v2/service-monitor | Get the status of the platform services
 [**GetVersion**](SystemAPI.md#GetVersion) | **Get** /api/v2/version | Get MetalSoft system version
 
 
@@ -68,7 +69,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -129,7 +130,7 @@ Other parameters are passed through a pointer to a apiGetLicenseRequest struct v
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -190,7 +191,7 @@ Other parameters are passed through a pointer to a apiGetLicenseAllowanceRequest
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -251,7 +252,7 @@ Other parameters are passed through a pointer to a apiGetLicenseRequestRequest s
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -312,7 +313,7 @@ Other parameters are passed through a pointer to a apiGetLicenseStatusRequest st
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -373,7 +374,68 @@ Other parameters are passed through a pointer to a apiGetLicensedProductsRequest
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetServiceMonitor
+
+> ServiceMonitor GetServiceMonitor(ctx).Execute()
+
+Get the status of the platform services
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SystemAPI.GetServiceMonitor(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SystemAPI.GetServiceMonitor``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetServiceMonitor`: ServiceMonitor
+	fmt.Fprintf(os.Stdout, "Response from `SystemAPI.GetServiceMonitor`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetServiceMonitorRequest struct via the builder pattern
+
+
+### Return type
+
+[**ServiceMonitor**](ServiceMonitor.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -434,7 +496,7 @@ Other parameters are passed through a pointer to a apiGetVersionRequest struct v
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 

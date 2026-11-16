@@ -42,10 +42,6 @@ type UpdateNetworkDevice struct {
 	DriftDetectionEnabled *bool `json:"driftDetectionEnabled,omitempty"`
 	// Is storage network device
 	IsStorageSwitch *bool `json:"isStorageSwitch,omitempty"`
-	// Is border device
-	IsBorderDevice *bool `json:"isBorderDevice,omitempty"`
-	// The VLAN ID for the quarantine network
-	QuarantineVlan *int32 `json:"quarantineVlan,omitempty"`
 	// Management Address
 	ManagementAddress NullableString `json:"managementAddress,omitempty"`
 	// Management Port
@@ -125,7 +121,7 @@ type UpdateNetworkDevice struct {
 	// Ordered list of authentication options. Credentials are resolved from the first active entry.
 	AuthenticationOptions []NetworkDeviceAuthOption `json:"authenticationOptions,omitempty"`
 	// Partial key/value tag update. A null value deletes that key; a present value upserts it; omitted keys are left unchanged.
-	TagsMap *map[string]*string `json:"tagsMap,omitempty"`
+	TagsMap *map[string]string `json:"tagsMap,omitempty"`
 	// One-shot: when true, the next fabric deploy pushes identifierString as the switch system hostname (Cumulus Linux only) and the flag is cleared again after the successful push. Enabling requires a Cumulus Linux driver and a valid (hostname-shaped) identifierString.
 	ApplyIdentifierAsHostnameOnNextDeploy *bool `json:"applyIdentifierAsHostnameOnNextDeploy,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -510,70 +506,6 @@ func (o *UpdateNetworkDevice) HasIsStorageSwitch() bool {
 // SetIsStorageSwitch gets a reference to the given bool and assigns it to the IsStorageSwitch field.
 func (o *UpdateNetworkDevice) SetIsStorageSwitch(v bool) {
 	o.IsStorageSwitch = &v
-}
-
-// GetIsBorderDevice returns the IsBorderDevice field value if set, zero value otherwise.
-func (o *UpdateNetworkDevice) GetIsBorderDevice() bool {
-	if o == nil || IsNil(o.IsBorderDevice) {
-		var ret bool
-		return ret
-	}
-	return *o.IsBorderDevice
-}
-
-// GetIsBorderDeviceOk returns a tuple with the IsBorderDevice field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *UpdateNetworkDevice) GetIsBorderDeviceOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsBorderDevice) {
-		return nil, false
-	}
-	return o.IsBorderDevice, true
-}
-
-// HasIsBorderDevice returns a boolean if a field has been set.
-func (o *UpdateNetworkDevice) HasIsBorderDevice() bool {
-	if o != nil && !IsNil(o.IsBorderDevice) {
-		return true
-	}
-
-	return false
-}
-
-// SetIsBorderDevice gets a reference to the given bool and assigns it to the IsBorderDevice field.
-func (o *UpdateNetworkDevice) SetIsBorderDevice(v bool) {
-	o.IsBorderDevice = &v
-}
-
-// GetQuarantineVlan returns the QuarantineVlan field value if set, zero value otherwise.
-func (o *UpdateNetworkDevice) GetQuarantineVlan() int32 {
-	if o == nil || IsNil(o.QuarantineVlan) {
-		var ret int32
-		return ret
-	}
-	return *o.QuarantineVlan
-}
-
-// GetQuarantineVlanOk returns a tuple with the QuarantineVlan field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *UpdateNetworkDevice) GetQuarantineVlanOk() (*int32, bool) {
-	if o == nil || IsNil(o.QuarantineVlan) {
-		return nil, false
-	}
-	return o.QuarantineVlan, true
-}
-
-// HasQuarantineVlan returns a boolean if a field has been set.
-func (o *UpdateNetworkDevice) HasQuarantineVlan() bool {
-	if o != nil && !IsNil(o.QuarantineVlan) {
-		return true
-	}
-
-	return false
-}
-
-// SetQuarantineVlan gets a reference to the given int32 and assigns it to the QuarantineVlan field.
-func (o *UpdateNetworkDevice) SetQuarantineVlan(v int32) {
-	o.QuarantineVlan = &v
 }
 
 // GetManagementAddress returns the ManagementAddress field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2010,9 +1942,9 @@ func (o *UpdateNetworkDevice) SetAuthenticationOptions(v []NetworkDeviceAuthOpti
 }
 
 // GetTagsMap returns the TagsMap field value if set, zero value otherwise.
-func (o *UpdateNetworkDevice) GetTagsMap() map[string]*string {
+func (o *UpdateNetworkDevice) GetTagsMap() map[string]string {
 	if o == nil || IsNil(o.TagsMap) {
-		var ret map[string]*string
+		var ret map[string]string
 		return ret
 	}
 	return *o.TagsMap
@@ -2020,7 +1952,7 @@ func (o *UpdateNetworkDevice) GetTagsMap() map[string]*string {
 
 // GetTagsMapOk returns a tuple with the TagsMap field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *UpdateNetworkDevice) GetTagsMapOk() (*map[string]*string, bool) {
+func (o *UpdateNetworkDevice) GetTagsMapOk() (*map[string]string, bool) {
 	if o == nil || IsNil(o.TagsMap) {
 		return nil, false
 	}
@@ -2036,8 +1968,8 @@ func (o *UpdateNetworkDevice) HasTagsMap() bool {
 	return false
 }
 
-// SetTagsMap gets a reference to the given map[string]*string and assigns it to the TagsMap field.
-func (o *UpdateNetworkDevice) SetTagsMap(v map[string]*string) {
+// SetTagsMap gets a reference to the given map[string]string and assigns it to the TagsMap field.
+func (o *UpdateNetworkDevice) SetTagsMap(v map[string]string) {
 	o.TagsMap = &v
 }
 
@@ -2115,12 +2047,6 @@ func (o UpdateNetworkDevice) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IsStorageSwitch) {
 		toSerialize["isStorageSwitch"] = o.IsStorageSwitch
-	}
-	if !IsNil(o.IsBorderDevice) {
-		toSerialize["isBorderDevice"] = o.IsBorderDevice
-	}
-	if !IsNil(o.QuarantineVlan) {
-		toSerialize["quarantineVlan"] = o.QuarantineVlan
 	}
 	if o.ManagementAddress.IsSet() {
 		toSerialize["managementAddress"] = o.ManagementAddress.Get()
@@ -2275,8 +2201,6 @@ func (o *UpdateNetworkDevice) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "backupEnabled")
 		delete(additionalProperties, "driftDetectionEnabled")
 		delete(additionalProperties, "isStorageSwitch")
-		delete(additionalProperties, "isBorderDevice")
-		delete(additionalProperties, "quarantineVlan")
 		delete(additionalProperties, "managementAddress")
 		delete(additionalProperties, "managementPort")
 		delete(additionalProperties, "username")

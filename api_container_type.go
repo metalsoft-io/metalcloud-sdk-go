@@ -231,7 +231,7 @@ func (a *ContainerTypeAPIService) DeleteContainerTypeExecute(r ContainerTypeAPID
 type ContainerTypeAPIGetContainerTypeRequest struct {
 	ctx context.Context
 	ApiService *ContainerTypeAPIService
-	containerTypeId float32
+	containerTypeId int64
 }
 
 func (r ContainerTypeAPIGetContainerTypeRequest) Execute() (*ContainerType, *http.Response, error) {
@@ -247,7 +247,7 @@ Returns Container Type information
  @param containerTypeId
  @return ContainerTypeAPIGetContainerTypeRequest
 */
-func (a *ContainerTypeAPIService) GetContainerType(ctx context.Context, containerTypeId float32) ContainerTypeAPIGetContainerTypeRequest {
+func (a *ContainerTypeAPIService) GetContainerType(ctx context.Context, containerTypeId int64) ContainerTypeAPIGetContainerTypeRequest {
 	return ContainerTypeAPIGetContainerTypeRequest{
 		ApiService: a,
 		ctx: ctx,

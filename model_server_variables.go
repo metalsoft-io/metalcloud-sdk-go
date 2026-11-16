@@ -188,6 +188,10 @@ type ServerVariables struct {
 	HealthDetails []string `json:"healthDetails,omitempty"`
 	// The timestamp of the last successful health check.
 	HealthLastCheckedTimestamp *string `json:"healthLastCheckedTimestamp,omitempty"`
+	// Whether health monitoring is enabled for this server. Combined with the site policy: the server is polled only when both allow it. Defaults to true.
+	HealthMonitoringEnabled *bool `json:"healthMonitoringEnabled,omitempty"`
+	// Whether scheduled firmware upgrades are enabled for this server. Combined with the site policy: the server is upgraded automatically only when both allow it. Defaults to true.
+	FirmwareScheduledUpgradesEnabled *bool `json:"firmwareScheduledUpgradesEnabled,omitempty"`
 	// The ipmi password encrypted.
 	PasswordEncrypted *string `json:"passwordEncrypted,omitempty"`
 	// The management SNMP password encrypted.
@@ -223,6 +227,10 @@ func NewServerVariables(serverId int64, revision int64, siteId int64, datacenter
 	this.ServerCreatedTimestamp = serverCreatedTimestamp
 	this.PowerStatus = powerStatus
 	this.PowerStatusLastUpdateTimestamp = powerStatusLastUpdateTimestamp
+	var healthMonitoringEnabled bool = true
+	this.HealthMonitoringEnabled = &healthMonitoringEnabled
+	var firmwareScheduledUpgradesEnabled bool = true
+	this.FirmwareScheduledUpgradesEnabled = &firmwareScheduledUpgradesEnabled
 	return &this
 }
 
@@ -235,6 +243,10 @@ func NewServerVariablesWithDefaults() *ServerVariables {
 	this.FirmwareBackupEnabled = &firmwareBackupEnabled
 	var firmwareDriftDetectionEnabled bool = true
 	this.FirmwareDriftDetectionEnabled = &firmwareDriftDetectionEnabled
+	var healthMonitoringEnabled bool = true
+	this.HealthMonitoringEnabled = &healthMonitoringEnabled
+	var firmwareScheduledUpgradesEnabled bool = true
+	this.FirmwareScheduledUpgradesEnabled = &firmwareScheduledUpgradesEnabled
 	return &this
 }
 
@@ -2864,6 +2876,70 @@ func (o *ServerVariables) SetHealthLastCheckedTimestamp(v string) {
 	o.HealthLastCheckedTimestamp = &v
 }
 
+// GetHealthMonitoringEnabled returns the HealthMonitoringEnabled field value if set, zero value otherwise.
+func (o *ServerVariables) GetHealthMonitoringEnabled() bool {
+	if o == nil || IsNil(o.HealthMonitoringEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.HealthMonitoringEnabled
+}
+
+// GetHealthMonitoringEnabledOk returns a tuple with the HealthMonitoringEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerVariables) GetHealthMonitoringEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.HealthMonitoringEnabled) {
+		return nil, false
+	}
+	return o.HealthMonitoringEnabled, true
+}
+
+// HasHealthMonitoringEnabled returns a boolean if a field has been set.
+func (o *ServerVariables) HasHealthMonitoringEnabled() bool {
+	if o != nil && !IsNil(o.HealthMonitoringEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetHealthMonitoringEnabled gets a reference to the given bool and assigns it to the HealthMonitoringEnabled field.
+func (o *ServerVariables) SetHealthMonitoringEnabled(v bool) {
+	o.HealthMonitoringEnabled = &v
+}
+
+// GetFirmwareScheduledUpgradesEnabled returns the FirmwareScheduledUpgradesEnabled field value if set, zero value otherwise.
+func (o *ServerVariables) GetFirmwareScheduledUpgradesEnabled() bool {
+	if o == nil || IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.FirmwareScheduledUpgradesEnabled
+}
+
+// GetFirmwareScheduledUpgradesEnabledOk returns a tuple with the FirmwareScheduledUpgradesEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerVariables) GetFirmwareScheduledUpgradesEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		return nil, false
+	}
+	return o.FirmwareScheduledUpgradesEnabled, true
+}
+
+// HasFirmwareScheduledUpgradesEnabled returns a boolean if a field has been set.
+func (o *ServerVariables) HasFirmwareScheduledUpgradesEnabled() bool {
+	if o != nil && !IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetFirmwareScheduledUpgradesEnabled gets a reference to the given bool and assigns it to the FirmwareScheduledUpgradesEnabled field.
+func (o *ServerVariables) SetFirmwareScheduledUpgradesEnabled(v bool) {
+	o.FirmwareScheduledUpgradesEnabled = &v
+}
+
 // GetPasswordEncrypted returns the PasswordEncrypted field value if set, zero value otherwise.
 func (o *ServerVariables) GetPasswordEncrypted() string {
 	if o == nil || IsNil(o.PasswordEncrypted) {
@@ -3194,6 +3270,12 @@ func (o ServerVariables) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.HealthLastCheckedTimestamp) {
 		toSerialize["healthLastCheckedTimestamp"] = o.HealthLastCheckedTimestamp
 	}
+	if !IsNil(o.HealthMonitoringEnabled) {
+		toSerialize["healthMonitoringEnabled"] = o.HealthMonitoringEnabled
+	}
+	if !IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		toSerialize["firmwareScheduledUpgradesEnabled"] = o.FirmwareScheduledUpgradesEnabled
+	}
 	if !IsNil(o.PasswordEncrypted) {
 		toSerialize["passwordEncrypted"] = o.PasswordEncrypted
 	}
@@ -3343,6 +3425,8 @@ func (o *ServerVariables) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "healthState")
 		delete(additionalProperties, "healthDetails")
 		delete(additionalProperties, "healthLastCheckedTimestamp")
+		delete(additionalProperties, "healthMonitoringEnabled")
+		delete(additionalProperties, "firmwareScheduledUpgradesEnabled")
 		delete(additionalProperties, "passwordEncrypted")
 		delete(additionalProperties, "mgmtSnmpPasswordEncrypted")
 		delete(additionalProperties, "vncPasswordEncrypted")

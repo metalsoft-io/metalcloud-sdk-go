@@ -88,7 +88,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -160,7 +160,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -233,7 +233,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -306,7 +306,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -402,7 +402,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -473,7 +473,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -546,7 +546,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -619,7 +619,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -633,7 +633,7 @@ Name | Type | Description  | Notes
 
 ## GetVmInstanceOSInstallationData
 
-> VmInstanceContextOSInstallationData GetVmInstanceOSInstallationData(ctx, infrastructureId, vmInstanceId).Usage(usage).RemoveEmpty(removeEmpty).Execute()
+> VmInstanceContextOSInstallationData GetVmInstanceOSInstallationData(ctx, infrastructureId, vmInstanceId).RemoveEmpty(removeEmpty).Usage(usage).Execute()
 
 Get VM instance OS installation data
 
@@ -652,12 +652,12 @@ import (
 func main() {
 	infrastructureId := int64(789) // int64 | 
 	vmInstanceId := int64(789) // int64 | 
-	usage := openapiclient.VariableUsageType("HTTPRequest") // VariableUsageType | Filter by variable usage (optional)
 	removeEmpty := int32(56) // int32 | Remove empty fields from the response (optional)
+	usage := openapiclient.VariableUsageType("HTTPRequest") // VariableUsageType | Filter by variable usage (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VMInstanceAPI.GetVmInstanceOSInstallationData(context.Background(), infrastructureId, vmInstanceId).Usage(usage).RemoveEmpty(removeEmpty).Execute()
+	resp, r, err := apiClient.VMInstanceAPI.GetVmInstanceOSInstallationData(context.Background(), infrastructureId, vmInstanceId).RemoveEmpty(removeEmpty).Usage(usage).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VMInstanceAPI.GetVmInstanceOSInstallationData``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -685,8 +685,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **usage** | [**VariableUsageType**](VariableUsageType.md) | Filter by variable usage | 
  **removeEmpty** | **int32** | Remove empty fields from the response | 
+ **usage** | [**VariableUsageType**](VariableUsageType.md) | Filter by variable usage | 
 
 ### Return type
 
@@ -694,7 +694,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -767,7 +767,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -840,7 +840,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -911,7 +911,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -982,7 +982,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1053,7 +1053,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1067,7 +1067,7 @@ Name | Type | Description  | Notes
 
 ## UpdateVMInstanceConfig
 
-> VMInstanceGroupConfiguration UpdateVMInstanceConfig(ctx, infrastructureId, vmInstanceId).UpdateVMInstance(updateVMInstance).IfMatch(ifMatch).Execute()
+> VMInstanceConfiguration UpdateVMInstanceConfig(ctx, infrastructureId, vmInstanceId).UpdateVMInstance(updateVMInstance).IfMatch(ifMatch).Execute()
 
 Updates VM Instance config information
 
@@ -1098,7 +1098,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `VMInstanceAPI.UpdateVMInstanceConfig``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UpdateVMInstanceConfig`: VMInstanceGroupConfiguration
+	// response from `UpdateVMInstanceConfig`: VMInstanceConfiguration
 	fmt.Fprintf(os.Stdout, "Response from `VMInstanceAPI.UpdateVMInstanceConfig`: %v\n", resp)
 }
 ```
@@ -1126,11 +1126,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VMInstanceGroupConfiguration**](VMInstanceGroupConfiguration.md)
+[**VMInstanceConfiguration**](VMInstanceConfiguration.md)
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 

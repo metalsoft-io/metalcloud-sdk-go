@@ -83,7 +83,7 @@ func Test_sdk_VMPoolAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var vmPoolId float32
+		var vmPoolId int64
 
 		resp, httpRes, err := apiClient.VMPoolAPI.GetVMPool(context.Background(), vmPoolId).Execute()
 

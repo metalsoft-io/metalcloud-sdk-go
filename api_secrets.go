@@ -138,7 +138,7 @@ func (a *SecretsAPIService) CreateSecretExecute(r SecretsAPICreateSecretRequest)
 type SecretsAPIDeleteSecretRequest struct {
 	ctx context.Context
 	ApiService *SecretsAPIService
-	id float32
+	id int64
 }
 
 func (r SecretsAPIDeleteSecretRequest) Execute() (*http.Response, error) {
@@ -154,7 +154,7 @@ Deletes a secret by ID
  @param id
  @return SecretsAPIDeleteSecretRequest
 */
-func (a *SecretsAPIService) DeleteSecret(ctx context.Context, id float32) SecretsAPIDeleteSecretRequest {
+func (a *SecretsAPIService) DeleteSecret(ctx context.Context, id int64) SecretsAPIDeleteSecretRequest {
 	return SecretsAPIDeleteSecretRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -230,7 +230,7 @@ func (a *SecretsAPIService) DeleteSecretExecute(r SecretsAPIDeleteSecretRequest)
 type SecretsAPIGetSecretRequest struct {
 	ctx context.Context
 	ApiService *SecretsAPIService
-	id float32
+	id int64
 }
 
 func (r SecretsAPIGetSecretRequest) Execute() (*Secret, *http.Response, error) {
@@ -246,7 +246,7 @@ Returns a secret by ID
  @param id
  @return SecretsAPIGetSecretRequest
 */
-func (a *SecretsAPIService) GetSecret(ctx context.Context, id float32) SecretsAPIGetSecretRequest {
+func (a *SecretsAPIService) GetSecret(ctx context.Context, id int64) SecretsAPIGetSecretRequest {
 	return SecretsAPIGetSecretRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -534,7 +534,7 @@ func (a *SecretsAPIService) GetSecretsExecute(r SecretsAPIGetSecretsRequest) (*S
 type SecretsAPIUpdateSecretRequest struct {
 	ctx context.Context
 	ApiService *SecretsAPIService
-	id float32
+	id int64
 	updateSecret *UpdateSecret
 }
 
@@ -556,7 +556,7 @@ Updates a secret by ID
  @param id
  @return SecretsAPIUpdateSecretRequest
 */
-func (a *SecretsAPIService) UpdateSecret(ctx context.Context, id float32) SecretsAPIUpdateSecretRequest {
+func (a *SecretsAPIService) UpdateSecret(ctx context.Context, id int64) SecretsAPIUpdateSecretRequest {
 	return SecretsAPIUpdateSecretRequest{
 		ApiService: a,
 		ctx: ctx,

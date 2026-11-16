@@ -21,7 +21,7 @@ var _ MappedNullable = &TunnelConfiguration{}
 
 // TunnelConfiguration struct for TunnelConfiguration
 type TunnelConfiguration struct {
-	// Shared secret used for tunnel authentication
+	// Shared secret used for tunnel authentication (write-only; never returned by the API)
 	SharedSecret string `json:"shared_secret"`
 	// BDK service credentials
 	Bdk TunnelBdk `json:"bdk"`

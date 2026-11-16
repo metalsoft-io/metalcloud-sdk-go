@@ -28,7 +28,7 @@ type FirmwareCatalog struct {
 	Name string `json:"name"`
 	// User description of the catalog
 	Description *string `json:"description,omitempty"`
-	// Firmware catalog vendor: dell, lenovo, hp, supermicro
+	// Firmware catalog vendor: dell, lenovo, hp, supermicro, nvidia
 	Vendor string `json:"vendor"`
 	// Vendor identifier for the catalog
 	VendorId *string `json:"vendorId,omitempty"`

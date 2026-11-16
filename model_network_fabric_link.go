@@ -38,6 +38,10 @@ type NetworkFabricLink struct {
 	NetworkDeviceAInterfaceId *int64 `json:"networkDeviceAInterfaceId,omitempty"`
 	// Unique identifier for the network device B interface. Required when externalSystemId is not set; must not be set when externalSystemId is provided.
 	NetworkDeviceBInterfaceId *int64 `json:"networkDeviceBInterfaceId,omitempty"`
+	// Unique identifier for the network device A.
+	NetworkDeviceAId *int64 `json:"networkDeviceAId,omitempty"`
+	// Unique identifier for the network device B.
+	NetworkDeviceBId *int64 `json:"networkDeviceBId,omitempty"`
 	// Unique identifier for the external system acting as side B of this link. When set, networkDeviceAInterfaceId must be provided and networkDeviceBInterfaceId must be omitted.
 	ExternalSystemId *int64 `json:"externalSystemId,omitempty"`
 	// Type of the network fabric link
@@ -299,6 +303,70 @@ func (o *NetworkFabricLink) HasNetworkDeviceBInterfaceId() bool {
 // SetNetworkDeviceBInterfaceId gets a reference to the given int64 and assigns it to the NetworkDeviceBInterfaceId field.
 func (o *NetworkFabricLink) SetNetworkDeviceBInterfaceId(v int64) {
 	o.NetworkDeviceBInterfaceId = &v
+}
+
+// GetNetworkDeviceAId returns the NetworkDeviceAId field value if set, zero value otherwise.
+func (o *NetworkFabricLink) GetNetworkDeviceAId() int64 {
+	if o == nil || IsNil(o.NetworkDeviceAId) {
+		var ret int64
+		return ret
+	}
+	return *o.NetworkDeviceAId
+}
+
+// GetNetworkDeviceAIdOk returns a tuple with the NetworkDeviceAId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NetworkFabricLink) GetNetworkDeviceAIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.NetworkDeviceAId) {
+		return nil, false
+	}
+	return o.NetworkDeviceAId, true
+}
+
+// HasNetworkDeviceAId returns a boolean if a field has been set.
+func (o *NetworkFabricLink) HasNetworkDeviceAId() bool {
+	if o != nil && !IsNil(o.NetworkDeviceAId) {
+		return true
+	}
+
+	return false
+}
+
+// SetNetworkDeviceAId gets a reference to the given int64 and assigns it to the NetworkDeviceAId field.
+func (o *NetworkFabricLink) SetNetworkDeviceAId(v int64) {
+	o.NetworkDeviceAId = &v
+}
+
+// GetNetworkDeviceBId returns the NetworkDeviceBId field value if set, zero value otherwise.
+func (o *NetworkFabricLink) GetNetworkDeviceBId() int64 {
+	if o == nil || IsNil(o.NetworkDeviceBId) {
+		var ret int64
+		return ret
+	}
+	return *o.NetworkDeviceBId
+}
+
+// GetNetworkDeviceBIdOk returns a tuple with the NetworkDeviceBId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NetworkFabricLink) GetNetworkDeviceBIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.NetworkDeviceBId) {
+		return nil, false
+	}
+	return o.NetworkDeviceBId, true
+}
+
+// HasNetworkDeviceBId returns a boolean if a field has been set.
+func (o *NetworkFabricLink) HasNetworkDeviceBId() bool {
+	if o != nil && !IsNil(o.NetworkDeviceBId) {
+		return true
+	}
+
+	return false
+}
+
+// SetNetworkDeviceBId gets a reference to the given int64 and assigns it to the NetworkDeviceBId field.
+func (o *NetworkFabricLink) SetNetworkDeviceBId(v int64) {
+	o.NetworkDeviceBId = &v
 }
 
 // GetExternalSystemId returns the ExternalSystemId field value if set, zero value otherwise.
@@ -597,6 +665,12 @@ func (o NetworkFabricLink) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.NetworkDeviceBInterfaceId) {
 		toSerialize["networkDeviceBInterfaceId"] = o.NetworkDeviceBInterfaceId
 	}
+	if !IsNil(o.NetworkDeviceAId) {
+		toSerialize["networkDeviceAId"] = o.NetworkDeviceAId
+	}
+	if !IsNil(o.NetworkDeviceBId) {
+		toSerialize["networkDeviceBId"] = o.NetworkDeviceBId
+	}
 	if !IsNil(o.ExternalSystemId) {
 		toSerialize["externalSystemId"] = o.ExternalSystemId
 	}
@@ -677,6 +751,8 @@ func (o *NetworkFabricLink) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "networkFabricLinkAggregationId")
 		delete(additionalProperties, "networkDeviceAInterfaceId")
 		delete(additionalProperties, "networkDeviceBInterfaceId")
+		delete(additionalProperties, "networkDeviceAId")
+		delete(additionalProperties, "networkDeviceBId")
 		delete(additionalProperties, "externalSystemId")
 		delete(additionalProperties, "linkType")
 		delete(additionalProperties, "status")

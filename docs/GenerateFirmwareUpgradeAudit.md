@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **ServerIds** | Pointer to **[]int64** | The list of server ids for which firmware upgrade audit should be generated. Cannot be used with vendorPattern/modelPattern. | [optional] 
 **VendorPattern** | Pointer to **string** | Vendor name pattern to match servers (e.g., \&quot;HPE\&quot;, \&quot;Dell\&quot;). Used with modelPattern. Cannot be used with serverIds. | [optional] 
 **ModelPattern** | Pointer to **string** | Model name pattern with wildcards to match servers (e.g., \&quot;DL360*\&quot;, \&quot;*Gen10\&quot;, \&quot;PowerEdge.*\&quot;). Used with vendorPattern. Cannot be used with serverIds. | [optional] 
+**IncludePreflight** | Pointer to **bool** | Also run, without changing anything, the safety checks an upgrade of the components with a target version would run now (including the live BMC checks), and list the jobs it would create. Slower: it reads every server&#39;s BMC. | [optional] [default to false]
 
 ## Methods
 
@@ -101,6 +102,31 @@ SetModelPattern sets ModelPattern field to given value.
 `func (o *GenerateFirmwareUpgradeAudit) HasModelPattern() bool`
 
 HasModelPattern returns a boolean if a field has been set.
+
+### GetIncludePreflight
+
+`func (o *GenerateFirmwareUpgradeAudit) GetIncludePreflight() bool`
+
+GetIncludePreflight returns the IncludePreflight field if non-nil, zero value otherwise.
+
+### GetIncludePreflightOk
+
+`func (o *GenerateFirmwareUpgradeAudit) GetIncludePreflightOk() (*bool, bool)`
+
+GetIncludePreflightOk returns a tuple with the IncludePreflight field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIncludePreflight
+
+`func (o *GenerateFirmwareUpgradeAudit) SetIncludePreflight(v bool)`
+
+SetIncludePreflight sets IncludePreflight field to given value.
+
+### HasIncludePreflight
+
+`func (o *GenerateFirmwareUpgradeAudit) HasIncludePreflight() bool`
+
+HasIncludePreflight returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

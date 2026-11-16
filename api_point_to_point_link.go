@@ -135,7 +135,7 @@ func (a *PointToPointLinkAPIService) CreatePointToPointLinkExecute(r PointToPoin
 type PointToPointLinkAPICreatePointToPointLinkConfigIpv4SubnetAllocationStrategyRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
 	ifMatch *string
 	createPointToPointLinkConfigIpv4SubnetAllocationStrategyRequest *CreatePointToPointLinkConfigIpv4SubnetAllocationStrategyRequest
 }
@@ -162,7 +162,7 @@ CreatePointToPointLinkConfigIpv4SubnetAllocationStrategy Add an IPv4 subnet allo
  @param id
  @return PointToPointLinkAPICreatePointToPointLinkConfigIpv4SubnetAllocationStrategyRequest
 */
-func (a *PointToPointLinkAPIService) CreatePointToPointLinkConfigIpv4SubnetAllocationStrategy(ctx context.Context, id float32) PointToPointLinkAPICreatePointToPointLinkConfigIpv4SubnetAllocationStrategyRequest {
+func (a *PointToPointLinkAPIService) CreatePointToPointLinkConfigIpv4SubnetAllocationStrategy(ctx context.Context, id int64) PointToPointLinkAPICreatePointToPointLinkConfigIpv4SubnetAllocationStrategyRequest {
 	return PointToPointLinkAPICreatePointToPointLinkConfigIpv4SubnetAllocationStrategyRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -258,7 +258,7 @@ func (a *PointToPointLinkAPIService) CreatePointToPointLinkConfigIpv4SubnetAlloc
 type PointToPointLinkAPICreatePointToPointLinkConfigIpv6SubnetAllocationStrategyRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
 	ifMatch *string
 	createPointToPointLinkConfigIpv6SubnetAllocationStrategyRequest *CreatePointToPointLinkConfigIpv6SubnetAllocationStrategyRequest
 }
@@ -285,7 +285,7 @@ CreatePointToPointLinkConfigIpv6SubnetAllocationStrategy Add an IPv6 subnet allo
  @param id
  @return PointToPointLinkAPICreatePointToPointLinkConfigIpv6SubnetAllocationStrategyRequest
 */
-func (a *PointToPointLinkAPIService) CreatePointToPointLinkConfigIpv6SubnetAllocationStrategy(ctx context.Context, id float32) PointToPointLinkAPICreatePointToPointLinkConfigIpv6SubnetAllocationStrategyRequest {
+func (a *PointToPointLinkAPIService) CreatePointToPointLinkConfigIpv6SubnetAllocationStrategy(ctx context.Context, id int64) PointToPointLinkAPICreatePointToPointLinkConfigIpv6SubnetAllocationStrategyRequest {
 	return PointToPointLinkAPICreatePointToPointLinkConfigIpv6SubnetAllocationStrategyRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -381,7 +381,7 @@ func (a *PointToPointLinkAPIService) CreatePointToPointLinkConfigIpv6SubnetAlloc
 type PointToPointLinkAPICreatePointToPointLinkConfigStaticRouteRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
 	family string
 	ifMatch *string
 	createPointToPointStaticRoute *CreatePointToPointStaticRoute
@@ -410,7 +410,7 @@ CreatePointToPointLinkConfigStaticRoute Add a static route to a PointToPointLink
  @param family
  @return PointToPointLinkAPICreatePointToPointLinkConfigStaticRouteRequest
 */
-func (a *PointToPointLinkAPIService) CreatePointToPointLinkConfigStaticRoute(ctx context.Context, id float32, family string) PointToPointLinkAPICreatePointToPointLinkConfigStaticRouteRequest {
+func (a *PointToPointLinkAPIService) CreatePointToPointLinkConfigStaticRoute(ctx context.Context, id int64, family string) PointToPointLinkAPICreatePointToPointLinkConfigStaticRouteRequest {
 	return PointToPointLinkAPICreatePointToPointLinkConfigStaticRouteRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -508,7 +508,7 @@ func (a *PointToPointLinkAPIService) CreatePointToPointLinkConfigStaticRouteExec
 type PointToPointLinkAPIDeletePointToPointLinkRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
 	ifMatch *string
 }
 
@@ -529,7 +529,7 @@ DeletePointToPointLink Mark a PointToPointLink for deletion (sets candidate depl
  @param id
  @return PointToPointLinkAPIDeletePointToPointLinkRequest
 */
-func (a *PointToPointLinkAPIService) DeletePointToPointLink(ctx context.Context, id float32) PointToPointLinkAPIDeletePointToPointLinkRequest {
+func (a *PointToPointLinkAPIService) DeletePointToPointLink(ctx context.Context, id int64) PointToPointLinkAPIDeletePointToPointLinkRequest {
 	return PointToPointLinkAPIDeletePointToPointLinkRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -609,8 +609,8 @@ func (a *PointToPointLinkAPIService) DeletePointToPointLinkExecute(r PointToPoin
 type PointToPointLinkAPIDeletePointToPointLinkConfigIpv4SubnetAllocationStrategyRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
-	strategyId float32
+	id int64
+	strategyId int64
 	ifMatch *string
 }
 
@@ -632,7 +632,7 @@ DeletePointToPointLinkConfigIpv4SubnetAllocationStrategy Delete an IPv4 subnet a
  @param strategyId
  @return PointToPointLinkAPIDeletePointToPointLinkConfigIpv4SubnetAllocationStrategyRequest
 */
-func (a *PointToPointLinkAPIService) DeletePointToPointLinkConfigIpv4SubnetAllocationStrategy(ctx context.Context, id float32, strategyId float32) PointToPointLinkAPIDeletePointToPointLinkConfigIpv4SubnetAllocationStrategyRequest {
+func (a *PointToPointLinkAPIService) DeletePointToPointLinkConfigIpv4SubnetAllocationStrategy(ctx context.Context, id int64, strategyId int64) PointToPointLinkAPIDeletePointToPointLinkConfigIpv4SubnetAllocationStrategyRequest {
 	return PointToPointLinkAPIDeletePointToPointLinkConfigIpv4SubnetAllocationStrategyRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -714,8 +714,8 @@ func (a *PointToPointLinkAPIService) DeletePointToPointLinkConfigIpv4SubnetAlloc
 type PointToPointLinkAPIDeletePointToPointLinkConfigIpv6SubnetAllocationStrategyRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
-	strategyId float32
+	id int64
+	strategyId int64
 	ifMatch *string
 }
 
@@ -737,7 +737,7 @@ DeletePointToPointLinkConfigIpv6SubnetAllocationStrategy Delete an IPv6 subnet a
  @param strategyId
  @return PointToPointLinkAPIDeletePointToPointLinkConfigIpv6SubnetAllocationStrategyRequest
 */
-func (a *PointToPointLinkAPIService) DeletePointToPointLinkConfigIpv6SubnetAllocationStrategy(ctx context.Context, id float32, strategyId float32) PointToPointLinkAPIDeletePointToPointLinkConfigIpv6SubnetAllocationStrategyRequest {
+func (a *PointToPointLinkAPIService) DeletePointToPointLinkConfigIpv6SubnetAllocationStrategy(ctx context.Context, id int64, strategyId int64) PointToPointLinkAPIDeletePointToPointLinkConfigIpv6SubnetAllocationStrategyRequest {
 	return PointToPointLinkAPIDeletePointToPointLinkConfigIpv6SubnetAllocationStrategyRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -819,9 +819,9 @@ func (a *PointToPointLinkAPIService) DeletePointToPointLinkConfigIpv6SubnetAlloc
 type PointToPointLinkAPIDeletePointToPointLinkConfigStaticRouteRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
+	routeId int64
 	family string
-	routeId float32
 	ifMatch *string
 }
 
@@ -840,17 +840,17 @@ DeletePointToPointLinkConfigStaticRoute Delete a static route from the candidate
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
- @param family
  @param routeId
+ @param family
  @return PointToPointLinkAPIDeletePointToPointLinkConfigStaticRouteRequest
 */
-func (a *PointToPointLinkAPIService) DeletePointToPointLinkConfigStaticRoute(ctx context.Context, id float32, family string, routeId float32) PointToPointLinkAPIDeletePointToPointLinkConfigStaticRouteRequest {
+func (a *PointToPointLinkAPIService) DeletePointToPointLinkConfigStaticRoute(ctx context.Context, id int64, routeId int64, family string) PointToPointLinkAPIDeletePointToPointLinkConfigStaticRouteRequest {
 	return PointToPointLinkAPIDeletePointToPointLinkConfigStaticRouteRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
-		family: family,
 		routeId: routeId,
+		family: family,
 	}
 }
 
@@ -869,8 +869,8 @@ func (a *PointToPointLinkAPIService) DeletePointToPointLinkConfigStaticRouteExec
 
 	localVarPath := localBasePath + "/api/v2/point-to-point-links/{id}/config/{family}/static-routes/{routeId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"family"+"}", url.PathEscape(parameterValueToString(r.family, "family")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"routeId"+"}", url.PathEscape(parameterValueToString(r.routeId, "routeId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"family"+"}", url.PathEscape(parameterValueToString(r.family, "family")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -928,7 +928,7 @@ func (a *PointToPointLinkAPIService) DeletePointToPointLinkConfigStaticRouteExec
 type PointToPointLinkAPIGetPointToPointLinkRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
 }
 
 func (r PointToPointLinkAPIGetPointToPointLinkRequest) Execute() (*PointToPointLink, *http.Response, error) {
@@ -942,7 +942,7 @@ GetPointToPointLink Get a PointToPointLink by id.
  @param id
  @return PointToPointLinkAPIGetPointToPointLinkRequest
 */
-func (a *PointToPointLinkAPIService) GetPointToPointLink(ctx context.Context, id float32) PointToPointLinkAPIGetPointToPointLinkRequest {
+func (a *PointToPointLinkAPIService) GetPointToPointLink(ctx context.Context, id int64) PointToPointLinkAPIGetPointToPointLinkRequest {
 	return PointToPointLinkAPIGetPointToPointLinkRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -1029,7 +1029,7 @@ func (a *PointToPointLinkAPIService) GetPointToPointLinkExecute(r PointToPointLi
 type PointToPointLinkAPIGetPointToPointLinkConfigRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
 }
 
 func (r PointToPointLinkAPIGetPointToPointLinkConfigRequest) Execute() (*PointToPointLinkConfig, *http.Response, error) {
@@ -1043,7 +1043,7 @@ GetPointToPointLinkConfig Get the candidate (proposed) configuration of a PointT
  @param id
  @return PointToPointLinkAPIGetPointToPointLinkConfigRequest
 */
-func (a *PointToPointLinkAPIService) GetPointToPointLinkConfig(ctx context.Context, id float32) PointToPointLinkAPIGetPointToPointLinkConfigRequest {
+func (a *PointToPointLinkAPIService) GetPointToPointLinkConfig(ctx context.Context, id int64) PointToPointLinkAPIGetPointToPointLinkConfigRequest {
 	return PointToPointLinkAPIGetPointToPointLinkConfigRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -1130,7 +1130,7 @@ func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigExecute(r PointToP
 type PointToPointLinkAPIGetPointToPointLinkConfigIpv4SubnetAllocationStrategiesRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
 }
 
 func (r PointToPointLinkAPIGetPointToPointLinkConfigIpv4SubnetAllocationStrategiesRequest) Execute() (*http.Response, error) {
@@ -1144,7 +1144,7 @@ GetPointToPointLinkConfigIpv4SubnetAllocationStrategies List all IPv4 subnet all
  @param id
  @return PointToPointLinkAPIGetPointToPointLinkConfigIpv4SubnetAllocationStrategiesRequest
 */
-func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigIpv4SubnetAllocationStrategies(ctx context.Context, id float32) PointToPointLinkAPIGetPointToPointLinkConfigIpv4SubnetAllocationStrategiesRequest {
+func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigIpv4SubnetAllocationStrategies(ctx context.Context, id int64) PointToPointLinkAPIGetPointToPointLinkConfigIpv4SubnetAllocationStrategiesRequest {
 	return PointToPointLinkAPIGetPointToPointLinkConfigIpv4SubnetAllocationStrategiesRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -1220,8 +1220,8 @@ func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigIpv4SubnetAllocati
 type PointToPointLinkAPIGetPointToPointLinkConfigIpv4SubnetAllocationStrategyRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
-	strategyId float32
+	id int64
+	strategyId int64
 }
 
 func (r PointToPointLinkAPIGetPointToPointLinkConfigIpv4SubnetAllocationStrategyRequest) Execute() (*http.Response, error) {
@@ -1236,7 +1236,7 @@ GetPointToPointLinkConfigIpv4SubnetAllocationStrategy Get one IPv4 subnet alloca
  @param strategyId
  @return PointToPointLinkAPIGetPointToPointLinkConfigIpv4SubnetAllocationStrategyRequest
 */
-func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigIpv4SubnetAllocationStrategy(ctx context.Context, id float32, strategyId float32) PointToPointLinkAPIGetPointToPointLinkConfigIpv4SubnetAllocationStrategyRequest {
+func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigIpv4SubnetAllocationStrategy(ctx context.Context, id int64, strategyId int64) PointToPointLinkAPIGetPointToPointLinkConfigIpv4SubnetAllocationStrategyRequest {
 	return PointToPointLinkAPIGetPointToPointLinkConfigIpv4SubnetAllocationStrategyRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -1314,7 +1314,7 @@ func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigIpv4SubnetAllocati
 type PointToPointLinkAPIGetPointToPointLinkConfigIpv6SubnetAllocationStrategiesRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
 }
 
 func (r PointToPointLinkAPIGetPointToPointLinkConfigIpv6SubnetAllocationStrategiesRequest) Execute() (*http.Response, error) {
@@ -1328,7 +1328,7 @@ GetPointToPointLinkConfigIpv6SubnetAllocationStrategies List all IPv6 subnet all
  @param id
  @return PointToPointLinkAPIGetPointToPointLinkConfigIpv6SubnetAllocationStrategiesRequest
 */
-func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigIpv6SubnetAllocationStrategies(ctx context.Context, id float32) PointToPointLinkAPIGetPointToPointLinkConfigIpv6SubnetAllocationStrategiesRequest {
+func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigIpv6SubnetAllocationStrategies(ctx context.Context, id int64) PointToPointLinkAPIGetPointToPointLinkConfigIpv6SubnetAllocationStrategiesRequest {
 	return PointToPointLinkAPIGetPointToPointLinkConfigIpv6SubnetAllocationStrategiesRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -1404,8 +1404,8 @@ func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigIpv6SubnetAllocati
 type PointToPointLinkAPIGetPointToPointLinkConfigIpv6SubnetAllocationStrategyRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
-	strategyId float32
+	id int64
+	strategyId int64
 }
 
 func (r PointToPointLinkAPIGetPointToPointLinkConfigIpv6SubnetAllocationStrategyRequest) Execute() (*http.Response, error) {
@@ -1420,7 +1420,7 @@ GetPointToPointLinkConfigIpv6SubnetAllocationStrategy Get one IPv6 subnet alloca
  @param strategyId
  @return PointToPointLinkAPIGetPointToPointLinkConfigIpv6SubnetAllocationStrategyRequest
 */
-func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigIpv6SubnetAllocationStrategy(ctx context.Context, id float32, strategyId float32) PointToPointLinkAPIGetPointToPointLinkConfigIpv6SubnetAllocationStrategyRequest {
+func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigIpv6SubnetAllocationStrategy(ctx context.Context, id int64, strategyId int64) PointToPointLinkAPIGetPointToPointLinkConfigIpv6SubnetAllocationStrategyRequest {
 	return PointToPointLinkAPIGetPointToPointLinkConfigIpv6SubnetAllocationStrategyRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -1498,9 +1498,9 @@ func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigIpv6SubnetAllocati
 type PointToPointLinkAPIGetPointToPointLinkConfigStaticRouteRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
+	routeId int64
 	family string
-	routeId float32
 }
 
 func (r PointToPointLinkAPIGetPointToPointLinkConfigStaticRouteRequest) Execute() (*PointToPointStaticRoute, *http.Response, error) {
@@ -1512,17 +1512,17 @@ GetPointToPointLinkConfigStaticRoute Get one static route.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
- @param family
  @param routeId
+ @param family
  @return PointToPointLinkAPIGetPointToPointLinkConfigStaticRouteRequest
 */
-func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigStaticRoute(ctx context.Context, id float32, family string, routeId float32) PointToPointLinkAPIGetPointToPointLinkConfigStaticRouteRequest {
+func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigStaticRoute(ctx context.Context, id int64, routeId int64, family string) PointToPointLinkAPIGetPointToPointLinkConfigStaticRouteRequest {
 	return PointToPointLinkAPIGetPointToPointLinkConfigStaticRouteRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
-		family: family,
 		routeId: routeId,
+		family: family,
 	}
 }
 
@@ -1543,8 +1543,8 @@ func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigStaticRouteExecute
 
 	localVarPath := localBasePath + "/api/v2/point-to-point-links/{id}/config/{family}/static-routes/{routeId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"family"+"}", url.PathEscape(parameterValueToString(r.family, "family")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"routeId"+"}", url.PathEscape(parameterValueToString(r.routeId, "routeId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"family"+"}", url.PathEscape(parameterValueToString(r.family, "family")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1607,7 +1607,7 @@ func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigStaticRouteExecute
 type PointToPointLinkAPIGetPointToPointLinkConfigStaticRoutesRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
 	family string
 }
 
@@ -1623,7 +1623,7 @@ GetPointToPointLinkConfigStaticRoutes List static routes on a PointToPointLink c
  @param family
  @return PointToPointLinkAPIGetPointToPointLinkConfigStaticRoutesRequest
 */
-func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigStaticRoutes(ctx context.Context, id float32, family string) PointToPointLinkAPIGetPointToPointLinkConfigStaticRoutesRequest {
+func (a *PointToPointLinkAPIService) GetPointToPointLinkConfigStaticRoutes(ctx context.Context, id int64, family string) PointToPointLinkAPIGetPointToPointLinkConfigStaticRoutesRequest {
 	return PointToPointLinkAPIGetPointToPointLinkConfigStaticRoutesRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -1829,7 +1829,7 @@ func (a *PointToPointLinkAPIService) GetPointToPointLinksExecute(r PointToPointL
 type PointToPointLinkAPIUpdatePointToPointLinkRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
 	ifMatch *string
 	updatePointToPointLink *UpdatePointToPointLink
 }
@@ -1856,7 +1856,7 @@ UpdatePointToPointLink Update a PointToPointLink (label, name, annotations, desc
  @param id
  @return PointToPointLinkAPIUpdatePointToPointLinkRequest
 */
-func (a *PointToPointLinkAPIService) UpdatePointToPointLink(ctx context.Context, id float32) PointToPointLinkAPIUpdatePointToPointLinkRequest {
+func (a *PointToPointLinkAPIService) UpdatePointToPointLink(ctx context.Context, id int64) PointToPointLinkAPIUpdatePointToPointLinkRequest {
 	return PointToPointLinkAPIUpdatePointToPointLinkRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -1952,7 +1952,7 @@ func (a *PointToPointLinkAPIService) UpdatePointToPointLinkExecute(r PointToPoin
 type PointToPointLinkAPIUpdatePointToPointLinkConfigRequest struct {
 	ctx context.Context
 	ApiService *PointToPointLinkAPIService
-	id float32
+	id int64
 	ifMatch *string
 	updatePointToPointLinkConfig *UpdatePointToPointLinkConfig
 }
@@ -1979,7 +1979,7 @@ UpdatePointToPointLinkConfig Update the candidate configuration of a PointToPoin
  @param id
  @return PointToPointLinkAPIUpdatePointToPointLinkConfigRequest
 */
-func (a *PointToPointLinkAPIService) UpdatePointToPointLinkConfig(ctx context.Context, id float32) PointToPointLinkAPIUpdatePointToPointLinkConfigRequest {
+func (a *PointToPointLinkAPIService) UpdatePointToPointLinkConfig(ctx context.Context, id int64) PointToPointLinkAPIUpdatePointToPointLinkConfigRequest {
 	return PointToPointLinkAPIUpdatePointToPointLinkConfigRequest{
 		ApiService: a,
 		ctx: ctx,

@@ -21,7 +21,7 @@ var _ MappedNullable = &MicroservicesAuth{}
 // MicroservicesAuth struct for MicroservicesAuth
 type MicroservicesAuth struct {
 	// Base URL of the SAML identity provider
-	SamlHostname map[string]interface{} `json:"samlHostname,omitempty"`
+	SamlHostname *string `json:"samlHostname,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -45,19 +45,19 @@ func NewMicroservicesAuthWithDefaults() *MicroservicesAuth {
 }
 
 // GetSamlHostname returns the SamlHostname field value if set, zero value otherwise.
-func (o *MicroservicesAuth) GetSamlHostname() map[string]interface{} {
+func (o *MicroservicesAuth) GetSamlHostname() string {
 	if o == nil || IsNil(o.SamlHostname) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.SamlHostname
+	return *o.SamlHostname
 }
 
 // GetSamlHostnameOk returns a tuple with the SamlHostname field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MicroservicesAuth) GetSamlHostnameOk() (map[string]interface{}, bool) {
+func (o *MicroservicesAuth) GetSamlHostnameOk() (*string, bool) {
 	if o == nil || IsNil(o.SamlHostname) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.SamlHostname, true
 }
@@ -71,9 +71,9 @@ func (o *MicroservicesAuth) HasSamlHostname() bool {
 	return false
 }
 
-// SetSamlHostname gets a reference to the given map[string]interface{} and assigns it to the SamlHostname field.
-func (o *MicroservicesAuth) SetSamlHostname(v map[string]interface{}) {
-	o.SamlHostname = v
+// SetSamlHostname gets a reference to the given string and assigns it to the SamlHostname field.
+func (o *MicroservicesAuth) SetSamlHostname(v string) {
+	o.SamlHostname = &v
 }
 
 func (o MicroservicesAuth) MarshalJSON() ([]byte, error) {

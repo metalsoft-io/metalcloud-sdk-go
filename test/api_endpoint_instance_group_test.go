@@ -299,7 +299,7 @@ func Test_sdk_EndpointInstanceGroupAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		var endpointInstanceGroupId int64
-		var connectionId float32
+		var connectionId int64
 
 		resp, httpRes, err := apiClient.EndpointInstanceGroupAPI.UpdateEndpointInstanceGroupNetworkConfigurationConnection(context.Background(), endpointInstanceGroupId, connectionId).Execute()
 

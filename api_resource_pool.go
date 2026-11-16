@@ -519,7 +519,7 @@ func (a *ResourcePoolAPIService) DeleteResourcePoolExecute(r ResourcePoolAPIDele
 type ResourcePoolAPIGetResourcePoolRequest struct {
 	ctx context.Context
 	ApiService *ResourcePoolAPIService
-	resourcePoolId float32
+	resourcePoolId int64
 }
 
 func (r ResourcePoolAPIGetResourcePoolRequest) Execute() (*ResourcePoolWithStats, *http.Response, error) {
@@ -535,7 +535,7 @@ Returns Resource Pool information
  @param resourcePoolId
  @return ResourcePoolAPIGetResourcePoolRequest
 */
-func (a *ResourcePoolAPIService) GetResourcePool(ctx context.Context, resourcePoolId float32) ResourcePoolAPIGetResourcePoolRequest {
+func (a *ResourcePoolAPIService) GetResourcePool(ctx context.Context, resourcePoolId int64) ResourcePoolAPIGetResourcePoolRequest {
 	return ResourcePoolAPIGetResourcePoolRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -831,7 +831,7 @@ type ResourcePoolAPIGetResourcePoolUsersRequest struct {
 	resourcePoolId int64
 }
 
-func (r ResourcePoolAPIGetResourcePoolUsersRequest) Execute() ([]map[string]interface{}, *http.Response, error) {
+func (r ResourcePoolAPIGetResourcePoolUsersRequest) Execute() ([]ResourcePoolUser, *http.Response, error) {
 	return r.ApiService.GetResourcePoolUsersExecute(r)
 }
 
@@ -853,13 +853,13 @@ func (a *ResourcePoolAPIService) GetResourcePoolUsers(ctx context.Context, resou
 }
 
 // Execute executes the request
-//  @return []map[string]interface{}
-func (a *ResourcePoolAPIService) GetResourcePoolUsersExecute(r ResourcePoolAPIGetResourcePoolUsersRequest) ([]map[string]interface{}, *http.Response, error) {
+//  @return []ResourcePoolUser
+func (a *ResourcePoolAPIService) GetResourcePoolUsersExecute(r ResourcePoolAPIGetResourcePoolUsersRequest) ([]ResourcePoolUser, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []map[string]interface{}
+		localVarReturnValue  []ResourcePoolUser
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ResourcePoolAPIService.GetResourcePoolUsers")

@@ -336,7 +336,7 @@ type AuthenticationAPIGetCurrentUserRequest struct {
 	ApiService *AuthenticationAPIService
 }
 
-func (r AuthenticationAPIGetCurrentUserRequest) Execute() (*User, *http.Response, error) {
+func (r AuthenticationAPIGetCurrentUserRequest) Execute() (*CurrentUser, *http.Response, error) {
 	return r.ApiService.GetCurrentUserExecute(r)
 }
 
@@ -356,13 +356,13 @@ func (a *AuthenticationAPIService) GetCurrentUser(ctx context.Context) Authentic
 }
 
 // Execute executes the request
-//  @return User
-func (a *AuthenticationAPIService) GetCurrentUserExecute(r AuthenticationAPIGetCurrentUserRequest) (*User, *http.Response, error) {
+//  @return CurrentUser
+func (a *AuthenticationAPIService) GetCurrentUserExecute(r AuthenticationAPIGetCurrentUserRequest) (*CurrentUser, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *User
+		localVarReturnValue  *CurrentUser
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuthenticationAPIService.GetCurrentUser")
@@ -486,6 +486,105 @@ func (a *AuthenticationAPIService) GetPublicSignupDisabledExecute(r Authenticati
 
 	// to determine the Accept header
 	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type AuthenticationAPIGetSamlMetadataRequest struct {
+	ctx context.Context
+	ApiService *AuthenticationAPIService
+}
+
+func (r AuthenticationAPIGetSamlMetadataRequest) Execute() (string, *http.Response, error) {
+	return r.ApiService.GetSamlMetadataExecute(r)
+}
+
+/*
+GetSamlMetadata SAML service provider metadata
+
+The SAML 2.0 metadata an identity provider imports to register this deployment: entity ID, Assertion Consumer Service URL, requested NameID format, and the service provider certificate used for request signing and assertion encryption. Available once SAML is enabled and the certificate exists, before any identity provider is configured.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return AuthenticationAPIGetSamlMetadataRequest
+*/
+func (a *AuthenticationAPIService) GetSamlMetadata(ctx context.Context) AuthenticationAPIGetSamlMetadataRequest {
+	return AuthenticationAPIGetSamlMetadataRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return string
+func (a *AuthenticationAPIService) GetSamlMetadataExecute(r AuthenticationAPIGetSamlMetadataRequest) (string, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  string
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuthenticationAPIService.GetSamlMetadata")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/authentication/saml/metadata"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/samlmetadata+xml"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -957,46 +1056,46 @@ func (a *AuthenticationAPIService) LoginOidcCallbackExecute(r AuthenticationAPIL
 	return localVarHTTPResponse, nil
 }
 
-type AuthenticationAPILoginSamlRequest struct {
+type AuthenticationAPILoginSAMLRequest struct {
 	ctx context.Context
 	ApiService *AuthenticationAPIService
 	authenticationRequestPropertiesSaml *AuthenticationRequestPropertiesSaml
 }
 
 // The SAML response
-func (r AuthenticationAPILoginSamlRequest) AuthenticationRequestPropertiesSaml(authenticationRequestPropertiesSaml AuthenticationRequestPropertiesSaml) AuthenticationAPILoginSamlRequest {
+func (r AuthenticationAPILoginSAMLRequest) AuthenticationRequestPropertiesSaml(authenticationRequestPropertiesSaml AuthenticationRequestPropertiesSaml) AuthenticationAPILoginSAMLRequest {
 	r.authenticationRequestPropertiesSaml = &authenticationRequestPropertiesSaml
 	return r
 }
 
-func (r AuthenticationAPILoginSamlRequest) Execute() (*http.Response, error) {
-	return r.ApiService.LoginSamlExecute(r)
+func (r AuthenticationAPILoginSAMLRequest) Execute() (*http.Response, error) {
+	return r.ApiService.LoginSAMLExecute(r)
 }
 
 /*
-LoginSaml User SAML login callback URL
+LoginSAML User SAML login callback URL
 
 SAML URL callback used by the identity provider to authenticate the user and establish a session.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return AuthenticationAPILoginSamlRequest
+ @return AuthenticationAPILoginSAMLRequest
 */
-func (a *AuthenticationAPIService) LoginSaml(ctx context.Context) AuthenticationAPILoginSamlRequest {
-	return AuthenticationAPILoginSamlRequest{
+func (a *AuthenticationAPIService) LoginSAML(ctx context.Context) AuthenticationAPILoginSAMLRequest {
+	return AuthenticationAPILoginSAMLRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-func (a *AuthenticationAPIService) LoginSamlExecute(r AuthenticationAPILoginSamlRequest) (*http.Response, error) {
+func (a *AuthenticationAPIService) LoginSAMLExecute(r AuthenticationAPILoginSAMLRequest) (*http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuthenticationAPIService.LoginSaml")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuthenticationAPIService.LoginSAML")
 	if err != nil {
 		return nil, &GenericOpenAPIError{error: err.Error()}
 	}

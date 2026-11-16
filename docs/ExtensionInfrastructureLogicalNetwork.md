@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Label** | **string** | Label of the logical network. | 
-**ProfileLabel** | **string** | Logical network profile label. | 
+**Label** | **string** | Label of the logical network. Can be set to the label of a public logical network (in which case profileLabel should be omitted) or a label for a private logical network (in which case profileLabel should be provided). | 
+**ProfileLabel** | Pointer to **string** | Logical network profile label. Used to create a private logical network. If not provided, will search for a public logical network. | [optional] 
 **IpAllocations** | Pointer to [**[]ExtensionInfrastructureIpAllocation**](ExtensionInfrastructureIpAllocation.md) | Extra IP allocation for the infrastructure. | [optional] 
 **IpRanges** | Pointer to [**[]ExtensionInfrastructureIpRanges**](ExtensionInfrastructureIpRanges.md) | Extra IP allocation for the infrastructure. | [optional] 
 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewExtensionInfrastructureLogicalNetwork
 
-`func NewExtensionInfrastructureLogicalNetwork(label string, profileLabel string, ) *ExtensionInfrastructureLogicalNetwork`
+`func NewExtensionInfrastructureLogicalNetwork(label string, ) *ExtensionInfrastructureLogicalNetwork`
 
 NewExtensionInfrastructureLogicalNetwork instantiates a new ExtensionInfrastructureLogicalNetwork object
 This constructor will assign default values to properties that have it defined,
@@ -67,6 +67,11 @@ and a boolean to check if the value has been set.
 
 SetProfileLabel sets ProfileLabel field to given value.
 
+### HasProfileLabel
+
+`func (o *ExtensionInfrastructureLogicalNetwork) HasProfileLabel() bool`
+
+HasProfileLabel returns a boolean if a field has been set.
 
 ### GetIpAllocations
 

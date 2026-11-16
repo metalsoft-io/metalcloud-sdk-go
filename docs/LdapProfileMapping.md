@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**UserExternalIdentifier** | **map[string]interface{}** | LDAP attribute used as the unique user identifier | 
-**Username** | **map[string]interface{}** | LDAP attribute mapped to the username | 
-**Email** | **map[string]interface{}** | LDAP attribute mapped to the email address | 
-**Role** | **map[string]interface{}** | LDAP attribute mapped to the user role | 
+**UserExternalIdentifier** | **string** | LDAP attribute used as the unique user identifier | 
+**Username** | **string** | LDAP attribute mapped to the username | 
+**Email** | **string** | LDAP attribute mapped to the email address | 
+**Role** | **string** | LDAP attribute mapped to the user role | 
 
 ## Methods
 
 ### NewLdapProfileMapping
 
-`func NewLdapProfileMapping(userExternalIdentifier map[string]interface{}, username map[string]interface{}, email map[string]interface{}, role map[string]interface{}, ) *LdapProfileMapping`
+`func NewLdapProfileMapping(userExternalIdentifier string, username string, email string, role string, ) *LdapProfileMapping`
 
 NewLdapProfileMapping instantiates a new LdapProfileMapping object
 This constructor will assign default values to properties that have it defined,
@@ -30,80 +30,80 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetUserExternalIdentifier
 
-`func (o *LdapProfileMapping) GetUserExternalIdentifier() map[string]interface{}`
+`func (o *LdapProfileMapping) GetUserExternalIdentifier() string`
 
 GetUserExternalIdentifier returns the UserExternalIdentifier field if non-nil, zero value otherwise.
 
 ### GetUserExternalIdentifierOk
 
-`func (o *LdapProfileMapping) GetUserExternalIdentifierOk() (*map[string]interface{}, bool)`
+`func (o *LdapProfileMapping) GetUserExternalIdentifierOk() (*string, bool)`
 
 GetUserExternalIdentifierOk returns a tuple with the UserExternalIdentifier field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUserExternalIdentifier
 
-`func (o *LdapProfileMapping) SetUserExternalIdentifier(v map[string]interface{})`
+`func (o *LdapProfileMapping) SetUserExternalIdentifier(v string)`
 
 SetUserExternalIdentifier sets UserExternalIdentifier field to given value.
 
 
 ### GetUsername
 
-`func (o *LdapProfileMapping) GetUsername() map[string]interface{}`
+`func (o *LdapProfileMapping) GetUsername() string`
 
 GetUsername returns the Username field if non-nil, zero value otherwise.
 
 ### GetUsernameOk
 
-`func (o *LdapProfileMapping) GetUsernameOk() (*map[string]interface{}, bool)`
+`func (o *LdapProfileMapping) GetUsernameOk() (*string, bool)`
 
 GetUsernameOk returns a tuple with the Username field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUsername
 
-`func (o *LdapProfileMapping) SetUsername(v map[string]interface{})`
+`func (o *LdapProfileMapping) SetUsername(v string)`
 
 SetUsername sets Username field to given value.
 
 
 ### GetEmail
 
-`func (o *LdapProfileMapping) GetEmail() map[string]interface{}`
+`func (o *LdapProfileMapping) GetEmail() string`
 
 GetEmail returns the Email field if non-nil, zero value otherwise.
 
 ### GetEmailOk
 
-`func (o *LdapProfileMapping) GetEmailOk() (*map[string]interface{}, bool)`
+`func (o *LdapProfileMapping) GetEmailOk() (*string, bool)`
 
 GetEmailOk returns a tuple with the Email field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEmail
 
-`func (o *LdapProfileMapping) SetEmail(v map[string]interface{})`
+`func (o *LdapProfileMapping) SetEmail(v string)`
 
 SetEmail sets Email field to given value.
 
 
 ### GetRole
 
-`func (o *LdapProfileMapping) GetRole() map[string]interface{}`
+`func (o *LdapProfileMapping) GetRole() string`
 
 GetRole returns the Role field if non-nil, zero value otherwise.
 
 ### GetRoleOk
 
-`func (o *LdapProfileMapping) GetRoleOk() (*map[string]interface{}, bool)`
+`func (o *LdapProfileMapping) GetRoleOk() (*string, bool)`
 
 GetRoleOk returns a tuple with the Role field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRole
 
-`func (o *LdapProfileMapping) SetRole(v map[string]interface{})`
+`func (o *LdapProfileMapping) SetRole(v string)`
 
 SetRole sets Role field to given value.
 

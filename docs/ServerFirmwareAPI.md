@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**GetServerComponents**](ServerFirmwareAPI.md#GetServerComponents) | **Get** /api/v2/servers/{serverId}/firmware/components | Get a list of Server Components
 [**GetServerFirmwareInventory**](ServerFirmwareAPI.md#GetServerFirmwareInventory) | **Post** /api/v2/servers/{serverId}/firmware/inventory | Retrieves server firmware inventory from redfish
 [**ScheduleServerFirmwareUpgrade**](ServerFirmwareAPI.md#ScheduleServerFirmwareUpgrade) | **Post** /api/v2/servers/{serverId}/firmware/actions/schedule-upgrade | Schedules a firmware upgrade for the specified Server
+[**ServerFirmwareSearchDryRun**](ServerFirmwareAPI.md#ServerFirmwareSearchDryRun) | **Post** /api/v2/servers/{serverId}/firmware/actions/search-dry-run | Dry run of the firmware binary search for a server
 [**UpdateServerComponent**](ServerFirmwareAPI.md#UpdateServerComponent) | **Patch** /api/v2/servers/{serverId}/firmware/components/{componentId} | Updates a Server Component
 [**UpdateServerFirmwareInfo**](ServerFirmwareAPI.md#UpdateServerFirmwareInfo) | **Post** /api/v2/servers/{serverId}/firmware/actions/update-info | Updates the firmware information of the Server Components
 [**UpgradeFirmwareOfServer**](ServerFirmwareAPI.md#UpgradeFirmwareOfServer) | **Post** /api/v2/servers/{serverId}/firmware/actions/upgrade | Upgrades the firmware of all updatable components on Server
@@ -73,7 +74,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -141,7 +142,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -207,7 +208,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -280,7 +281,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -294,7 +295,7 @@ Name | Type | Description  | Notes
 
 ## GetServerComponents
 
-> ServerComponentPaginatedList GetServerComponents(ctx, serverId).Page(page).Limit(limit).FilterId(filterId).FilterExternalId(filterExternalId).FilterServerId(filterServerId).FilterName(filterName).FilterFirmwareTargetVersion(filterFirmwareTargetVersion).FilterFirmwareVersion(filterFirmwareVersion).FilterFirmwareUpdateTimestamp(filterFirmwareUpdateTimestamp).FilterFirmwareScheduledTimestamp(filterFirmwareScheduledTimestamp).FilterFirmwareStatus(filterFirmwareStatus).SortBy(sortBy).Search(search).SearchBy(searchBy).Execute()
+> ServerComponentPaginatedList GetServerComponents(ctx, serverId).Page(page).Limit(limit).FilterId(filterId).FilterExternalId(filterExternalId).FilterServerId(filterServerId).FilterName(filterName).FilterFirmwareTargetVersion(filterFirmwareTargetVersion).FilterFirmwareVersion(filterFirmwareVersion).FilterFirmwareUpdateTimestamp(filterFirmwareUpdateTimestamp).FilterFirmwareScheduledTimestamp(filterFirmwareScheduledTimestamp).FilterFirmwareStatus(filterFirmwareStatus).FilterType(filterType).FilterComponentClass(filterComponentClass).FilterComponentVendor(filterComponentVendor).FilterComponentModel(filterComponentModel).FilterBaseboardId(filterBaseboardId).SortBy(sortBy).Search(search).SearchBy(searchBy).Execute()
 
 Get a list of Server Components
 
@@ -325,13 +326,18 @@ func main() {
 	filterFirmwareUpdateTimestamp := []string{"Inner_example"} // []string | Filter by firmwareUpdateTimestamp query param.  **Format:** filter.firmwareUpdateTimestamp={$not}:OPERATION:VALUE    **Example:** filter.firmwareUpdateTimestamp=$btw:John Doe&filter.firmwareUpdateTimestamp=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
 	filterFirmwareScheduledTimestamp := []string{"Inner_example"} // []string | Filter by firmwareScheduledTimestamp query param.  **Format:** filter.firmwareScheduledTimestamp={$not}:OPERATION:VALUE    **Example:** filter.firmwareScheduledTimestamp=$btw:John Doe&filter.firmwareScheduledTimestamp=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
 	filterFirmwareStatus := []string{"Inner_example"} // []string | Filter by firmwareStatus query param.  **Format:** filter.firmwareStatus={$not}:OPERATION:VALUE    **Example:** filter.firmwareStatus=$btw:John Doe&filter.firmwareStatus=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
-	sortBy := []string{"SortBy_example"} // []string | Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy=id:DESC&sortBy=externalId:DESC   **Default Value:** id:ASC  **Available Fields** - id  - externalId  - serverId  - name  - firmwareVersion  - firmwareScheduledTimestamp  - firmwareStatus  (optional)
+	filterType := []string{"Inner_example"} // []string | Filter by type query param.  **Format:** filter.type={$not}:OPERATION:VALUE    **Example:** filter.type=$btw:John Doe&filter.type=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
+	filterComponentClass := []string{"Inner_example"} // []string | Filter by componentClass query param.  **Format:** filter.componentClass={$not}:OPERATION:VALUE    **Example:** filter.componentClass=$btw:John Doe&filter.componentClass=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
+	filterComponentVendor := []string{"Inner_example"} // []string | Filter by componentVendor query param.  **Format:** filter.componentVendor={$not}:OPERATION:VALUE    **Example:** filter.componentVendor=$btw:John Doe&filter.componentVendor=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
+	filterComponentModel := []string{"Inner_example"} // []string | Filter by componentModel query param.  **Format:** filter.componentModel={$not}:OPERATION:VALUE    **Example:** filter.componentModel=$btw:John Doe&filter.componentModel=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
+	filterBaseboardId := []string{"Inner_example"} // []string | Filter by baseboardId query param.  **Format:** filter.baseboardId={$not}:OPERATION:VALUE    **Example:** filter.baseboardId=$btw:John Doe&filter.baseboardId=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
+	sortBy := []string{"SortBy_example"} // []string | Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy=id:DESC&sortBy=externalId:DESC   **Default Value:** id:ASC  **Available Fields** - id  - externalId  - serverId  - name  - firmwareVersion  - firmwareScheduledTimestamp  - firmwareStatus  - componentClass  - baseboardId  (optional)
 	search := "search_example" // string | Search term to filter result values  **Example:** John   **Default Value:** No default value   (optional)
 	searchBy := []string{"Inner_example"} // []string | List of fields to search by term to filter result values  **Example:** id,externalId,serverId,name,firmwareVersion   **Default Value:** By default all fields mentioned below will be used to search by term  **Available Fields** - id  - externalId  - serverId  - name  - firmwareVersion  - firmwareScheduledTimestamp  - firmwareStatus  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ServerFirmwareAPI.GetServerComponents(context.Background(), serverId).Page(page).Limit(limit).FilterId(filterId).FilterExternalId(filterExternalId).FilterServerId(filterServerId).FilterName(filterName).FilterFirmwareTargetVersion(filterFirmwareTargetVersion).FilterFirmwareVersion(filterFirmwareVersion).FilterFirmwareUpdateTimestamp(filterFirmwareUpdateTimestamp).FilterFirmwareScheduledTimestamp(filterFirmwareScheduledTimestamp).FilterFirmwareStatus(filterFirmwareStatus).SortBy(sortBy).Search(search).SearchBy(searchBy).Execute()
+	resp, r, err := apiClient.ServerFirmwareAPI.GetServerComponents(context.Background(), serverId).Page(page).Limit(limit).FilterId(filterId).FilterExternalId(filterExternalId).FilterServerId(filterServerId).FilterName(filterName).FilterFirmwareTargetVersion(filterFirmwareTargetVersion).FilterFirmwareVersion(filterFirmwareVersion).FilterFirmwareUpdateTimestamp(filterFirmwareUpdateTimestamp).FilterFirmwareScheduledTimestamp(filterFirmwareScheduledTimestamp).FilterFirmwareStatus(filterFirmwareStatus).FilterType(filterType).FilterComponentClass(filterComponentClass).FilterComponentVendor(filterComponentVendor).FilterComponentModel(filterComponentModel).FilterBaseboardId(filterBaseboardId).SortBy(sortBy).Search(search).SearchBy(searchBy).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ServerFirmwareAPI.GetServerComponents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -368,7 +374,12 @@ Name | Type | Description  | Notes
  **filterFirmwareUpdateTimestamp** | **[]string** | Filter by firmwareUpdateTimestamp query param.  **Format:** filter.firmwareUpdateTimestamp&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.firmwareUpdateTimestamp&#x3D;$btw:John Doe&amp;filter.firmwareUpdateTimestamp&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
  **filterFirmwareScheduledTimestamp** | **[]string** | Filter by firmwareScheduledTimestamp query param.  **Format:** filter.firmwareScheduledTimestamp&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.firmwareScheduledTimestamp&#x3D;$btw:John Doe&amp;filter.firmwareScheduledTimestamp&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
  **filterFirmwareStatus** | **[]string** | Filter by firmwareStatus query param.  **Format:** filter.firmwareStatus&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.firmwareStatus&#x3D;$btw:John Doe&amp;filter.firmwareStatus&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
- **sortBy** | **[]string** | Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;id:DESC&amp;sortBy&#x3D;externalId:DESC   **Default Value:** id:ASC  **Available Fields** - id  - externalId  - serverId  - name  - firmwareVersion  - firmwareScheduledTimestamp  - firmwareStatus  | 
+ **filterType** | **[]string** | Filter by type query param.  **Format:** filter.type&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.type&#x3D;$btw:John Doe&amp;filter.type&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
+ **filterComponentClass** | **[]string** | Filter by componentClass query param.  **Format:** filter.componentClass&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.componentClass&#x3D;$btw:John Doe&amp;filter.componentClass&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
+ **filterComponentVendor** | **[]string** | Filter by componentVendor query param.  **Format:** filter.componentVendor&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.componentVendor&#x3D;$btw:John Doe&amp;filter.componentVendor&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
+ **filterComponentModel** | **[]string** | Filter by componentModel query param.  **Format:** filter.componentModel&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.componentModel&#x3D;$btw:John Doe&amp;filter.componentModel&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
+ **filterBaseboardId** | **[]string** | Filter by baseboardId query param.  **Format:** filter.baseboardId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.baseboardId&#x3D;$btw:John Doe&amp;filter.baseboardId&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
+ **sortBy** | **[]string** | Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;id:DESC&amp;sortBy&#x3D;externalId:DESC   **Default Value:** id:ASC  **Available Fields** - id  - externalId  - serverId  - name  - firmwareVersion  - firmwareScheduledTimestamp  - firmwareStatus  - componentClass  - baseboardId  | 
  **search** | **string** | Search term to filter result values  **Example:** John   **Default Value:** No default value   | 
  **searchBy** | **[]string** | List of fields to search by term to filter result values  **Example:** id,externalId,serverId,name,firmwareVersion   **Default Value:** By default all fields mentioned below will be used to search by term  **Available Fields** - id  - externalId  - serverId  - name  - firmwareVersion  - firmwareScheduledTimestamp  - firmwareStatus  | 
 
@@ -378,7 +389,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -448,7 +459,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -518,12 +529,84 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
 - **Content-Type**: application/json
 - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ServerFirmwareSearchDryRun
+
+> IServerFirmwareBinaryResponse ServerFirmwareSearchDryRun(ctx, serverId).ServerFirmwareSearchDryRun(serverFirmwareSearchDryRun).Execute()
+
+Dry run of the firmware binary search for a server
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	serverId := int64(789) // int64 | 
+	serverFirmwareSearchDryRun := *openapiclient.NewServerFirmwareSearchDryRun() // ServerFirmwareSearchDryRun |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ServerFirmwareAPI.ServerFirmwareSearchDryRun(context.Background(), serverId).ServerFirmwareSearchDryRun(serverFirmwareSearchDryRun).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ServerFirmwareAPI.ServerFirmwareSearchDryRun``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ServerFirmwareSearchDryRun`: IServerFirmwareBinaryResponse
+	fmt.Fprintf(os.Stdout, "Response from `ServerFirmwareAPI.ServerFirmwareSearchDryRun`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**serverId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiServerFirmwareSearchDryRunRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **serverFirmwareSearchDryRun** | [**ServerFirmwareSearchDryRun**](ServerFirmwareSearchDryRun.md) |  | 
+
+### Return type
+
+[**IServerFirmwareBinaryResponse**](IServerFirmwareBinaryResponse.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -593,7 +676,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -661,7 +744,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -675,7 +758,7 @@ Name | Type | Description  | Notes
 
 ## UpgradeFirmwareOfServer
 
-> JobInfo UpgradeFirmwareOfServer(ctx, serverId).Execute()
+> FirmwareJobInfo UpgradeFirmwareOfServer(ctx, serverId).Execute()
 
 Upgrades the firmware of all updatable components on Server
 
@@ -703,7 +786,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ServerFirmwareAPI.UpgradeFirmwareOfServer``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UpgradeFirmwareOfServer`: JobInfo
+	// response from `UpgradeFirmwareOfServer`: FirmwareJobInfo
 	fmt.Fprintf(os.Stdout, "Response from `ServerFirmwareAPI.UpgradeFirmwareOfServer`: %v\n", resp)
 }
 ```
@@ -727,11 +810,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**JobInfo**](JobInfo.md)
+[**FirmwareJobInfo**](FirmwareJobInfo.md)
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -806,7 +889,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -872,7 +955,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 

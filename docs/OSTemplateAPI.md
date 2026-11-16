@@ -67,7 +67,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -135,7 +135,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -205,7 +205,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -275,7 +275,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -369,7 +369,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -383,7 +383,7 @@ Name | Type | Description  | Notes
 
 ## UpdateOSTemplate
 
-> OSTemplate UpdateOSTemplate(ctx, osTemplateId).OSTemplateUpdate(oSTemplateUpdate).IfMatch(ifMatch).Execute()
+> OSTemplate UpdateOSTemplate(ctx, osTemplateId).OSTemplateUpdate(oSTemplateUpdate).Execute()
 
 Update OS template
 
@@ -404,11 +404,10 @@ import (
 func main() {
 	osTemplateId := int64(789) // int64 | 
 	oSTemplateUpdate := *openapiclient.NewOSTemplateUpdate("Ubuntu 24.04 LTS", *openapiclient.NewOSTemplateDevice("server", "uefi", "x86_64"), *openapiclient.NewOSTemplateInstall("oob", "local_drive", "wait_for_power_off"), *openapiclient.NewOSTemplateImageBuild(true), *openapiclient.NewOSTemplateOs("Ubuntu | CentOS | Suse | Windows | ESXi | ...", "22.04 | 8 | 15 | 2019 | ...", *openapiclient.NewOSTemplateOsCredential("root", "plain"))) // OSTemplateUpdate | The OS template details
-	ifMatch := "ifMatch_example" // string | Entity tag (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OSTemplateAPI.UpdateOSTemplate(context.Background(), osTemplateId).OSTemplateUpdate(oSTemplateUpdate).IfMatch(ifMatch).Execute()
+	resp, r, err := apiClient.OSTemplateAPI.UpdateOSTemplate(context.Background(), osTemplateId).OSTemplateUpdate(oSTemplateUpdate).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OSTemplateAPI.UpdateOSTemplate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -435,7 +434,6 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **oSTemplateUpdate** | [**OSTemplateUpdate**](OSTemplateUpdate.md) | The OS template details | 
- **ifMatch** | **string** | Entity tag | 
 
 ### Return type
 
@@ -443,7 +441,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 

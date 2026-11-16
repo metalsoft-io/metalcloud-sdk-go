@@ -21,11 +21,11 @@ var _ MappedNullable = &RateLimitingConfig{}
 // RateLimitingConfig struct for RateLimitingConfig
 type RateLimitingConfig struct {
 	// Whether API rate limiting is enabled
-	Enabled map[string]interface{} `json:"enabled,omitempty"`
+	Enabled *bool `json:"enabled,omitempty"`
 	// Maximum read (GET) requests allowed per minute
-	ReadRequestsPerMinute map[string]interface{} `json:"readRequestsPerMinute,omitempty"`
+	ReadRequestsPerMinute *int64 `json:"readRequestsPerMinute,omitempty"`
 	// Maximum write (POST/PUT/PATCH/DELETE) requests allowed per minute
-	WriteRequestsPerMinute map[string]interface{} `json:"writeRequestsPerMinute,omitempty"`
+	WriteRequestsPerMinute *int64 `json:"writeRequestsPerMinute,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -49,19 +49,19 @@ func NewRateLimitingConfigWithDefaults() *RateLimitingConfig {
 }
 
 // GetEnabled returns the Enabled field value if set, zero value otherwise.
-func (o *RateLimitingConfig) GetEnabled() map[string]interface{} {
+func (o *RateLimitingConfig) GetEnabled() bool {
 	if o == nil || IsNil(o.Enabled) {
-		var ret map[string]interface{}
+		var ret bool
 		return ret
 	}
-	return o.Enabled
+	return *o.Enabled
 }
 
 // GetEnabledOk returns a tuple with the Enabled field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RateLimitingConfig) GetEnabledOk() (map[string]interface{}, bool) {
+func (o *RateLimitingConfig) GetEnabledOk() (*bool, bool) {
 	if o == nil || IsNil(o.Enabled) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Enabled, true
 }
@@ -75,25 +75,25 @@ func (o *RateLimitingConfig) HasEnabled() bool {
 	return false
 }
 
-// SetEnabled gets a reference to the given map[string]interface{} and assigns it to the Enabled field.
-func (o *RateLimitingConfig) SetEnabled(v map[string]interface{}) {
-	o.Enabled = v
+// SetEnabled gets a reference to the given bool and assigns it to the Enabled field.
+func (o *RateLimitingConfig) SetEnabled(v bool) {
+	o.Enabled = &v
 }
 
 // GetReadRequestsPerMinute returns the ReadRequestsPerMinute field value if set, zero value otherwise.
-func (o *RateLimitingConfig) GetReadRequestsPerMinute() map[string]interface{} {
+func (o *RateLimitingConfig) GetReadRequestsPerMinute() int64 {
 	if o == nil || IsNil(o.ReadRequestsPerMinute) {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
-	return o.ReadRequestsPerMinute
+	return *o.ReadRequestsPerMinute
 }
 
 // GetReadRequestsPerMinuteOk returns a tuple with the ReadRequestsPerMinute field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RateLimitingConfig) GetReadRequestsPerMinuteOk() (map[string]interface{}, bool) {
+func (o *RateLimitingConfig) GetReadRequestsPerMinuteOk() (*int64, bool) {
 	if o == nil || IsNil(o.ReadRequestsPerMinute) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.ReadRequestsPerMinute, true
 }
@@ -107,25 +107,25 @@ func (o *RateLimitingConfig) HasReadRequestsPerMinute() bool {
 	return false
 }
 
-// SetReadRequestsPerMinute gets a reference to the given map[string]interface{} and assigns it to the ReadRequestsPerMinute field.
-func (o *RateLimitingConfig) SetReadRequestsPerMinute(v map[string]interface{}) {
-	o.ReadRequestsPerMinute = v
+// SetReadRequestsPerMinute gets a reference to the given int64 and assigns it to the ReadRequestsPerMinute field.
+func (o *RateLimitingConfig) SetReadRequestsPerMinute(v int64) {
+	o.ReadRequestsPerMinute = &v
 }
 
 // GetWriteRequestsPerMinute returns the WriteRequestsPerMinute field value if set, zero value otherwise.
-func (o *RateLimitingConfig) GetWriteRequestsPerMinute() map[string]interface{} {
+func (o *RateLimitingConfig) GetWriteRequestsPerMinute() int64 {
 	if o == nil || IsNil(o.WriteRequestsPerMinute) {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
-	return o.WriteRequestsPerMinute
+	return *o.WriteRequestsPerMinute
 }
 
 // GetWriteRequestsPerMinuteOk returns a tuple with the WriteRequestsPerMinute field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RateLimitingConfig) GetWriteRequestsPerMinuteOk() (map[string]interface{}, bool) {
+func (o *RateLimitingConfig) GetWriteRequestsPerMinuteOk() (*int64, bool) {
 	if o == nil || IsNil(o.WriteRequestsPerMinute) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.WriteRequestsPerMinute, true
 }
@@ -139,9 +139,9 @@ func (o *RateLimitingConfig) HasWriteRequestsPerMinute() bool {
 	return false
 }
 
-// SetWriteRequestsPerMinute gets a reference to the given map[string]interface{} and assigns it to the WriteRequestsPerMinute field.
-func (o *RateLimitingConfig) SetWriteRequestsPerMinute(v map[string]interface{}) {
-	o.WriteRequestsPerMinute = v
+// SetWriteRequestsPerMinute gets a reference to the given int64 and assigns it to the WriteRequestsPerMinute field.
+func (o *RateLimitingConfig) SetWriteRequestsPerMinute(v int64) {
+	o.WriteRequestsPerMinute = &v
 }
 
 func (o RateLimitingConfig) MarshalJSON() ([]byte, error) {

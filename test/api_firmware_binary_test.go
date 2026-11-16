@@ -73,4 +73,18 @@ func Test_sdk_FirmwareBinaryAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test FirmwareBinaryAPIService SetFirmwareBinary", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var firmwareBinaryId int64
+
+		resp, httpRes, err := apiClient.FirmwareBinaryAPI.SetFirmwareBinary(context.Background(), firmwareBinaryId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 }

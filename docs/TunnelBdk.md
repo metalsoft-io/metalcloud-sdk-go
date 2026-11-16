@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Username** | **string** | BDK service username | 
-**Password** | **string** | BDK service password | 
+**Password** | **string** | BDK service password (write-only; never returned by the API) | 
 
 ## Methods
 

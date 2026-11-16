@@ -30,10 +30,14 @@ type NotificationConfiguration struct {
 	NetworkDeviceConfigurationDriftNotificationEmails []string `json:"network_device_configuration_drift_notification_emails,omitempty"`
 	// Email addresses to notify when a server falls below the minimum versions of its firmware baseline
 	ServerFirmwareBaselineDriftNotificationEmails []string `json:"server_firmware_baseline_drift_notification_emails,omitempty"`
+	// Email addresses to notify when a firmware bundle completes, is abandoned, or one of its steps fails
+	ServerFirmwareUpgradeNotificationEmails []string `json:"server_firmware_upgrade_notification_emails,omitempty"`
 	// Email addresses to notify when a server’s configuration changes outside of a planned change.
 	ServerConfigurationDriftNotificationEmails []string `json:"server_configuration_drift_notification_emails,omitempty"`
 	// Email addresses to notify about VM pool health events
 	VmPoolHealthNotificationEmails []string `json:"vm_pool_health_notification_emails,omitempty"`
+	// Email addresses to notify about system monitor status changes
+	SystemMonitorNotificationEmails []string `json:"system_monitor_notification_emails,omitempty"`
 	// Event retention policy configuration
 	EventRetention map[string]interface{} `json:"eventRetention,omitempty"`
 	// Time-to-live for buffered syslog messages in milliseconds
@@ -228,6 +232,38 @@ func (o *NotificationConfiguration) SetServerFirmwareBaselineDriftNotificationEm
 	o.ServerFirmwareBaselineDriftNotificationEmails = v
 }
 
+// GetServerFirmwareUpgradeNotificationEmails returns the ServerFirmwareUpgradeNotificationEmails field value if set, zero value otherwise.
+func (o *NotificationConfiguration) GetServerFirmwareUpgradeNotificationEmails() []string {
+	if o == nil || IsNil(o.ServerFirmwareUpgradeNotificationEmails) {
+		var ret []string
+		return ret
+	}
+	return o.ServerFirmwareUpgradeNotificationEmails
+}
+
+// GetServerFirmwareUpgradeNotificationEmailsOk returns a tuple with the ServerFirmwareUpgradeNotificationEmails field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NotificationConfiguration) GetServerFirmwareUpgradeNotificationEmailsOk() ([]string, bool) {
+	if o == nil || IsNil(o.ServerFirmwareUpgradeNotificationEmails) {
+		return nil, false
+	}
+	return o.ServerFirmwareUpgradeNotificationEmails, true
+}
+
+// HasServerFirmwareUpgradeNotificationEmails returns a boolean if a field has been set.
+func (o *NotificationConfiguration) HasServerFirmwareUpgradeNotificationEmails() bool {
+	if o != nil && !IsNil(o.ServerFirmwareUpgradeNotificationEmails) {
+		return true
+	}
+
+	return false
+}
+
+// SetServerFirmwareUpgradeNotificationEmails gets a reference to the given []string and assigns it to the ServerFirmwareUpgradeNotificationEmails field.
+func (o *NotificationConfiguration) SetServerFirmwareUpgradeNotificationEmails(v []string) {
+	o.ServerFirmwareUpgradeNotificationEmails = v
+}
+
 // GetServerConfigurationDriftNotificationEmails returns the ServerConfigurationDriftNotificationEmails field value if set, zero value otherwise.
 func (o *NotificationConfiguration) GetServerConfigurationDriftNotificationEmails() []string {
 	if o == nil || IsNil(o.ServerConfigurationDriftNotificationEmails) {
@@ -290,6 +326,38 @@ func (o *NotificationConfiguration) HasVmPoolHealthNotificationEmails() bool {
 // SetVmPoolHealthNotificationEmails gets a reference to the given []string and assigns it to the VmPoolHealthNotificationEmails field.
 func (o *NotificationConfiguration) SetVmPoolHealthNotificationEmails(v []string) {
 	o.VmPoolHealthNotificationEmails = v
+}
+
+// GetSystemMonitorNotificationEmails returns the SystemMonitorNotificationEmails field value if set, zero value otherwise.
+func (o *NotificationConfiguration) GetSystemMonitorNotificationEmails() []string {
+	if o == nil || IsNil(o.SystemMonitorNotificationEmails) {
+		var ret []string
+		return ret
+	}
+	return o.SystemMonitorNotificationEmails
+}
+
+// GetSystemMonitorNotificationEmailsOk returns a tuple with the SystemMonitorNotificationEmails field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NotificationConfiguration) GetSystemMonitorNotificationEmailsOk() ([]string, bool) {
+	if o == nil || IsNil(o.SystemMonitorNotificationEmails) {
+		return nil, false
+	}
+	return o.SystemMonitorNotificationEmails, true
+}
+
+// HasSystemMonitorNotificationEmails returns a boolean if a field has been set.
+func (o *NotificationConfiguration) HasSystemMonitorNotificationEmails() bool {
+	if o != nil && !IsNil(o.SystemMonitorNotificationEmails) {
+		return true
+	}
+
+	return false
+}
+
+// SetSystemMonitorNotificationEmails gets a reference to the given []string and assigns it to the SystemMonitorNotificationEmails field.
+func (o *NotificationConfiguration) SetSystemMonitorNotificationEmails(v []string) {
+	o.SystemMonitorNotificationEmails = v
 }
 
 // GetEventRetention returns the EventRetention field value if set, zero value otherwise.
@@ -509,11 +577,17 @@ func (o NotificationConfiguration) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ServerFirmwareBaselineDriftNotificationEmails) {
 		toSerialize["server_firmware_baseline_drift_notification_emails"] = o.ServerFirmwareBaselineDriftNotificationEmails
 	}
+	if !IsNil(o.ServerFirmwareUpgradeNotificationEmails) {
+		toSerialize["server_firmware_upgrade_notification_emails"] = o.ServerFirmwareUpgradeNotificationEmails
+	}
 	if !IsNil(o.ServerConfigurationDriftNotificationEmails) {
 		toSerialize["server_configuration_drift_notification_emails"] = o.ServerConfigurationDriftNotificationEmails
 	}
 	if !IsNil(o.VmPoolHealthNotificationEmails) {
 		toSerialize["vm_pool_health_notification_emails"] = o.VmPoolHealthNotificationEmails
+	}
+	if !IsNil(o.SystemMonitorNotificationEmails) {
+		toSerialize["system_monitor_notification_emails"] = o.SystemMonitorNotificationEmails
 	}
 	if !IsNil(o.EventRetention) {
 		toSerialize["eventRetention"] = o.EventRetention
@@ -560,8 +634,10 @@ func (o *NotificationConfiguration) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "network_device_health_notification_emails")
 		delete(additionalProperties, "network_device_configuration_drift_notification_emails")
 		delete(additionalProperties, "server_firmware_baseline_drift_notification_emails")
+		delete(additionalProperties, "server_firmware_upgrade_notification_emails")
 		delete(additionalProperties, "server_configuration_drift_notification_emails")
 		delete(additionalProperties, "vm_pool_health_notification_emails")
+		delete(additionalProperties, "system_monitor_notification_emails")
 		delete(additionalProperties, "eventRetention")
 		delete(additionalProperties, "syslog_buffer_ttl_ms")
 		delete(additionalProperties, "syslog_buffer_max_unique")

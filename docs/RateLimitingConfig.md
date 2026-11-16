@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enabled** | Pointer to **map[string]interface{}** | Whether API rate limiting is enabled | [optional] 
-**ReadRequestsPerMinute** | Pointer to **map[string]interface{}** | Maximum read (GET) requests allowed per minute | [optional] 
-**WriteRequestsPerMinute** | Pointer to **map[string]interface{}** | Maximum write (POST/PUT/PATCH/DELETE) requests allowed per minute | [optional] 
+**Enabled** | Pointer to **bool** | Whether API rate limiting is enabled | [optional] 
+**ReadRequestsPerMinute** | Pointer to **int64** | Maximum read (GET) requests allowed per minute | [optional] 
+**WriteRequestsPerMinute** | Pointer to **int64** | Maximum write (POST/PUT/PATCH/DELETE) requests allowed per minute | [optional] 
 
 ## Methods
 
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetEnabled
 
-`func (o *RateLimitingConfig) GetEnabled() map[string]interface{}`
+`func (o *RateLimitingConfig) GetEnabled() bool`
 
 GetEnabled returns the Enabled field if non-nil, zero value otherwise.
 
 ### GetEnabledOk
 
-`func (o *RateLimitingConfig) GetEnabledOk() (*map[string]interface{}, bool)`
+`func (o *RateLimitingConfig) GetEnabledOk() (*bool, bool)`
 
 GetEnabledOk returns a tuple with the Enabled field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEnabled
 
-`func (o *RateLimitingConfig) SetEnabled(v map[string]interface{})`
+`func (o *RateLimitingConfig) SetEnabled(v bool)`
 
 SetEnabled sets Enabled field to given value.
 
@@ -54,20 +54,20 @@ HasEnabled returns a boolean if a field has been set.
 
 ### GetReadRequestsPerMinute
 
-`func (o *RateLimitingConfig) GetReadRequestsPerMinute() map[string]interface{}`
+`func (o *RateLimitingConfig) GetReadRequestsPerMinute() int64`
 
 GetReadRequestsPerMinute returns the ReadRequestsPerMinute field if non-nil, zero value otherwise.
 
 ### GetReadRequestsPerMinuteOk
 
-`func (o *RateLimitingConfig) GetReadRequestsPerMinuteOk() (*map[string]interface{}, bool)`
+`func (o *RateLimitingConfig) GetReadRequestsPerMinuteOk() (*int64, bool)`
 
 GetReadRequestsPerMinuteOk returns a tuple with the ReadRequestsPerMinute field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReadRequestsPerMinute
 
-`func (o *RateLimitingConfig) SetReadRequestsPerMinute(v map[string]interface{})`
+`func (o *RateLimitingConfig) SetReadRequestsPerMinute(v int64)`
 
 SetReadRequestsPerMinute sets ReadRequestsPerMinute field to given value.
 
@@ -79,20 +79,20 @@ HasReadRequestsPerMinute returns a boolean if a field has been set.
 
 ### GetWriteRequestsPerMinute
 
-`func (o *RateLimitingConfig) GetWriteRequestsPerMinute() map[string]interface{}`
+`func (o *RateLimitingConfig) GetWriteRequestsPerMinute() int64`
 
 GetWriteRequestsPerMinute returns the WriteRequestsPerMinute field if non-nil, zero value otherwise.
 
 ### GetWriteRequestsPerMinuteOk
 
-`func (o *RateLimitingConfig) GetWriteRequestsPerMinuteOk() (*map[string]interface{}, bool)`
+`func (o *RateLimitingConfig) GetWriteRequestsPerMinuteOk() (*int64, bool)`
 
 GetWriteRequestsPerMinuteOk returns a tuple with the WriteRequestsPerMinute field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWriteRequestsPerMinute
 
-`func (o *RateLimitingConfig) SetWriteRequestsPerMinute(v map[string]interface{})`
+`func (o *RateLimitingConfig) SetWriteRequestsPerMinute(v int64)`
 
 SetWriteRequestsPerMinute sets WriteRequestsPerMinute field to given value.
 

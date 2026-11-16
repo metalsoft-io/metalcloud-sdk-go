@@ -697,6 +697,13 @@ type NetworkDeviceAPIDeleteNetworkDeviceRequest struct {
 	ctx context.Context
 	ApiService *NetworkDeviceAPIService
 	networkDeviceId int64
+	ifMatch *string
+}
+
+// Entity tag
+func (r NetworkDeviceAPIDeleteNetworkDeviceRequest) IfMatch(ifMatch string) NetworkDeviceAPIDeleteNetworkDeviceRequest {
+	r.ifMatch = &ifMatch
+	return r
 }
 
 func (r NetworkDeviceAPIDeleteNetworkDeviceRequest) Execute() (*http.Response, error) {
@@ -754,6 +761,9 @@ func (a *NetworkDeviceAPIService) DeleteNetworkDeviceExecute(r NetworkDeviceAPID
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ifMatch != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "If-Match", r.ifMatch, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -2493,7 +2503,7 @@ func (a *NetworkDeviceAPIService) GetNetworkDeviceCredentialsExecute(r NetworkDe
 type NetworkDeviceAPIGetNetworkDeviceDriftHistoryRequest struct {
 	ctx context.Context
 	ApiService *NetworkDeviceAPIService
-	networkDeviceId float32
+	networkDeviceId int64
 	page *float32
 	limit *float32
 	filterId *[]string
@@ -2563,7 +2573,7 @@ GetNetworkDeviceDriftHistory Get drift history for a specific network device
  @param networkDeviceId
  @return NetworkDeviceAPIGetNetworkDeviceDriftHistoryRequest
 */
-func (a *NetworkDeviceAPIService) GetNetworkDeviceDriftHistory(ctx context.Context, networkDeviceId float32) NetworkDeviceAPIGetNetworkDeviceDriftHistoryRequest {
+func (a *NetworkDeviceAPIService) GetNetworkDeviceDriftHistory(ctx context.Context, networkDeviceId int64) NetworkDeviceAPIGetNetworkDeviceDriftHistoryRequest {
 	return NetworkDeviceAPIGetNetworkDeviceDriftHistoryRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -2714,8 +2724,8 @@ func (a *NetworkDeviceAPIService) GetNetworkDeviceDriftHistoryExecute(r NetworkD
 type NetworkDeviceAPIGetNetworkDeviceDriftHistoryByIdRequest struct {
 	ctx context.Context
 	ApiService *NetworkDeviceAPIService
-	networkDeviceId float32
-	driftId float32
+	networkDeviceId int64
+	driftId int64
 }
 
 func (r NetworkDeviceAPIGetNetworkDeviceDriftHistoryByIdRequest) Execute() (*NetworkDeviceDriftHistory, *http.Response, error) {
@@ -2730,7 +2740,7 @@ GetNetworkDeviceDriftHistoryById Get a specific drift history for a specific net
  @param driftId
  @return NetworkDeviceAPIGetNetworkDeviceDriftHistoryByIdRequest
 */
-func (a *NetworkDeviceAPIService) GetNetworkDeviceDriftHistoryById(ctx context.Context, networkDeviceId float32, driftId float32) NetworkDeviceAPIGetNetworkDeviceDriftHistoryByIdRequest {
+func (a *NetworkDeviceAPIService) GetNetworkDeviceDriftHistoryById(ctx context.Context, networkDeviceId int64, driftId int64) NetworkDeviceAPIGetNetworkDeviceDriftHistoryByIdRequest {
 	return NetworkDeviceAPIGetNetworkDeviceDriftHistoryByIdRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -3243,8 +3253,8 @@ type NetworkDeviceAPIGetNetworkDevicePortIpRequest struct {
 	ApiService *NetworkDeviceAPIService
 	networkDeviceId int64
 	portId int64
-	family string
 	ipId int64
+	family string
 }
 
 func (r NetworkDeviceAPIGetNetworkDevicePortIpRequest) Execute() (*NetworkEquipmentInterfaceIp, *http.Response, error) {
@@ -3257,18 +3267,18 @@ GetNetworkDevicePortIp Get one IP-address aspect row on a port
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param networkDeviceId
  @param portId
- @param family
  @param ipId
+ @param family
  @return NetworkDeviceAPIGetNetworkDevicePortIpRequest
 */
-func (a *NetworkDeviceAPIService) GetNetworkDevicePortIp(ctx context.Context, networkDeviceId int64, portId int64, family string, ipId int64) NetworkDeviceAPIGetNetworkDevicePortIpRequest {
+func (a *NetworkDeviceAPIService) GetNetworkDevicePortIp(ctx context.Context, networkDeviceId int64, portId int64, ipId int64, family string) NetworkDeviceAPIGetNetworkDevicePortIpRequest {
 	return NetworkDeviceAPIGetNetworkDevicePortIpRequest{
 		ApiService: a,
 		ctx: ctx,
 		networkDeviceId: networkDeviceId,
 		portId: portId,
-		family: family,
 		ipId: ipId,
+		family: family,
 	}
 }
 
@@ -3290,8 +3300,8 @@ func (a *NetworkDeviceAPIService) GetNetworkDevicePortIpExecute(r NetworkDeviceA
 	localVarPath := localBasePath + "/api/v2/network-devices/{networkDeviceId}/ports/{portId}/{family}/addresses/{ipId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"networkDeviceId"+"}", url.PathEscape(parameterValueToString(r.networkDeviceId, "networkDeviceId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"portId"+"}", url.PathEscape(parameterValueToString(r.portId, "portId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"family"+"}", url.PathEscape(parameterValueToString(r.family, "family")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"ipId"+"}", url.PathEscape(parameterValueToString(r.ipId, "ipId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"family"+"}", url.PathEscape(parameterValueToString(r.family, "family")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -3354,9 +3364,9 @@ func (a *NetworkDeviceAPIService) GetNetworkDevicePortIpExecute(r NetworkDeviceA
 type NetworkDeviceAPIGetNetworkDevicePortVirtualFunctionRequest struct {
 	ctx context.Context
 	ApiService *NetworkDeviceAPIService
-	networkDeviceId float32
-	portId float32
-	virtualFunctionId float32
+	networkDeviceId int64
+	portId int64
+	virtualFunctionId int64
 }
 
 func (r NetworkDeviceAPIGetNetworkDevicePortVirtualFunctionRequest) Execute() (*NetworkDeviceInterfaceVirtualFunction, *http.Response, error) {
@@ -3372,7 +3382,7 @@ GetNetworkDevicePortVirtualFunction Get a specific virtual function for a specif
  @param virtualFunctionId
  @return NetworkDeviceAPIGetNetworkDevicePortVirtualFunctionRequest
 */
-func (a *NetworkDeviceAPIService) GetNetworkDevicePortVirtualFunction(ctx context.Context, networkDeviceId float32, portId float32, virtualFunctionId float32) NetworkDeviceAPIGetNetworkDevicePortVirtualFunctionRequest {
+func (a *NetworkDeviceAPIService) GetNetworkDevicePortVirtualFunction(ctx context.Context, networkDeviceId int64, portId int64, virtualFunctionId int64) NetworkDeviceAPIGetNetworkDevicePortVirtualFunctionRequest {
 	return NetworkDeviceAPIGetNetworkDevicePortVirtualFunctionRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -3463,8 +3473,8 @@ func (a *NetworkDeviceAPIService) GetNetworkDevicePortVirtualFunctionExecute(r N
 type NetworkDeviceAPIGetNetworkDevicePortVirtualFunctionsRequest struct {
 	ctx context.Context
 	ApiService *NetworkDeviceAPIService
-	networkDeviceId float32
-	portId float32
+	networkDeviceId int64
+	portId int64
 	page *float32
 	limit *float32
 	filterId *[]string
@@ -3542,7 +3552,7 @@ GetNetworkDevicePortVirtualFunctions Get virtual functions for a specific port o
  @param portId
  @return NetworkDeviceAPIGetNetworkDevicePortVirtualFunctionsRequest
 */
-func (a *NetworkDeviceAPIService) GetNetworkDevicePortVirtualFunctions(ctx context.Context, networkDeviceId float32, portId float32) NetworkDeviceAPIGetNetworkDevicePortVirtualFunctionsRequest {
+func (a *NetworkDeviceAPIService) GetNetworkDevicePortVirtualFunctions(ctx context.Context, networkDeviceId int64, portId int64) NetworkDeviceAPIGetNetworkDevicePortVirtualFunctionsRequest {
 	return NetworkDeviceAPIGetNetworkDevicePortVirtualFunctionsRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -3706,7 +3716,7 @@ func (a *NetworkDeviceAPIService) GetNetworkDevicePortVirtualFunctionsExecute(r 
 type NetworkDeviceAPIGetNetworkDevicePortsRequest struct {
 	ctx context.Context
 	ApiService *NetworkDeviceAPIService
-	networkDeviceId float32
+	networkDeviceId int64
 	page *float32
 	limit *float32
 	filterInterfaceId *[]string
@@ -3768,7 +3778,7 @@ func (r NetworkDeviceAPIGetNetworkDevicePortsRequest) FilterDirtyBit(filterDirty
 	return r
 }
 
-// Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;interfaceId:DESC&amp;sortBy&#x3D;networkDeviceId:DESC   **Default Value:** interfaceId:ASC  **Available Fields** - interfaceId  - networkDeviceId  - serverId  - cachedUpdatedTimestamp 
+// Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;interfaceId:DESC&amp;sortBy&#x3D;interfaceName:DESC   **Default Value:** interfaceId:ASC  **Available Fields** - interfaceId  - interfaceName  - networkDeviceId  - serverId  - cachedUpdatedTimestamp 
 func (r NetworkDeviceAPIGetNetworkDevicePortsRequest) SortBy(sortBy []string) NetworkDeviceAPIGetNetworkDevicePortsRequest {
 	r.sortBy = &sortBy
 	return r
@@ -3797,7 +3807,7 @@ GetNetworkDevicePorts Get paginated ports for a network device from the database
  @param networkDeviceId
  @return NetworkDeviceAPIGetNetworkDevicePortsRequest
 */
-func (a *NetworkDeviceAPIService) GetNetworkDevicePorts(ctx context.Context, networkDeviceId float32) NetworkDeviceAPIGetNetworkDevicePortsRequest {
+func (a *NetworkDeviceAPIService) GetNetworkDevicePorts(ctx context.Context, networkDeviceId int64) NetworkDeviceAPIGetNetworkDevicePortsRequest {
 	return NetworkDeviceAPIGetNetworkDevicePortsRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -4887,8 +4897,8 @@ func (a *NetworkDeviceAPIService) GetNetworkDeviceVendorsExecute(r NetworkDevice
 type NetworkDeviceAPIGetNetworkDeviceVirtualFunctionRequest struct {
 	ctx context.Context
 	ApiService *NetworkDeviceAPIService
-	networkDeviceId float32
-	virtualFunctionId float32
+	networkDeviceId int64
+	virtualFunctionId int64
 }
 
 func (r NetworkDeviceAPIGetNetworkDeviceVirtualFunctionRequest) Execute() (*NetworkDeviceInterfaceVirtualFunction, *http.Response, error) {
@@ -4903,7 +4913,7 @@ GetNetworkDeviceVirtualFunction Get a specific virtual function for a specific n
  @param virtualFunctionId
  @return NetworkDeviceAPIGetNetworkDeviceVirtualFunctionRequest
 */
-func (a *NetworkDeviceAPIService) GetNetworkDeviceVirtualFunction(ctx context.Context, networkDeviceId float32, virtualFunctionId float32) NetworkDeviceAPIGetNetworkDeviceVirtualFunctionRequest {
+func (a *NetworkDeviceAPIService) GetNetworkDeviceVirtualFunction(ctx context.Context, networkDeviceId int64, virtualFunctionId int64) NetworkDeviceAPIGetNetworkDeviceVirtualFunctionRequest {
 	return NetworkDeviceAPIGetNetworkDeviceVirtualFunctionRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -4992,7 +5002,7 @@ func (a *NetworkDeviceAPIService) GetNetworkDeviceVirtualFunctionExecute(r Netwo
 type NetworkDeviceAPIGetNetworkDeviceVirtualFunctionsRequest struct {
 	ctx context.Context
 	ApiService *NetworkDeviceAPIService
-	networkDeviceId float32
+	networkDeviceId int64
 	page *float32
 	limit *float32
 	filterId *[]string
@@ -5069,7 +5079,7 @@ GetNetworkDeviceVirtualFunctions Get virtual functions for a specific network de
  @param networkDeviceId
  @return NetworkDeviceAPIGetNetworkDeviceVirtualFunctionsRequest
 */
-func (a *NetworkDeviceAPIService) GetNetworkDeviceVirtualFunctions(ctx context.Context, networkDeviceId float32) NetworkDeviceAPIGetNetworkDeviceVirtualFunctionsRequest {
+func (a *NetworkDeviceAPIService) GetNetworkDeviceVirtualFunctions(ctx context.Context, networkDeviceId int64) NetworkDeviceAPIGetNetworkDeviceVirtualFunctionsRequest {
 	return NetworkDeviceAPIGetNetworkDeviceVirtualFunctionsRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -5246,6 +5256,7 @@ type NetworkDeviceAPIGetNetworkDevicesRequest struct {
 	filterIdentifierString *[]string
 	filterServerId *[]string
 	filterHealthStatus *[]string
+	filterConnectivityError *[]string
 	filterDriftDetectionSyncStatus *[]string
 	filterBackupEnabled *[]string
 	filterDriftDetectionEnabled *[]string
@@ -5345,6 +5356,12 @@ func (r NetworkDeviceAPIGetNetworkDevicesRequest) FilterHealthStatus(filterHealt
 	return r
 }
 
+// Filter by connectivityError query param.  **Format:** filter.connectivityError&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.connectivityError&#x3D;$btw:John Doe&amp;filter.connectivityError&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
+func (r NetworkDeviceAPIGetNetworkDevicesRequest) FilterConnectivityError(filterConnectivityError []string) NetworkDeviceAPIGetNetworkDevicesRequest {
+	r.filterConnectivityError = &filterConnectivityError
+	return r
+}
+
 // Filter by driftDetectionSyncStatus query param.  **Format:** filter.driftDetectionSyncStatus&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.driftDetectionSyncStatus&#x3D;$btw:John Doe&amp;filter.driftDetectionSyncStatus&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
 func (r NetworkDeviceAPIGetNetworkDevicesRequest) FilterDriftDetectionSyncStatus(filterDriftDetectionSyncStatus []string) NetworkDeviceAPIGetNetworkDevicesRequest {
 	r.filterDriftDetectionSyncStatus = &filterDriftDetectionSyncStatus
@@ -5369,7 +5386,7 @@ func (r NetworkDeviceAPIGetNetworkDevicesRequest) FilterNetworkFabricId(filterNe
 	return r
 }
 
-// Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;id:DESC&amp;sortBy&#x3D;identifierString:DESC   **Default Value:** id:ASC  **Available Fields** - id  - identifierString  - status  - siteId  - position  - driver  - managementAddress  - healthStatus  - driftDetectionSyncStatus  - backupEnabled  - driftDetectionEnabled 
+// Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;id:DESC&amp;sortBy&#x3D;identifierString:DESC   **Default Value:** id:ASC  **Available Fields** - id  - identifierString  - status  - siteId  - position  - driver  - managementAddress  - healthStatus  - connectivityErrorTimestamp  - driftDetectionSyncStatus  - backupEnabled  - driftDetectionEnabled 
 func (r NetworkDeviceAPIGetNetworkDevicesRequest) SortBy(sortBy []string) NetworkDeviceAPIGetNetworkDevicesRequest {
 	r.sortBy = &sortBy
 	return r
@@ -5574,6 +5591,17 @@ func (a *NetworkDeviceAPIService) GetNetworkDevicesExecute(r NetworkDeviceAPIGet
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.healthStatus", t, "form", "multi")
 		}
 	}
+	if r.filterConnectivityError != nil {
+		t := *r.filterConnectivityError
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.connectivityError", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.connectivityError", t, "form", "multi")
+		}
+	}
 	if r.filterDriftDetectionSyncStatus != nil {
 		t := *r.filterDriftDetectionSyncStatus
 		if reflect.TypeOf(t).Kind() == reflect.Slice {
@@ -5700,7 +5728,7 @@ func (a *NetworkDeviceAPIService) GetNetworkDevicesExecute(r NetworkDeviceAPIGet
 type NetworkDeviceAPIGetPortsRequest struct {
 	ctx context.Context
 	ApiService *NetworkDeviceAPIService
-	networkDeviceId float32
+	networkDeviceId int64
 }
 
 func (r NetworkDeviceAPIGetPortsRequest) Execute() (*NetworkDevicePorts, *http.Response, error) {
@@ -5714,7 +5742,7 @@ GetPorts Port statistics for network device directly from the device
  @param networkDeviceId
  @return NetworkDeviceAPIGetPortsRequest
 */
-func (a *NetworkDeviceAPIService) GetPorts(ctx context.Context, networkDeviceId float32) NetworkDeviceAPIGetPortsRequest {
+func (a *NetworkDeviceAPIService) GetPorts(ctx context.Context, networkDeviceId int64) NetworkDeviceAPIGetPortsRequest {
 	return NetworkDeviceAPIGetPortsRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -6124,7 +6152,7 @@ func (a *NetworkDeviceAPIService) MarkNetworkDeviceInstallationReadyExecute(r Ne
 type NetworkDeviceAPINetworkDeviceSyncTargetSnapshotWithLatestSnapshotRequest struct {
 	ctx context.Context
 	ApiService *NetworkDeviceAPIService
-	networkDeviceId float32
+	networkDeviceId int64
 }
 
 func (r NetworkDeviceAPINetworkDeviceSyncTargetSnapshotWithLatestSnapshotRequest) Execute() (*http.Response, error) {
@@ -6140,7 +6168,7 @@ Updates the target snapshot id to be the latest snapshot of the network device
  @param networkDeviceId Network device ID
  @return NetworkDeviceAPINetworkDeviceSyncTargetSnapshotWithLatestSnapshotRequest
 */
-func (a *NetworkDeviceAPIService) NetworkDeviceSyncTargetSnapshotWithLatestSnapshot(ctx context.Context, networkDeviceId float32) NetworkDeviceAPINetworkDeviceSyncTargetSnapshotWithLatestSnapshotRequest {
+func (a *NetworkDeviceAPIService) NetworkDeviceSyncTargetSnapshotWithLatestSnapshot(ctx context.Context, networkDeviceId int64) NetworkDeviceAPINetworkDeviceSyncTargetSnapshotWithLatestSnapshotRequest {
 	return NetworkDeviceAPINetworkDeviceSyncTargetSnapshotWithLatestSnapshotRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -6333,8 +6361,8 @@ type NetworkDeviceAPIRemoveNetworkDevicePortIpRequest struct {
 	ApiService *NetworkDeviceAPIService
 	networkDeviceId int64
 	portId int64
-	family string
 	ipId int64
+	family string
 	ifMatch *string
 }
 
@@ -6354,18 +6382,18 @@ RemoveNetworkDevicePortIp Stage removal of an IP address from a port
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param networkDeviceId
  @param portId
- @param family
  @param ipId
+ @param family
  @return NetworkDeviceAPIRemoveNetworkDevicePortIpRequest
 */
-func (a *NetworkDeviceAPIService) RemoveNetworkDevicePortIp(ctx context.Context, networkDeviceId int64, portId int64, family string, ipId int64) NetworkDeviceAPIRemoveNetworkDevicePortIpRequest {
+func (a *NetworkDeviceAPIService) RemoveNetworkDevicePortIp(ctx context.Context, networkDeviceId int64, portId int64, ipId int64, family string) NetworkDeviceAPIRemoveNetworkDevicePortIpRequest {
 	return NetworkDeviceAPIRemoveNetworkDevicePortIpRequest{
 		ApiService: a,
 		ctx: ctx,
 		networkDeviceId: networkDeviceId,
 		portId: portId,
-		family: family,
 		ipId: ipId,
+		family: family,
 	}
 }
 
@@ -6385,8 +6413,8 @@ func (a *NetworkDeviceAPIService) RemoveNetworkDevicePortIpExecute(r NetworkDevi
 	localVarPath := localBasePath + "/api/v2/network-devices/{networkDeviceId}/ports/{portId}/{family}/addresses/{ipId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"networkDeviceId"+"}", url.PathEscape(parameterValueToString(r.networkDeviceId, "networkDeviceId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"portId"+"}", url.PathEscape(parameterValueToString(r.portId, "portId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"family"+"}", url.PathEscape(parameterValueToString(r.family, "family")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"ipId"+"}", url.PathEscape(parameterValueToString(r.ipId, "ipId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"family"+"}", url.PathEscape(parameterValueToString(r.family, "family")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -6453,7 +6481,7 @@ func (r NetworkDeviceAPIReplaceNetworkDeviceRequest) SwitchReplace(switchReplace
 	return r
 }
 
-func (r NetworkDeviceAPIReplaceNetworkDeviceRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r NetworkDeviceAPIReplaceNetworkDeviceRequest) Execute() (*http.Response, error) {
 	return r.ApiService.ReplaceNetworkDeviceExecute(r)
 }
 
@@ -6473,18 +6501,16 @@ func (a *NetworkDeviceAPIService) ReplaceNetworkDevice(ctx context.Context, netw
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
-func (a *NetworkDeviceAPIService) ReplaceNetworkDeviceExecute(r NetworkDeviceAPIReplaceNetworkDeviceRequest) (map[string]interface{}, *http.Response, error) {
+func (a *NetworkDeviceAPIService) ReplaceNetworkDeviceExecute(r NetworkDeviceAPIReplaceNetworkDeviceRequest) (*http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NetworkDeviceAPIService.ReplaceNetworkDevice")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/api/v2/network-devices/{networkDeviceId}/replace"
@@ -6494,7 +6520,7 @@ func (a *NetworkDeviceAPIService) ReplaceNetworkDeviceExecute(r NetworkDeviceAPI
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.switchReplace == nil {
-		return localVarReturnValue, nil, reportError("switchReplace is required and must be specified")
+		return nil, reportError("switchReplace is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -6507,7 +6533,7 @@ func (a *NetworkDeviceAPIService) ReplaceNetworkDeviceExecute(r NetworkDeviceAPI
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -6518,19 +6544,19 @@ func (a *NetworkDeviceAPIService) ReplaceNetworkDeviceExecute(r NetworkDeviceAPI
 	localVarPostBody = r.switchReplace
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return localVarReturnValue, nil, err
+		return nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -6538,19 +6564,10 @@ func (a *NetworkDeviceAPIService) ReplaceNetworkDeviceExecute(r NetworkDeviceAPI
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarHTTPResponse, newErr
 	}
 
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
+	return localVarHTTPResponse, nil
 }
 
 type NetworkDeviceAPIReplaceNetworkDevicePortIpsRequest struct {
@@ -7246,474 +7263,6 @@ func (a *NetworkDeviceAPIService) SetNetworkDeviceAsDefectiveExecute(r NetworkDe
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest struct {
-	ctx context.Context
-	ApiService *NetworkDeviceAPIService
-	socketId *string
-	page *float32
-	limit *float32
-	filterId *[]string
-	filterStatus *[]string
-	filterDatacenterName *[]string
-	filterSiteId *[]string
-	filterDriver *[]string
-	filterChassisIdentifier *[]string
-	filterManagementAddress *[]string
-	filterManagementPort *[]string
-	filterProvisionerType *[]string
-	filterPosition *[]string
-	filterIdentifierString *[]string
-	filterServerId *[]string
-	filterHealthStatus *[]string
-	filterDriftDetectionSyncStatus *[]string
-	filterBackupEnabled *[]string
-	filterDriftDetectionEnabled *[]string
-	filterNetworkFabricId *[]string
-	sortBy *[]string
-	search *string
-	searchBy *[]string
-}
-
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) SocketId(socketId string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.socketId = &socketId
-	return r
-}
-
-// Page number to retrieve. If you provide invalid value the default page number will applied  **Example:** 1   **Default Value:** 1  
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) Page(page float32) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.page = &page
-	return r
-}
-
-// Number of records per page.   **Example:** 20    **Default Value:** 20    **Max Value:** 100   If provided value is greater than max value, max value will be applied. 
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) Limit(limit float32) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.limit = &limit
-	return r
-}
-
-// Filter by id query param.  **Format:** filter.id&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.id&#x3D;$btw:John Doe&amp;filter.id&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterId(filterId []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterId = &filterId
-	return r
-}
-
-// Filter by status query param.  **Format:** filter.status&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.status&#x3D;$btw:John Doe&amp;filter.status&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterStatus(filterStatus []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterStatus = &filterStatus
-	return r
-}
-
-// Filter by datacenterName query param.  **Format:** filter.datacenterName&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.datacenterName&#x3D;$btw:John Doe&amp;filter.datacenterName&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterDatacenterName(filterDatacenterName []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterDatacenterName = &filterDatacenterName
-	return r
-}
-
-// Filter by siteId query param.  **Format:** filter.siteId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.siteId&#x3D;$btw:John Doe&amp;filter.siteId&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterSiteId(filterSiteId []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterSiteId = &filterSiteId
-	return r
-}
-
-// Filter by driver query param.  **Format:** filter.driver&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.driver&#x3D;$btw:John Doe&amp;filter.driver&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterDriver(filterDriver []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterDriver = &filterDriver
-	return r
-}
-
-// Filter by chassisIdentifier query param.  **Format:** filter.chassisIdentifier&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.chassisIdentifier&#x3D;$btw:John Doe&amp;filter.chassisIdentifier&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterChassisIdentifier(filterChassisIdentifier []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterChassisIdentifier = &filterChassisIdentifier
-	return r
-}
-
-// Filter by managementAddress query param.  **Format:** filter.managementAddress&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.managementAddress&#x3D;$btw:John Doe&amp;filter.managementAddress&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterManagementAddress(filterManagementAddress []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterManagementAddress = &filterManagementAddress
-	return r
-}
-
-// Filter by managementPort query param.  **Format:** filter.managementPort&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.managementPort&#x3D;$btw:John Doe&amp;filter.managementPort&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterManagementPort(filterManagementPort []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterManagementPort = &filterManagementPort
-	return r
-}
-
-// Filter by provisionerType query param.  **Format:** filter.provisionerType&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.provisionerType&#x3D;$btw:John Doe&amp;filter.provisionerType&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterProvisionerType(filterProvisionerType []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterProvisionerType = &filterProvisionerType
-	return r
-}
-
-// Filter by position query param.  **Format:** filter.position&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.position&#x3D;$btw:John Doe&amp;filter.position&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterPosition(filterPosition []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterPosition = &filterPosition
-	return r
-}
-
-// Filter by identifierString query param.  **Format:** filter.identifierString&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.identifierString&#x3D;$btw:John Doe&amp;filter.identifierString&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterIdentifierString(filterIdentifierString []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterIdentifierString = &filterIdentifierString
-	return r
-}
-
-// Filter by serverId query param.  **Format:** filter.serverId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.serverId&#x3D;$btw:John Doe&amp;filter.serverId&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterServerId(filterServerId []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterServerId = &filterServerId
-	return r
-}
-
-// Filter by healthStatus query param.  **Format:** filter.healthStatus&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.healthStatus&#x3D;$btw:John Doe&amp;filter.healthStatus&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterHealthStatus(filterHealthStatus []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterHealthStatus = &filterHealthStatus
-	return r
-}
-
-// Filter by driftDetectionSyncStatus query param.  **Format:** filter.driftDetectionSyncStatus&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.driftDetectionSyncStatus&#x3D;$btw:John Doe&amp;filter.driftDetectionSyncStatus&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterDriftDetectionSyncStatus(filterDriftDetectionSyncStatus []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterDriftDetectionSyncStatus = &filterDriftDetectionSyncStatus
-	return r
-}
-
-// Filter by backupEnabled query param.  **Format:** filter.backupEnabled&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.backupEnabled&#x3D;$btw:John Doe&amp;filter.backupEnabled&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterBackupEnabled(filterBackupEnabled []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterBackupEnabled = &filterBackupEnabled
-	return r
-}
-
-// Filter by driftDetectionEnabled query param.  **Format:** filter.driftDetectionEnabled&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.driftDetectionEnabled&#x3D;$btw:John Doe&amp;filter.driftDetectionEnabled&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterDriftDetectionEnabled(filterDriftDetectionEnabled []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterDriftDetectionEnabled = &filterDriftDetectionEnabled
-	return r
-}
-
-// Filter by networkFabricId query param.  **Format:** filter.networkFabricId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.networkFabricId&#x3D;$eq:John Doe&amp;filter.networkFabricId&#x3D;$null:John Doe  **Available Operations** - $eq  - $null  - $and  - $or
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) FilterNetworkFabricId(filterNetworkFabricId []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.filterNetworkFabricId = &filterNetworkFabricId
-	return r
-}
-
-// Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;id:DESC&amp;sortBy&#x3D;identifierString:DESC   **Default Value:** id:ASC  **Available Fields** - id  - identifierString  - status  - siteId  - position  - driver  - managementAddress  - healthStatus  - driftDetectionSyncStatus  - backupEnabled  - driftDetectionEnabled 
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) SortBy(sortBy []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.sortBy = &sortBy
-	return r
-}
-
-// Search term to filter result values  **Example:** John   **Default Value:** No default value  
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) Search(search string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.search = &search
-	return r
-}
-
-// List of fields to search by term to filter result values  **Example:** id,identifierString,status,position,driver   **Default Value:** By default all fields mentioned below will be used to search by term  **Available Fields** - id  - identifierString  - status  - position  - driver  - managementAddress  - description  - driver  - healthStatus  - driftDetectionSyncStatus  - backupEnabled  - driftDetectionEnabled 
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) SearchBy(searchBy []string) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	r.searchBy = &searchBy
-	return r
-}
-
-func (r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) Execute() (*http.Response, error) {
-	return r.ApiService.SetNetworkDeviceHealthMonitoringFilterExecute(r)
-}
-
-/*
-SetNetworkDeviceHealthMonitoringFilter Set the health monitoring WebSocket filter for the current user
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest
-*/
-func (a *NetworkDeviceAPIService) SetNetworkDeviceHealthMonitoringFilter(ctx context.Context) NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest {
-	return NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest{
-		ApiService: a,
-		ctx: ctx,
-	}
-}
-
-// Execute executes the request
-func (a *NetworkDeviceAPIService) SetNetworkDeviceHealthMonitoringFilterExecute(r NetworkDeviceAPISetNetworkDeviceHealthMonitoringFilterRequest) (*http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NetworkDeviceAPIService.SetNetworkDeviceHealthMonitoringFilter")
-	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/api/v2/network-devices/health-monitoring-filter"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.socketId == nil {
-		return nil, reportError("socketId is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "socketId", r.socketId, "form", "")
-	if r.page != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	}
-	if r.limit != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
-	}
-	if r.filterId != nil {
-		t := *r.filterId
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.id", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.id", t, "form", "multi")
-		}
-	}
-	if r.filterStatus != nil {
-		t := *r.filterStatus
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.status", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.status", t, "form", "multi")
-		}
-	}
-	if r.filterDatacenterName != nil {
-		t := *r.filterDatacenterName
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.datacenterName", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.datacenterName", t, "form", "multi")
-		}
-	}
-	if r.filterSiteId != nil {
-		t := *r.filterSiteId
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.siteId", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.siteId", t, "form", "multi")
-		}
-	}
-	if r.filterDriver != nil {
-		t := *r.filterDriver
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.driver", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.driver", t, "form", "multi")
-		}
-	}
-	if r.filterChassisIdentifier != nil {
-		t := *r.filterChassisIdentifier
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.chassisIdentifier", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.chassisIdentifier", t, "form", "multi")
-		}
-	}
-	if r.filterManagementAddress != nil {
-		t := *r.filterManagementAddress
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.managementAddress", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.managementAddress", t, "form", "multi")
-		}
-	}
-	if r.filterManagementPort != nil {
-		t := *r.filterManagementPort
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.managementPort", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.managementPort", t, "form", "multi")
-		}
-	}
-	if r.filterProvisionerType != nil {
-		t := *r.filterProvisionerType
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.provisionerType", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.provisionerType", t, "form", "multi")
-		}
-	}
-	if r.filterPosition != nil {
-		t := *r.filterPosition
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.position", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.position", t, "form", "multi")
-		}
-	}
-	if r.filterIdentifierString != nil {
-		t := *r.filterIdentifierString
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.identifierString", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.identifierString", t, "form", "multi")
-		}
-	}
-	if r.filterServerId != nil {
-		t := *r.filterServerId
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.serverId", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.serverId", t, "form", "multi")
-		}
-	}
-	if r.filterHealthStatus != nil {
-		t := *r.filterHealthStatus
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.healthStatus", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.healthStatus", t, "form", "multi")
-		}
-	}
-	if r.filterDriftDetectionSyncStatus != nil {
-		t := *r.filterDriftDetectionSyncStatus
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.driftDetectionSyncStatus", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.driftDetectionSyncStatus", t, "form", "multi")
-		}
-	}
-	if r.filterBackupEnabled != nil {
-		t := *r.filterBackupEnabled
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.backupEnabled", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.backupEnabled", t, "form", "multi")
-		}
-	}
-	if r.filterDriftDetectionEnabled != nil {
-		t := *r.filterDriftDetectionEnabled
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.driftDetectionEnabled", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.driftDetectionEnabled", t, "form", "multi")
-		}
-	}
-	if r.filterNetworkFabricId != nil {
-		t := *r.filterNetworkFabricId
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.networkFabricId", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.networkFabricId", t, "form", "multi")
-		}
-	}
-	if r.sortBy != nil {
-		t := *r.sortBy
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "sortBy", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "sortBy", t, "form", "multi")
-		}
-	}
-	if r.search != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
-	}
-	if r.searchBy != nil {
-		t := *r.searchBy
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "searchBy", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "searchBy", t, "form", "multi")
-		}
-	}
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarHTTPResponse, newErr
-	}
-
-	return localVarHTTPResponse, nil
 }
 
 type NetworkDeviceAPISetNetworkDevicePortStatusRequest struct {

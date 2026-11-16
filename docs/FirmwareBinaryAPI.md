@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**DeleteFirmwareBinary**](FirmwareBinaryAPI.md#DeleteFirmwareBinary) | **Delete** /api/v2/firmware/binary/{firmwareBinaryId} | Delete Firmware Binary
 [**GetFirmwareBinaries**](FirmwareBinaryAPI.md#GetFirmwareBinaries) | **Get** /api/v2/firmware/binary | Get Firmware Binaries
 [**GetFirmwareBinary**](FirmwareBinaryAPI.md#GetFirmwareBinary) | **Get** /api/v2/firmware/binary/{firmwareBinaryId} | Get Firmware Binary
+[**SetFirmwareBinary**](FirmwareBinaryAPI.md#SetFirmwareBinary) | **Put** /api/v2/firmware/binary/{firmwareBinaryId} | Set Firmware Binary
 
 
 
@@ -32,7 +33,7 @@ import (
 )
 
 func main() {
-	createFirmwareBinary := *openapiclient.NewCreateFirmwareBinary(int64(46), "https://downloads.dell.com/xxxxx", "Test", true, "critical", []map[string]interface{}{map[string]interface{}(123)}, []map[string]interface{}{map[string]interface{}(123)}) // CreateFirmwareBinary | 
+	createFirmwareBinary := *openapiclient.NewCreateFirmwareBinary(int64(46), "https://downloads.dell.com/xxxxx", "Test", true, "critical", []openapiclient.VendorSupportedDevice{*openapiclient.NewVendorSupportedDevice()}, []openapiclient.ServerFirmwareBinaryVendorSupportedSystems{*openapiclient.NewServerFirmwareBinaryVendorSupportedSystems()}) // CreateFirmwareBinary | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -65,7 +66,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -133,7 +134,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -147,7 +148,7 @@ Name | Type | Description  | Notes
 
 ## GetFirmwareBinaries
 
-> FirmwareBinaryPaginatedList GetFirmwareBinaries(ctx).Page(page).Limit(limit).FilterId(filterId).FilterCatalogId(filterCatalogId).FilterExternalId(filterExternalId).FilterPackageId(filterPackageId).FilterCreatedTimestamp(filterCreatedTimestamp).FilterUpdateSeverity(filterUpdateSeverity).FilterRebootRequired(filterRebootRequired).FilterVendorReleaseTimestamp(filterVendorReleaseTimestamp).FilterPackageVersion(filterPackageVersion).SortBy(sortBy).Search(search).SearchBy(searchBy).Select_(select_).Execute()
+> FirmwareBinaryPaginatedList GetFirmwareBinaries(ctx).Page(page).Limit(limit).FilterId(filterId).FilterCatalogId(filterCatalogId).FilterExternalId(filterExternalId).FilterPackageId(filterPackageId).FilterCreatedTimestamp(filterCreatedTimestamp).FilterUpdateSeverity(filterUpdateSeverity).FilterRebootRequired(filterRebootRequired).FilterVendorReleaseTimestamp(filterVendorReleaseTimestamp).FilterPackageVersion(filterPackageVersion).FilterIsBundle(filterIsBundle).FilterComponentClass(filterComponentClass).SortBy(sortBy).Search(search).SearchBy(searchBy).Select_(select_).Execute()
 
 Get Firmware Binaries
 
@@ -177,6 +178,8 @@ func main() {
 	filterRebootRequired := []string{"Inner_example"} // []string | Filter by rebootRequired query param.  **Format:** filter.rebootRequired={$not}:OPERATION:VALUE    **Example:** filter.rebootRequired=$btw:John Doe&filter.rebootRequired=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
 	filterVendorReleaseTimestamp := []string{"Inner_example"} // []string | Filter by vendorReleaseTimestamp query param.  **Format:** filter.vendorReleaseTimestamp={$not}:OPERATION:VALUE    **Example:** filter.vendorReleaseTimestamp=$btw:John Doe&filter.vendorReleaseTimestamp=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
 	filterPackageVersion := []string{"Inner_example"} // []string | Filter by packageVersion query param.  **Format:** filter.packageVersion={$not}:OPERATION:VALUE    **Example:** filter.packageVersion=$btw:John Doe&filter.packageVersion=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
+	filterIsBundle := []string{"Inner_example"} // []string | Filter by isBundle query param.  **Format:** filter.isBundle={$not}:OPERATION:VALUE    **Example:** filter.isBundle=$btw:John Doe&filter.isBundle=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
+	filterComponentClass := []string{"Inner_example"} // []string | Filter by componentClass query param.  **Format:** filter.componentClass={$not}:OPERATION:VALUE    **Example:** filter.componentClass=$btw:John Doe&filter.componentClass=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
 	sortBy := []string{"SortBy_example"} // []string | Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy=id:DESC&sortBy=name:DESC   **Default Value:** id:DESC  **Available Fields** - id  - name  - updateSeverity  - catalogId  - rebootRequired  - vendorReleaseTimestamp  - packageVersion  (optional)
 	search := "search_example" // string | Search term to filter result values  **Example:** John   **Default Value:** No default value   (optional)
 	searchBy := []string{"Inner_example"} // []string | List of fields to search by term to filter result values  **Example:** name   **Default Value:** By default all fields mentioned below will be used to search by term  **Available Fields** - name  (optional)
@@ -184,7 +187,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.FirmwareBinaryAPI.GetFirmwareBinaries(context.Background()).Page(page).Limit(limit).FilterId(filterId).FilterCatalogId(filterCatalogId).FilterExternalId(filterExternalId).FilterPackageId(filterPackageId).FilterCreatedTimestamp(filterCreatedTimestamp).FilterUpdateSeverity(filterUpdateSeverity).FilterRebootRequired(filterRebootRequired).FilterVendorReleaseTimestamp(filterVendorReleaseTimestamp).FilterPackageVersion(filterPackageVersion).SortBy(sortBy).Search(search).SearchBy(searchBy).Select_(select_).Execute()
+	resp, r, err := apiClient.FirmwareBinaryAPI.GetFirmwareBinaries(context.Background()).Page(page).Limit(limit).FilterId(filterId).FilterCatalogId(filterCatalogId).FilterExternalId(filterExternalId).FilterPackageId(filterPackageId).FilterCreatedTimestamp(filterCreatedTimestamp).FilterUpdateSeverity(filterUpdateSeverity).FilterRebootRequired(filterRebootRequired).FilterVendorReleaseTimestamp(filterVendorReleaseTimestamp).FilterPackageVersion(filterPackageVersion).FilterIsBundle(filterIsBundle).FilterComponentClass(filterComponentClass).SortBy(sortBy).Search(search).SearchBy(searchBy).Select_(select_).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `FirmwareBinaryAPI.GetFirmwareBinaries``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -216,6 +219,8 @@ Name | Type | Description  | Notes
  **filterRebootRequired** | **[]string** | Filter by rebootRequired query param.  **Format:** filter.rebootRequired&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.rebootRequired&#x3D;$btw:John Doe&amp;filter.rebootRequired&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
  **filterVendorReleaseTimestamp** | **[]string** | Filter by vendorReleaseTimestamp query param.  **Format:** filter.vendorReleaseTimestamp&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.vendorReleaseTimestamp&#x3D;$btw:John Doe&amp;filter.vendorReleaseTimestamp&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
  **filterPackageVersion** | **[]string** | Filter by packageVersion query param.  **Format:** filter.packageVersion&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.packageVersion&#x3D;$btw:John Doe&amp;filter.packageVersion&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
+ **filterIsBundle** | **[]string** | Filter by isBundle query param.  **Format:** filter.isBundle&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.isBundle&#x3D;$btw:John Doe&amp;filter.isBundle&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
+ **filterComponentClass** | **[]string** | Filter by componentClass query param.  **Format:** filter.componentClass&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.componentClass&#x3D;$btw:John Doe&amp;filter.componentClass&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or | 
  **sortBy** | **[]string** | Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;id:DESC&amp;sortBy&#x3D;name:DESC   **Default Value:** id:DESC  **Available Fields** - id  - name  - updateSeverity  - catalogId  - rebootRequired  - vendorReleaseTimestamp  - packageVersion  | 
  **search** | **string** | Search term to filter result values  **Example:** John   **Default Value:** No default value   | 
  **searchBy** | **[]string** | List of fields to search by term to filter result values  **Example:** name   **Default Value:** By default all fields mentioned below will be used to search by term  **Available Fields** - name  | 
@@ -227,7 +232,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -297,11 +302,83 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## SetFirmwareBinary
+
+> FirmwareBinary SetFirmwareBinary(ctx, firmwareBinaryId).CreateFirmwareBinary(createFirmwareBinary).Execute()
+
+Set Firmware Binary
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	firmwareBinaryId := int64(789) // int64 | The firmware binary id
+	createFirmwareBinary := *openapiclient.NewCreateFirmwareBinary(int64(46), "https://downloads.dell.com/xxxxx", "Test", true, "critical", []openapiclient.VendorSupportedDevice{*openapiclient.NewVendorSupportedDevice()}, []openapiclient.ServerFirmwareBinaryVendorSupportedSystems{*openapiclient.NewServerFirmwareBinaryVendorSupportedSystems()}) // CreateFirmwareBinary | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FirmwareBinaryAPI.SetFirmwareBinary(context.Background(), firmwareBinaryId).CreateFirmwareBinary(createFirmwareBinary).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FirmwareBinaryAPI.SetFirmwareBinary``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SetFirmwareBinary`: FirmwareBinary
+	fmt.Fprintf(os.Stdout, "Response from `FirmwareBinaryAPI.SetFirmwareBinary`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**firmwareBinaryId** | **int64** | The firmware binary id | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSetFirmwareBinaryRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createFirmwareBinary** | [**CreateFirmwareBinary**](CreateFirmwareBinary.md) |  | 
+
+### Return type
+
+[**FirmwareBinary**](FirmwareBinary.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

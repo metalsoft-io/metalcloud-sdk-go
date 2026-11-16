@@ -28,47 +28,59 @@ type Users struct {
 	// Per-provider authentication configuration
 	UserProviders []UserProvider `json:"userProviders"`
 	// Maximum consecutive failed login attempts before temporary lockout
-	MaxFailedLoginAttempts map[string]interface{} `json:"maxFailedLoginAttempts"`
+	MaxFailedLoginAttempts int64 `json:"maxFailedLoginAttempts"`
+	// Maximum failed login attempts from a single IP address, across all accounts, before that address is temporarily blocked. 0 (the default) disables it. Enable only after TRUSTED_PROXY_HOPS is correct for the deployment: until then every request carries the proxy address, and the limit would block all users at once. 50 is a reasonable value once enabled.
+	MaxFailedLoginAttemptsPerIp int64 `json:"maxFailedLoginAttemptsPerIp"`
 	// Duration in seconds for the failed login attempt counter to reset
-	FailedLoginAttemptsTTL map[string]interface{} `json:"failedLoginAttemptsTTL"`
+	FailedLoginAttemptsTTL int64 `json:"failedLoginAttemptsTTL"`
 	// Duration in seconds to cache user data in memory
-	UserCacheTTL map[string]interface{} `json:"userCacheTTL"`
+	UserCacheTTL int64 `json:"userCacheTTL"`
 	// Maximum session duration in seconds before forced re-authentication
-	MaxUserSessionDuration map[string]interface{} `json:"maxUserSessionDuration"`
+	MaxUserSessionDuration int64 `json:"maxUserSessionDuration"`
 	// Idle timeout in seconds after which an inactive session expires
-	SessionInactivityTimeoutDuration map[string]interface{} `json:"sessionInactivityTimeoutDuration"`
+	SessionInactivityTimeoutDuration int64 `json:"sessionInactivityTimeoutDuration"`
 	// Maximum number of concurrent active login sessions per user; a login exceeding the limit logs out the oldest session
-	MaxActiveLoginSessions map[string]interface{} `json:"maxActiveLoginSessions"`
+	MaxActiveLoginSessions int64 `json:"maxActiveLoginSessions"`
 	// Regular expression pattern that passwords must match
-	PasswordRegex map[string]interface{} `json:"passwordRegex"`
+	PasswordRegex string `json:"passwordRegex"`
 	// Characters allowed as special characters in passwords
-	PasswordAllowedSpecialCharacters map[string]interface{} `json:"passwordAllowedSpecialCharacters"`
+	PasswordAllowedSpecialCharacters string `json:"passwordAllowedSpecialCharacters"`
 	// Minimum password length
-	PasswordMinLength map[string]interface{} `json:"passwordMinLength"`
+	PasswordMinLength int64 `json:"passwordMinLength"`
 	// Maximum password length
-	PasswordMaxLength map[string]interface{} `json:"passwordMaxLength"`
+	PasswordMaxLength int64 `json:"passwordMaxLength"`
 	// Minimum number of special characters required in passwords
-	PasswordMinSpecialCharacters map[string]interface{} `json:"passwordMinSpecialCharacters"`
+	PasswordMinSpecialCharacters int64 `json:"passwordMinSpecialCharacters"`
 	// Minimum number of uppercase characters required in passwords
-	PasswordMinUppercaseCharacters map[string]interface{} `json:"passwordMinUppercaseCharacters"`
+	PasswordMinUppercaseCharacters int64 `json:"passwordMinUppercaseCharacters"`
 	// Minimum number of lowercase characters required in passwords
-	PasswordMinLowercaseCharacters map[string]interface{} `json:"passwordMinLowercaseCharacters"`
+	PasswordMinLowercaseCharacters int64 `json:"passwordMinLowercaseCharacters"`
 	// Minimum number of digits required in passwords
-	PasswordMinDigits map[string]interface{} `json:"passwordMinDigits"`
+	PasswordMinDigits int64 `json:"passwordMinDigits"`
 	// Duration in seconds during which a previously used password cannot be reused
-	PasswordReuseLockoutDuration map[string]interface{} `json:"passwordReuseLockoutDuration"`
+	PasswordReuseLockoutDuration int64 `json:"passwordReuseLockoutDuration"`
 	// Duration in seconds after which passwords expire; 0 means passwords never expire
-	PasswordValidityDuration map[string]interface{} `json:"passwordValidityDuration"`
+	PasswordValidityDuration int64 `json:"passwordValidityDuration"`
 	// Duration in seconds after which user API keys expire; 0 means API keys never expire. Can be overridden per account and per user. Accepted range: 0 - 4294967295.
-	ApiKeyValidityDuration map[string]interface{} `json:"apiKeyValidityDuration"`
-	// Whether a user API key may be displayed in the API/UI: always (readable at any time) or once (returned only when regenerated).
-	ApiKeyVisibility ApiKeyVisibility `json:"apiKeyVisibility"`
+	ApiKeyValidityDuration int64 `json:"apiKeyValidityDuration"`
+	// Default validity in seconds offered for a new API token. Accepted range: 3600 - 157680000 (5 years).
+	ApiTokenDefaultValidityDuration int64 `json:"apiTokenDefaultValidityDuration"`
+	// Maximum number of API tokens a user may own. Accepted range: 1 - 100.
+	ApiTokensMaxPerUser int64 `json:"apiTokensMaxPerUser"`
+	// Seconds without an owner sign-in after which the owner's API tokens are paused; 0 turns the rule off. Accepted: 0, or 86400 - 157680000.
+	ApiTokenOwnerInactivityDuration int64 `json:"apiTokenOwnerInactivityDuration"`
+	// Days before an API token expires at which its owner is warned; 0 turns the warning off. Accepted range: 0 - 90.
+	ApiTokenExpiryWarningDays int64 `json:"apiTokenExpiryWarningDays"`
+	// Addresses that receive one daily digest of API tokens that are expiring, expired, about to be paused or paused
+	ApiTokenNotificationEmails []string `json:"apiTokenNotificationEmails"`
 	// Seconds added to the JWT exp beyond the session expiration to absorb client/server clock skew; kept small because session invalidation is enforced server-side
-	CookieExpirationBufferDuration map[string]interface{} `json:"cookieExpirationBufferDuration"`
+	CookieExpirationBufferDuration int64 `json:"cookieExpirationBufferDuration"`
+	// Whether a newly created built-in user must verify their email before the account can be used; not enforced while email delivery is disabled
+	RequireEmailVerification bool `json:"requireEmailVerification"`
 	// Whether CAPTCHA verification is required on the login page
-	CaptchaEnabled map[string]interface{} `json:"captchaEnabled"`
+	CaptchaEnabled bool `json:"captchaEnabled"`
 	// CAPTCHA server-side verification endpoint URL
-	CaptchaVerifyUrl map[string]interface{} `json:"captchaVerifyUrl"`
+	CaptchaVerifyUrl string `json:"captchaVerifyUrl"`
 	// Optional forward proxy (e.g. http://proxy:3128) for outbound CAPTCHA verification requests; empty means a direct connection
 	CaptchaVerifyProxy *string `json:"captchaVerifyProxy,omitempty"`
 	// CAPTCHA widget configurations keyed by widget identifier
@@ -82,12 +94,13 @@ type _Users Users
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUsers(usersProvider UsersProvider, defaultUserProvider UserProviderName, userProviders []UserProvider, maxFailedLoginAttempts map[string]interface{}, failedLoginAttemptsTTL map[string]interface{}, userCacheTTL map[string]interface{}, maxUserSessionDuration map[string]interface{}, sessionInactivityTimeoutDuration map[string]interface{}, maxActiveLoginSessions map[string]interface{}, passwordRegex map[string]interface{}, passwordAllowedSpecialCharacters map[string]interface{}, passwordMinLength map[string]interface{}, passwordMaxLength map[string]interface{}, passwordMinSpecialCharacters map[string]interface{}, passwordMinUppercaseCharacters map[string]interface{}, passwordMinLowercaseCharacters map[string]interface{}, passwordMinDigits map[string]interface{}, passwordReuseLockoutDuration map[string]interface{}, passwordValidityDuration map[string]interface{}, apiKeyValidityDuration map[string]interface{}, apiKeyVisibility ApiKeyVisibility, cookieExpirationBufferDuration map[string]interface{}, captchaEnabled map[string]interface{}, captchaVerifyUrl map[string]interface{}) *Users {
+func NewUsers(usersProvider UsersProvider, defaultUserProvider UserProviderName, userProviders []UserProvider, maxFailedLoginAttempts int64, maxFailedLoginAttemptsPerIp int64, failedLoginAttemptsTTL int64, userCacheTTL int64, maxUserSessionDuration int64, sessionInactivityTimeoutDuration int64, maxActiveLoginSessions int64, passwordRegex string, passwordAllowedSpecialCharacters string, passwordMinLength int64, passwordMaxLength int64, passwordMinSpecialCharacters int64, passwordMinUppercaseCharacters int64, passwordMinLowercaseCharacters int64, passwordMinDigits int64, passwordReuseLockoutDuration int64, passwordValidityDuration int64, apiKeyValidityDuration int64, apiTokenDefaultValidityDuration int64, apiTokensMaxPerUser int64, apiTokenOwnerInactivityDuration int64, apiTokenExpiryWarningDays int64, apiTokenNotificationEmails []string, cookieExpirationBufferDuration int64, requireEmailVerification bool, captchaEnabled bool, captchaVerifyUrl string) *Users {
 	this := Users{}
 	this.UsersProvider = usersProvider
 	this.DefaultUserProvider = defaultUserProvider
 	this.UserProviders = userProviders
 	this.MaxFailedLoginAttempts = maxFailedLoginAttempts
+	this.MaxFailedLoginAttemptsPerIp = maxFailedLoginAttemptsPerIp
 	this.FailedLoginAttemptsTTL = failedLoginAttemptsTTL
 	this.UserCacheTTL = userCacheTTL
 	this.MaxUserSessionDuration = maxUserSessionDuration
@@ -104,8 +117,13 @@ func NewUsers(usersProvider UsersProvider, defaultUserProvider UserProviderName,
 	this.PasswordReuseLockoutDuration = passwordReuseLockoutDuration
 	this.PasswordValidityDuration = passwordValidityDuration
 	this.ApiKeyValidityDuration = apiKeyValidityDuration
-	this.ApiKeyVisibility = apiKeyVisibility
+	this.ApiTokenDefaultValidityDuration = apiTokenDefaultValidityDuration
+	this.ApiTokensMaxPerUser = apiTokensMaxPerUser
+	this.ApiTokenOwnerInactivityDuration = apiTokenOwnerInactivityDuration
+	this.ApiTokenExpiryWarningDays = apiTokenExpiryWarningDays
+	this.ApiTokenNotificationEmails = apiTokenNotificationEmails
 	this.CookieExpirationBufferDuration = cookieExpirationBufferDuration
+	this.RequireEmailVerification = requireEmailVerification
 	this.CaptchaEnabled = captchaEnabled
 	this.CaptchaVerifyUrl = captchaVerifyUrl
 	return &this
@@ -192,9 +210,9 @@ func (o *Users) SetUserProviders(v []UserProvider) {
 }
 
 // GetMaxFailedLoginAttempts returns the MaxFailedLoginAttempts field value
-func (o *Users) GetMaxFailedLoginAttempts() map[string]interface{} {
+func (o *Users) GetMaxFailedLoginAttempts() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -203,22 +221,46 @@ func (o *Users) GetMaxFailedLoginAttempts() map[string]interface{} {
 
 // GetMaxFailedLoginAttemptsOk returns a tuple with the MaxFailedLoginAttempts field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetMaxFailedLoginAttemptsOk() (map[string]interface{}, bool) {
+func (o *Users) GetMaxFailedLoginAttemptsOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.MaxFailedLoginAttempts, true
+	return &o.MaxFailedLoginAttempts, true
 }
 
 // SetMaxFailedLoginAttempts sets field value
-func (o *Users) SetMaxFailedLoginAttempts(v map[string]interface{}) {
+func (o *Users) SetMaxFailedLoginAttempts(v int64) {
 	o.MaxFailedLoginAttempts = v
 }
 
-// GetFailedLoginAttemptsTTL returns the FailedLoginAttemptsTTL field value
-func (o *Users) GetFailedLoginAttemptsTTL() map[string]interface{} {
+// GetMaxFailedLoginAttemptsPerIp returns the MaxFailedLoginAttemptsPerIp field value
+func (o *Users) GetMaxFailedLoginAttemptsPerIp() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
+		return ret
+	}
+
+	return o.MaxFailedLoginAttemptsPerIp
+}
+
+// GetMaxFailedLoginAttemptsPerIpOk returns a tuple with the MaxFailedLoginAttemptsPerIp field value
+// and a boolean to check if the value has been set.
+func (o *Users) GetMaxFailedLoginAttemptsPerIpOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.MaxFailedLoginAttemptsPerIp, true
+}
+
+// SetMaxFailedLoginAttemptsPerIp sets field value
+func (o *Users) SetMaxFailedLoginAttemptsPerIp(v int64) {
+	o.MaxFailedLoginAttemptsPerIp = v
+}
+
+// GetFailedLoginAttemptsTTL returns the FailedLoginAttemptsTTL field value
+func (o *Users) GetFailedLoginAttemptsTTL() int64 {
+	if o == nil {
+		var ret int64
 		return ret
 	}
 
@@ -227,22 +269,22 @@ func (o *Users) GetFailedLoginAttemptsTTL() map[string]interface{} {
 
 // GetFailedLoginAttemptsTTLOk returns a tuple with the FailedLoginAttemptsTTL field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetFailedLoginAttemptsTTLOk() (map[string]interface{}, bool) {
+func (o *Users) GetFailedLoginAttemptsTTLOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.FailedLoginAttemptsTTL, true
+	return &o.FailedLoginAttemptsTTL, true
 }
 
 // SetFailedLoginAttemptsTTL sets field value
-func (o *Users) SetFailedLoginAttemptsTTL(v map[string]interface{}) {
+func (o *Users) SetFailedLoginAttemptsTTL(v int64) {
 	o.FailedLoginAttemptsTTL = v
 }
 
 // GetUserCacheTTL returns the UserCacheTTL field value
-func (o *Users) GetUserCacheTTL() map[string]interface{} {
+func (o *Users) GetUserCacheTTL() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -251,22 +293,22 @@ func (o *Users) GetUserCacheTTL() map[string]interface{} {
 
 // GetUserCacheTTLOk returns a tuple with the UserCacheTTL field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetUserCacheTTLOk() (map[string]interface{}, bool) {
+func (o *Users) GetUserCacheTTLOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.UserCacheTTL, true
+	return &o.UserCacheTTL, true
 }
 
 // SetUserCacheTTL sets field value
-func (o *Users) SetUserCacheTTL(v map[string]interface{}) {
+func (o *Users) SetUserCacheTTL(v int64) {
 	o.UserCacheTTL = v
 }
 
 // GetMaxUserSessionDuration returns the MaxUserSessionDuration field value
-func (o *Users) GetMaxUserSessionDuration() map[string]interface{} {
+func (o *Users) GetMaxUserSessionDuration() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -275,22 +317,22 @@ func (o *Users) GetMaxUserSessionDuration() map[string]interface{} {
 
 // GetMaxUserSessionDurationOk returns a tuple with the MaxUserSessionDuration field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetMaxUserSessionDurationOk() (map[string]interface{}, bool) {
+func (o *Users) GetMaxUserSessionDurationOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.MaxUserSessionDuration, true
+	return &o.MaxUserSessionDuration, true
 }
 
 // SetMaxUserSessionDuration sets field value
-func (o *Users) SetMaxUserSessionDuration(v map[string]interface{}) {
+func (o *Users) SetMaxUserSessionDuration(v int64) {
 	o.MaxUserSessionDuration = v
 }
 
 // GetSessionInactivityTimeoutDuration returns the SessionInactivityTimeoutDuration field value
-func (o *Users) GetSessionInactivityTimeoutDuration() map[string]interface{} {
+func (o *Users) GetSessionInactivityTimeoutDuration() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -299,22 +341,22 @@ func (o *Users) GetSessionInactivityTimeoutDuration() map[string]interface{} {
 
 // GetSessionInactivityTimeoutDurationOk returns a tuple with the SessionInactivityTimeoutDuration field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetSessionInactivityTimeoutDurationOk() (map[string]interface{}, bool) {
+func (o *Users) GetSessionInactivityTimeoutDurationOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.SessionInactivityTimeoutDuration, true
+	return &o.SessionInactivityTimeoutDuration, true
 }
 
 // SetSessionInactivityTimeoutDuration sets field value
-func (o *Users) SetSessionInactivityTimeoutDuration(v map[string]interface{}) {
+func (o *Users) SetSessionInactivityTimeoutDuration(v int64) {
 	o.SessionInactivityTimeoutDuration = v
 }
 
 // GetMaxActiveLoginSessions returns the MaxActiveLoginSessions field value
-func (o *Users) GetMaxActiveLoginSessions() map[string]interface{} {
+func (o *Users) GetMaxActiveLoginSessions() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -323,22 +365,22 @@ func (o *Users) GetMaxActiveLoginSessions() map[string]interface{} {
 
 // GetMaxActiveLoginSessionsOk returns a tuple with the MaxActiveLoginSessions field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetMaxActiveLoginSessionsOk() (map[string]interface{}, bool) {
+func (o *Users) GetMaxActiveLoginSessionsOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.MaxActiveLoginSessions, true
+	return &o.MaxActiveLoginSessions, true
 }
 
 // SetMaxActiveLoginSessions sets field value
-func (o *Users) SetMaxActiveLoginSessions(v map[string]interface{}) {
+func (o *Users) SetMaxActiveLoginSessions(v int64) {
 	o.MaxActiveLoginSessions = v
 }
 
 // GetPasswordRegex returns the PasswordRegex field value
-func (o *Users) GetPasswordRegex() map[string]interface{} {
+func (o *Users) GetPasswordRegex() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -347,22 +389,22 @@ func (o *Users) GetPasswordRegex() map[string]interface{} {
 
 // GetPasswordRegexOk returns a tuple with the PasswordRegex field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetPasswordRegexOk() (map[string]interface{}, bool) {
+func (o *Users) GetPasswordRegexOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.PasswordRegex, true
+	return &o.PasswordRegex, true
 }
 
 // SetPasswordRegex sets field value
-func (o *Users) SetPasswordRegex(v map[string]interface{}) {
+func (o *Users) SetPasswordRegex(v string) {
 	o.PasswordRegex = v
 }
 
 // GetPasswordAllowedSpecialCharacters returns the PasswordAllowedSpecialCharacters field value
-func (o *Users) GetPasswordAllowedSpecialCharacters() map[string]interface{} {
+func (o *Users) GetPasswordAllowedSpecialCharacters() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -371,22 +413,22 @@ func (o *Users) GetPasswordAllowedSpecialCharacters() map[string]interface{} {
 
 // GetPasswordAllowedSpecialCharactersOk returns a tuple with the PasswordAllowedSpecialCharacters field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetPasswordAllowedSpecialCharactersOk() (map[string]interface{}, bool) {
+func (o *Users) GetPasswordAllowedSpecialCharactersOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.PasswordAllowedSpecialCharacters, true
+	return &o.PasswordAllowedSpecialCharacters, true
 }
 
 // SetPasswordAllowedSpecialCharacters sets field value
-func (o *Users) SetPasswordAllowedSpecialCharacters(v map[string]interface{}) {
+func (o *Users) SetPasswordAllowedSpecialCharacters(v string) {
 	o.PasswordAllowedSpecialCharacters = v
 }
 
 // GetPasswordMinLength returns the PasswordMinLength field value
-func (o *Users) GetPasswordMinLength() map[string]interface{} {
+func (o *Users) GetPasswordMinLength() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -395,22 +437,22 @@ func (o *Users) GetPasswordMinLength() map[string]interface{} {
 
 // GetPasswordMinLengthOk returns a tuple with the PasswordMinLength field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetPasswordMinLengthOk() (map[string]interface{}, bool) {
+func (o *Users) GetPasswordMinLengthOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.PasswordMinLength, true
+	return &o.PasswordMinLength, true
 }
 
 // SetPasswordMinLength sets field value
-func (o *Users) SetPasswordMinLength(v map[string]interface{}) {
+func (o *Users) SetPasswordMinLength(v int64) {
 	o.PasswordMinLength = v
 }
 
 // GetPasswordMaxLength returns the PasswordMaxLength field value
-func (o *Users) GetPasswordMaxLength() map[string]interface{} {
+func (o *Users) GetPasswordMaxLength() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -419,22 +461,22 @@ func (o *Users) GetPasswordMaxLength() map[string]interface{} {
 
 // GetPasswordMaxLengthOk returns a tuple with the PasswordMaxLength field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetPasswordMaxLengthOk() (map[string]interface{}, bool) {
+func (o *Users) GetPasswordMaxLengthOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.PasswordMaxLength, true
+	return &o.PasswordMaxLength, true
 }
 
 // SetPasswordMaxLength sets field value
-func (o *Users) SetPasswordMaxLength(v map[string]interface{}) {
+func (o *Users) SetPasswordMaxLength(v int64) {
 	o.PasswordMaxLength = v
 }
 
 // GetPasswordMinSpecialCharacters returns the PasswordMinSpecialCharacters field value
-func (o *Users) GetPasswordMinSpecialCharacters() map[string]interface{} {
+func (o *Users) GetPasswordMinSpecialCharacters() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -443,22 +485,22 @@ func (o *Users) GetPasswordMinSpecialCharacters() map[string]interface{} {
 
 // GetPasswordMinSpecialCharactersOk returns a tuple with the PasswordMinSpecialCharacters field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetPasswordMinSpecialCharactersOk() (map[string]interface{}, bool) {
+func (o *Users) GetPasswordMinSpecialCharactersOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.PasswordMinSpecialCharacters, true
+	return &o.PasswordMinSpecialCharacters, true
 }
 
 // SetPasswordMinSpecialCharacters sets field value
-func (o *Users) SetPasswordMinSpecialCharacters(v map[string]interface{}) {
+func (o *Users) SetPasswordMinSpecialCharacters(v int64) {
 	o.PasswordMinSpecialCharacters = v
 }
 
 // GetPasswordMinUppercaseCharacters returns the PasswordMinUppercaseCharacters field value
-func (o *Users) GetPasswordMinUppercaseCharacters() map[string]interface{} {
+func (o *Users) GetPasswordMinUppercaseCharacters() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -467,22 +509,22 @@ func (o *Users) GetPasswordMinUppercaseCharacters() map[string]interface{} {
 
 // GetPasswordMinUppercaseCharactersOk returns a tuple with the PasswordMinUppercaseCharacters field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetPasswordMinUppercaseCharactersOk() (map[string]interface{}, bool) {
+func (o *Users) GetPasswordMinUppercaseCharactersOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.PasswordMinUppercaseCharacters, true
+	return &o.PasswordMinUppercaseCharacters, true
 }
 
 // SetPasswordMinUppercaseCharacters sets field value
-func (o *Users) SetPasswordMinUppercaseCharacters(v map[string]interface{}) {
+func (o *Users) SetPasswordMinUppercaseCharacters(v int64) {
 	o.PasswordMinUppercaseCharacters = v
 }
 
 // GetPasswordMinLowercaseCharacters returns the PasswordMinLowercaseCharacters field value
-func (o *Users) GetPasswordMinLowercaseCharacters() map[string]interface{} {
+func (o *Users) GetPasswordMinLowercaseCharacters() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -491,22 +533,22 @@ func (o *Users) GetPasswordMinLowercaseCharacters() map[string]interface{} {
 
 // GetPasswordMinLowercaseCharactersOk returns a tuple with the PasswordMinLowercaseCharacters field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetPasswordMinLowercaseCharactersOk() (map[string]interface{}, bool) {
+func (o *Users) GetPasswordMinLowercaseCharactersOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.PasswordMinLowercaseCharacters, true
+	return &o.PasswordMinLowercaseCharacters, true
 }
 
 // SetPasswordMinLowercaseCharacters sets field value
-func (o *Users) SetPasswordMinLowercaseCharacters(v map[string]interface{}) {
+func (o *Users) SetPasswordMinLowercaseCharacters(v int64) {
 	o.PasswordMinLowercaseCharacters = v
 }
 
 // GetPasswordMinDigits returns the PasswordMinDigits field value
-func (o *Users) GetPasswordMinDigits() map[string]interface{} {
+func (o *Users) GetPasswordMinDigits() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -515,22 +557,22 @@ func (o *Users) GetPasswordMinDigits() map[string]interface{} {
 
 // GetPasswordMinDigitsOk returns a tuple with the PasswordMinDigits field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetPasswordMinDigitsOk() (map[string]interface{}, bool) {
+func (o *Users) GetPasswordMinDigitsOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.PasswordMinDigits, true
+	return &o.PasswordMinDigits, true
 }
 
 // SetPasswordMinDigits sets field value
-func (o *Users) SetPasswordMinDigits(v map[string]interface{}) {
+func (o *Users) SetPasswordMinDigits(v int64) {
 	o.PasswordMinDigits = v
 }
 
 // GetPasswordReuseLockoutDuration returns the PasswordReuseLockoutDuration field value
-func (o *Users) GetPasswordReuseLockoutDuration() map[string]interface{} {
+func (o *Users) GetPasswordReuseLockoutDuration() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -539,22 +581,22 @@ func (o *Users) GetPasswordReuseLockoutDuration() map[string]interface{} {
 
 // GetPasswordReuseLockoutDurationOk returns a tuple with the PasswordReuseLockoutDuration field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetPasswordReuseLockoutDurationOk() (map[string]interface{}, bool) {
+func (o *Users) GetPasswordReuseLockoutDurationOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.PasswordReuseLockoutDuration, true
+	return &o.PasswordReuseLockoutDuration, true
 }
 
 // SetPasswordReuseLockoutDuration sets field value
-func (o *Users) SetPasswordReuseLockoutDuration(v map[string]interface{}) {
+func (o *Users) SetPasswordReuseLockoutDuration(v int64) {
 	o.PasswordReuseLockoutDuration = v
 }
 
 // GetPasswordValidityDuration returns the PasswordValidityDuration field value
-func (o *Users) GetPasswordValidityDuration() map[string]interface{} {
+func (o *Users) GetPasswordValidityDuration() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -563,22 +605,22 @@ func (o *Users) GetPasswordValidityDuration() map[string]interface{} {
 
 // GetPasswordValidityDurationOk returns a tuple with the PasswordValidityDuration field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetPasswordValidityDurationOk() (map[string]interface{}, bool) {
+func (o *Users) GetPasswordValidityDurationOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.PasswordValidityDuration, true
+	return &o.PasswordValidityDuration, true
 }
 
 // SetPasswordValidityDuration sets field value
-func (o *Users) SetPasswordValidityDuration(v map[string]interface{}) {
+func (o *Users) SetPasswordValidityDuration(v int64) {
 	o.PasswordValidityDuration = v
 }
 
 // GetApiKeyValidityDuration returns the ApiKeyValidityDuration field value
-func (o *Users) GetApiKeyValidityDuration() map[string]interface{} {
+func (o *Users) GetApiKeyValidityDuration() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -587,46 +629,142 @@ func (o *Users) GetApiKeyValidityDuration() map[string]interface{} {
 
 // GetApiKeyValidityDurationOk returns a tuple with the ApiKeyValidityDuration field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetApiKeyValidityDurationOk() (map[string]interface{}, bool) {
-	if o == nil {
-		return map[string]interface{}{}, false
-	}
-	return o.ApiKeyValidityDuration, true
-}
-
-// SetApiKeyValidityDuration sets field value
-func (o *Users) SetApiKeyValidityDuration(v map[string]interface{}) {
-	o.ApiKeyValidityDuration = v
-}
-
-// GetApiKeyVisibility returns the ApiKeyVisibility field value
-func (o *Users) GetApiKeyVisibility() ApiKeyVisibility {
-	if o == nil {
-		var ret ApiKeyVisibility
-		return ret
-	}
-
-	return o.ApiKeyVisibility
-}
-
-// GetApiKeyVisibilityOk returns a tuple with the ApiKeyVisibility field value
-// and a boolean to check if the value has been set.
-func (o *Users) GetApiKeyVisibilityOk() (*ApiKeyVisibility, bool) {
+func (o *Users) GetApiKeyValidityDurationOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ApiKeyVisibility, true
+	return &o.ApiKeyValidityDuration, true
 }
 
-// SetApiKeyVisibility sets field value
-func (o *Users) SetApiKeyVisibility(v ApiKeyVisibility) {
-	o.ApiKeyVisibility = v
+// SetApiKeyValidityDuration sets field value
+func (o *Users) SetApiKeyValidityDuration(v int64) {
+	o.ApiKeyValidityDuration = v
+}
+
+// GetApiTokenDefaultValidityDuration returns the ApiTokenDefaultValidityDuration field value
+func (o *Users) GetApiTokenDefaultValidityDuration() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.ApiTokenDefaultValidityDuration
+}
+
+// GetApiTokenDefaultValidityDurationOk returns a tuple with the ApiTokenDefaultValidityDuration field value
+// and a boolean to check if the value has been set.
+func (o *Users) GetApiTokenDefaultValidityDurationOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ApiTokenDefaultValidityDuration, true
+}
+
+// SetApiTokenDefaultValidityDuration sets field value
+func (o *Users) SetApiTokenDefaultValidityDuration(v int64) {
+	o.ApiTokenDefaultValidityDuration = v
+}
+
+// GetApiTokensMaxPerUser returns the ApiTokensMaxPerUser field value
+func (o *Users) GetApiTokensMaxPerUser() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.ApiTokensMaxPerUser
+}
+
+// GetApiTokensMaxPerUserOk returns a tuple with the ApiTokensMaxPerUser field value
+// and a boolean to check if the value has been set.
+func (o *Users) GetApiTokensMaxPerUserOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ApiTokensMaxPerUser, true
+}
+
+// SetApiTokensMaxPerUser sets field value
+func (o *Users) SetApiTokensMaxPerUser(v int64) {
+	o.ApiTokensMaxPerUser = v
+}
+
+// GetApiTokenOwnerInactivityDuration returns the ApiTokenOwnerInactivityDuration field value
+func (o *Users) GetApiTokenOwnerInactivityDuration() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.ApiTokenOwnerInactivityDuration
+}
+
+// GetApiTokenOwnerInactivityDurationOk returns a tuple with the ApiTokenOwnerInactivityDuration field value
+// and a boolean to check if the value has been set.
+func (o *Users) GetApiTokenOwnerInactivityDurationOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ApiTokenOwnerInactivityDuration, true
+}
+
+// SetApiTokenOwnerInactivityDuration sets field value
+func (o *Users) SetApiTokenOwnerInactivityDuration(v int64) {
+	o.ApiTokenOwnerInactivityDuration = v
+}
+
+// GetApiTokenExpiryWarningDays returns the ApiTokenExpiryWarningDays field value
+func (o *Users) GetApiTokenExpiryWarningDays() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.ApiTokenExpiryWarningDays
+}
+
+// GetApiTokenExpiryWarningDaysOk returns a tuple with the ApiTokenExpiryWarningDays field value
+// and a boolean to check if the value has been set.
+func (o *Users) GetApiTokenExpiryWarningDaysOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ApiTokenExpiryWarningDays, true
+}
+
+// SetApiTokenExpiryWarningDays sets field value
+func (o *Users) SetApiTokenExpiryWarningDays(v int64) {
+	o.ApiTokenExpiryWarningDays = v
+}
+
+// GetApiTokenNotificationEmails returns the ApiTokenNotificationEmails field value
+func (o *Users) GetApiTokenNotificationEmails() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ApiTokenNotificationEmails
+}
+
+// GetApiTokenNotificationEmailsOk returns a tuple with the ApiTokenNotificationEmails field value
+// and a boolean to check if the value has been set.
+func (o *Users) GetApiTokenNotificationEmailsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ApiTokenNotificationEmails, true
+}
+
+// SetApiTokenNotificationEmails sets field value
+func (o *Users) SetApiTokenNotificationEmails(v []string) {
+	o.ApiTokenNotificationEmails = v
 }
 
 // GetCookieExpirationBufferDuration returns the CookieExpirationBufferDuration field value
-func (o *Users) GetCookieExpirationBufferDuration() map[string]interface{} {
+func (o *Users) GetCookieExpirationBufferDuration() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -635,22 +773,46 @@ func (o *Users) GetCookieExpirationBufferDuration() map[string]interface{} {
 
 // GetCookieExpirationBufferDurationOk returns a tuple with the CookieExpirationBufferDuration field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetCookieExpirationBufferDurationOk() (map[string]interface{}, bool) {
+func (o *Users) GetCookieExpirationBufferDurationOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.CookieExpirationBufferDuration, true
+	return &o.CookieExpirationBufferDuration, true
 }
 
 // SetCookieExpirationBufferDuration sets field value
-func (o *Users) SetCookieExpirationBufferDuration(v map[string]interface{}) {
+func (o *Users) SetCookieExpirationBufferDuration(v int64) {
 	o.CookieExpirationBufferDuration = v
 }
 
-// GetCaptchaEnabled returns the CaptchaEnabled field value
-func (o *Users) GetCaptchaEnabled() map[string]interface{} {
+// GetRequireEmailVerification returns the RequireEmailVerification field value
+func (o *Users) GetRequireEmailVerification() bool {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret bool
+		return ret
+	}
+
+	return o.RequireEmailVerification
+}
+
+// GetRequireEmailVerificationOk returns a tuple with the RequireEmailVerification field value
+// and a boolean to check if the value has been set.
+func (o *Users) GetRequireEmailVerificationOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.RequireEmailVerification, true
+}
+
+// SetRequireEmailVerification sets field value
+func (o *Users) SetRequireEmailVerification(v bool) {
+	o.RequireEmailVerification = v
+}
+
+// GetCaptchaEnabled returns the CaptchaEnabled field value
+func (o *Users) GetCaptchaEnabled() bool {
+	if o == nil {
+		var ret bool
 		return ret
 	}
 
@@ -659,22 +821,22 @@ func (o *Users) GetCaptchaEnabled() map[string]interface{} {
 
 // GetCaptchaEnabledOk returns a tuple with the CaptchaEnabled field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetCaptchaEnabledOk() (map[string]interface{}, bool) {
+func (o *Users) GetCaptchaEnabledOk() (*bool, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.CaptchaEnabled, true
+	return &o.CaptchaEnabled, true
 }
 
 // SetCaptchaEnabled sets field value
-func (o *Users) SetCaptchaEnabled(v map[string]interface{}) {
+func (o *Users) SetCaptchaEnabled(v bool) {
 	o.CaptchaEnabled = v
 }
 
 // GetCaptchaVerifyUrl returns the CaptchaVerifyUrl field value
-func (o *Users) GetCaptchaVerifyUrl() map[string]interface{} {
+func (o *Users) GetCaptchaVerifyUrl() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -683,15 +845,15 @@ func (o *Users) GetCaptchaVerifyUrl() map[string]interface{} {
 
 // GetCaptchaVerifyUrlOk returns a tuple with the CaptchaVerifyUrl field value
 // and a boolean to check if the value has been set.
-func (o *Users) GetCaptchaVerifyUrlOk() (map[string]interface{}, bool) {
+func (o *Users) GetCaptchaVerifyUrlOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.CaptchaVerifyUrl, true
+	return &o.CaptchaVerifyUrl, true
 }
 
 // SetCaptchaVerifyUrl sets field value
-func (o *Users) SetCaptchaVerifyUrl(v map[string]interface{}) {
+func (o *Users) SetCaptchaVerifyUrl(v string) {
 	o.CaptchaVerifyUrl = v
 }
 
@@ -773,6 +935,7 @@ func (o Users) ToMap() (map[string]interface{}, error) {
 	toSerialize["defaultUserProvider"] = o.DefaultUserProvider
 	toSerialize["userProviders"] = o.UserProviders
 	toSerialize["maxFailedLoginAttempts"] = o.MaxFailedLoginAttempts
+	toSerialize["maxFailedLoginAttemptsPerIp"] = o.MaxFailedLoginAttemptsPerIp
 	toSerialize["failedLoginAttemptsTTL"] = o.FailedLoginAttemptsTTL
 	toSerialize["userCacheTTL"] = o.UserCacheTTL
 	toSerialize["maxUserSessionDuration"] = o.MaxUserSessionDuration
@@ -789,8 +952,13 @@ func (o Users) ToMap() (map[string]interface{}, error) {
 	toSerialize["passwordReuseLockoutDuration"] = o.PasswordReuseLockoutDuration
 	toSerialize["passwordValidityDuration"] = o.PasswordValidityDuration
 	toSerialize["apiKeyValidityDuration"] = o.ApiKeyValidityDuration
-	toSerialize["apiKeyVisibility"] = o.ApiKeyVisibility
+	toSerialize["apiTokenDefaultValidityDuration"] = o.ApiTokenDefaultValidityDuration
+	toSerialize["apiTokensMaxPerUser"] = o.ApiTokensMaxPerUser
+	toSerialize["apiTokenOwnerInactivityDuration"] = o.ApiTokenOwnerInactivityDuration
+	toSerialize["apiTokenExpiryWarningDays"] = o.ApiTokenExpiryWarningDays
+	toSerialize["apiTokenNotificationEmails"] = o.ApiTokenNotificationEmails
 	toSerialize["cookieExpirationBufferDuration"] = o.CookieExpirationBufferDuration
+	toSerialize["requireEmailVerification"] = o.RequireEmailVerification
 	toSerialize["captchaEnabled"] = o.CaptchaEnabled
 	toSerialize["captchaVerifyUrl"] = o.CaptchaVerifyUrl
 	if !IsNil(o.CaptchaVerifyProxy) {
@@ -816,6 +984,7 @@ func (o *Users) UnmarshalJSON(data []byte) (err error) {
 		"defaultUserProvider",
 		"userProviders",
 		"maxFailedLoginAttempts",
+		"maxFailedLoginAttemptsPerIp",
 		"failedLoginAttemptsTTL",
 		"userCacheTTL",
 		"maxUserSessionDuration",
@@ -832,8 +1001,13 @@ func (o *Users) UnmarshalJSON(data []byte) (err error) {
 		"passwordReuseLockoutDuration",
 		"passwordValidityDuration",
 		"apiKeyValidityDuration",
-		"apiKeyVisibility",
+		"apiTokenDefaultValidityDuration",
+		"apiTokensMaxPerUser",
+		"apiTokenOwnerInactivityDuration",
+		"apiTokenExpiryWarningDays",
+		"apiTokenNotificationEmails",
 		"cookieExpirationBufferDuration",
+		"requireEmailVerification",
 		"captchaEnabled",
 		"captchaVerifyUrl",
 	}
@@ -869,6 +1043,7 @@ func (o *Users) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "defaultUserProvider")
 		delete(additionalProperties, "userProviders")
 		delete(additionalProperties, "maxFailedLoginAttempts")
+		delete(additionalProperties, "maxFailedLoginAttemptsPerIp")
 		delete(additionalProperties, "failedLoginAttemptsTTL")
 		delete(additionalProperties, "userCacheTTL")
 		delete(additionalProperties, "maxUserSessionDuration")
@@ -885,8 +1060,13 @@ func (o *Users) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "passwordReuseLockoutDuration")
 		delete(additionalProperties, "passwordValidityDuration")
 		delete(additionalProperties, "apiKeyValidityDuration")
-		delete(additionalProperties, "apiKeyVisibility")
+		delete(additionalProperties, "apiTokenDefaultValidityDuration")
+		delete(additionalProperties, "apiTokensMaxPerUser")
+		delete(additionalProperties, "apiTokenOwnerInactivityDuration")
+		delete(additionalProperties, "apiTokenExpiryWarningDays")
+		delete(additionalProperties, "apiTokenNotificationEmails")
 		delete(additionalProperties, "cookieExpirationBufferDuration")
+		delete(additionalProperties, "requireEmailVerification")
 		delete(additionalProperties, "captchaEnabled")
 		delete(additionalProperties, "captchaVerifyUrl")
 		delete(additionalProperties, "captchaVerifyProxy")

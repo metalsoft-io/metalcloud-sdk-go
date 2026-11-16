@@ -1111,19 +1111,19 @@ type VMInstanceAPIGetVmInstanceOSInstallationDataRequest struct {
 	ApiService *VMInstanceAPIService
 	infrastructureId int64
 	vmInstanceId int64
-	usage *VariableUsageType
 	removeEmpty *int32
-}
-
-// Filter by variable usage
-func (r VMInstanceAPIGetVmInstanceOSInstallationDataRequest) Usage(usage VariableUsageType) VMInstanceAPIGetVmInstanceOSInstallationDataRequest {
-	r.usage = &usage
-	return r
+	usage *VariableUsageType
 }
 
 // Remove empty fields from the response
 func (r VMInstanceAPIGetVmInstanceOSInstallationDataRequest) RemoveEmpty(removeEmpty int32) VMInstanceAPIGetVmInstanceOSInstallationDataRequest {
 	r.removeEmpty = &removeEmpty
+	return r
+}
+
+// Filter by variable usage
+func (r VMInstanceAPIGetVmInstanceOSInstallationDataRequest) Usage(usage VariableUsageType) VMInstanceAPIGetVmInstanceOSInstallationDataRequest {
+	r.usage = &usage
 	return r
 }
 
@@ -1171,11 +1171,11 @@ func (a *VMInstanceAPIService) GetVmInstanceOSInstallationDataExecute(r VMInstan
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
-	if r.usage != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "usage", r.usage, "form", "")
-	}
 	if r.removeEmpty != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "removeEmpty", r.removeEmpty, "form", "")
+	}
+	if r.usage != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "usage", r.usage, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1771,7 +1771,7 @@ func (r VMInstanceAPIUpdateVMInstanceConfigRequest) IfMatch(ifMatch string) VMIn
 	return r
 }
 
-func (r VMInstanceAPIUpdateVMInstanceConfigRequest) Execute() (*VMInstanceGroupConfiguration, *http.Response, error) {
+func (r VMInstanceAPIUpdateVMInstanceConfigRequest) Execute() (*VMInstanceConfiguration, *http.Response, error) {
 	return r.ApiService.UpdateVMInstanceConfigExecute(r)
 }
 
@@ -1795,13 +1795,13 @@ func (a *VMInstanceAPIService) UpdateVMInstanceConfig(ctx context.Context, infra
 }
 
 // Execute executes the request
-//  @return VMInstanceGroupConfiguration
-func (a *VMInstanceAPIService) UpdateVMInstanceConfigExecute(r VMInstanceAPIUpdateVMInstanceConfigRequest) (*VMInstanceGroupConfiguration, *http.Response, error) {
+//  @return VMInstanceConfiguration
+func (a *VMInstanceAPIService) UpdateVMInstanceConfigExecute(r VMInstanceAPIUpdateVMInstanceConfigRequest) (*VMInstanceConfiguration, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *VMInstanceGroupConfiguration
+		localVarReturnValue  *VMInstanceConfiguration
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VMInstanceAPIService.UpdateVMInstanceConfig")

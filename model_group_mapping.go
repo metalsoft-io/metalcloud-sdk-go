@@ -22,11 +22,11 @@ var _ MappedNullable = &GroupMapping{}
 // GroupMapping struct for GroupMapping
 type GroupMapping struct {
 	// LDAP or SAML group name
-	GroupName map[string]interface{} `json:"groupName"`
+	GroupName string `json:"groupName"`
 	// Application role assigned to members of this group
-	RoleName map[string]interface{} `json:"roleName"`
+	RoleName string `json:"roleName"`
 	// Mapping priority — lower value wins when a user matches multiple groups
-	Priority map[string]interface{} `json:"priority"`
+	Priority int64 `json:"priority"`
 	// Quota profile assigned to users matched by this group
 	QuotaProfileId string `json:"quotaProfileId"`
 	AdditionalProperties map[string]interface{}
@@ -38,7 +38,7 @@ type _GroupMapping GroupMapping
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGroupMapping(groupName map[string]interface{}, roleName map[string]interface{}, priority map[string]interface{}, quotaProfileId string) *GroupMapping {
+func NewGroupMapping(groupName string, roleName string, priority int64, quotaProfileId string) *GroupMapping {
 	this := GroupMapping{}
 	this.GroupName = groupName
 	this.RoleName = roleName
@@ -56,9 +56,9 @@ func NewGroupMappingWithDefaults() *GroupMapping {
 }
 
 // GetGroupName returns the GroupName field value
-func (o *GroupMapping) GetGroupName() map[string]interface{} {
+func (o *GroupMapping) GetGroupName() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -67,22 +67,22 @@ func (o *GroupMapping) GetGroupName() map[string]interface{} {
 
 // GetGroupNameOk returns a tuple with the GroupName field value
 // and a boolean to check if the value has been set.
-func (o *GroupMapping) GetGroupNameOk() (map[string]interface{}, bool) {
+func (o *GroupMapping) GetGroupNameOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.GroupName, true
+	return &o.GroupName, true
 }
 
 // SetGroupName sets field value
-func (o *GroupMapping) SetGroupName(v map[string]interface{}) {
+func (o *GroupMapping) SetGroupName(v string) {
 	o.GroupName = v
 }
 
 // GetRoleName returns the RoleName field value
-func (o *GroupMapping) GetRoleName() map[string]interface{} {
+func (o *GroupMapping) GetRoleName() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -91,22 +91,22 @@ func (o *GroupMapping) GetRoleName() map[string]interface{} {
 
 // GetRoleNameOk returns a tuple with the RoleName field value
 // and a boolean to check if the value has been set.
-func (o *GroupMapping) GetRoleNameOk() (map[string]interface{}, bool) {
+func (o *GroupMapping) GetRoleNameOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.RoleName, true
+	return &o.RoleName, true
 }
 
 // SetRoleName sets field value
-func (o *GroupMapping) SetRoleName(v map[string]interface{}) {
+func (o *GroupMapping) SetRoleName(v string) {
 	o.RoleName = v
 }
 
 // GetPriority returns the Priority field value
-func (o *GroupMapping) GetPriority() map[string]interface{} {
+func (o *GroupMapping) GetPriority() int64 {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret int64
 		return ret
 	}
 
@@ -115,15 +115,15 @@ func (o *GroupMapping) GetPriority() map[string]interface{} {
 
 // GetPriorityOk returns a tuple with the Priority field value
 // and a boolean to check if the value has been set.
-func (o *GroupMapping) GetPriorityOk() (map[string]interface{}, bool) {
+func (o *GroupMapping) GetPriorityOk() (*int64, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Priority, true
+	return &o.Priority, true
 }
 
 // SetPriority sets field value
-func (o *GroupMapping) SetPriority(v map[string]interface{}) {
+func (o *GroupMapping) SetPriority(v int64) {
 	o.Priority = v
 }
 

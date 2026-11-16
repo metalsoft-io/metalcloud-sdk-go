@@ -32,8 +32,18 @@ type CreateFirmwareBinary struct {
 	PackageVersion *string `json:"packageVersion,omitempty"`
 	RebootRequired bool `json:"rebootRequired"`
 	UpdateSeverity string `json:"updateSeverity"`
-	VendorSupportedDevices []map[string]interface{} `json:"vendorSupportedDevices"`
-	VendorSupportedSystems []map[string]interface{} `json:"vendorSupportedSystems"`
+	VendorSupportedDevices []VendorSupportedDevice `json:"vendorSupportedDevices"`
+	VendorSupportedSystems []ServerFirmwareBinaryVendorSupportedSystems `json:"vendorSupportedSystems"`
+	// When set, the binary only matches server components of this class; GPU binaries also need matching PCI ids or a compatible model. Binaries without a class match as before.
+	ComponentClass *ServerComponentClass `json:"componentClass,omitempty"`
+	ComponentModel *string `json:"componentModel,omitempty"`
+	// Versions other components of the server must already have, e.g. a minimum host BIOS for an HGX bundle. The binary is not scheduled while any prerequisite of its platform is unmet.
+	Prerequisites []FirmwarePrerequisite `json:"prerequisites,omitempty"`
+	// True when the binary is a multi-component bundle (e.g. an NVIDIA HGX .fwpkg) applied through the ordered bundleSteps
+	IsBundle *bool `json:"isBundle,omitempty"`
+	// Ordered steps of a bundle. Required when isBundle is true, not allowed otherwise. A bundle upgrade runs one job per package delivery: steps whose components share a packageFile and Redfish target are delivered once, and their activations run once, in the order bmc_reset, hgx_reset, host_reset, chassis_power_cycle (host_reset is skipped when a power cycle follows). Jobs follow dependsOnStep when the steps declare it, otherwise the default HGX order by component class: gpu_erot, hgx_hmc, hgx_fpga, pcie_switch, pcie_retimer, nvswitch, gpu. A failed job stops the bundle; retrying it continues, skipping it abandons the remaining steps.
+	BundleSteps []FirmwareBundleStep `json:"bundleSteps,omitempty"`
+	Sha256 *string `json:"sha256,omitempty"`
 	VendorReleaseTimestamp *time.Time `json:"vendorReleaseTimestamp,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -44,7 +54,7 @@ type _CreateFirmwareBinary CreateFirmwareBinary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateFirmwareBinary(catalogId int64, vendorDownloadUrl string, name string, rebootRequired bool, updateSeverity string, vendorSupportedDevices []map[string]interface{}, vendorSupportedSystems []map[string]interface{}) *CreateFirmwareBinary {
+func NewCreateFirmwareBinary(catalogId int64, vendorDownloadUrl string, name string, rebootRequired bool, updateSeverity string, vendorSupportedDevices []VendorSupportedDevice, vendorSupportedSystems []ServerFirmwareBinaryVendorSupportedSystems) *CreateFirmwareBinary {
 	this := CreateFirmwareBinary{}
 	this.CatalogId = catalogId
 	this.VendorDownloadUrl = vendorDownloadUrl
@@ -53,6 +63,8 @@ func NewCreateFirmwareBinary(catalogId int64, vendorDownloadUrl string, name str
 	this.UpdateSeverity = updateSeverity
 	this.VendorSupportedDevices = vendorSupportedDevices
 	this.VendorSupportedSystems = vendorSupportedSystems
+	var isBundle bool = false
+	this.IsBundle = &isBundle
 	return &this
 }
 
@@ -61,6 +73,8 @@ func NewCreateFirmwareBinary(catalogId int64, vendorDownloadUrl string, name str
 // but it doesn't guarantee that properties required by API are set
 func NewCreateFirmwareBinaryWithDefaults() *CreateFirmwareBinary {
 	this := CreateFirmwareBinary{}
+	var isBundle bool = false
+	this.IsBundle = &isBundle
 	return &this
 }
 
@@ -345,9 +359,9 @@ func (o *CreateFirmwareBinary) SetUpdateSeverity(v string) {
 }
 
 // GetVendorSupportedDevices returns the VendorSupportedDevices field value
-func (o *CreateFirmwareBinary) GetVendorSupportedDevices() []map[string]interface{} {
+func (o *CreateFirmwareBinary) GetVendorSupportedDevices() []VendorSupportedDevice {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []VendorSupportedDevice
 		return ret
 	}
 
@@ -356,7 +370,7 @@ func (o *CreateFirmwareBinary) GetVendorSupportedDevices() []map[string]interfac
 
 // GetVendorSupportedDevicesOk returns a tuple with the VendorSupportedDevices field value
 // and a boolean to check if the value has been set.
-func (o *CreateFirmwareBinary) GetVendorSupportedDevicesOk() ([]map[string]interface{}, bool) {
+func (o *CreateFirmwareBinary) GetVendorSupportedDevicesOk() ([]VendorSupportedDevice, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -364,14 +378,14 @@ func (o *CreateFirmwareBinary) GetVendorSupportedDevicesOk() ([]map[string]inter
 }
 
 // SetVendorSupportedDevices sets field value
-func (o *CreateFirmwareBinary) SetVendorSupportedDevices(v []map[string]interface{}) {
+func (o *CreateFirmwareBinary) SetVendorSupportedDevices(v []VendorSupportedDevice) {
 	o.VendorSupportedDevices = v
 }
 
 // GetVendorSupportedSystems returns the VendorSupportedSystems field value
-func (o *CreateFirmwareBinary) GetVendorSupportedSystems() []map[string]interface{} {
+func (o *CreateFirmwareBinary) GetVendorSupportedSystems() []ServerFirmwareBinaryVendorSupportedSystems {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []ServerFirmwareBinaryVendorSupportedSystems
 		return ret
 	}
 
@@ -380,7 +394,7 @@ func (o *CreateFirmwareBinary) GetVendorSupportedSystems() []map[string]interfac
 
 // GetVendorSupportedSystemsOk returns a tuple with the VendorSupportedSystems field value
 // and a boolean to check if the value has been set.
-func (o *CreateFirmwareBinary) GetVendorSupportedSystemsOk() ([]map[string]interface{}, bool) {
+func (o *CreateFirmwareBinary) GetVendorSupportedSystemsOk() ([]ServerFirmwareBinaryVendorSupportedSystems, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -388,8 +402,200 @@ func (o *CreateFirmwareBinary) GetVendorSupportedSystemsOk() ([]map[string]inter
 }
 
 // SetVendorSupportedSystems sets field value
-func (o *CreateFirmwareBinary) SetVendorSupportedSystems(v []map[string]interface{}) {
+func (o *CreateFirmwareBinary) SetVendorSupportedSystems(v []ServerFirmwareBinaryVendorSupportedSystems) {
 	o.VendorSupportedSystems = v
+}
+
+// GetComponentClass returns the ComponentClass field value if set, zero value otherwise.
+func (o *CreateFirmwareBinary) GetComponentClass() ServerComponentClass {
+	if o == nil || IsNil(o.ComponentClass) {
+		var ret ServerComponentClass
+		return ret
+	}
+	return *o.ComponentClass
+}
+
+// GetComponentClassOk returns a tuple with the ComponentClass field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFirmwareBinary) GetComponentClassOk() (*ServerComponentClass, bool) {
+	if o == nil || IsNil(o.ComponentClass) {
+		return nil, false
+	}
+	return o.ComponentClass, true
+}
+
+// HasComponentClass returns a boolean if a field has been set.
+func (o *CreateFirmwareBinary) HasComponentClass() bool {
+	if o != nil && !IsNil(o.ComponentClass) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentClass gets a reference to the given ServerComponentClass and assigns it to the ComponentClass field.
+func (o *CreateFirmwareBinary) SetComponentClass(v ServerComponentClass) {
+	o.ComponentClass = &v
+}
+
+// GetComponentModel returns the ComponentModel field value if set, zero value otherwise.
+func (o *CreateFirmwareBinary) GetComponentModel() string {
+	if o == nil || IsNil(o.ComponentModel) {
+		var ret string
+		return ret
+	}
+	return *o.ComponentModel
+}
+
+// GetComponentModelOk returns a tuple with the ComponentModel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFirmwareBinary) GetComponentModelOk() (*string, bool) {
+	if o == nil || IsNil(o.ComponentModel) {
+		return nil, false
+	}
+	return o.ComponentModel, true
+}
+
+// HasComponentModel returns a boolean if a field has been set.
+func (o *CreateFirmwareBinary) HasComponentModel() bool {
+	if o != nil && !IsNil(o.ComponentModel) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentModel gets a reference to the given string and assigns it to the ComponentModel field.
+func (o *CreateFirmwareBinary) SetComponentModel(v string) {
+	o.ComponentModel = &v
+}
+
+// GetPrerequisites returns the Prerequisites field value if set, zero value otherwise.
+func (o *CreateFirmwareBinary) GetPrerequisites() []FirmwarePrerequisite {
+	if o == nil || IsNil(o.Prerequisites) {
+		var ret []FirmwarePrerequisite
+		return ret
+	}
+	return o.Prerequisites
+}
+
+// GetPrerequisitesOk returns a tuple with the Prerequisites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFirmwareBinary) GetPrerequisitesOk() ([]FirmwarePrerequisite, bool) {
+	if o == nil || IsNil(o.Prerequisites) {
+		return nil, false
+	}
+	return o.Prerequisites, true
+}
+
+// HasPrerequisites returns a boolean if a field has been set.
+func (o *CreateFirmwareBinary) HasPrerequisites() bool {
+	if o != nil && !IsNil(o.Prerequisites) {
+		return true
+	}
+
+	return false
+}
+
+// SetPrerequisites gets a reference to the given []FirmwarePrerequisite and assigns it to the Prerequisites field.
+func (o *CreateFirmwareBinary) SetPrerequisites(v []FirmwarePrerequisite) {
+	o.Prerequisites = v
+}
+
+// GetIsBundle returns the IsBundle field value if set, zero value otherwise.
+func (o *CreateFirmwareBinary) GetIsBundle() bool {
+	if o == nil || IsNil(o.IsBundle) {
+		var ret bool
+		return ret
+	}
+	return *o.IsBundle
+}
+
+// GetIsBundleOk returns a tuple with the IsBundle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFirmwareBinary) GetIsBundleOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsBundle) {
+		return nil, false
+	}
+	return o.IsBundle, true
+}
+
+// HasIsBundle returns a boolean if a field has been set.
+func (o *CreateFirmwareBinary) HasIsBundle() bool {
+	if o != nil && !IsNil(o.IsBundle) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsBundle gets a reference to the given bool and assigns it to the IsBundle field.
+func (o *CreateFirmwareBinary) SetIsBundle(v bool) {
+	o.IsBundle = &v
+}
+
+// GetBundleSteps returns the BundleSteps field value if set, zero value otherwise.
+func (o *CreateFirmwareBinary) GetBundleSteps() []FirmwareBundleStep {
+	if o == nil || IsNil(o.BundleSteps) {
+		var ret []FirmwareBundleStep
+		return ret
+	}
+	return o.BundleSteps
+}
+
+// GetBundleStepsOk returns a tuple with the BundleSteps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFirmwareBinary) GetBundleStepsOk() ([]FirmwareBundleStep, bool) {
+	if o == nil || IsNil(o.BundleSteps) {
+		return nil, false
+	}
+	return o.BundleSteps, true
+}
+
+// HasBundleSteps returns a boolean if a field has been set.
+func (o *CreateFirmwareBinary) HasBundleSteps() bool {
+	if o != nil && !IsNil(o.BundleSteps) {
+		return true
+	}
+
+	return false
+}
+
+// SetBundleSteps gets a reference to the given []FirmwareBundleStep and assigns it to the BundleSteps field.
+func (o *CreateFirmwareBinary) SetBundleSteps(v []FirmwareBundleStep) {
+	o.BundleSteps = v
+}
+
+// GetSha256 returns the Sha256 field value if set, zero value otherwise.
+func (o *CreateFirmwareBinary) GetSha256() string {
+	if o == nil || IsNil(o.Sha256) {
+		var ret string
+		return ret
+	}
+	return *o.Sha256
+}
+
+// GetSha256Ok returns a tuple with the Sha256 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFirmwareBinary) GetSha256Ok() (*string, bool) {
+	if o == nil || IsNil(o.Sha256) {
+		return nil, false
+	}
+	return o.Sha256, true
+}
+
+// HasSha256 returns a boolean if a field has been set.
+func (o *CreateFirmwareBinary) HasSha256() bool {
+	if o != nil && !IsNil(o.Sha256) {
+		return true
+	}
+
+	return false
+}
+
+// SetSha256 gets a reference to the given string and assigns it to the Sha256 field.
+func (o *CreateFirmwareBinary) SetSha256(v string) {
+	o.Sha256 = &v
 }
 
 // GetVendorReleaseTimestamp returns the VendorReleaseTimestamp field value if set, zero value otherwise.
@@ -456,6 +662,24 @@ func (o CreateFirmwareBinary) ToMap() (map[string]interface{}, error) {
 	toSerialize["updateSeverity"] = o.UpdateSeverity
 	toSerialize["vendorSupportedDevices"] = o.VendorSupportedDevices
 	toSerialize["vendorSupportedSystems"] = o.VendorSupportedSystems
+	if !IsNil(o.ComponentClass) {
+		toSerialize["componentClass"] = o.ComponentClass
+	}
+	if !IsNil(o.ComponentModel) {
+		toSerialize["componentModel"] = o.ComponentModel
+	}
+	if !IsNil(o.Prerequisites) {
+		toSerialize["prerequisites"] = o.Prerequisites
+	}
+	if !IsNil(o.IsBundle) {
+		toSerialize["isBundle"] = o.IsBundle
+	}
+	if !IsNil(o.BundleSteps) {
+		toSerialize["bundleSteps"] = o.BundleSteps
+	}
+	if !IsNil(o.Sha256) {
+		toSerialize["sha256"] = o.Sha256
+	}
 	if !IsNil(o.VendorReleaseTimestamp) {
 		toSerialize["vendorReleaseTimestamp"] = o.VendorReleaseTimestamp
 	}
@@ -520,6 +744,12 @@ func (o *CreateFirmwareBinary) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "updateSeverity")
 		delete(additionalProperties, "vendorSupportedDevices")
 		delete(additionalProperties, "vendorSupportedSystems")
+		delete(additionalProperties, "componentClass")
+		delete(additionalProperties, "componentModel")
+		delete(additionalProperties, "prerequisites")
+		delete(additionalProperties, "isBundle")
+		delete(additionalProperties, "bundleSteps")
+		delete(additionalProperties, "sha256")
 		delete(additionalProperties, "vendorReleaseTimestamp")
 		o.AdditionalProperties = additionalProperties
 	}

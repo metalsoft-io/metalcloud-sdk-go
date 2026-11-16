@@ -191,7 +191,7 @@ func Test_sdk_ExternalConnectionAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var networkDeviceId float32
+		var networkDeviceId int64
 
 		resp, httpRes, err := apiClient.ExternalConnectionAPI.GetNetworkDeviceInterfacesAndExternalConnections(context.Background(), networkDeviceId).Execute()
 

@@ -40,6 +40,8 @@ type PatchQuotaProfileLimitsDto struct {
 	VmInstanceGroupVmInstancesMaxCount *float32 `json:"vmInstanceGroupVmInstancesMaxCount,omitempty"`
 	// Maximum number of Container instances per Container instance group
 	ContainerInstanceGroupContainerInstancesMaxCount *float32 `json:"containerInstanceGroupContainerInstancesMaxCount,omitempty"`
+	// Maximum number of endpoint instances per endpoint instance group
+	EndpointInstanceGroupEndpointInstancesMaxCount *float32 `json:"endpointInstanceGroupEndpointInstancesMaxCount,omitempty"`
 	// Maximum disk size for a VM instance in megabytes
 	VmInstanceMaxDiskSizeMbytes *float32 `json:"vmInstanceMaxDiskSizeMbytes,omitempty"`
 	// Maximum disk size for a Container instance in megabytes
@@ -426,6 +428,38 @@ func (o *PatchQuotaProfileLimitsDto) HasContainerInstanceGroupContainerInstances
 // SetContainerInstanceGroupContainerInstancesMaxCount gets a reference to the given float32 and assigns it to the ContainerInstanceGroupContainerInstancesMaxCount field.
 func (o *PatchQuotaProfileLimitsDto) SetContainerInstanceGroupContainerInstancesMaxCount(v float32) {
 	o.ContainerInstanceGroupContainerInstancesMaxCount = &v
+}
+
+// GetEndpointInstanceGroupEndpointInstancesMaxCount returns the EndpointInstanceGroupEndpointInstancesMaxCount field value if set, zero value otherwise.
+func (o *PatchQuotaProfileLimitsDto) GetEndpointInstanceGroupEndpointInstancesMaxCount() float32 {
+	if o == nil || IsNil(o.EndpointInstanceGroupEndpointInstancesMaxCount) {
+		var ret float32
+		return ret
+	}
+	return *o.EndpointInstanceGroupEndpointInstancesMaxCount
+}
+
+// GetEndpointInstanceGroupEndpointInstancesMaxCountOk returns a tuple with the EndpointInstanceGroupEndpointInstancesMaxCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PatchQuotaProfileLimitsDto) GetEndpointInstanceGroupEndpointInstancesMaxCountOk() (*float32, bool) {
+	if o == nil || IsNil(o.EndpointInstanceGroupEndpointInstancesMaxCount) {
+		return nil, false
+	}
+	return o.EndpointInstanceGroupEndpointInstancesMaxCount, true
+}
+
+// HasEndpointInstanceGroupEndpointInstancesMaxCount returns a boolean if a field has been set.
+func (o *PatchQuotaProfileLimitsDto) HasEndpointInstanceGroupEndpointInstancesMaxCount() bool {
+	if o != nil && !IsNil(o.EndpointInstanceGroupEndpointInstancesMaxCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetEndpointInstanceGroupEndpointInstancesMaxCount gets a reference to the given float32 and assigns it to the EndpointInstanceGroupEndpointInstancesMaxCount field.
+func (o *PatchQuotaProfileLimitsDto) SetEndpointInstanceGroupEndpointInstancesMaxCount(v float32) {
+	o.EndpointInstanceGroupEndpointInstancesMaxCount = &v
 }
 
 // GetVmInstanceMaxDiskSizeMbytes returns the VmInstanceMaxDiskSizeMbytes field value if set, zero value otherwise.
@@ -1204,6 +1238,9 @@ func (o PatchQuotaProfileLimitsDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ContainerInstanceGroupContainerInstancesMaxCount) {
 		toSerialize["containerInstanceGroupContainerInstancesMaxCount"] = o.ContainerInstanceGroupContainerInstancesMaxCount
 	}
+	if !IsNil(o.EndpointInstanceGroupEndpointInstancesMaxCount) {
+		toSerialize["endpointInstanceGroupEndpointInstancesMaxCount"] = o.EndpointInstanceGroupEndpointInstancesMaxCount
+	}
 	if !IsNil(o.VmInstanceMaxDiskSizeMbytes) {
 		toSerialize["vmInstanceMaxDiskSizeMbytes"] = o.VmInstanceMaxDiskSizeMbytes
 	}
@@ -1305,6 +1342,7 @@ func (o *PatchQuotaProfileLimitsDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "serverGroupInstancesMinCount")
 		delete(additionalProperties, "vmInstanceGroupVmInstancesMaxCount")
 		delete(additionalProperties, "containerInstanceGroupContainerInstancesMaxCount")
+		delete(additionalProperties, "endpointInstanceGroupEndpointInstancesMaxCount")
 		delete(additionalProperties, "vmInstanceMaxDiskSizeMbytes")
 		delete(additionalProperties, "containerInstanceMaxDiskSizeMbytes")
 		delete(additionalProperties, "driveMaxSizeMbytes")

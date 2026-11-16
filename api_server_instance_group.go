@@ -2116,6 +2116,7 @@ type ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest struct {
 	filterConfigServerId *[]string
 	filterConfigDeployStatus *[]string
 	filterConfigDeployType *[]string
+	filterConfigDeploySkip *[]string
 	sortBy *[]string
 	search *string
 	searchBy *[]string
@@ -2172,6 +2173,12 @@ func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) Filt
 // Filter by config.deployType query param.  **Format:** filter.config.deployType&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deployType&#x3D;$eq:John Doe&amp;filter.config.deployType&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) FilterConfigDeployType(filterConfigDeployType []string) ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest {
 	r.filterConfigDeployType = &filterConfigDeployType
+	return r
+}
+
+// Filter by config.deploySkip query param.  **Format:** filter.config.deploySkip&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deploySkip&#x3D;$null:John Doe  **Available Operations** - $null  - $not  - $and  - $or
+func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) FilterConfigDeploySkip(filterConfigDeploySkip []string) ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest {
+	r.filterConfigDeploySkip = &filterConfigDeploySkip
 	return r
 }
 
@@ -2317,6 +2324,17 @@ func (a *ServerInstanceGroupAPIService) GetServerInstanceGroupServerInstancesExe
 			}
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deployType", t, "form", "multi")
+		}
+	}
+	if r.filterConfigDeploySkip != nil {
+		t := *r.filterConfigDeploySkip
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deploySkip", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deploySkip", t, "form", "multi")
 		}
 	}
 	if r.sortBy != nil {
@@ -2853,7 +2871,7 @@ type ServerInstanceGroupAPIUpdateServerInstanceGroupNetworkConfigurationConnecti
 	ctx context.Context
 	ApiService *ServerInstanceGroupAPIService
 	serverInstanceGroupId int64
-	connectionId float32
+	connectionId int64
 	updateNetworkEndpointGroupLogicalNetwork *UpdateNetworkEndpointGroupLogicalNetwork
 }
 
@@ -2875,7 +2893,7 @@ UpdateServerInstanceGroupNetworkConfigurationConnection Update a network connect
  @param connectionId
  @return ServerInstanceGroupAPIUpdateServerInstanceGroupNetworkConfigurationConnectionRequest
 */
-func (a *ServerInstanceGroupAPIService) UpdateServerInstanceGroupNetworkConfigurationConnection(ctx context.Context, serverInstanceGroupId int64, connectionId float32) ServerInstanceGroupAPIUpdateServerInstanceGroupNetworkConfigurationConnectionRequest {
+func (a *ServerInstanceGroupAPIService) UpdateServerInstanceGroupNetworkConfigurationConnection(ctx context.Context, serverInstanceGroupId int64, connectionId int64) ServerInstanceGroupAPIUpdateServerInstanceGroupNetworkConfigurationConnectionRequest {
 	return ServerInstanceGroupAPIUpdateServerInstanceGroupNetworkConfigurationConnectionRequest{
 		ApiService: a,
 		ctx: ctx,

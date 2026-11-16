@@ -461,13 +461,6 @@ type ExternalConnectionAPIDeleteExternalConnectionInterfaceRequest struct {
 	ApiService *ExternalConnectionAPIService
 	externalConnectionId int64
 	externalConnectionInterfaceId int64
-	ifMatch *string
-}
-
-// Entity tag
-func (r ExternalConnectionAPIDeleteExternalConnectionInterfaceRequest) IfMatch(ifMatch string) ExternalConnectionAPIDeleteExternalConnectionInterfaceRequest {
-	r.ifMatch = &ifMatch
-	return r
 }
 
 func (r ExternalConnectionAPIDeleteExternalConnectionInterfaceRequest) Execute() (*http.Response, error) {
@@ -530,9 +523,6 @@ func (a *ExternalConnectionAPIService) DeleteExternalConnectionInterfaceExecute(
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ifMatch != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "If-Match", r.ifMatch, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -1721,7 +1711,7 @@ func (a *ExternalConnectionAPIService) GetExternalConnectionsExecute(r ExternalC
 type ExternalConnectionAPIGetNetworkDeviceInterfacesAndExternalConnectionsRequest struct {
 	ctx context.Context
 	ApiService *ExternalConnectionAPIService
-	networkDeviceId float32
+	networkDeviceId int64
 }
 
 func (r ExternalConnectionAPIGetNetworkDeviceInterfacesAndExternalConnectionsRequest) Execute() (*NetworkDeviceExternalConnectionInterfaces, *http.Response, error) {
@@ -1735,7 +1725,7 @@ GetNetworkDeviceInterfacesAndExternalConnections List network device interfaces 
  @param networkDeviceId
  @return ExternalConnectionAPIGetNetworkDeviceInterfacesAndExternalConnectionsRequest
 */
-func (a *ExternalConnectionAPIService) GetNetworkDeviceInterfacesAndExternalConnections(ctx context.Context, networkDeviceId float32) ExternalConnectionAPIGetNetworkDeviceInterfacesAndExternalConnectionsRequest {
+func (a *ExternalConnectionAPIService) GetNetworkDeviceInterfacesAndExternalConnections(ctx context.Context, networkDeviceId int64) ExternalConnectionAPIGetNetworkDeviceInterfacesAndExternalConnectionsRequest {
 	return ExternalConnectionAPIGetNetworkDeviceInterfacesAndExternalConnectionsRequest{
 		ApiService: a,
 		ctx: ctx,

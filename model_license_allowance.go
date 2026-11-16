@@ -29,6 +29,10 @@ type LicenseAllowance struct {
 	Servers int32 `json:"Servers"`
 	// Amount of storage in GB allowed by the license
 	StorageGB int32 `json:"StorageGB"`
+	// Number of VM vCores allowed by the license
+	VCores int32 `json:"VCores"`
+	// Eli allowance granted by the license, 0 when it grants none
+	Eli int32 `json:"Eli"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -38,12 +42,14 @@ type _LicenseAllowance LicenseAllowance
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLicenseAllowance(devices int32, switches int32, servers int32, storageGB int32) *LicenseAllowance {
+func NewLicenseAllowance(devices int32, switches int32, servers int32, storageGB int32, vCores int32, eli int32) *LicenseAllowance {
 	this := LicenseAllowance{}
 	this.Devices = devices
 	this.Switches = switches
 	this.Servers = servers
 	this.StorageGB = storageGB
+	this.VCores = vCores
+	this.Eli = eli
 	return &this
 }
 
@@ -151,6 +157,54 @@ func (o *LicenseAllowance) SetStorageGB(v int32) {
 	o.StorageGB = v
 }
 
+// GetVCores returns the VCores field value
+func (o *LicenseAllowance) GetVCores() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.VCores
+}
+
+// GetVCoresOk returns a tuple with the VCores field value
+// and a boolean to check if the value has been set.
+func (o *LicenseAllowance) GetVCoresOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.VCores, true
+}
+
+// SetVCores sets field value
+func (o *LicenseAllowance) SetVCores(v int32) {
+	o.VCores = v
+}
+
+// GetEli returns the Eli field value
+func (o *LicenseAllowance) GetEli() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Eli
+}
+
+// GetEliOk returns a tuple with the Eli field value
+// and a boolean to check if the value has been set.
+func (o *LicenseAllowance) GetEliOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Eli, true
+}
+
+// SetEli sets field value
+func (o *LicenseAllowance) SetEli(v int32) {
+	o.Eli = v
+}
+
 func (o LicenseAllowance) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -165,6 +219,8 @@ func (o LicenseAllowance) ToMap() (map[string]interface{}, error) {
 	toSerialize["Switches"] = o.Switches
 	toSerialize["Servers"] = o.Servers
 	toSerialize["StorageGB"] = o.StorageGB
+	toSerialize["VCores"] = o.VCores
+	toSerialize["Eli"] = o.Eli
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -182,6 +238,8 @@ func (o *LicenseAllowance) UnmarshalJSON(data []byte) (err error) {
 		"Switches",
 		"Servers",
 		"StorageGB",
+		"VCores",
+		"Eli",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -215,6 +273,8 @@ func (o *LicenseAllowance) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "Switches")
 		delete(additionalProperties, "Servers")
 		delete(additionalProperties, "StorageGB")
+		delete(additionalProperties, "VCores")
+		delete(additionalProperties, "Eli")
 		o.AdditionalProperties = additionalProperties
 	}
 

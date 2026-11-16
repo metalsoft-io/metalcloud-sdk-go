@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** | Description of the VM Pool | [optional] 
 **Type** | **string** | Type of the VM Pool | 
 **Username** | Pointer to **string** | Username of the VM Pool | [optional] 
+**HealthMonitoringEnabled** | Pointer to **bool** | Whether health monitoring is enabled for this VM Pool. Combined with the site policy: the VM Pool is checked only when both allow it. Defaults to true. | [optional] [default to true]
 **InMaintenance** | Pointer to **float32** | Flag to indicate if the VM Pool is in maintenance mode. 1 for true, 0 for false. Default is 0. | [optional] 
 **IsExperimental** | Pointer to **float32** | Flag to indicate if the VM Pool is experimental. 1 for true, 0 for false. Default is 0. | [optional] 
 **NetworkFabricId** | **int64** | The network fabric linked to the VM Pool. | 
@@ -188,6 +189,31 @@ SetUsername sets Username field to given value.
 `func (o *CreateVMPool) HasUsername() bool`
 
 HasUsername returns a boolean if a field has been set.
+
+### GetHealthMonitoringEnabled
+
+`func (o *CreateVMPool) GetHealthMonitoringEnabled() bool`
+
+GetHealthMonitoringEnabled returns the HealthMonitoringEnabled field if non-nil, zero value otherwise.
+
+### GetHealthMonitoringEnabledOk
+
+`func (o *CreateVMPool) GetHealthMonitoringEnabledOk() (*bool, bool)`
+
+GetHealthMonitoringEnabledOk returns a tuple with the HealthMonitoringEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHealthMonitoringEnabled
+
+`func (o *CreateVMPool) SetHealthMonitoringEnabled(v bool)`
+
+SetHealthMonitoringEnabled sets HealthMonitoringEnabled field to given value.
+
+### HasHealthMonitoringEnabled
+
+`func (o *CreateVMPool) HasHealthMonitoringEnabled() bool`
+
+HasHealthMonitoringEnabled returns a boolean if a field has been set.
 
 ### GetInMaintenance
 

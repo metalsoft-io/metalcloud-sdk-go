@@ -28,12 +28,14 @@ type SiteConfigUpdate struct {
 	DnsZoneId *int64 `json:"dnsZoneId,omitempty"`
 	// List of DNS Servers
 	DNSServers []string `json:"DNSServers,omitempty"`
-	// List of NTP Servers
+	// List of NTP Servers (IPv4/IPv6 addresses or hostnames)
 	NTPServers []string `json:"NTPServers,omitempty"`
 	// Network device policies
 	NetworkDevicePolicy *PartialNetworkDevicePolicy `json:"networkDevicePolicy,omitempty"`
 	// Server policies
 	ServerPolicy *ServerPolicyUpdate `json:"serverPolicy,omitempty"`
+	// VM Pool policies
+	VmPoolPolicy *VMPoolUpdate `json:"vmPoolPolicy,omitempty"`
 	// Controller policies
 	ControllerPolicy *ControllerPolicy `json:"controllerPolicy,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -282,6 +284,38 @@ func (o *SiteConfigUpdate) SetServerPolicy(v ServerPolicyUpdate) {
 	o.ServerPolicy = &v
 }
 
+// GetVmPoolPolicy returns the VmPoolPolicy field value if set, zero value otherwise.
+func (o *SiteConfigUpdate) GetVmPoolPolicy() VMPoolUpdate {
+	if o == nil || IsNil(o.VmPoolPolicy) {
+		var ret VMPoolUpdate
+		return ret
+	}
+	return *o.VmPoolPolicy
+}
+
+// GetVmPoolPolicyOk returns a tuple with the VmPoolPolicy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SiteConfigUpdate) GetVmPoolPolicyOk() (*VMPoolUpdate, bool) {
+	if o == nil || IsNil(o.VmPoolPolicy) {
+		return nil, false
+	}
+	return o.VmPoolPolicy, true
+}
+
+// HasVmPoolPolicy returns a boolean if a field has been set.
+func (o *SiteConfigUpdate) HasVmPoolPolicy() bool {
+	if o != nil && !IsNil(o.VmPoolPolicy) {
+		return true
+	}
+
+	return false
+}
+
+// SetVmPoolPolicy gets a reference to the given VMPoolUpdate and assigns it to the VmPoolPolicy field.
+func (o *SiteConfigUpdate) SetVmPoolPolicy(v VMPoolUpdate) {
+	o.VmPoolPolicy = &v
+}
+
 // GetControllerPolicy returns the ControllerPolicy field value if set, zero value otherwise.
 func (o *SiteConfigUpdate) GetControllerPolicy() ControllerPolicy {
 	if o == nil || IsNil(o.ControllerPolicy) {
@@ -345,6 +379,9 @@ func (o SiteConfigUpdate) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ServerPolicy) {
 		toSerialize["serverPolicy"] = o.ServerPolicy
 	}
+	if !IsNil(o.VmPoolPolicy) {
+		toSerialize["vmPoolPolicy"] = o.VmPoolPolicy
+	}
 	if !IsNil(o.ControllerPolicy) {
 		toSerialize["controllerPolicy"] = o.ControllerPolicy
 	}
@@ -377,6 +414,7 @@ func (o *SiteConfigUpdate) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "NTPServers")
 		delete(additionalProperties, "networkDevicePolicy")
 		delete(additionalProperties, "serverPolicy")
+		delete(additionalProperties, "vmPoolPolicy")
 		delete(additionalProperties, "controllerPolicy")
 		o.AdditionalProperties = additionalProperties
 	}

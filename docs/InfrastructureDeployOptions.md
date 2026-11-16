@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **AllowDataLoss** | **bool** | Allow data loss | 
 **ShutdownOptions** | [**InfrastructureDeployShutdownOptions**](InfrastructureDeployShutdownOptions.md) |  | 
 **ServerTypeIdToPreferredServerIds** | Pointer to **map[string]interface{}** | An object having as key the server type id and as value an array of preferred server ids | [optional] 
+**FlaggedServerDecisions** | Pointer to [**[]InfrastructureDeployServerDecision**](InfrastructureDeployServerDecision.md) | One decision per brownfield Server flagged as defective or unhealthy.    The deploy returns 409 with the flagged Servers while any of them has no decision, has an action it does not allow, or has changed state since. | [optional] 
 
 ## Methods
 
@@ -91,6 +92,31 @@ SetServerTypeIdToPreferredServerIds sets ServerTypeIdToPreferredServerIds field 
 `func (o *InfrastructureDeployOptions) HasServerTypeIdToPreferredServerIds() bool`
 
 HasServerTypeIdToPreferredServerIds returns a boolean if a field has been set.
+
+### GetFlaggedServerDecisions
+
+`func (o *InfrastructureDeployOptions) GetFlaggedServerDecisions() []InfrastructureDeployServerDecision`
+
+GetFlaggedServerDecisions returns the FlaggedServerDecisions field if non-nil, zero value otherwise.
+
+### GetFlaggedServerDecisionsOk
+
+`func (o *InfrastructureDeployOptions) GetFlaggedServerDecisionsOk() (*[]InfrastructureDeployServerDecision, bool)`
+
+GetFlaggedServerDecisionsOk returns a tuple with the FlaggedServerDecisions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFlaggedServerDecisions
+
+`func (o *InfrastructureDeployOptions) SetFlaggedServerDecisions(v []InfrastructureDeployServerDecision)`
+
+SetFlaggedServerDecisions sets FlaggedServerDecisions field to given value.
+
+### HasFlaggedServerDecisions
+
+`func (o *InfrastructureDeployOptions) HasFlaggedServerDecisions() bool`
+
+HasFlaggedServerDecisions returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

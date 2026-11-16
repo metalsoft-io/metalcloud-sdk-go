@@ -9,11 +9,6 @@ Name | Type | Description | Notes
 **Saml** | Pointer to [**Saml**](Saml.md) | SAML SSO integration settings | [optional] 
 **Oidc** | Pointer to [**Oidc**](Oidc.md) | OpenID Connect SSO integration settings | [optional] 
 **MailClient** | Pointer to [**PlatformMailClient**](PlatformMailClient.md) | Outbound email (SMTP) settings | [optional] 
-**PowerDNS** | Pointer to [**PlatformPowerDNS**](PlatformPowerDNS.md) | PowerDNS integration settings | [optional] 
-**BSIAdminURLRoot** | Pointer to **string** | Base URL for the platform admin interface | [optional] 
-**RepoURLRootMaster** | Pointer to **string** | Base URL for the asset repository | [optional] 
-**Uploads** | Pointer to [**PlatformUploads**](PlatformUploads.md) | File upload storage path settings | [optional] 
-**StorageConfig** | Pointer to [**PlatformStorageConfig**](PlatformStorageConfig.md) | Storage overprovisioning settings | [optional] 
 **AllowedPrefixSizesOnWAN** | Pointer to [**PlatformAllowedPrefixSizesOnWAN**](PlatformAllowedPrefixSizesOnWAN.md) | Allowed IP prefix sizes for WAN allocation | [optional] 
 **CookieDomain** | Pointer to **string** | Domain scope for session cookies | [optional] 
 **AllowTFTPBootThroughWAN** | Pointer to **bool** | Whether servers are allowed to TFTP-boot through the WAN interface | [optional] 
@@ -26,15 +21,17 @@ Name | Type | Description | Notes
 **NetworkDeviceHealthNotificationEmails** | Pointer to **[]string** | Email addresses to notify about network device health events | [optional] 
 **NetworkDeviceConfigurationDriftNotificationEmails** | Pointer to **[]string** | Email addresses to notify about network device configuration drift | [optional] 
 **ServerFirmwareBaselineDriftNotificationEmails** | Pointer to **[]string** | Email addresses to notify when a server falls below the minimum versions of its firmware baseline | [optional] 
+**ServerFirmwareUpgradeNotificationEmails** | Pointer to **[]string** | Email addresses to notify when a firmware bundle completes, is abandoned, or one of its steps fails | [optional] 
 **ServerConfigurationDriftNotificationEmails** | Pointer to **[]string** | Email addresses to notify when a server’s configuration changes outside of a planned change. | [optional] 
 **VmPoolHealthNotificationEmails** | Pointer to **[]string** | Email addresses to notify about VM pool health events | [optional] 
+**SystemMonitorNotificationEmails** | Pointer to **[]string** | Email addresses to notify about system monitor status changes | [optional] 
 **EventRetention** | Pointer to **map[string]interface{}** | Event retention policy configuration | [optional] 
 **SyslogBufferTtlMs** | Pointer to **float32** | Time-to-live for buffered syslog messages in milliseconds | [optional] 
 **SyslogBufferMaxUnique** | Pointer to **float32** | Maximum number of unique syslog messages to buffer before flushing | [optional] 
 **ServerMonitoringAgentDiagnosticsEnabled** | Pointer to **bool** | Whether to invoke the monitoring agent for a diagnostic when a server health check degrades. When disabled the alert email is still sent, using the plain template. | [optional] 
 **NetworkDeviceMonitoringAgentDiagnosticsEnabled** | Pointer to **bool** | Whether to invoke the monitoring agent for a diagnostic when a network device health check degrades. When disabled the alert email is still sent, using the plain template. | [optional] 
 **MonitoringAgentHealthDiagnosticsTimeoutMs** | Pointer to **float32** | How long to wait for the monitoring agent diagnostic, in milliseconds. Once it elapses the alert email is sent without the monitoring agent section rather than being held back. | [optional] 
-**SharedSecret** | **string** | Shared secret used for tunnel authentication | 
+**SharedSecret** | **string** | Shared secret used for tunnel authentication (write-only; never returned by the API) | 
 **Bdk** | [**TunnelBdk**](TunnelBdk.md) | BDK service credentials | 
 **Syslog** | [**TunnelSyslog**](TunnelSyslog.md) | Syslog message filtering configuration | 
 **Branding** | Pointer to [**Branding**](Branding.md) | UI branding configuration (logos, colors, company name) | [optional] 
@@ -43,6 +40,7 @@ Name | Type | Description | Notes
 **RateLimiting** | Pointer to [**RateLimitingConfig**](RateLimitingConfig.md) | API rate limiting configuration | [optional] 
 **ImageDownloadHttpProxy** | Pointer to **string** | Proxy for http:// image/asset downloads (e.g. http://proxy.example.com:8888). Empty or omitted means no proxy (direct download). | [optional] 
 **ImageDownloadHttpsProxy** | Pointer to **string** | Proxy for https:// image/asset downloads (e.g. http://proxy.example.com:8888). Empty or omitted means no proxy (direct download). | [optional] 
+**FirmwareComponentClassification** | Pointer to [**FirmwareComponentClassificationConfiguration**](FirmwareComponentClassificationConfiguration.md) | Rules that classify the firmware components reported by server BMCs (GPU, HGX tray, BIOS, ...). | [optional] 
 
 ## Methods
 
@@ -187,131 +185,6 @@ SetMailClient sets MailClient field to given value.
 `func (o *ReplaceConfigurationRequest) HasMailClient() bool`
 
 HasMailClient returns a boolean if a field has been set.
-
-### GetPowerDNS
-
-`func (o *ReplaceConfigurationRequest) GetPowerDNS() PlatformPowerDNS`
-
-GetPowerDNS returns the PowerDNS field if non-nil, zero value otherwise.
-
-### GetPowerDNSOk
-
-`func (o *ReplaceConfigurationRequest) GetPowerDNSOk() (*PlatformPowerDNS, bool)`
-
-GetPowerDNSOk returns a tuple with the PowerDNS field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPowerDNS
-
-`func (o *ReplaceConfigurationRequest) SetPowerDNS(v PlatformPowerDNS)`
-
-SetPowerDNS sets PowerDNS field to given value.
-
-### HasPowerDNS
-
-`func (o *ReplaceConfigurationRequest) HasPowerDNS() bool`
-
-HasPowerDNS returns a boolean if a field has been set.
-
-### GetBSIAdminURLRoot
-
-`func (o *ReplaceConfigurationRequest) GetBSIAdminURLRoot() string`
-
-GetBSIAdminURLRoot returns the BSIAdminURLRoot field if non-nil, zero value otherwise.
-
-### GetBSIAdminURLRootOk
-
-`func (o *ReplaceConfigurationRequest) GetBSIAdminURLRootOk() (*string, bool)`
-
-GetBSIAdminURLRootOk returns a tuple with the BSIAdminURLRoot field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBSIAdminURLRoot
-
-`func (o *ReplaceConfigurationRequest) SetBSIAdminURLRoot(v string)`
-
-SetBSIAdminURLRoot sets BSIAdminURLRoot field to given value.
-
-### HasBSIAdminURLRoot
-
-`func (o *ReplaceConfigurationRequest) HasBSIAdminURLRoot() bool`
-
-HasBSIAdminURLRoot returns a boolean if a field has been set.
-
-### GetRepoURLRootMaster
-
-`func (o *ReplaceConfigurationRequest) GetRepoURLRootMaster() string`
-
-GetRepoURLRootMaster returns the RepoURLRootMaster field if non-nil, zero value otherwise.
-
-### GetRepoURLRootMasterOk
-
-`func (o *ReplaceConfigurationRequest) GetRepoURLRootMasterOk() (*string, bool)`
-
-GetRepoURLRootMasterOk returns a tuple with the RepoURLRootMaster field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRepoURLRootMaster
-
-`func (o *ReplaceConfigurationRequest) SetRepoURLRootMaster(v string)`
-
-SetRepoURLRootMaster sets RepoURLRootMaster field to given value.
-
-### HasRepoURLRootMaster
-
-`func (o *ReplaceConfigurationRequest) HasRepoURLRootMaster() bool`
-
-HasRepoURLRootMaster returns a boolean if a field has been set.
-
-### GetUploads
-
-`func (o *ReplaceConfigurationRequest) GetUploads() PlatformUploads`
-
-GetUploads returns the Uploads field if non-nil, zero value otherwise.
-
-### GetUploadsOk
-
-`func (o *ReplaceConfigurationRequest) GetUploadsOk() (*PlatformUploads, bool)`
-
-GetUploadsOk returns a tuple with the Uploads field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetUploads
-
-`func (o *ReplaceConfigurationRequest) SetUploads(v PlatformUploads)`
-
-SetUploads sets Uploads field to given value.
-
-### HasUploads
-
-`func (o *ReplaceConfigurationRequest) HasUploads() bool`
-
-HasUploads returns a boolean if a field has been set.
-
-### GetStorageConfig
-
-`func (o *ReplaceConfigurationRequest) GetStorageConfig() PlatformStorageConfig`
-
-GetStorageConfig returns the StorageConfig field if non-nil, zero value otherwise.
-
-### GetStorageConfigOk
-
-`func (o *ReplaceConfigurationRequest) GetStorageConfigOk() (*PlatformStorageConfig, bool)`
-
-GetStorageConfigOk returns a tuple with the StorageConfig field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetStorageConfig
-
-`func (o *ReplaceConfigurationRequest) SetStorageConfig(v PlatformStorageConfig)`
-
-SetStorageConfig sets StorageConfig field to given value.
-
-### HasStorageConfig
-
-`func (o *ReplaceConfigurationRequest) HasStorageConfig() bool`
-
-HasStorageConfig returns a boolean if a field has been set.
 
 ### GetAllowedPrefixSizesOnWAN
 
@@ -613,6 +486,31 @@ SetServerFirmwareBaselineDriftNotificationEmails sets ServerFirmwareBaselineDrif
 
 HasServerFirmwareBaselineDriftNotificationEmails returns a boolean if a field has been set.
 
+### GetServerFirmwareUpgradeNotificationEmails
+
+`func (o *ReplaceConfigurationRequest) GetServerFirmwareUpgradeNotificationEmails() []string`
+
+GetServerFirmwareUpgradeNotificationEmails returns the ServerFirmwareUpgradeNotificationEmails field if non-nil, zero value otherwise.
+
+### GetServerFirmwareUpgradeNotificationEmailsOk
+
+`func (o *ReplaceConfigurationRequest) GetServerFirmwareUpgradeNotificationEmailsOk() (*[]string, bool)`
+
+GetServerFirmwareUpgradeNotificationEmailsOk returns a tuple with the ServerFirmwareUpgradeNotificationEmails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServerFirmwareUpgradeNotificationEmails
+
+`func (o *ReplaceConfigurationRequest) SetServerFirmwareUpgradeNotificationEmails(v []string)`
+
+SetServerFirmwareUpgradeNotificationEmails sets ServerFirmwareUpgradeNotificationEmails field to given value.
+
+### HasServerFirmwareUpgradeNotificationEmails
+
+`func (o *ReplaceConfigurationRequest) HasServerFirmwareUpgradeNotificationEmails() bool`
+
+HasServerFirmwareUpgradeNotificationEmails returns a boolean if a field has been set.
+
 ### GetServerConfigurationDriftNotificationEmails
 
 `func (o *ReplaceConfigurationRequest) GetServerConfigurationDriftNotificationEmails() []string`
@@ -662,6 +560,31 @@ SetVmPoolHealthNotificationEmails sets VmPoolHealthNotificationEmails field to g
 `func (o *ReplaceConfigurationRequest) HasVmPoolHealthNotificationEmails() bool`
 
 HasVmPoolHealthNotificationEmails returns a boolean if a field has been set.
+
+### GetSystemMonitorNotificationEmails
+
+`func (o *ReplaceConfigurationRequest) GetSystemMonitorNotificationEmails() []string`
+
+GetSystemMonitorNotificationEmails returns the SystemMonitorNotificationEmails field if non-nil, zero value otherwise.
+
+### GetSystemMonitorNotificationEmailsOk
+
+`func (o *ReplaceConfigurationRequest) GetSystemMonitorNotificationEmailsOk() (*[]string, bool)`
+
+GetSystemMonitorNotificationEmailsOk returns a tuple with the SystemMonitorNotificationEmails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSystemMonitorNotificationEmails
+
+`func (o *ReplaceConfigurationRequest) SetSystemMonitorNotificationEmails(v []string)`
+
+SetSystemMonitorNotificationEmails sets SystemMonitorNotificationEmails field to given value.
+
+### HasSystemMonitorNotificationEmails
+
+`func (o *ReplaceConfigurationRequest) HasSystemMonitorNotificationEmails() bool`
+
+HasSystemMonitorNotificationEmails returns a boolean if a field has been set.
 
 ### GetEventRetention
 
@@ -1022,6 +945,31 @@ SetImageDownloadHttpsProxy sets ImageDownloadHttpsProxy field to given value.
 `func (o *ReplaceConfigurationRequest) HasImageDownloadHttpsProxy() bool`
 
 HasImageDownloadHttpsProxy returns a boolean if a field has been set.
+
+### GetFirmwareComponentClassification
+
+`func (o *ReplaceConfigurationRequest) GetFirmwareComponentClassification() FirmwareComponentClassificationConfiguration`
+
+GetFirmwareComponentClassification returns the FirmwareComponentClassification field if non-nil, zero value otherwise.
+
+### GetFirmwareComponentClassificationOk
+
+`func (o *ReplaceConfigurationRequest) GetFirmwareComponentClassificationOk() (*FirmwareComponentClassificationConfiguration, bool)`
+
+GetFirmwareComponentClassificationOk returns a tuple with the FirmwareComponentClassification field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFirmwareComponentClassification
+
+`func (o *ReplaceConfigurationRequest) SetFirmwareComponentClassification(v FirmwareComponentClassificationConfiguration)`
+
+SetFirmwareComponentClassification sets FirmwareComponentClassification field to given value.
+
+### HasFirmwareComponentClassification
+
+`func (o *ReplaceConfigurationRequest) HasFirmwareComponentClassification() bool`
+
+HasFirmwareComponentClassification returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

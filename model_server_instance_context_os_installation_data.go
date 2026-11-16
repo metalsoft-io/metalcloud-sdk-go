@@ -43,6 +43,8 @@ type ServerInstanceContextOSInstallationData struct {
 	Buckets []BucketVariables `json:"buckets"`
 	// The server instance shared drives OS installation data.
 	SharedDrives []SharedDriveVariables `json:"sharedDrives"`
+	// The server instance storage pools OS installation data.
+	StoragePools []StoragePoolOSInstallationData `json:"storagePools"`
 	// The server instance network variables.
 	Network []InstanceNetworkVariables `json:"network"`
 	// Additional variables
@@ -62,7 +64,7 @@ type _ServerInstanceContextOSInstallationData ServerInstanceContextOSInstallatio
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewServerInstanceContextOSInstallationData(site SiteOSInstallationData, siteConfig SiteConfigOSInstallationData, server ServerOSInstallationData, serverInstance ServerInstanceOSInstallationData, serverInstanceGroup ServerInstanceGroupOSInstallationData, infrastructure InfrastructureOSInstallationData, driveGroups []DriveGroupVariables, drives []DriveVariables, fileShares []FileShareVariables, buckets []BucketVariables, sharedDrives []SharedDriveVariables, network []InstanceNetworkVariables) *ServerInstanceContextOSInstallationData {
+func NewServerInstanceContextOSInstallationData(site SiteOSInstallationData, siteConfig SiteConfigOSInstallationData, server ServerOSInstallationData, serverInstance ServerInstanceOSInstallationData, serverInstanceGroup ServerInstanceGroupOSInstallationData, infrastructure InfrastructureOSInstallationData, driveGroups []DriveGroupVariables, drives []DriveVariables, fileShares []FileShareVariables, buckets []BucketVariables, sharedDrives []SharedDriveVariables, storagePools []StoragePoolOSInstallationData, network []InstanceNetworkVariables) *ServerInstanceContextOSInstallationData {
 	this := ServerInstanceContextOSInstallationData{}
 	this.Site = site
 	this.SiteConfig = siteConfig
@@ -75,6 +77,7 @@ func NewServerInstanceContextOSInstallationData(site SiteOSInstallationData, sit
 	this.FileShares = fileShares
 	this.Buckets = buckets
 	this.SharedDrives = sharedDrives
+	this.StoragePools = storagePools
 	this.Network = network
 	return &this
 }
@@ -351,6 +354,30 @@ func (o *ServerInstanceContextOSInstallationData) SetSharedDrives(v []SharedDriv
 	o.SharedDrives = v
 }
 
+// GetStoragePools returns the StoragePools field value
+func (o *ServerInstanceContextOSInstallationData) GetStoragePools() []StoragePoolOSInstallationData {
+	if o == nil {
+		var ret []StoragePoolOSInstallationData
+		return ret
+	}
+
+	return o.StoragePools
+}
+
+// GetStoragePoolsOk returns a tuple with the StoragePools field value
+// and a boolean to check if the value has been set.
+func (o *ServerInstanceContextOSInstallationData) GetStoragePoolsOk() ([]StoragePoolOSInstallationData, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StoragePools, true
+}
+
+// SetStoragePools sets field value
+func (o *ServerInstanceContextOSInstallationData) SetStoragePools(v []StoragePoolOSInstallationData) {
+	o.StoragePools = v
+}
+
 // GetNetwork returns the Network field value
 func (o *ServerInstanceContextOSInstallationData) GetNetwork() []InstanceNetworkVariables {
 	if o == nil {
@@ -524,6 +551,7 @@ func (o ServerInstanceContextOSInstallationData) ToMap() (map[string]interface{}
 	toSerialize["fileShares"] = o.FileShares
 	toSerialize["buckets"] = o.Buckets
 	toSerialize["sharedDrives"] = o.SharedDrives
+	toSerialize["storagePools"] = o.StoragePools
 	toSerialize["network"] = o.Network
 	if !IsNil(o.Variables) {
 		toSerialize["variables"] = o.Variables
@@ -561,6 +589,7 @@ func (o *ServerInstanceContextOSInstallationData) UnmarshalJSON(data []byte) (er
 		"fileShares",
 		"buckets",
 		"sharedDrives",
+		"storagePools",
 		"network",
 	}
 
@@ -602,6 +631,7 @@ func (o *ServerInstanceContextOSInstallationData) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "fileShares")
 		delete(additionalProperties, "buckets")
 		delete(additionalProperties, "sharedDrives")
+		delete(additionalProperties, "storagePools")
 		delete(additionalProperties, "network")
 		delete(additionalProperties, "variables")
 		delete(additionalProperties, "secrets")

@@ -42,6 +42,10 @@ type ServerPolicy struct {
 	FirmwareBackupEnabled *bool `json:"firmwareBackupEnabled,omitempty"`
 	// Whether server drift detection is enabled for the site. Gates both checks: the configuration             drift alert (each snapshot against the previous one) and the firmware baseline check (installed             versions against the baseline minimums). Requires firmwareBackupEnabled. Defaults to true.
 	FirmwareDriftDetectionEnabled *bool `json:"firmwareDriftDetectionEnabled,omitempty"`
+	// Whether periodic server health monitoring (polling each server's BMC and raising health             state change events) is enabled for the site. Gates the site's system-defined server health poll             scheduled task. Defaults to true.
+	HealthMonitoringEnabled *bool `json:"healthMonitoringEnabled,omitempty"`
+	// Whether scheduled firmware upgrades are enabled for the site. Gates the site's system-defined firmware upgrade poll             scheduled task. Defaults to true.
+	FirmwareScheduledUpgradesEnabled *bool `json:"firmwareScheduledUpgradesEnabled,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -63,6 +67,10 @@ func NewServerPolicy(dhcpBmcMacAddressWhitelistEnabled bool, dhcpBmcMacAddressWh
 	this.FirmwareBackupEnabled = &firmwareBackupEnabled
 	var firmwareDriftDetectionEnabled bool = true
 	this.FirmwareDriftDetectionEnabled = &firmwareDriftDetectionEnabled
+	var healthMonitoringEnabled bool = true
+	this.HealthMonitoringEnabled = &healthMonitoringEnabled
+	var firmwareScheduledUpgradesEnabled bool = true
+	this.FirmwareScheduledUpgradesEnabled = &firmwareScheduledUpgradesEnabled
 	return &this
 }
 
@@ -77,6 +85,10 @@ func NewServerPolicyWithDefaults() *ServerPolicy {
 	this.FirmwareBackupEnabled = &firmwareBackupEnabled
 	var firmwareDriftDetectionEnabled bool = true
 	this.FirmwareDriftDetectionEnabled = &firmwareDriftDetectionEnabled
+	var healthMonitoringEnabled bool = true
+	this.HealthMonitoringEnabled = &healthMonitoringEnabled
+	var firmwareScheduledUpgradesEnabled bool = true
+	this.FirmwareScheduledUpgradesEnabled = &firmwareScheduledUpgradesEnabled
 	return &this
 }
 
@@ -371,6 +383,70 @@ func (o *ServerPolicy) SetFirmwareDriftDetectionEnabled(v bool) {
 	o.FirmwareDriftDetectionEnabled = &v
 }
 
+// GetHealthMonitoringEnabled returns the HealthMonitoringEnabled field value if set, zero value otherwise.
+func (o *ServerPolicy) GetHealthMonitoringEnabled() bool {
+	if o == nil || IsNil(o.HealthMonitoringEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.HealthMonitoringEnabled
+}
+
+// GetHealthMonitoringEnabledOk returns a tuple with the HealthMonitoringEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerPolicy) GetHealthMonitoringEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.HealthMonitoringEnabled) {
+		return nil, false
+	}
+	return o.HealthMonitoringEnabled, true
+}
+
+// HasHealthMonitoringEnabled returns a boolean if a field has been set.
+func (o *ServerPolicy) HasHealthMonitoringEnabled() bool {
+	if o != nil && !IsNil(o.HealthMonitoringEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetHealthMonitoringEnabled gets a reference to the given bool and assigns it to the HealthMonitoringEnabled field.
+func (o *ServerPolicy) SetHealthMonitoringEnabled(v bool) {
+	o.HealthMonitoringEnabled = &v
+}
+
+// GetFirmwareScheduledUpgradesEnabled returns the FirmwareScheduledUpgradesEnabled field value if set, zero value otherwise.
+func (o *ServerPolicy) GetFirmwareScheduledUpgradesEnabled() bool {
+	if o == nil || IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.FirmwareScheduledUpgradesEnabled
+}
+
+// GetFirmwareScheduledUpgradesEnabledOk returns a tuple with the FirmwareScheduledUpgradesEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerPolicy) GetFirmwareScheduledUpgradesEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		return nil, false
+	}
+	return o.FirmwareScheduledUpgradesEnabled, true
+}
+
+// HasFirmwareScheduledUpgradesEnabled returns a boolean if a field has been set.
+func (o *ServerPolicy) HasFirmwareScheduledUpgradesEnabled() bool {
+	if o != nil && !IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetFirmwareScheduledUpgradesEnabled gets a reference to the given bool and assigns it to the FirmwareScheduledUpgradesEnabled field.
+func (o *ServerPolicy) SetFirmwareScheduledUpgradesEnabled(v bool) {
+	o.FirmwareScheduledUpgradesEnabled = &v
+}
+
 func (o ServerPolicy) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -402,6 +478,12 @@ func (o ServerPolicy) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.FirmwareDriftDetectionEnabled) {
 		toSerialize["firmwareDriftDetectionEnabled"] = o.FirmwareDriftDetectionEnabled
+	}
+	if !IsNil(o.HealthMonitoringEnabled) {
+		toSerialize["healthMonitoringEnabled"] = o.HealthMonitoringEnabled
+	}
+	if !IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		toSerialize["firmwareScheduledUpgradesEnabled"] = o.FirmwareScheduledUpgradesEnabled
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -459,6 +541,8 @@ func (o *ServerPolicy) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "automaticallySetServersAsAvailable")
 		delete(additionalProperties, "firmwareBackupEnabled")
 		delete(additionalProperties, "firmwareDriftDetectionEnabled")
+		delete(additionalProperties, "healthMonitoringEnabled")
+		delete(additionalProperties, "firmwareScheduledUpgradesEnabled")
 		o.AdditionalProperties = additionalProperties
 	}
 

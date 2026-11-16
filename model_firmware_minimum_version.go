@@ -21,8 +21,12 @@ var _ MappedNullable = &FirmwareMinimumVersion{}
 
 // FirmwareMinimumVersion struct for FirmwareMinimumVersion
 type FirmwareMinimumVersion struct {
-	// Name of the firmware component (e.g., BMC, RAID Controller, BIOS)
-	ComponentName string `json:"componentName"`
+	// Name of the firmware component (e.g., BMC, RAID Controller, BIOS). Matched loosely against component names. Required unless componentClass is set; with componentClass, it narrows the requirement further.
+	ComponentName *string `json:"componentName,omitempty"`
+	// Only components of this class meet the requirement (no name matching needed)
+	ComponentClass *ServerComponentClass `json:"componentClass,omitempty"`
+	// Only components of this model meet the requirement. For gpu the GPU family and variant are compared (H100 PCIe never matches H100 SXM); otherwise the component model must contain it.
+	ComponentModel *string `json:"componentModel,omitempty"`
 	// Minimum required version for this component
 	MinimumVersion string `json:"minimumVersion"`
 	AdditionalProperties map[string]interface{}
@@ -34,9 +38,8 @@ type _FirmwareMinimumVersion FirmwareMinimumVersion
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFirmwareMinimumVersion(componentName string, minimumVersion string) *FirmwareMinimumVersion {
+func NewFirmwareMinimumVersion(minimumVersion string) *FirmwareMinimumVersion {
 	this := FirmwareMinimumVersion{}
-	this.ComponentName = componentName
 	this.MinimumVersion = minimumVersion
 	return &this
 }
@@ -49,28 +52,100 @@ func NewFirmwareMinimumVersionWithDefaults() *FirmwareMinimumVersion {
 	return &this
 }
 
-// GetComponentName returns the ComponentName field value
+// GetComponentName returns the ComponentName field value if set, zero value otherwise.
 func (o *FirmwareMinimumVersion) GetComponentName() string {
-	if o == nil {
+	if o == nil || IsNil(o.ComponentName) {
 		var ret string
 		return ret
 	}
-
-	return o.ComponentName
+	return *o.ComponentName
 }
 
-// GetComponentNameOk returns a tuple with the ComponentName field value
+// GetComponentNameOk returns a tuple with the ComponentName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *FirmwareMinimumVersion) GetComponentNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ComponentName) {
 		return nil, false
 	}
-	return &o.ComponentName, true
+	return o.ComponentName, true
 }
 
-// SetComponentName sets field value
+// HasComponentName returns a boolean if a field has been set.
+func (o *FirmwareMinimumVersion) HasComponentName() bool {
+	if o != nil && !IsNil(o.ComponentName) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentName gets a reference to the given string and assigns it to the ComponentName field.
 func (o *FirmwareMinimumVersion) SetComponentName(v string) {
-	o.ComponentName = v
+	o.ComponentName = &v
+}
+
+// GetComponentClass returns the ComponentClass field value if set, zero value otherwise.
+func (o *FirmwareMinimumVersion) GetComponentClass() ServerComponentClass {
+	if o == nil || IsNil(o.ComponentClass) {
+		var ret ServerComponentClass
+		return ret
+	}
+	return *o.ComponentClass
+}
+
+// GetComponentClassOk returns a tuple with the ComponentClass field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FirmwareMinimumVersion) GetComponentClassOk() (*ServerComponentClass, bool) {
+	if o == nil || IsNil(o.ComponentClass) {
+		return nil, false
+	}
+	return o.ComponentClass, true
+}
+
+// HasComponentClass returns a boolean if a field has been set.
+func (o *FirmwareMinimumVersion) HasComponentClass() bool {
+	if o != nil && !IsNil(o.ComponentClass) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentClass gets a reference to the given ServerComponentClass and assigns it to the ComponentClass field.
+func (o *FirmwareMinimumVersion) SetComponentClass(v ServerComponentClass) {
+	o.ComponentClass = &v
+}
+
+// GetComponentModel returns the ComponentModel field value if set, zero value otherwise.
+func (o *FirmwareMinimumVersion) GetComponentModel() string {
+	if o == nil || IsNil(o.ComponentModel) {
+		var ret string
+		return ret
+	}
+	return *o.ComponentModel
+}
+
+// GetComponentModelOk returns a tuple with the ComponentModel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FirmwareMinimumVersion) GetComponentModelOk() (*string, bool) {
+	if o == nil || IsNil(o.ComponentModel) {
+		return nil, false
+	}
+	return o.ComponentModel, true
+}
+
+// HasComponentModel returns a boolean if a field has been set.
+func (o *FirmwareMinimumVersion) HasComponentModel() bool {
+	if o != nil && !IsNil(o.ComponentModel) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentModel gets a reference to the given string and assigns it to the ComponentModel field.
+func (o *FirmwareMinimumVersion) SetComponentModel(v string) {
+	o.ComponentModel = &v
 }
 
 // GetMinimumVersion returns the MinimumVersion field value
@@ -107,7 +182,15 @@ func (o FirmwareMinimumVersion) MarshalJSON() ([]byte, error) {
 
 func (o FirmwareMinimumVersion) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["componentName"] = o.ComponentName
+	if !IsNil(o.ComponentName) {
+		toSerialize["componentName"] = o.ComponentName
+	}
+	if !IsNil(o.ComponentClass) {
+		toSerialize["componentClass"] = o.ComponentClass
+	}
+	if !IsNil(o.ComponentModel) {
+		toSerialize["componentModel"] = o.ComponentModel
+	}
 	toSerialize["minimumVersion"] = o.MinimumVersion
 
 	for key, value := range o.AdditionalProperties {
@@ -122,7 +205,6 @@ func (o *FirmwareMinimumVersion) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"componentName",
 		"minimumVersion",
 	}
 
@@ -154,6 +236,8 @@ func (o *FirmwareMinimumVersion) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "componentName")
+		delete(additionalProperties, "componentClass")
+		delete(additionalProperties, "componentModel")
 		delete(additionalProperties, "minimumVersion")
 		o.AdditionalProperties = additionalProperties
 	}

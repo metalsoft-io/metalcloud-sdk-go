@@ -22,20 +22,6 @@ func Test_sdk_AccountAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test AccountAPIService AccountControllerGetUserConfiguration", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var accountId int64
-
-		resp, httpRes, err := apiClient.AccountAPI.AccountControllerGetUserConfiguration(context.Background(), accountId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test AccountAPIService ArchiveAccount", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -69,6 +55,20 @@ func Test_sdk_AccountAPIService(t *testing.T) {
 		var accountId int64
 
 		resp, httpRes, err := apiClient.AccountAPI.GetAccount(context.Background(), accountId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AccountAPIService GetAccountConfiguration", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var accountId int64
+
+		resp, httpRes, err := apiClient.AccountAPI.GetAccountConfiguration(context.Background(), accountId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

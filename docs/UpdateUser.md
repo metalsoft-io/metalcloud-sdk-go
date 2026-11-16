@@ -30,7 +30,6 @@ Name | Type | Description | Notes
 **Provider** | Pointer to **string** | The provider of the user | [optional] [default to "built-in"]
 **PasswordLastChangedTimestamp** | Pointer to **string** | The timestamp when the user last changed their password | [optional] 
 **ApiKeyLastChangedTimestamp** | Pointer to **string** | The timestamp when the user API key was last regenerated | [optional] 
-**ApiKeyValidityDuration** | Pointer to **int32** | Per-user override for the API key validity duration in seconds; 0 means the API key never expires; unset means the account or global setting applies (MS-10501). Accepted range: 0 - 4294967295. | [optional] 
 
 ## Methods
 
@@ -700,31 +699,6 @@ SetApiKeyLastChangedTimestamp sets ApiKeyLastChangedTimestamp field to given val
 `func (o *UpdateUser) HasApiKeyLastChangedTimestamp() bool`
 
 HasApiKeyLastChangedTimestamp returns a boolean if a field has been set.
-
-### GetApiKeyValidityDuration
-
-`func (o *UpdateUser) GetApiKeyValidityDuration() int32`
-
-GetApiKeyValidityDuration returns the ApiKeyValidityDuration field if non-nil, zero value otherwise.
-
-### GetApiKeyValidityDurationOk
-
-`func (o *UpdateUser) GetApiKeyValidityDurationOk() (*int32, bool)`
-
-GetApiKeyValidityDurationOk returns a tuple with the ApiKeyValidityDuration field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetApiKeyValidityDuration
-
-`func (o *UpdateUser) SetApiKeyValidityDuration(v int32)`
-
-SetApiKeyValidityDuration sets ApiKeyValidityDuration field to given value.
-
-### HasApiKeyValidityDuration
-
-`func (o *UpdateUser) HasApiKeyValidityDuration() bool`
-
-HasApiKeyValidityDuration returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

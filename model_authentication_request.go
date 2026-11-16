@@ -21,6 +21,8 @@ var _ MappedNullable = &AuthenticationRequest{}
 
 // AuthenticationRequest struct for AuthenticationRequest
 type AuthenticationRequest struct {
+	// CAPTCHA token, when a login widget is configured
+	CaptchaToken *string `json:"captchaToken,omitempty"`
 	// Type of the authentication request.
 	Provider string `json:"provider"`
 	Properties AuthenticationRequestProperties `json:"properties"`
@@ -48,6 +50,38 @@ func NewAuthenticationRequestWithDefaults() *AuthenticationRequest {
 	var provider string = "built-in"
 	this.Provider = provider
 	return &this
+}
+
+// GetCaptchaToken returns the CaptchaToken field value if set, zero value otherwise.
+func (o *AuthenticationRequest) GetCaptchaToken() string {
+	if o == nil || IsNil(o.CaptchaToken) {
+		var ret string
+		return ret
+	}
+	return *o.CaptchaToken
+}
+
+// GetCaptchaTokenOk returns a tuple with the CaptchaToken field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AuthenticationRequest) GetCaptchaTokenOk() (*string, bool) {
+	if o == nil || IsNil(o.CaptchaToken) {
+		return nil, false
+	}
+	return o.CaptchaToken, true
+}
+
+// HasCaptchaToken returns a boolean if a field has been set.
+func (o *AuthenticationRequest) HasCaptchaToken() bool {
+	if o != nil && !IsNil(o.CaptchaToken) {
+		return true
+	}
+
+	return false
+}
+
+// SetCaptchaToken gets a reference to the given string and assigns it to the CaptchaToken field.
+func (o *AuthenticationRequest) SetCaptchaToken(v string) {
+	o.CaptchaToken = &v
 }
 
 // GetProvider returns the Provider field value
@@ -108,6 +142,9 @@ func (o AuthenticationRequest) MarshalJSON() ([]byte, error) {
 
 func (o AuthenticationRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CaptchaToken) {
+		toSerialize["captchaToken"] = o.CaptchaToken
+	}
 	toSerialize["provider"] = o.Provider
 	toSerialize["properties"] = o.Properties
 
@@ -154,6 +191,7 @@ func (o *AuthenticationRequest) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "captchaToken")
 		delete(additionalProperties, "provider")
 		delete(additionalProperties, "properties")
 		o.AdditionalProperties = additionalProperties

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Url** | Pointer to **map[string]interface{}** | License microservice base URL | [optional] 
+**Url** | Pointer to **string** | License microservice base URL | [optional] 
 
 ## Methods
 
@@ -27,20 +27,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetUrl
 
-`func (o *LicenseMicroservice) GetUrl() map[string]interface{}`
+`func (o *LicenseMicroservice) GetUrl() string`
 
 GetUrl returns the Url field if non-nil, zero value otherwise.
 
 ### GetUrlOk
 
-`func (o *LicenseMicroservice) GetUrlOk() (*map[string]interface{}, bool)`
+`func (o *LicenseMicroservice) GetUrlOk() (*string, bool)`
 
 GetUrlOk returns a tuple with the Url field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUrl
 
-`func (o *LicenseMicroservice) SetUrl(v map[string]interface{})`
+`func (o *LicenseMicroservice) SetUrl(v string)`
 
 SetUrl sets Url field to given value.
 

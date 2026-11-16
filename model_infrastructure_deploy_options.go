@@ -26,6 +26,8 @@ type InfrastructureDeployOptions struct {
 	ShutdownOptions InfrastructureDeployShutdownOptions `json:"shutdownOptions"`
 	// An object having as key the server type id and as value an array of preferred server ids
 	ServerTypeIdToPreferredServerIds map[string]interface{} `json:"serverTypeIdToPreferredServerIds,omitempty"`
+	// One decision per brownfield Server flagged as defective or unhealthy.    The deploy returns 409 with the flagged Servers while any of them has no decision, has an action it does not allow, or has changed state since.
+	FlaggedServerDecisions []InfrastructureDeployServerDecision `json:"flaggedServerDecisions,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -130,6 +132,38 @@ func (o *InfrastructureDeployOptions) SetServerTypeIdToPreferredServerIds(v map[
 	o.ServerTypeIdToPreferredServerIds = v
 }
 
+// GetFlaggedServerDecisions returns the FlaggedServerDecisions field value if set, zero value otherwise.
+func (o *InfrastructureDeployOptions) GetFlaggedServerDecisions() []InfrastructureDeployServerDecision {
+	if o == nil || IsNil(o.FlaggedServerDecisions) {
+		var ret []InfrastructureDeployServerDecision
+		return ret
+	}
+	return o.FlaggedServerDecisions
+}
+
+// GetFlaggedServerDecisionsOk returns a tuple with the FlaggedServerDecisions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InfrastructureDeployOptions) GetFlaggedServerDecisionsOk() ([]InfrastructureDeployServerDecision, bool) {
+	if o == nil || IsNil(o.FlaggedServerDecisions) {
+		return nil, false
+	}
+	return o.FlaggedServerDecisions, true
+}
+
+// HasFlaggedServerDecisions returns a boolean if a field has been set.
+func (o *InfrastructureDeployOptions) HasFlaggedServerDecisions() bool {
+	if o != nil && !IsNil(o.FlaggedServerDecisions) {
+		return true
+	}
+
+	return false
+}
+
+// SetFlaggedServerDecisions gets a reference to the given []InfrastructureDeployServerDecision and assigns it to the FlaggedServerDecisions field.
+func (o *InfrastructureDeployOptions) SetFlaggedServerDecisions(v []InfrastructureDeployServerDecision) {
+	o.FlaggedServerDecisions = v
+}
+
 func (o InfrastructureDeployOptions) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -144,6 +178,9 @@ func (o InfrastructureDeployOptions) ToMap() (map[string]interface{}, error) {
 	toSerialize["shutdownOptions"] = o.ShutdownOptions
 	if !IsNil(o.ServerTypeIdToPreferredServerIds) {
 		toSerialize["serverTypeIdToPreferredServerIds"] = o.ServerTypeIdToPreferredServerIds
+	}
+	if !IsNil(o.FlaggedServerDecisions) {
+		toSerialize["flaggedServerDecisions"] = o.FlaggedServerDecisions
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -192,6 +229,7 @@ func (o *InfrastructureDeployOptions) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "allowDataLoss")
 		delete(additionalProperties, "shutdownOptions")
 		delete(additionalProperties, "serverTypeIdToPreferredServerIds")
+		delete(additionalProperties, "flaggedServerDecisions")
 		o.AdditionalProperties = additionalProperties
 	}
 

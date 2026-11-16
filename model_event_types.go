@@ -162,6 +162,10 @@ const (
 	EVENTTYPES_SERVER_DISK_WIPED_TOGGLE EventTypes = "server_disk_wiped_toggle"
 	EVENTTYPES_SERVER_FIRMWARE_COMPONENT_UPGRADE EventTypes = "server_firmware_component_upgrade"
 	EVENTTYPES_SERVER_FIRMWARE_COMPONENT_UPGRADE_FAILED EventTypes = "server_firmware_component_upgrade_failed"
+	EVENTTYPES_SERVER_FIRMWARE_UPGRADE_REFUSED EventTypes = "server_firmware_upgrade_refused"
+	EVENTTYPES_SERVER_FIRMWARE_BUNDLE_STARTED EventTypes = "server_firmware_bundle_started"
+	EVENTTYPES_SERVER_FIRMWARE_BUNDLE_FINISHED EventTypes = "server_firmware_bundle_finished"
+	EVENTTYPES_SERVER_FIRMWARE_TARGET_CLEARED EventTypes = "server_firmware_target_cleared"
 	EVENTTYPES_SERVER_FIRMWARE_COMPONENT_UPGRADE_FINISHED EventTypes = "server_firmware_component_upgrade_finished"
 	EVENTTYPES_SERVER_FIRMWARE_COMPONENT_UPGRADE_SCHEDULED EventTypes = "server_firmware_component_upgrade_scheduled"
 	EVENTTYPES_SERVER_FIRMWARE_POLICY_APPLY_ALL EventTypes = "server_firmware_policy_apply_all"
@@ -170,6 +174,7 @@ const (
 	EVENTTYPES_SERVER_FIRMWARE_POLICY_UPDATED EventTypes = "server_firmware_policy_updated"
 	EVENTTYPES_SERVER_CONFIGURATION_DRIFT_DETECTED EventTypes = "server_configuration_drift_detected"
 	EVENTTYPES_SERVER_FIRMWARE_BASELINE_DRIFT_DETECTED EventTypes = "server_firmware_baseline_drift_detected"
+	EVENTTYPES_SYSTEM_MONITOR_ALERT EventTypes = "system_monitor_alert"
 	EVENTTYPES_SERVER_FIRMWARE_DRIFT_TARGET_SYNCED EventTypes = "server_firmware_drift_target_synced"
 	EVENTTYPES_SERVER_IMPORT_GENERIC_ENDPOINT EventTypes = "server_import_generic_endpoint"
 	EVENTTYPES_SERVER_IMPORT_UNMANAGED EventTypes = "server_import_unmanaged"
@@ -234,6 +239,9 @@ const (
 	EVENTTYPES_SYSLOG_MESSAGE_INFO_INSERTED EventTypes = "syslog_message_info_inserted"
 	EVENTTYPES_USER_ACCESS_LEVEL_SET EventTypes = "user_access_level_set"
 	EVENTTYPES_USER_API_KEY_REGENERATED EventTypes = "user_api_key_regenerated"
+	EVENTTYPES_USER_API_TOKEN_CREATED EventTypes = "user_api_token_created"
+	EVENTTYPES_USER_API_TOKEN_REGENERATED EventTypes = "user_api_token_regenerated"
+	EVENTTYPES_USER_API_TOKEN_DELETED EventTypes = "user_api_token_deleted"
 	EVENTTYPES_USER_ARCHIVED EventTypes = "user_archived"
 	EVENTTYPES_USER_DELETED EventTypes = "user_deleted"
 	EVENTTYPES_USER_AUTHENTICATED_PASSWORD EventTypes = "user_authenticated_password"
@@ -315,8 +323,11 @@ const (
 	EVENTTYPES_USER_2FA_RECOVERY_CODE_USED EventTypes = "user_2fa_recovery_code_used"
 	EVENTTYPES_USER_PASSWORD_EXPIRED EventTypes = "user_password_expired"
 	EVENTTYPES_USER_API_KEY_EXPIRED EventTypes = "user_api_key_expired"
+	EVENTTYPES_USER_API_TOKEN_EXPIRED EventTypes = "user_api_token_expired"
+	EVENTTYPES_USER_API_TOKEN_PAUSED EventTypes = "user_api_token_paused"
 	EVENTTYPES_USER_SESSIONS_TERMINATED EventTypes = "user_sessions_terminated"
 	EVENTTYPES_SERVER_HEALTH_STATE_DEGRADED EventTypes = "server_health_state_degraded"
+	EVENTTYPES_SERVER_SKIPPED_DURING_DEPLOY EventTypes = "server_skipped_during_deploy"
 	EVENTTYPES_SERVER_HEALTH_STATE_IMPROVED EventTypes = "server_health_state_improved"
 	EVENTTYPES_NETWORK_DEVICE_VENDOR_UPDATED EventTypes = "network_device_vendor_updated"
 	EVENTTYPES_NETWORK_DEVICE_SNMP_SERVICE_ENABLED EventTypes = "network_device_snmp_service_enabled"
@@ -327,6 +338,8 @@ const (
 	EVENTTYPES_NETWORK_DEVICE_SNMP_MONITORING_DISABLED EventTypes = "network_device_snmp_monitoring_disabled"
 	EVENTTYPES_NETWORK_DEVICE_HEALTH_STATE_DEGRADED EventTypes = "network_device_health_state_degraded"
 	EVENTTYPES_NETWORK_DEVICE_HEALTH_STATE_IMPROVED EventTypes = "network_device_health_state_improved"
+	EVENTTYPES_NETWORK_DEVICE_CONNECTIVITY_ERROR EventTypes = "network_device_connectivity_error"
+	EVENTTYPES_NETWORK_DEVICE_CONNECTIVITY_RESTORED EventTypes = "network_device_connectivity_restored"
 	EVENTTYPES_VM_POOL_HOST_HEALTH_STATE_DEGRADED EventTypes = "vm_pool_host_health_state_degraded"
 	EVENTTYPES_VM_POOL_HOST_HEALTH_STATE_IMPROVED EventTypes = "vm_pool_host_health_state_improved"
 	EVENTTYPES_UNKNOWN_DEFAULT_OPEN_API EventTypes = "unknown_default_open_api"
@@ -475,6 +488,10 @@ var AllowedEventTypesEnumValues = []EventTypes{
 	"server_disk_wiped_toggle",
 	"server_firmware_component_upgrade",
 	"server_firmware_component_upgrade_failed",
+	"server_firmware_upgrade_refused",
+	"server_firmware_bundle_started",
+	"server_firmware_bundle_finished",
+	"server_firmware_target_cleared",
 	"server_firmware_component_upgrade_finished",
 	"server_firmware_component_upgrade_scheduled",
 	"server_firmware_policy_apply_all",
@@ -483,6 +500,7 @@ var AllowedEventTypesEnumValues = []EventTypes{
 	"server_firmware_policy_updated",
 	"server_configuration_drift_detected",
 	"server_firmware_baseline_drift_detected",
+	"system_monitor_alert",
 	"server_firmware_drift_target_synced",
 	"server_import_generic_endpoint",
 	"server_import_unmanaged",
@@ -547,6 +565,9 @@ var AllowedEventTypesEnumValues = []EventTypes{
 	"syslog_message_info_inserted",
 	"user_access_level_set",
 	"user_api_key_regenerated",
+	"user_api_token_created",
+	"user_api_token_regenerated",
+	"user_api_token_deleted",
 	"user_archived",
 	"user_deleted",
 	"user_authenticated_password",
@@ -628,8 +649,11 @@ var AllowedEventTypesEnumValues = []EventTypes{
 	"user_2fa_recovery_code_used",
 	"user_password_expired",
 	"user_api_key_expired",
+	"user_api_token_expired",
+	"user_api_token_paused",
 	"user_sessions_terminated",
 	"server_health_state_degraded",
+	"server_skipped_during_deploy",
 	"server_health_state_improved",
 	"network_device_vendor_updated",
 	"network_device_snmp_service_enabled",
@@ -640,6 +664,8 @@ var AllowedEventTypesEnumValues = []EventTypes{
 	"network_device_snmp_monitoring_disabled",
 	"network_device_health_state_degraded",
 	"network_device_health_state_improved",
+	"network_device_connectivity_error",
+	"network_device_connectivity_restored",
 	"vm_pool_host_health_state_degraded",
 	"vm_pool_host_health_state_improved",
 	"unknown_default_open_api",

@@ -21,6 +21,12 @@ var _ MappedNullable = &LenovoComponentFilter{}
 
 // LenovoComponentFilter struct for LenovoComponentFilter
 type LenovoComponentFilter struct {
+	// Class of the server component, as assigned by the firmware component classifier
+	ComponentClass *ServerComponentClass `json:"componentClass,omitempty"`
+	// Model of the server component
+	ComponentModel *string `json:"componentModel,omitempty"`
+	// PCI ids of the server component
+	Pci *PciIds `json:"pci,omitempty"`
 	// Discriminator field set to lenovo
 	Vendor string `json:"vendor"`
 	// ID of the Lenovo component filter
@@ -29,7 +35,7 @@ type LenovoComponentFilter struct {
 	Submodel string `json:"submodel"`
 	// Serial number for Lenovo
 	SerialNumber string `json:"serialNumber"`
-	// Component name for Lenovo
+	// Component name for Lenovo; gpu takes the binaries declared for GPUs (componentClass gpu)
 	ComponentName string `json:"componentName"`
 	AdditionalProperties map[string]interface{}
 }
@@ -56,6 +62,102 @@ func NewLenovoComponentFilter(vendor string, id int64, submodel string, serialNu
 func NewLenovoComponentFilterWithDefaults() *LenovoComponentFilter {
 	this := LenovoComponentFilter{}
 	return &this
+}
+
+// GetComponentClass returns the ComponentClass field value if set, zero value otherwise.
+func (o *LenovoComponentFilter) GetComponentClass() ServerComponentClass {
+	if o == nil || IsNil(o.ComponentClass) {
+		var ret ServerComponentClass
+		return ret
+	}
+	return *o.ComponentClass
+}
+
+// GetComponentClassOk returns a tuple with the ComponentClass field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LenovoComponentFilter) GetComponentClassOk() (*ServerComponentClass, bool) {
+	if o == nil || IsNil(o.ComponentClass) {
+		return nil, false
+	}
+	return o.ComponentClass, true
+}
+
+// HasComponentClass returns a boolean if a field has been set.
+func (o *LenovoComponentFilter) HasComponentClass() bool {
+	if o != nil && !IsNil(o.ComponentClass) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentClass gets a reference to the given ServerComponentClass and assigns it to the ComponentClass field.
+func (o *LenovoComponentFilter) SetComponentClass(v ServerComponentClass) {
+	o.ComponentClass = &v
+}
+
+// GetComponentModel returns the ComponentModel field value if set, zero value otherwise.
+func (o *LenovoComponentFilter) GetComponentModel() string {
+	if o == nil || IsNil(o.ComponentModel) {
+		var ret string
+		return ret
+	}
+	return *o.ComponentModel
+}
+
+// GetComponentModelOk returns a tuple with the ComponentModel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LenovoComponentFilter) GetComponentModelOk() (*string, bool) {
+	if o == nil || IsNil(o.ComponentModel) {
+		return nil, false
+	}
+	return o.ComponentModel, true
+}
+
+// HasComponentModel returns a boolean if a field has been set.
+func (o *LenovoComponentFilter) HasComponentModel() bool {
+	if o != nil && !IsNil(o.ComponentModel) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentModel gets a reference to the given string and assigns it to the ComponentModel field.
+func (o *LenovoComponentFilter) SetComponentModel(v string) {
+	o.ComponentModel = &v
+}
+
+// GetPci returns the Pci field value if set, zero value otherwise.
+func (o *LenovoComponentFilter) GetPci() PciIds {
+	if o == nil || IsNil(o.Pci) {
+		var ret PciIds
+		return ret
+	}
+	return *o.Pci
+}
+
+// GetPciOk returns a tuple with the Pci field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LenovoComponentFilter) GetPciOk() (*PciIds, bool) {
+	if o == nil || IsNil(o.Pci) {
+		return nil, false
+	}
+	return o.Pci, true
+}
+
+// HasPci returns a boolean if a field has been set.
+func (o *LenovoComponentFilter) HasPci() bool {
+	if o != nil && !IsNil(o.Pci) {
+		return true
+	}
+
+	return false
+}
+
+// SetPci gets a reference to the given PciIds and assigns it to the Pci field.
+func (o *LenovoComponentFilter) SetPci(v PciIds) {
+	o.Pci = &v
 }
 
 // GetVendor returns the Vendor field value
@@ -188,6 +290,15 @@ func (o LenovoComponentFilter) MarshalJSON() ([]byte, error) {
 
 func (o LenovoComponentFilter) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.ComponentClass) {
+		toSerialize["componentClass"] = o.ComponentClass
+	}
+	if !IsNil(o.ComponentModel) {
+		toSerialize["componentModel"] = o.ComponentModel
+	}
+	if !IsNil(o.Pci) {
+		toSerialize["pci"] = o.Pci
+	}
 	toSerialize["vendor"] = o.Vendor
 	toSerialize["id"] = o.Id
 	toSerialize["submodel"] = o.Submodel
@@ -240,6 +351,9 @@ func (o *LenovoComponentFilter) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "componentClass")
+		delete(additionalProperties, "componentModel")
+		delete(additionalProperties, "pci")
 		delete(additionalProperties, "vendor")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "submodel")

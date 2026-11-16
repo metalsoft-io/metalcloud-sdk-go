@@ -15,8 +15,6 @@ Name | Type | Description | Notes
 **BackupEnabled** | Pointer to **bool** | Whether backup is enabled on the device | [optional] 
 **DriftDetectionEnabled** | Pointer to **bool** | Whether drift detection is enabled on the device | [optional] 
 **IsStorageSwitch** | Pointer to **bool** | Is storage network device | [optional] 
-**IsBorderDevice** | Pointer to **bool** | Is border device | [optional] 
-**QuarantineVlan** | Pointer to **int32** | The VLAN ID for the quarantine network | [optional] 
 **ManagementAddress** | Pointer to **NullableString** | Management Address | [optional] 
 **ManagementPort** | Pointer to **NullableFloat32** | Management Port | [optional] 
 **Username** | Pointer to **NullableString** | The username used for management authentication. Optional for planned devices. | [optional] 
@@ -361,56 +359,6 @@ SetIsStorageSwitch sets IsStorageSwitch field to given value.
 `func (o *UpdateNetworkDevice) HasIsStorageSwitch() bool`
 
 HasIsStorageSwitch returns a boolean if a field has been set.
-
-### GetIsBorderDevice
-
-`func (o *UpdateNetworkDevice) GetIsBorderDevice() bool`
-
-GetIsBorderDevice returns the IsBorderDevice field if non-nil, zero value otherwise.
-
-### GetIsBorderDeviceOk
-
-`func (o *UpdateNetworkDevice) GetIsBorderDeviceOk() (*bool, bool)`
-
-GetIsBorderDeviceOk returns a tuple with the IsBorderDevice field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetIsBorderDevice
-
-`func (o *UpdateNetworkDevice) SetIsBorderDevice(v bool)`
-
-SetIsBorderDevice sets IsBorderDevice field to given value.
-
-### HasIsBorderDevice
-
-`func (o *UpdateNetworkDevice) HasIsBorderDevice() bool`
-
-HasIsBorderDevice returns a boolean if a field has been set.
-
-### GetQuarantineVlan
-
-`func (o *UpdateNetworkDevice) GetQuarantineVlan() int32`
-
-GetQuarantineVlan returns the QuarantineVlan field if non-nil, zero value otherwise.
-
-### GetQuarantineVlanOk
-
-`func (o *UpdateNetworkDevice) GetQuarantineVlanOk() (*int32, bool)`
-
-GetQuarantineVlanOk returns a tuple with the QuarantineVlan field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetQuarantineVlan
-
-`func (o *UpdateNetworkDevice) SetQuarantineVlan(v int32)`
-
-SetQuarantineVlan sets QuarantineVlan field to given value.
-
-### HasQuarantineVlan
-
-`func (o *UpdateNetworkDevice) HasQuarantineVlan() bool`
-
-HasQuarantineVlan returns a boolean if a field has been set.
 
 ### GetManagementAddress
 
@@ -1584,20 +1532,20 @@ HasAuthenticationOptions returns a boolean if a field has been set.
 
 ### GetTagsMap
 
-`func (o *UpdateNetworkDevice) GetTagsMap() map[string]*string`
+`func (o *UpdateNetworkDevice) GetTagsMap() map[string]string`
 
 GetTagsMap returns the TagsMap field if non-nil, zero value otherwise.
 
 ### GetTagsMapOk
 
-`func (o *UpdateNetworkDevice) GetTagsMapOk() (*map[string]*string, bool)`
+`func (o *UpdateNetworkDevice) GetTagsMapOk() (*map[string]string, bool)`
 
 GetTagsMapOk returns a tuple with the TagsMap field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTagsMap
 
-`func (o *UpdateNetworkDevice) SetTagsMap(v map[string]*string)`
+`func (o *UpdateNetworkDevice) SetTagsMap(v map[string]string)`
 
 SetTagsMap sets TagsMap field to given value.
 

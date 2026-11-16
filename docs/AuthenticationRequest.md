@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CaptchaToken** | Pointer to **string** | CAPTCHA token, when a login widget is configured | [optional] 
 **Provider** | **string** | Type of the authentication request. | [default to "built-in"]
 **Properties** | [**AuthenticationRequestProperties**](AuthenticationRequestProperties.md) |  | 
 
@@ -25,6 +26,31 @@ will change when the set of required properties is changed
 NewAuthenticationRequestWithDefaults instantiates a new AuthenticationRequest object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetCaptchaToken
+
+`func (o *AuthenticationRequest) GetCaptchaToken() string`
+
+GetCaptchaToken returns the CaptchaToken field if non-nil, zero value otherwise.
+
+### GetCaptchaTokenOk
+
+`func (o *AuthenticationRequest) GetCaptchaTokenOk() (*string, bool)`
+
+GetCaptchaTokenOk returns a tuple with the CaptchaToken field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCaptchaToken
+
+`func (o *AuthenticationRequest) SetCaptchaToken(v string)`
+
+SetCaptchaToken sets CaptchaToken field to given value.
+
+### HasCaptchaToken
+
+`func (o *AuthenticationRequest) HasCaptchaToken() bool`
+
+HasCaptchaToken returns a boolean if a field has been set.
 
 ### GetProvider
 

@@ -27,7 +27,7 @@ type VMInstanceGroupNetworkConnection struct {
 	AccessMode NetworkEndpointGroupAllowedAccessMode `json:"accessMode"`
 	// The MTU of the logical network
 	Mtu *int32 `json:"mtu,omitempty"`
-	// Minimum number of interfaces for this connection. Only configurable when the logical network is l3Only. Null/unset means no minimum.
+	// Minimum number of interfaces for this connection. Only configurable when the logical network is l3Only or Fibre Channel - for Fibre Channel it is the number of initiator ports a server must have cabled into the fabric, one on each of that many distinct FC switches of it. Null/unset means no minimum.
 	InterfaceCount NullableInt32 `json:"interfaceCount,omitempty"`
 	// Whether the logical network provides a default route
 	ProvidesDefaultRoute *bool `json:"providesDefaultRoute,omitempty"`

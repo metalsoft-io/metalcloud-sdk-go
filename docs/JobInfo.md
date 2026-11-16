@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **JobId** | Pointer to **int64** | The id of the job. | [optional] 
-**JobGroupId** | **int64** | The id of the job group. | 
+**JobGroupId** | Pointer to **int64** | The id of the job group. | [optional] 
 
 ## Methods
 
 ### NewJobInfo
 
-`func NewJobInfo(jobGroupId int64, ) *JobInfo`
+`func NewJobInfo() *JobInfo`
 
 NewJobInfo instantiates a new JobInfo object
 This constructor will assign default values to properties that have it defined,
@@ -70,6 +70,11 @@ and a boolean to check if the value has been set.
 
 SetJobGroupId sets JobGroupId field to given value.
 
+### HasJobGroupId
+
+`func (o *JobInfo) HasJobGroupId() bool`
+
+HasJobGroupId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

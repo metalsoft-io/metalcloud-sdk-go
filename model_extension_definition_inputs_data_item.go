@@ -21,6 +21,7 @@ type ExtensionDefinitionInputsDataItem struct {
 	ExtensionInputBoolean *ExtensionInputBoolean
 	ExtensionInputEnum *ExtensionInputEnum
 	ExtensionInputInteger *ExtensionInputInteger
+	ExtensionInputLogicalNetwork *ExtensionInputLogicalNetwork
 	ExtensionInputNetworkProfile *ExtensionInputNetworkProfile
 	ExtensionInputOsTemplate *ExtensionInputOsTemplate
 	ExtensionInputServerType *ExtensionInputServerType
@@ -45,6 +46,13 @@ func ExtensionInputEnumAsExtensionDefinitionInputsDataItem(v *ExtensionInputEnum
 func ExtensionInputIntegerAsExtensionDefinitionInputsDataItem(v *ExtensionInputInteger) ExtensionDefinitionInputsDataItem {
 	return ExtensionDefinitionInputsDataItem{
 		ExtensionInputInteger: v,
+	}
+}
+
+// ExtensionInputLogicalNetworkAsExtensionDefinitionInputsDataItem is a convenience function that returns ExtensionInputLogicalNetwork wrapped in ExtensionDefinitionInputsDataItem
+func ExtensionInputLogicalNetworkAsExtensionDefinitionInputsDataItem(v *ExtensionInputLogicalNetwork) ExtensionDefinitionInputsDataItem {
+	return ExtensionDefinitionInputsDataItem{
+		ExtensionInputLogicalNetwork: v,
 	}
 }
 
@@ -123,6 +131,18 @@ func (dst *ExtensionDefinitionInputsDataItem) UnmarshalJSON(data []byte) error {
 		}
 	}
 
+	// check if the discriminator value is 'ExtensionInputLogicalNetwork'
+	if jsonDict["inputType"] == "ExtensionInputLogicalNetwork" {
+		// try to unmarshal JSON data into ExtensionInputLogicalNetwork
+		err = json.Unmarshal(data, &dst.ExtensionInputLogicalNetwork)
+		if err == nil {
+			return nil // data stored in dst.ExtensionInputLogicalNetwork, return on the first match
+		} else {
+			dst.ExtensionInputLogicalNetwork = nil
+			return fmt.Errorf("failed to unmarshal ExtensionDefinitionInputsDataItem as ExtensionInputLogicalNetwork: %s", err.Error())
+		}
+	}
+
 	// check if the discriminator value is 'ExtensionInputNetworkProfile'
 	if jsonDict["inputType"] == "ExtensionInputNetworkProfile" {
 		// try to unmarshal JSON data into ExtensionInputNetworkProfile
@@ -188,6 +208,10 @@ func (src ExtensionDefinitionInputsDataItem) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.ExtensionInputInteger)
 	}
 
+	if src.ExtensionInputLogicalNetwork != nil {
+		return json.Marshal(&src.ExtensionInputLogicalNetwork)
+	}
+
 	if src.ExtensionInputNetworkProfile != nil {
 		return json.Marshal(&src.ExtensionInputNetworkProfile)
 	}
@@ -224,6 +248,10 @@ func (obj *ExtensionDefinitionInputsDataItem) GetActualInstance() (interface{}) 
 		return obj.ExtensionInputInteger
 	}
 
+	if obj.ExtensionInputLogicalNetwork != nil {
+		return obj.ExtensionInputLogicalNetwork
+	}
+
 	if obj.ExtensionInputNetworkProfile != nil {
 		return obj.ExtensionInputNetworkProfile
 	}
@@ -256,6 +284,10 @@ func (obj ExtensionDefinitionInputsDataItem) GetActualInstanceValue() (interface
 
 	if obj.ExtensionInputInteger != nil {
 		return *obj.ExtensionInputInteger
+	}
+
+	if obj.ExtensionInputLogicalNetwork != nil {
+		return *obj.ExtensionInputLogicalNetwork
 	}
 
 	if obj.ExtensionInputNetworkProfile != nil {

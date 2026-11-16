@@ -2402,7 +2402,7 @@ type EndpointInstanceGroupAPIUpdateEndpointInstanceGroupNetworkConfigurationConn
 	ctx context.Context
 	ApiService *EndpointInstanceGroupAPIService
 	endpointInstanceGroupId int64
-	connectionId float32
+	connectionId int64
 	updateNetworkEndpointGroupLogicalNetwork *UpdateNetworkEndpointGroupLogicalNetwork
 }
 
@@ -2424,7 +2424,7 @@ UpdateEndpointInstanceGroupNetworkConfigurationConnection Update a network conne
  @param connectionId
  @return EndpointInstanceGroupAPIUpdateEndpointInstanceGroupNetworkConfigurationConnectionRequest
 */
-func (a *EndpointInstanceGroupAPIService) UpdateEndpointInstanceGroupNetworkConfigurationConnection(ctx context.Context, endpointInstanceGroupId int64, connectionId float32) EndpointInstanceGroupAPIUpdateEndpointInstanceGroupNetworkConfigurationConnectionRequest {
+func (a *EndpointInstanceGroupAPIService) UpdateEndpointInstanceGroupNetworkConfigurationConnection(ctx context.Context, endpointInstanceGroupId int64, connectionId int64) EndpointInstanceGroupAPIUpdateEndpointInstanceGroupNetworkConfigurationConnectionRequest {
 	return EndpointInstanceGroupAPIUpdateEndpointInstanceGroupNetworkConfigurationConnectionRequest{
 		ApiService: a,
 		ctx: ctx,

@@ -7,13 +7,14 @@ Name | Type | Description | Notes
 **Username** | Pointer to **string** | The username of the server. | [optional] 
 **Password** | Pointer to **string** | The password of the server. | [optional] 
 **Host** | Pointer to **string** | The host of the server. | [optional] 
-**UpdateOnServer** | **bool** | Flag to indicate if the credentials should be updated on the server as well. | 
+**UpdateOnServer** | Pointer to **bool** | Flag to indicate if the credentials should be updated on the server as well. | [optional] 
+**TestCredentials** | Pointer to **bool** | Flag to indicate if the credentials should be tested before saved in MetalSoft. | [optional] 
 
 ## Methods
 
 ### NewUpdateServerIpmiCredentials
 
-`func NewUpdateServerIpmiCredentials(updateOnServer bool, ) *UpdateServerIpmiCredentials`
+`func NewUpdateServerIpmiCredentials() *UpdateServerIpmiCredentials`
 
 NewUpdateServerIpmiCredentials instantiates a new UpdateServerIpmiCredentials object
 This constructor will assign default values to properties that have it defined,
@@ -122,6 +123,36 @@ and a boolean to check if the value has been set.
 
 SetUpdateOnServer sets UpdateOnServer field to given value.
 
+### HasUpdateOnServer
+
+`func (o *UpdateServerIpmiCredentials) HasUpdateOnServer() bool`
+
+HasUpdateOnServer returns a boolean if a field has been set.
+
+### GetTestCredentials
+
+`func (o *UpdateServerIpmiCredentials) GetTestCredentials() bool`
+
+GetTestCredentials returns the TestCredentials field if non-nil, zero value otherwise.
+
+### GetTestCredentialsOk
+
+`func (o *UpdateServerIpmiCredentials) GetTestCredentialsOk() (*bool, bool)`
+
+GetTestCredentialsOk returns a tuple with the TestCredentials field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTestCredentials
+
+`func (o *UpdateServerIpmiCredentials) SetTestCredentials(v bool)`
+
+SetTestCredentials sets TestCredentials field to given value.
+
+### HasTestCredentials
+
+`func (o *UpdateServerIpmiCredentials) HasTestCredentials() bool`
+
+HasTestCredentials returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

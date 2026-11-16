@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Tunnel** | Pointer to [**TunnelConfiguration**](TunnelConfiguration.md) |  | [optional] 
 **GatewayApi** | Pointer to [**GatewayConfiguration**](GatewayConfiguration.md) |  | [optional] 
 **ImageBuilder** | Pointer to [**ImageBuilderConfiguration**](ImageBuilderConfiguration.md) |  | [optional] 
+**Inventory** | Pointer to [**InventoryConfiguration**](InventoryConfiguration.md) |  | [optional] 
 
 ## Methods
 
@@ -179,6 +180,31 @@ SetImageBuilder sets ImageBuilder field to given value.
 `func (o *Configurations) HasImageBuilder() bool`
 
 HasImageBuilder returns a boolean if a field has been set.
+
+### GetInventory
+
+`func (o *Configurations) GetInventory() InventoryConfiguration`
+
+GetInventory returns the Inventory field if non-nil, zero value otherwise.
+
+### GetInventoryOk
+
+`func (o *Configurations) GetInventoryOk() (*InventoryConfiguration, bool)`
+
+GetInventoryOk returns a tuple with the Inventory field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInventory
+
+`func (o *Configurations) SetInventory(v InventoryConfiguration)`
+
+SetInventory sets Inventory field to given value.
+
+### HasInventory
+
+`func (o *Configurations) HasInventory() bool`
+
+HasInventory returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

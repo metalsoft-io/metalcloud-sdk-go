@@ -33,6 +33,7 @@ Name | Type | Description | Notes
 **PortsData** | Pointer to [**[]StoragePort**](StoragePort.md) | Data ports (for certain storages like Pure Flash Blade which offer only NFS and S3 protocols) | [optional] 
 **Servers** | Pointer to [**[]StoragePort**](StoragePort.md) | Array of storage servers | [optional] 
 **Nodes** | Pointer to [**[]StorageNodes**](StorageNodes.md) | Array of storage nodes | [optional] 
+**MdmVirtualIps** | Pointer to **[]string** | MDM Virtual IPs (for certain storages like Dell PowerFlex) | [optional] 
 **InfoGatherError** | Pointer to **string** | Error message when gathering storage info | [optional] 
 **ConfigureError** | Pointer to **string** | Error message when configuring storage | [optional] 
 
@@ -779,6 +780,31 @@ SetNodes sets Nodes field to given value.
 `func (o *StorageOptions) HasNodes() bool`
 
 HasNodes returns a boolean if a field has been set.
+
+### GetMdmVirtualIps
+
+`func (o *StorageOptions) GetMdmVirtualIps() []string`
+
+GetMdmVirtualIps returns the MdmVirtualIps field if non-nil, zero value otherwise.
+
+### GetMdmVirtualIpsOk
+
+`func (o *StorageOptions) GetMdmVirtualIpsOk() (*[]string, bool)`
+
+GetMdmVirtualIpsOk returns a tuple with the MdmVirtualIps field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMdmVirtualIps
+
+`func (o *StorageOptions) SetMdmVirtualIps(v []string)`
+
+SetMdmVirtualIps sets MdmVirtualIps field to given value.
+
+### HasMdmVirtualIps
+
+`func (o *StorageOptions) HasMdmVirtualIps() bool`
+
+HasMdmVirtualIps returns a boolean if a field has been set.
 
 ### GetInfoGatherError
 

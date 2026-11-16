@@ -22,6 +22,8 @@ var _ MappedNullable = &ServerRegistrationProfileSettings{}
 type ServerRegistrationProfileSettings struct {
 	// Server registration password settings. If using \"user\" then the password remains unchanged at the end of the registration process. If using \"random\" then a random password will be generated and set on the server during registration.
 	RegisterCredentials *string `json:"registerCredentials,omitempty"`
+	// Whether to shutdown the switch interfaces connected to the server when the server is not used
+	ShutdownSwitchInterfaces *bool `json:"shutdownSwitchInterfaces,omitempty"`
 	// Minimum number of switch-connected interfaces required
 	MinimumNumberOfConnectedInterfaces *float32 `json:"minimumNumberOfConnectedInterfaces,omitempty"`
 	// Whether to always attempt to discover interfaces with BDK
@@ -75,6 +77,8 @@ func NewServerRegistrationProfileSettings() *ServerRegistrationProfileSettings {
 	this := ServerRegistrationProfileSettings{}
 	var registerCredentials string = "user"
 	this.RegisterCredentials = &registerCredentials
+	var shutdownSwitchInterfaces bool = true
+	this.ShutdownSwitchInterfaces = &shutdownSwitchInterfaces
 	var minimumNumberOfConnectedInterfaces float32 = 1
 	this.MinimumNumberOfConnectedInterfaces = &minimumNumberOfConnectedInterfaces
 	var alwaysDiscoverInterfacesWithBDK bool = true
@@ -121,6 +125,8 @@ func NewServerRegistrationProfileSettingsWithDefaults() *ServerRegistrationProfi
 	this := ServerRegistrationProfileSettings{}
 	var registerCredentials string = "user"
 	this.RegisterCredentials = &registerCredentials
+	var shutdownSwitchInterfaces bool = true
+	this.ShutdownSwitchInterfaces = &shutdownSwitchInterfaces
 	var minimumNumberOfConnectedInterfaces float32 = 1
 	this.MinimumNumberOfConnectedInterfaces = &minimumNumberOfConnectedInterfaces
 	var alwaysDiscoverInterfacesWithBDK bool = true
@@ -190,6 +196,38 @@ func (o *ServerRegistrationProfileSettings) HasRegisterCredentials() bool {
 // SetRegisterCredentials gets a reference to the given string and assigns it to the RegisterCredentials field.
 func (o *ServerRegistrationProfileSettings) SetRegisterCredentials(v string) {
 	o.RegisterCredentials = &v
+}
+
+// GetShutdownSwitchInterfaces returns the ShutdownSwitchInterfaces field value if set, zero value otherwise.
+func (o *ServerRegistrationProfileSettings) GetShutdownSwitchInterfaces() bool {
+	if o == nil || IsNil(o.ShutdownSwitchInterfaces) {
+		var ret bool
+		return ret
+	}
+	return *o.ShutdownSwitchInterfaces
+}
+
+// GetShutdownSwitchInterfacesOk returns a tuple with the ShutdownSwitchInterfaces field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerRegistrationProfileSettings) GetShutdownSwitchInterfacesOk() (*bool, bool) {
+	if o == nil || IsNil(o.ShutdownSwitchInterfaces) {
+		return nil, false
+	}
+	return o.ShutdownSwitchInterfaces, true
+}
+
+// HasShutdownSwitchInterfaces returns a boolean if a field has been set.
+func (o *ServerRegistrationProfileSettings) HasShutdownSwitchInterfaces() bool {
+	if o != nil && !IsNil(o.ShutdownSwitchInterfaces) {
+		return true
+	}
+
+	return false
+}
+
+// SetShutdownSwitchInterfaces gets a reference to the given bool and assigns it to the ShutdownSwitchInterfaces field.
+func (o *ServerRegistrationProfileSettings) SetShutdownSwitchInterfaces(v bool) {
+	o.ShutdownSwitchInterfaces = &v
 }
 
 // GetMinimumNumberOfConnectedInterfaces returns the MinimumNumberOfConnectedInterfaces field value if set, zero value otherwise.
@@ -845,6 +883,9 @@ func (o ServerRegistrationProfileSettings) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.RegisterCredentials) {
 		toSerialize["registerCredentials"] = o.RegisterCredentials
 	}
+	if !IsNil(o.ShutdownSwitchInterfaces) {
+		toSerialize["shutdownSwitchInterfaces"] = o.ShutdownSwitchInterfaces
+	}
 	if !IsNil(o.MinimumNumberOfConnectedInterfaces) {
 		toSerialize["minimumNumberOfConnectedInterfaces"] = o.MinimumNumberOfConnectedInterfaces
 	}
@@ -928,6 +969,7 @@ func (o *ServerRegistrationProfileSettings) UnmarshalJSON(data []byte) (err erro
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "registerCredentials")
+		delete(additionalProperties, "shutdownSwitchInterfaces")
 		delete(additionalProperties, "minimumNumberOfConnectedInterfaces")
 		delete(additionalProperties, "alwaysDiscoverInterfacesWithBDK")
 		delete(additionalProperties, "clearTpm")

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SharedSecret** | **string** | Shared secret used for tunnel authentication | 
+**SharedSecret** | **string** | Shared secret used for tunnel authentication (write-only; never returned by the API) | 
 **Bdk** | [**TunnelBdk**](TunnelBdk.md) | BDK service credentials | 
 **Syslog** | [**TunnelSyslog**](TunnelSyslog.md) | Syslog message filtering configuration | 
 

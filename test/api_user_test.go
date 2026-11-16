@@ -22,6 +22,31 @@ func Test_sdk_UserAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test UserAPIService CreateUserApiToken", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.UserAPI.CreateUserApiToken(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test UserAPIService DeleteUserApiToken", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var apiTokenId int64
+
+		httpRes, err := apiClient.UserAPI.DeleteUserApiToken(context.Background(), apiTokenId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test UserAPIService DisableUser2FA", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -57,11 +82,25 @@ func Test_sdk_UserAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test UserAPIService GetUserApiKey", func(t *testing.T) {
+	t.Run("Test UserAPIService GetUserApiToken", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.UserAPI.GetUserApiKey(context.Background()).Execute()
+		var apiTokenId int64
+
+		resp, httpRes, err := apiClient.UserAPI.GetUserApiToken(context.Background(), apiTokenId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test UserAPIService GetUserApiTokenSettings", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.UserAPI.GetUserApiTokenSettings(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -77,6 +116,28 @@ func Test_sdk_UserAPIService(t *testing.T) {
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test UserAPIService HandleEmailVerify", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		httpRes, err := apiClient.UserAPI.HandleEmailVerify(context.Background()).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test UserAPIService HandleUserResetPassword", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		httpRes, err := apiClient.UserAPI.HandleUserResetPassword(context.Background()).Execute()
+
+		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -104,11 +165,58 @@ func Test_sdk_UserAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test UserAPIService RegenerateUserApiKey", func(t *testing.T) {
+	t.Run("Test UserAPIService ListUserApiTokens", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.UserAPI.RegenerateUserApiKey(context.Background()).Execute()
+		resp, httpRes, err := apiClient.UserAPI.ListUserApiTokens(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test UserAPIService ReauthenticateUser", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		httpRes, err := apiClient.UserAPI.ReauthenticateUser(context.Background()).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test UserAPIService ReauthenticateUserOidc", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		httpRes, err := apiClient.UserAPI.ReauthenticateUserOidc(context.Background()).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test UserAPIService ReauthenticateUserSaml", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		httpRes, err := apiClient.UserAPI.ReauthenticateUserSaml(context.Background()).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test UserAPIService RegenerateUserApiToken", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var apiTokenId int64
+
+		resp, httpRes, err := apiClient.UserAPI.RegenerateUserApiToken(context.Background(), apiTokenId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -136,28 +244,6 @@ func Test_sdk_UserAPIService(t *testing.T) {
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test UserAPIService UserControllerHandleEmailVerify", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		httpRes, err := apiClient.UserAPI.UserControllerHandleEmailVerify(context.Background()).Execute()
-
-		require.Nil(t, err)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test UserAPIService UserControllerHandleUserResetPassword", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		httpRes, err := apiClient.UserAPI.UserControllerHandleUserResetPassword(context.Background()).Execute()
-
-		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})

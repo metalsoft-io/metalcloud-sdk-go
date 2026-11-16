@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SamlHostname** | Pointer to **map[string]interface{}** | Base URL of the SAML identity provider | [optional] 
+**SamlHostname** | Pointer to **string** | Base URL of the SAML identity provider | [optional] 
 
 ## Methods
 
@@ -27,20 +27,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetSamlHostname
 
-`func (o *MicroservicesAuth) GetSamlHostname() map[string]interface{}`
+`func (o *MicroservicesAuth) GetSamlHostname() string`
 
 GetSamlHostname returns the SamlHostname field if non-nil, zero value otherwise.
 
 ### GetSamlHostnameOk
 
-`func (o *MicroservicesAuth) GetSamlHostnameOk() (*map[string]interface{}, bool)`
+`func (o *MicroservicesAuth) GetSamlHostnameOk() (*string, bool)`
 
 GetSamlHostnameOk returns a tuple with the SamlHostname field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSamlHostname
 
-`func (o *MicroservicesAuth) SetSamlHostname(v map[string]interface{})`
+`func (o *MicroservicesAuth) SetSamlHostname(v string)`
 
 SetSamlHostname sets SamlHostname field to given value.
 

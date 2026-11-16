@@ -3,12 +3,6 @@
 ## Enum
 
 
-* `ADMIN_MAINTENANCE_WRITE` (value: `"admin_maintenance_write"`)
-
-* `AFC_READ` (value: `"afc_read"`)
-
-* `AFC_WRITE` (value: `"afc_write"`)
-
 * `AI_READ` (value: `"ai_read"`)
 
 * `API_KEY_USE` (value: `"api_key_use"`)
@@ -93,6 +87,8 @@
 
 * `EXTENSIONS_WRITE` (value: `"extensions_write"`)
 
+* `EXTENSION_CREDENTIALS_READ` (value: `"extension_credentials_read"`)
+
 * `EXTENSION_INSTANCES_READ` (value: `"extension_instances_read"`)
 
 * `EXTENSION_INSTANCES_WRITE` (value: `"extension_instances_write"`)
@@ -123,6 +119,8 @@
 
 * `GLOBAL_CONFIGURATIONS_WRITE` (value: `"global_configurations_write"`)
 
+* `GLOBAL_TOKEN_WRITE` (value: `"global_token_write"`)
+
 * `IMPERSONATE` (value: `"impersonate"`)
 
 * `INFRASTRUCTURES_READ` (value: `"infrastructures_read"`)
@@ -147,11 +145,11 @@
 
 * `LOGICAL_NETWORK_INTERCONNECT_WRITE` (value: `"logical_network_interconnect_write"`)
 
-* `MAINTENANCE_WRITE` (value: `"maintenance_write"`)
-
 * `NETWORK_DEVICE_CONFIGURATION_TEMPLATES_READ` (value: `"network_device_configuration_templates_read"`)
 
 * `NETWORK_DEVICE_CONFIGURATION_TEMPLATES_WRITE` (value: `"network_device_configuration_templates_write"`)
+
+* `NETWORK_DEVICE_CONTROLLER_CREDENTIALS_READ` (value: `"network_device_controller_credentials_read"`)
 
 * `NETWORK_DEVICE_CREDENTIALS_READ` (value: `"network_device_credentials_read"`)
 
@@ -178,6 +176,14 @@
 * `NETWORK_PROFILES_READ` (value: `"network_profiles_read"`)
 
 * `NETWORK_PROFILES_WRITE` (value: `"network_profiles_write"`)
+
+* `NETWORK_PROFILE_ALLOWED_FOR_USER_READ` (value: `"network_profile_allowed_for_user_read"`)
+
+* `NETWORK_PROFILE_ALLOWED_FOR_USER_WRITE` (value: `"network_profile_allowed_for_user_write"`)
+
+* `NETWORK_PROFILE_ALLOW_SPECIFIC_VLAN_IDS` (value: `"network_profile_allow_specific_vlan_ids"`)
+
+* `NETWORK_PROFILE_MARK_AS_PUBLIC` (value: `"network_profile_mark_as_public"`)
 
 * `OS_TEMPLATE_CREDENTIALS_READ` (value: `"os_template_credentials_read"`)
 
@@ -235,13 +241,13 @@
 
 * `SERVER_TYPE_UTILIZATION_REPORT_READ` (value: `"server_type_utilization_report_read"`)
 
-* `SITES_READ` (value: `"sites_read"`)
-
-* `SITES_WRITE` (value: `"sites_write"`)
-
 * `SITE_READ` (value: `"site_read"`)
 
 * `SITE_WRITE` (value: `"site_write"`)
+
+* `SPECIAL_PURPOSE_TAGS_READ` (value: `"special_purpose_tags_read"`)
+
+* `SPECIAL_PURPOSE_TAGS_WRITE` (value: `"special_purpose_tags_write"`)
 
 * `STORAGE_CREDENTIALS_READ` (value: `"storage_credentials_read"`)
 
@@ -257,10 +263,6 @@
 
 * `SUBNETS_WRITE` (value: `"subnets_write"`)
 
-* `SUBSCRIPTIONS_READ` (value: `"subscriptions_read"`)
-
-* `SUBSCRIPTIONS_WRITE` (value: `"subscriptions_write"`)
-
 * `SWITCHES_READ` (value: `"switches_read"`)
 
 * `SWITCHES_WRITE` (value: `"switches_write"`)
@@ -272,6 +274,8 @@
 * `TEMPLATES_WRITE` (value: `"templates_write"`)
 
 * `USERS_2FA_DISABLE` (value: `"users_2fa_disable"`)
+
+* `USERS_AND_PERMISSIONS_READ` (value: `"users_and_permissions_read"`)
 
 * `USERS_AND_PERMISSIONS_WRITE` (value: `"users_and_permissions_write"`)
 

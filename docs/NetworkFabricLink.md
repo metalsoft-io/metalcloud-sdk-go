@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **NetworkFabricLinkAggregationId** | Pointer to **int64** | Unique identifier for the network fabric link aggregation | [optional] 
 **NetworkDeviceAInterfaceId** | Pointer to **int64** | Unique identifier for the network device A interface. Required when externalSystemId is not set; also required when externalSystemId is set (the device side of the link). | [optional] 
 **NetworkDeviceBInterfaceId** | Pointer to **int64** | Unique identifier for the network device B interface. Required when externalSystemId is not set; must not be set when externalSystemId is provided. | [optional] 
+**NetworkDeviceAId** | Pointer to **int64** | Unique identifier for the network device A. | [optional] 
+**NetworkDeviceBId** | Pointer to **int64** | Unique identifier for the network device B. | [optional] 
 **ExternalSystemId** | Pointer to **int64** | Unique identifier for the external system acting as side B of this link. When set, networkDeviceAInterfaceId must be provided and networkDeviceBInterfaceId must be omitted. | [optional] 
 **LinkType** | **string** | Type of the network fabric link | 
 **Status** | **string** | Status of the network fabric link | 
@@ -215,6 +217,56 @@ SetNetworkDeviceBInterfaceId sets NetworkDeviceBInterfaceId field to given value
 `func (o *NetworkFabricLink) HasNetworkDeviceBInterfaceId() bool`
 
 HasNetworkDeviceBInterfaceId returns a boolean if a field has been set.
+
+### GetNetworkDeviceAId
+
+`func (o *NetworkFabricLink) GetNetworkDeviceAId() int64`
+
+GetNetworkDeviceAId returns the NetworkDeviceAId field if non-nil, zero value otherwise.
+
+### GetNetworkDeviceAIdOk
+
+`func (o *NetworkFabricLink) GetNetworkDeviceAIdOk() (*int64, bool)`
+
+GetNetworkDeviceAIdOk returns a tuple with the NetworkDeviceAId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNetworkDeviceAId
+
+`func (o *NetworkFabricLink) SetNetworkDeviceAId(v int64)`
+
+SetNetworkDeviceAId sets NetworkDeviceAId field to given value.
+
+### HasNetworkDeviceAId
+
+`func (o *NetworkFabricLink) HasNetworkDeviceAId() bool`
+
+HasNetworkDeviceAId returns a boolean if a field has been set.
+
+### GetNetworkDeviceBId
+
+`func (o *NetworkFabricLink) GetNetworkDeviceBId() int64`
+
+GetNetworkDeviceBId returns the NetworkDeviceBId field if non-nil, zero value otherwise.
+
+### GetNetworkDeviceBIdOk
+
+`func (o *NetworkFabricLink) GetNetworkDeviceBIdOk() (*int64, bool)`
+
+GetNetworkDeviceBIdOk returns a tuple with the NetworkDeviceBId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNetworkDeviceBId
+
+`func (o *NetworkFabricLink) SetNetworkDeviceBId(v int64)`
+
+SetNetworkDeviceBId sets NetworkDeviceBId field to given value.
+
+### HasNetworkDeviceBId
+
+`func (o *NetworkFabricLink) HasNetworkDeviceBId() bool`
+
+HasNetworkDeviceBId returns a boolean if a field has been set.
 
 ### GetExternalSystemId
 

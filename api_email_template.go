@@ -223,128 +223,6 @@ func (a *EmailTemplateAPIService) DeleteEmailTemplateExecute(r EmailTemplateAPID
 	return localVarHTTPResponse, nil
 }
 
-type EmailTemplateAPIEmailTemplatesControllerPatchEmailTemplateRequest struct {
-	ctx context.Context
-	ApiService *EmailTemplateAPIService
-	emailTemplateName string
-	emailTemplateUpdate *EmailTemplateUpdate
-	ifMatch *string
-}
-
-func (r EmailTemplateAPIEmailTemplatesControllerPatchEmailTemplateRequest) EmailTemplateUpdate(emailTemplateUpdate EmailTemplateUpdate) EmailTemplateAPIEmailTemplatesControllerPatchEmailTemplateRequest {
-	r.emailTemplateUpdate = &emailTemplateUpdate
-	return r
-}
-
-// Entity tag
-func (r EmailTemplateAPIEmailTemplatesControllerPatchEmailTemplateRequest) IfMatch(ifMatch string) EmailTemplateAPIEmailTemplatesControllerPatchEmailTemplateRequest {
-	r.ifMatch = &ifMatch
-	return r
-}
-
-func (r EmailTemplateAPIEmailTemplatesControllerPatchEmailTemplateRequest) Execute() (*EmailTemplate, *http.Response, error) {
-	return r.ApiService.EmailTemplatesControllerPatchEmailTemplateExecute(r)
-}
-
-/*
-EmailTemplatesControllerPatchEmailTemplate Update a EmailTemplate
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param emailTemplateName
- @return EmailTemplateAPIEmailTemplatesControllerPatchEmailTemplateRequest
-*/
-func (a *EmailTemplateAPIService) EmailTemplatesControllerPatchEmailTemplate(ctx context.Context, emailTemplateName string) EmailTemplateAPIEmailTemplatesControllerPatchEmailTemplateRequest {
-	return EmailTemplateAPIEmailTemplatesControllerPatchEmailTemplateRequest{
-		ApiService: a,
-		ctx: ctx,
-		emailTemplateName: emailTemplateName,
-	}
-}
-
-// Execute executes the request
-//  @return EmailTemplate
-func (a *EmailTemplateAPIService) EmailTemplatesControllerPatchEmailTemplateExecute(r EmailTemplateAPIEmailTemplatesControllerPatchEmailTemplateRequest) (*EmailTemplate, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *EmailTemplate
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EmailTemplateAPIService.EmailTemplatesControllerPatchEmailTemplate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/api/v2/email-templates/{emailTemplateName}"
-	localVarPath = strings.Replace(localVarPath, "{"+"emailTemplateName"+"}", url.PathEscape(parameterValueToString(r.emailTemplateName, "emailTemplateName")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.emailTemplateUpdate == nil {
-		return localVarReturnValue, nil, reportError("emailTemplateUpdate is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ifMatch != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "If-Match", r.ifMatch, "simple", "")
-	}
-	// body params
-	localVarPostBody = r.emailTemplateUpdate
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type EmailTemplateAPIGetEmailTemplateByNameRequest struct {
 	ctx context.Context
 	ApiService *EmailTemplateAPIService
@@ -610,6 +488,130 @@ func (a *EmailTemplateAPIService) GetEmailTemplatesExecute(r EmailTemplateAPIGet
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type EmailTemplateAPIPatchEmailTemplateRequest struct {
+	ctx context.Context
+	ApiService *EmailTemplateAPIService
+	emailTemplateName string
+	emailTemplateUpdate *EmailTemplateUpdate
+	ifMatch *string
+}
+
+func (r EmailTemplateAPIPatchEmailTemplateRequest) EmailTemplateUpdate(emailTemplateUpdate EmailTemplateUpdate) EmailTemplateAPIPatchEmailTemplateRequest {
+	r.emailTemplateUpdate = &emailTemplateUpdate
+	return r
+}
+
+// Entity tag
+func (r EmailTemplateAPIPatchEmailTemplateRequest) IfMatch(ifMatch string) EmailTemplateAPIPatchEmailTemplateRequest {
+	r.ifMatch = &ifMatch
+	return r
+}
+
+func (r EmailTemplateAPIPatchEmailTemplateRequest) Execute() (*EmailTemplate, *http.Response, error) {
+	return r.ApiService.PatchEmailTemplateExecute(r)
+}
+
+/*
+PatchEmailTemplate Update a EmailTemplate
+
+Update a EmailTemplate
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param emailTemplateName
+ @return EmailTemplateAPIPatchEmailTemplateRequest
+*/
+func (a *EmailTemplateAPIService) PatchEmailTemplate(ctx context.Context, emailTemplateName string) EmailTemplateAPIPatchEmailTemplateRequest {
+	return EmailTemplateAPIPatchEmailTemplateRequest{
+		ApiService: a,
+		ctx: ctx,
+		emailTemplateName: emailTemplateName,
+	}
+}
+
+// Execute executes the request
+//  @return EmailTemplate
+func (a *EmailTemplateAPIService) PatchEmailTemplateExecute(r EmailTemplateAPIPatchEmailTemplateRequest) (*EmailTemplate, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *EmailTemplate
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EmailTemplateAPIService.PatchEmailTemplate")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/email-templates/{emailTemplateName}"
+	localVarPath = strings.Replace(localVarPath, "{"+"emailTemplateName"+"}", url.PathEscape(parameterValueToString(r.emailTemplateName, "emailTemplateName")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.emailTemplateUpdate == nil {
+		return localVarReturnValue, nil, reportError("emailTemplateUpdate is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ifMatch != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "If-Match", r.ifMatch, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.emailTemplateUpdate
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

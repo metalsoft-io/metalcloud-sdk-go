@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **Conditions** | [**[]SyslogCondition**](SyslogCondition.md) | Conditions that must all be met to trigger this rule | 
 **Description** | **string** | Human-readable description of the rule | 
 **EmailsList** | **[]string** | Email addresses to notify when the rule is triggered | 
-**SendEvent** | Pointer to **map[string]interface{}** | Whether to emit a platform event when the rule is triggered | [optional] 
-**SendToMonitoringAgent** | Pointer to **map[string]interface{}** | Whether to forward the notification to the monitoring agent | [optional] 
+**SendEvent** | Pointer to **bool** | Whether to emit a platform event when the rule is triggered | [optional] 
+**SendToMonitoringAgent** | Pointer to **bool** | Whether to forward the notification to the monitoring agent | [optional] 
 
 ## Methods
 
@@ -91,20 +91,20 @@ SetEmailsList sets EmailsList field to given value.
 
 ### GetSendEvent
 
-`func (o *SyslogRule) GetSendEvent() map[string]interface{}`
+`func (o *SyslogRule) GetSendEvent() bool`
 
 GetSendEvent returns the SendEvent field if non-nil, zero value otherwise.
 
 ### GetSendEventOk
 
-`func (o *SyslogRule) GetSendEventOk() (*map[string]interface{}, bool)`
+`func (o *SyslogRule) GetSendEventOk() (*bool, bool)`
 
 GetSendEventOk returns a tuple with the SendEvent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSendEvent
 
-`func (o *SyslogRule) SetSendEvent(v map[string]interface{})`
+`func (o *SyslogRule) SetSendEvent(v bool)`
 
 SetSendEvent sets SendEvent field to given value.
 
@@ -116,20 +116,20 @@ HasSendEvent returns a boolean if a field has been set.
 
 ### GetSendToMonitoringAgent
 
-`func (o *SyslogRule) GetSendToMonitoringAgent() map[string]interface{}`
+`func (o *SyslogRule) GetSendToMonitoringAgent() bool`
 
 GetSendToMonitoringAgent returns the SendToMonitoringAgent field if non-nil, zero value otherwise.
 
 ### GetSendToMonitoringAgentOk
 
-`func (o *SyslogRule) GetSendToMonitoringAgentOk() (*map[string]interface{}, bool)`
+`func (o *SyslogRule) GetSendToMonitoringAgentOk() (*bool, bool)`
 
 GetSendToMonitoringAgentOk returns a tuple with the SendToMonitoringAgent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSendToMonitoringAgent
 
-`func (o *SyslogRule) SetSendToMonitoringAgent(v map[string]interface{})`
+`func (o *SyslogRule) SetSendToMonitoringAgent(v bool)`
 
 SetSendToMonitoringAgent sets SendToMonitoringAgent field to given value.
 

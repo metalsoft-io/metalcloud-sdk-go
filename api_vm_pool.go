@@ -458,7 +458,7 @@ func (a *VMPoolAPIService) DeleteVMPoolClusterHostInterfaceNetworkDeviceExecute(
 type VMPoolAPIGetVMPoolRequest struct {
 	ctx context.Context
 	ApiService *VMPoolAPIService
-	vmPoolId float32
+	vmPoolId int64
 }
 
 func (r VMPoolAPIGetVMPoolRequest) Execute() (*VMPool, *http.Response, error) {
@@ -474,7 +474,7 @@ Returns VM Pool information
  @param vmPoolId
  @return VMPoolAPIGetVMPoolRequest
 */
-func (a *VMPoolAPIService) GetVMPool(ctx context.Context, vmPoolId float32) VMPoolAPIGetVMPoolRequest {
+func (a *VMPoolAPIService) GetVMPool(ctx context.Context, vmPoolId int64) VMPoolAPIGetVMPoolRequest {
 	return VMPoolAPIGetVMPoolRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -3103,6 +3103,7 @@ type VMPoolAPIGetVMPoolsRequest struct {
 	filterManagementHost *[]string
 	filterStatus *[]string
 	filterType *[]string
+	filterHealthMonitoringEnabled *[]string
 	sortBy *[]string
 	search *string
 	searchBy *[]string
@@ -3153,6 +3154,12 @@ func (r VMPoolAPIGetVMPoolsRequest) FilterStatus(filterStatus []string) VMPoolAP
 // Filter by type query param.  **Format:** filter.type&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.type&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
 func (r VMPoolAPIGetVMPoolsRequest) FilterType(filterType []string) VMPoolAPIGetVMPoolsRequest {
 	r.filterType = &filterType
+	return r
+}
+
+// Filter by healthMonitoringEnabled query param.  **Format:** filter.healthMonitoringEnabled&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.healthMonitoringEnabled&#x3D;$btw:John Doe&amp;filter.healthMonitoringEnabled&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
+func (r VMPoolAPIGetVMPoolsRequest) FilterHealthMonitoringEnabled(filterHealthMonitoringEnabled []string) VMPoolAPIGetVMPoolsRequest {
+	r.filterHealthMonitoringEnabled = &filterHealthMonitoringEnabled
 	return r
 }
 
@@ -3284,6 +3291,17 @@ func (a *VMPoolAPIService) GetVMPoolsExecute(r VMPoolAPIGetVMPoolsRequest) (*VMP
 			}
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.type", t, "form", "multi")
+		}
+	}
+	if r.filterHealthMonitoringEnabled != nil {
+		t := *r.filterHealthMonitoringEnabled
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.healthMonitoringEnabled", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.healthMonitoringEnabled", t, "form", "multi")
 		}
 	}
 	if r.sortBy != nil {

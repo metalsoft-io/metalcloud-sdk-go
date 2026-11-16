@@ -38,7 +38,7 @@ func Test_sdk_SecretsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		httpRes, err := apiClient.SecretsAPI.DeleteSecret(context.Background(), id).Execute()
 
@@ -51,7 +51,7 @@ func Test_sdk_SecretsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		resp, httpRes, err := apiClient.SecretsAPI.GetSecret(context.Background(), id).Execute()
 
@@ -77,7 +77,7 @@ func Test_sdk_SecretsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		resp, httpRes, err := apiClient.SecretsAPI.UpdateSecret(context.Background(), id).Execute()
 

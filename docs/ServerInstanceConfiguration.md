@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **EmptyEdit** | Pointer to **int32** | Number of empty edits | [optional] 
 **DeployType** | **string** | Product Instance deploy type | [default to "create"]
 **DeployStatus** | **string** | Product Instance deploy status | [default to "not_started"]
+**DeploySkip** | Pointer to [**ServerInstanceDeploySkip**](ServerInstanceDeploySkip.md) | Set while a deployment leaves this Server Instance untouched because its Server is defective or unhealthy. Cleared once the Server Instance deploys for real. | [optional] 
 
 ## Methods
 
@@ -591,6 +592,31 @@ and a boolean to check if the value has been set.
 
 SetDeployStatus sets DeployStatus field to given value.
 
+
+### GetDeploySkip
+
+`func (o *ServerInstanceConfiguration) GetDeploySkip() ServerInstanceDeploySkip`
+
+GetDeploySkip returns the DeploySkip field if non-nil, zero value otherwise.
+
+### GetDeploySkipOk
+
+`func (o *ServerInstanceConfiguration) GetDeploySkipOk() (*ServerInstanceDeploySkip, bool)`
+
+GetDeploySkipOk returns a tuple with the DeploySkip field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeploySkip
+
+`func (o *ServerInstanceConfiguration) SetDeploySkip(v ServerInstanceDeploySkip)`
+
+SetDeploySkip sets DeploySkip field to given value.
+
+### HasDeploySkip
+
+`func (o *ServerInstanceConfiguration) HasDeploySkip() bool`
+
+HasDeploySkip returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

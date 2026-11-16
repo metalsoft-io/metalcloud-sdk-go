@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **ServerGroupInstancesMinCount** | Pointer to **float32** | Minimum number of instances per server group | [optional] 
 **VmInstanceGroupVmInstancesMaxCount** | Pointer to **float32** | Maximum number of VM instances per VM instance group | [optional] 
 **ContainerInstanceGroupContainerInstancesMaxCount** | Pointer to **float32** | Maximum number of Container instances per Container instance group | [optional] 
+**EndpointInstanceGroupEndpointInstancesMaxCount** | Pointer to **float32** | Maximum number of endpoint instances per endpoint instance group | [optional] 
 **VmInstanceMaxDiskSizeMbytes** | Pointer to **float32** | Maximum disk size for a VM instance in megabytes | [optional] 
 **ContainerInstanceMaxDiskSizeMbytes** | Pointer to **float32** | Maximum disk size for a Container instance in megabytes | [optional] 
 **DriveMaxSizeMbytes** | Pointer to **float32** | Maximum shared drive size in megabytes | [optional] 
@@ -306,6 +307,31 @@ SetContainerInstanceGroupContainerInstancesMaxCount sets ContainerInstanceGroupC
 `func (o *PatchQuotaProfileLimitsDto) HasContainerInstanceGroupContainerInstancesMaxCount() bool`
 
 HasContainerInstanceGroupContainerInstancesMaxCount returns a boolean if a field has been set.
+
+### GetEndpointInstanceGroupEndpointInstancesMaxCount
+
+`func (o *PatchQuotaProfileLimitsDto) GetEndpointInstanceGroupEndpointInstancesMaxCount() float32`
+
+GetEndpointInstanceGroupEndpointInstancesMaxCount returns the EndpointInstanceGroupEndpointInstancesMaxCount field if non-nil, zero value otherwise.
+
+### GetEndpointInstanceGroupEndpointInstancesMaxCountOk
+
+`func (o *PatchQuotaProfileLimitsDto) GetEndpointInstanceGroupEndpointInstancesMaxCountOk() (*float32, bool)`
+
+GetEndpointInstanceGroupEndpointInstancesMaxCountOk returns a tuple with the EndpointInstanceGroupEndpointInstancesMaxCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEndpointInstanceGroupEndpointInstancesMaxCount
+
+`func (o *PatchQuotaProfileLimitsDto) SetEndpointInstanceGroupEndpointInstancesMaxCount(v float32)`
+
+SetEndpointInstanceGroupEndpointInstancesMaxCount sets EndpointInstanceGroupEndpointInstancesMaxCount field to given value.
+
+### HasEndpointInstanceGroupEndpointInstancesMaxCount
+
+`func (o *PatchQuotaProfileLimitsDto) HasEndpointInstanceGroupEndpointInstancesMaxCount() bool`
+
+HasEndpointInstanceGroupEndpointInstancesMaxCount returns a boolean if a field has been set.
 
 ### GetVmInstanceMaxDiskSizeMbytes
 

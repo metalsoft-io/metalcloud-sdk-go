@@ -21,11 +21,11 @@ var _ MappedNullable = &Favicon{}
 // Favicon struct for Favicon
 type Favicon struct {
 	// ICO format favicon (base64)
-	Ico map[string]interface{} `json:"ico,omitempty"`
+	Ico *string `json:"ico,omitempty"`
 	// SVG format favicon (base64)
-	Svg map[string]interface{} `json:"svg,omitempty"`
+	Svg *string `json:"svg,omitempty"`
 	// Apple touch icon (base64)
-	Apple map[string]interface{} `json:"apple,omitempty"`
+	Apple *string `json:"apple,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -49,19 +49,19 @@ func NewFaviconWithDefaults() *Favicon {
 }
 
 // GetIco returns the Ico field value if set, zero value otherwise.
-func (o *Favicon) GetIco() map[string]interface{} {
+func (o *Favicon) GetIco() string {
 	if o == nil || IsNil(o.Ico) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.Ico
+	return *o.Ico
 }
 
 // GetIcoOk returns a tuple with the Ico field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Favicon) GetIcoOk() (map[string]interface{}, bool) {
+func (o *Favicon) GetIcoOk() (*string, bool) {
 	if o == nil || IsNil(o.Ico) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Ico, true
 }
@@ -75,25 +75,25 @@ func (o *Favicon) HasIco() bool {
 	return false
 }
 
-// SetIco gets a reference to the given map[string]interface{} and assigns it to the Ico field.
-func (o *Favicon) SetIco(v map[string]interface{}) {
-	o.Ico = v
+// SetIco gets a reference to the given string and assigns it to the Ico field.
+func (o *Favicon) SetIco(v string) {
+	o.Ico = &v
 }
 
 // GetSvg returns the Svg field value if set, zero value otherwise.
-func (o *Favicon) GetSvg() map[string]interface{} {
+func (o *Favicon) GetSvg() string {
 	if o == nil || IsNil(o.Svg) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.Svg
+	return *o.Svg
 }
 
 // GetSvgOk returns a tuple with the Svg field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Favicon) GetSvgOk() (map[string]interface{}, bool) {
+func (o *Favicon) GetSvgOk() (*string, bool) {
 	if o == nil || IsNil(o.Svg) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Svg, true
 }
@@ -107,25 +107,25 @@ func (o *Favicon) HasSvg() bool {
 	return false
 }
 
-// SetSvg gets a reference to the given map[string]interface{} and assigns it to the Svg field.
-func (o *Favicon) SetSvg(v map[string]interface{}) {
-	o.Svg = v
+// SetSvg gets a reference to the given string and assigns it to the Svg field.
+func (o *Favicon) SetSvg(v string) {
+	o.Svg = &v
 }
 
 // GetApple returns the Apple field value if set, zero value otherwise.
-func (o *Favicon) GetApple() map[string]interface{} {
+func (o *Favicon) GetApple() string {
 	if o == nil || IsNil(o.Apple) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.Apple
+	return *o.Apple
 }
 
 // GetAppleOk returns a tuple with the Apple field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Favicon) GetAppleOk() (map[string]interface{}, bool) {
+func (o *Favicon) GetAppleOk() (*string, bool) {
 	if o == nil || IsNil(o.Apple) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Apple, true
 }
@@ -139,9 +139,9 @@ func (o *Favicon) HasApple() bool {
 	return false
 }
 
-// SetApple gets a reference to the given map[string]interface{} and assigns it to the Apple field.
-func (o *Favicon) SetApple(v map[string]interface{}) {
-	o.Apple = v
+// SetApple gets a reference to the given string and assigns it to the Apple field.
+func (o *Favicon) SetApple(v string) {
+	o.Apple = &v
 }
 
 func (o Favicon) MarshalJSON() ([]byte, error) {

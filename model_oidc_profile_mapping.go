@@ -22,15 +22,15 @@ var _ MappedNullable = &OidcProfileMapping{}
 // OidcProfileMapping struct for OidcProfileMapping
 type OidcProfileMapping struct {
 	// ID token claim used as the unique user identifier
-	UserExternalIdentifier map[string]interface{} `json:"userExternalIdentifier"`
+	UserExternalIdentifier string `json:"userExternalIdentifier"`
 	// ID token claim mapped to the username
-	Username map[string]interface{} `json:"username"`
+	Username string `json:"username"`
 	// ID token claim mapped to the email address
-	Email map[string]interface{} `json:"email"`
+	Email string `json:"email"`
 	// ID token claim mapped to the user role — fallback when no group mapping matches
 	Role *string `json:"role,omitempty"`
 	// ID token claim containing group memberships
-	Group map[string]interface{} `json:"group"`
+	Group string `json:"group"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -40,7 +40,7 @@ type _OidcProfileMapping OidcProfileMapping
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOidcProfileMapping(userExternalIdentifier map[string]interface{}, username map[string]interface{}, email map[string]interface{}, group map[string]interface{}) *OidcProfileMapping {
+func NewOidcProfileMapping(userExternalIdentifier string, username string, email string, group string) *OidcProfileMapping {
 	this := OidcProfileMapping{}
 	this.UserExternalIdentifier = userExternalIdentifier
 	this.Username = username
@@ -58,9 +58,9 @@ func NewOidcProfileMappingWithDefaults() *OidcProfileMapping {
 }
 
 // GetUserExternalIdentifier returns the UserExternalIdentifier field value
-func (o *OidcProfileMapping) GetUserExternalIdentifier() map[string]interface{} {
+func (o *OidcProfileMapping) GetUserExternalIdentifier() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -69,22 +69,22 @@ func (o *OidcProfileMapping) GetUserExternalIdentifier() map[string]interface{} 
 
 // GetUserExternalIdentifierOk returns a tuple with the UserExternalIdentifier field value
 // and a boolean to check if the value has been set.
-func (o *OidcProfileMapping) GetUserExternalIdentifierOk() (map[string]interface{}, bool) {
+func (o *OidcProfileMapping) GetUserExternalIdentifierOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.UserExternalIdentifier, true
+	return &o.UserExternalIdentifier, true
 }
 
 // SetUserExternalIdentifier sets field value
-func (o *OidcProfileMapping) SetUserExternalIdentifier(v map[string]interface{}) {
+func (o *OidcProfileMapping) SetUserExternalIdentifier(v string) {
 	o.UserExternalIdentifier = v
 }
 
 // GetUsername returns the Username field value
-func (o *OidcProfileMapping) GetUsername() map[string]interface{} {
+func (o *OidcProfileMapping) GetUsername() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -93,22 +93,22 @@ func (o *OidcProfileMapping) GetUsername() map[string]interface{} {
 
 // GetUsernameOk returns a tuple with the Username field value
 // and a boolean to check if the value has been set.
-func (o *OidcProfileMapping) GetUsernameOk() (map[string]interface{}, bool) {
+func (o *OidcProfileMapping) GetUsernameOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Username, true
+	return &o.Username, true
 }
 
 // SetUsername sets field value
-func (o *OidcProfileMapping) SetUsername(v map[string]interface{}) {
+func (o *OidcProfileMapping) SetUsername(v string) {
 	o.Username = v
 }
 
 // GetEmail returns the Email field value
-func (o *OidcProfileMapping) GetEmail() map[string]interface{} {
+func (o *OidcProfileMapping) GetEmail() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -117,15 +117,15 @@ func (o *OidcProfileMapping) GetEmail() map[string]interface{} {
 
 // GetEmailOk returns a tuple with the Email field value
 // and a boolean to check if the value has been set.
-func (o *OidcProfileMapping) GetEmailOk() (map[string]interface{}, bool) {
+func (o *OidcProfileMapping) GetEmailOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Email, true
+	return &o.Email, true
 }
 
 // SetEmail sets field value
-func (o *OidcProfileMapping) SetEmail(v map[string]interface{}) {
+func (o *OidcProfileMapping) SetEmail(v string) {
 	o.Email = v
 }
 
@@ -162,9 +162,9 @@ func (o *OidcProfileMapping) SetRole(v string) {
 }
 
 // GetGroup returns the Group field value
-func (o *OidcProfileMapping) GetGroup() map[string]interface{} {
+func (o *OidcProfileMapping) GetGroup() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -173,15 +173,15 @@ func (o *OidcProfileMapping) GetGroup() map[string]interface{} {
 
 // GetGroupOk returns a tuple with the Group field value
 // and a boolean to check if the value has been set.
-func (o *OidcProfileMapping) GetGroupOk() (map[string]interface{}, bool) {
+func (o *OidcProfileMapping) GetGroupOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Group, true
+	return &o.Group, true
 }
 
 // SetGroup sets field value
-func (o *OidcProfileMapping) SetGroup(v map[string]interface{}) {
+func (o *OidcProfileMapping) SetGroup(v string) {
 	o.Group = v
 }
 

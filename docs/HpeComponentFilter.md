@@ -4,6 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ComponentClass** | Pointer to [**ServerComponentClass**](ServerComponentClass.md) | Class of the server component, as assigned by the firmware component classifier | [optional] 
+**ComponentModel** | Pointer to **string** | Model of the server component | [optional] 
+**Pci** | Pointer to [**PciIds**](PciIds.md) | PCI ids of the server component | [optional] 
 **Vendor** | **string** | Discriminator field set to hpe | 
 **Id** | **int64** | ID of the HP component filter | 
 **DeviceClass** | **string** | Device class for HP | 
@@ -27,6 +30,81 @@ will change when the set of required properties is changed
 NewHpeComponentFilterWithDefaults instantiates a new HpeComponentFilter object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetComponentClass
+
+`func (o *HpeComponentFilter) GetComponentClass() ServerComponentClass`
+
+GetComponentClass returns the ComponentClass field if non-nil, zero value otherwise.
+
+### GetComponentClassOk
+
+`func (o *HpeComponentFilter) GetComponentClassOk() (*ServerComponentClass, bool)`
+
+GetComponentClassOk returns a tuple with the ComponentClass field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentClass
+
+`func (o *HpeComponentFilter) SetComponentClass(v ServerComponentClass)`
+
+SetComponentClass sets ComponentClass field to given value.
+
+### HasComponentClass
+
+`func (o *HpeComponentFilter) HasComponentClass() bool`
+
+HasComponentClass returns a boolean if a field has been set.
+
+### GetComponentModel
+
+`func (o *HpeComponentFilter) GetComponentModel() string`
+
+GetComponentModel returns the ComponentModel field if non-nil, zero value otherwise.
+
+### GetComponentModelOk
+
+`func (o *HpeComponentFilter) GetComponentModelOk() (*string, bool)`
+
+GetComponentModelOk returns a tuple with the ComponentModel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentModel
+
+`func (o *HpeComponentFilter) SetComponentModel(v string)`
+
+SetComponentModel sets ComponentModel field to given value.
+
+### HasComponentModel
+
+`func (o *HpeComponentFilter) HasComponentModel() bool`
+
+HasComponentModel returns a boolean if a field has been set.
+
+### GetPci
+
+`func (o *HpeComponentFilter) GetPci() PciIds`
+
+GetPci returns the Pci field if non-nil, zero value otherwise.
+
+### GetPciOk
+
+`func (o *HpeComponentFilter) GetPciOk() (*PciIds, bool)`
+
+GetPciOk returns a tuple with the Pci field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPci
+
+`func (o *HpeComponentFilter) SetPci(v PciIds)`
+
+SetPci sets Pci field to given value.
+
+### HasPci
+
+`func (o *HpeComponentFilter) HasPci() bool`
+
+HasPci returns a boolean if a field has been set.
 
 ### GetVendor
 

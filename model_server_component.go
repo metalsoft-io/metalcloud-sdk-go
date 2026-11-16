@@ -52,6 +52,16 @@ type ServerComponent struct {
 	FirmwareStatus string `json:"firmwareStatus"`
 	// The type of the server component.
 	Type *string `json:"type,omitempty"`
+	// The class of the server component, assigned by the firmware component classifier. Components the classifier does not recognize are reported as `other`.
+	ComponentClass *string `json:"componentClass,omitempty"`
+	// The manufacturer of the hardware the firmware belongs to, when it can be determined.
+	ComponentVendor *string `json:"componentVendor,omitempty"`
+	// The model of the hardware the firmware belongs to, when it can be determined.
+	ComponentModel *string `json:"componentModel,omitempty"`
+	// The Redfish @odata.id the BMC expects in the update Targets for this component, for example the FirmwareInventory member or the HGX baseboard (FirmwareInventory/HGX_0).
+	RedfishTarget *string `json:"redfishTarget,omitempty"`
+	// Identifier of the GPU baseboard (HGX tray) the component belongs to. All components of one physical tray share it, so the tray can be addressed as a unit.
+	BaseboardId *string `json:"baseboardId,omitempty"`
 	// Reference links
 	Links []Link `json:"links,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -528,6 +538,166 @@ func (o *ServerComponent) SetType(v string) {
 	o.Type = &v
 }
 
+// GetComponentClass returns the ComponentClass field value if set, zero value otherwise.
+func (o *ServerComponent) GetComponentClass() string {
+	if o == nil || IsNil(o.ComponentClass) {
+		var ret string
+		return ret
+	}
+	return *o.ComponentClass
+}
+
+// GetComponentClassOk returns a tuple with the ComponentClass field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerComponent) GetComponentClassOk() (*string, bool) {
+	if o == nil || IsNil(o.ComponentClass) {
+		return nil, false
+	}
+	return o.ComponentClass, true
+}
+
+// HasComponentClass returns a boolean if a field has been set.
+func (o *ServerComponent) HasComponentClass() bool {
+	if o != nil && !IsNil(o.ComponentClass) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentClass gets a reference to the given string and assigns it to the ComponentClass field.
+func (o *ServerComponent) SetComponentClass(v string) {
+	o.ComponentClass = &v
+}
+
+// GetComponentVendor returns the ComponentVendor field value if set, zero value otherwise.
+func (o *ServerComponent) GetComponentVendor() string {
+	if o == nil || IsNil(o.ComponentVendor) {
+		var ret string
+		return ret
+	}
+	return *o.ComponentVendor
+}
+
+// GetComponentVendorOk returns a tuple with the ComponentVendor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerComponent) GetComponentVendorOk() (*string, bool) {
+	if o == nil || IsNil(o.ComponentVendor) {
+		return nil, false
+	}
+	return o.ComponentVendor, true
+}
+
+// HasComponentVendor returns a boolean if a field has been set.
+func (o *ServerComponent) HasComponentVendor() bool {
+	if o != nil && !IsNil(o.ComponentVendor) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentVendor gets a reference to the given string and assigns it to the ComponentVendor field.
+func (o *ServerComponent) SetComponentVendor(v string) {
+	o.ComponentVendor = &v
+}
+
+// GetComponentModel returns the ComponentModel field value if set, zero value otherwise.
+func (o *ServerComponent) GetComponentModel() string {
+	if o == nil || IsNil(o.ComponentModel) {
+		var ret string
+		return ret
+	}
+	return *o.ComponentModel
+}
+
+// GetComponentModelOk returns a tuple with the ComponentModel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerComponent) GetComponentModelOk() (*string, bool) {
+	if o == nil || IsNil(o.ComponentModel) {
+		return nil, false
+	}
+	return o.ComponentModel, true
+}
+
+// HasComponentModel returns a boolean if a field has been set.
+func (o *ServerComponent) HasComponentModel() bool {
+	if o != nil && !IsNil(o.ComponentModel) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentModel gets a reference to the given string and assigns it to the ComponentModel field.
+func (o *ServerComponent) SetComponentModel(v string) {
+	o.ComponentModel = &v
+}
+
+// GetRedfishTarget returns the RedfishTarget field value if set, zero value otherwise.
+func (o *ServerComponent) GetRedfishTarget() string {
+	if o == nil || IsNil(o.RedfishTarget) {
+		var ret string
+		return ret
+	}
+	return *o.RedfishTarget
+}
+
+// GetRedfishTargetOk returns a tuple with the RedfishTarget field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerComponent) GetRedfishTargetOk() (*string, bool) {
+	if o == nil || IsNil(o.RedfishTarget) {
+		return nil, false
+	}
+	return o.RedfishTarget, true
+}
+
+// HasRedfishTarget returns a boolean if a field has been set.
+func (o *ServerComponent) HasRedfishTarget() bool {
+	if o != nil && !IsNil(o.RedfishTarget) {
+		return true
+	}
+
+	return false
+}
+
+// SetRedfishTarget gets a reference to the given string and assigns it to the RedfishTarget field.
+func (o *ServerComponent) SetRedfishTarget(v string) {
+	o.RedfishTarget = &v
+}
+
+// GetBaseboardId returns the BaseboardId field value if set, zero value otherwise.
+func (o *ServerComponent) GetBaseboardId() string {
+	if o == nil || IsNil(o.BaseboardId) {
+		var ret string
+		return ret
+	}
+	return *o.BaseboardId
+}
+
+// GetBaseboardIdOk returns a tuple with the BaseboardId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerComponent) GetBaseboardIdOk() (*string, bool) {
+	if o == nil || IsNil(o.BaseboardId) {
+		return nil, false
+	}
+	return o.BaseboardId, true
+}
+
+// HasBaseboardId returns a boolean if a field has been set.
+func (o *ServerComponent) HasBaseboardId() bool {
+	if o != nil && !IsNil(o.BaseboardId) {
+		return true
+	}
+
+	return false
+}
+
+// SetBaseboardId gets a reference to the given string and assigns it to the BaseboardId field.
+func (o *ServerComponent) SetBaseboardId(v string) {
+	o.BaseboardId = &v
+}
+
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *ServerComponent) GetLinks() []Link {
 	if o == nil || IsNil(o.Links) {
@@ -607,6 +777,21 @@ func (o ServerComponent) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
+	if !IsNil(o.ComponentClass) {
+		toSerialize["componentClass"] = o.ComponentClass
+	}
+	if !IsNil(o.ComponentVendor) {
+		toSerialize["componentVendor"] = o.ComponentVendor
+	}
+	if !IsNil(o.ComponentModel) {
+		toSerialize["componentModel"] = o.ComponentModel
+	}
+	if !IsNil(o.RedfishTarget) {
+		toSerialize["redfishTarget"] = o.RedfishTarget
+	}
+	if !IsNil(o.BaseboardId) {
+		toSerialize["baseboardId"] = o.BaseboardId
+	}
 	if !IsNil(o.Links) {
 		toSerialize["links"] = o.Links
 	}
@@ -671,6 +856,11 @@ func (o *ServerComponent) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "firmwareScheduledTimestamp")
 		delete(additionalProperties, "firmwareStatus")
 		delete(additionalProperties, "type")
+		delete(additionalProperties, "componentClass")
+		delete(additionalProperties, "componentVendor")
+		delete(additionalProperties, "componentModel")
+		delete(additionalProperties, "redfishTarget")
+		delete(additionalProperties, "baseboardId")
 		delete(additionalProperties, "links")
 		o.AdditionalProperties = additionalProperties
 	}

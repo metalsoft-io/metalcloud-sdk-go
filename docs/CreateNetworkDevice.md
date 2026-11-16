@@ -19,8 +19,6 @@ Name | Type | Description | Notes
 **SnmpServiceEnabled** | Pointer to **NullableBool** | Indicates if SNMP service is enabled for this network device | [optional] 
 **SnmpMonitoringEnabled** | Pointer to **NullableBool** | Indicates if SNMP monitoring is enabled for this network device | [optional] 
 **IsStorageSwitch** | Pointer to **bool** | Indicates if this network device is dedicated to storage traffic | [optional] 
-**IsBorderDevice** | Pointer to **bool** | Indicates if this network device functions as a border device connecting to external networks | [optional] 
-**QuarantineVlan** | Pointer to **int32** | The VLAN ID for the quarantine network | [optional] 
 **ManagementAddress** | Pointer to **NullableString** | The IP address used to manage the network device | [optional] 
 **ManagementPort** | Pointer to **NullableInt32** | The port number used for management connections | [optional] 
 **Username** | **NullableString** | The username used for management authentication. Optional for planned devices. | 
@@ -485,56 +483,6 @@ SetIsStorageSwitch sets IsStorageSwitch field to given value.
 `func (o *CreateNetworkDevice) HasIsStorageSwitch() bool`
 
 HasIsStorageSwitch returns a boolean if a field has been set.
-
-### GetIsBorderDevice
-
-`func (o *CreateNetworkDevice) GetIsBorderDevice() bool`
-
-GetIsBorderDevice returns the IsBorderDevice field if non-nil, zero value otherwise.
-
-### GetIsBorderDeviceOk
-
-`func (o *CreateNetworkDevice) GetIsBorderDeviceOk() (*bool, bool)`
-
-GetIsBorderDeviceOk returns a tuple with the IsBorderDevice field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetIsBorderDevice
-
-`func (o *CreateNetworkDevice) SetIsBorderDevice(v bool)`
-
-SetIsBorderDevice sets IsBorderDevice field to given value.
-
-### HasIsBorderDevice
-
-`func (o *CreateNetworkDevice) HasIsBorderDevice() bool`
-
-HasIsBorderDevice returns a boolean if a field has been set.
-
-### GetQuarantineVlan
-
-`func (o *CreateNetworkDevice) GetQuarantineVlan() int32`
-
-GetQuarantineVlan returns the QuarantineVlan field if non-nil, zero value otherwise.
-
-### GetQuarantineVlanOk
-
-`func (o *CreateNetworkDevice) GetQuarantineVlanOk() (*int32, bool)`
-
-GetQuarantineVlanOk returns a tuple with the QuarantineVlan field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetQuarantineVlan
-
-`func (o *CreateNetworkDevice) SetQuarantineVlan(v int32)`
-
-SetQuarantineVlan sets QuarantineVlan field to given value.
-
-### HasQuarantineVlan
-
-`func (o *CreateNetworkDevice) HasQuarantineVlan() bool`
-
-HasQuarantineVlan returns a boolean if a field has been set.
 
 ### GetManagementAddress
 

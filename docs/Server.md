@@ -89,6 +89,8 @@ Name | Type | Description | Notes
 **HealthState** | Pointer to **string** | The health state of the server. | [optional] 
 **HealthDetails** | Pointer to **[]string** | The health details of the server. | [optional] 
 **HealthLastCheckedTimestamp** | Pointer to **string** | The timestamp of the last successful health check. | [optional] 
+**HealthMonitoringEnabled** | Pointer to **bool** | Whether health monitoring is enabled for this server. Combined with the site policy: the server is polled only when both allow it. Defaults to true. | [optional] [default to true]
+**FirmwareScheduledUpgradesEnabled** | Pointer to **bool** | Whether scheduled firmware upgrades are enabled for this server. Combined with the site policy: the server is upgraded automatically only when both allow it. Defaults to true. | [optional] [default to true]
 
 ## Methods
 
@@ -2213,6 +2215,56 @@ SetHealthLastCheckedTimestamp sets HealthLastCheckedTimestamp field to given val
 `func (o *Server) HasHealthLastCheckedTimestamp() bool`
 
 HasHealthLastCheckedTimestamp returns a boolean if a field has been set.
+
+### GetHealthMonitoringEnabled
+
+`func (o *Server) GetHealthMonitoringEnabled() bool`
+
+GetHealthMonitoringEnabled returns the HealthMonitoringEnabled field if non-nil, zero value otherwise.
+
+### GetHealthMonitoringEnabledOk
+
+`func (o *Server) GetHealthMonitoringEnabledOk() (*bool, bool)`
+
+GetHealthMonitoringEnabledOk returns a tuple with the HealthMonitoringEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHealthMonitoringEnabled
+
+`func (o *Server) SetHealthMonitoringEnabled(v bool)`
+
+SetHealthMonitoringEnabled sets HealthMonitoringEnabled field to given value.
+
+### HasHealthMonitoringEnabled
+
+`func (o *Server) HasHealthMonitoringEnabled() bool`
+
+HasHealthMonitoringEnabled returns a boolean if a field has been set.
+
+### GetFirmwareScheduledUpgradesEnabled
+
+`func (o *Server) GetFirmwareScheduledUpgradesEnabled() bool`
+
+GetFirmwareScheduledUpgradesEnabled returns the FirmwareScheduledUpgradesEnabled field if non-nil, zero value otherwise.
+
+### GetFirmwareScheduledUpgradesEnabledOk
+
+`func (o *Server) GetFirmwareScheduledUpgradesEnabledOk() (*bool, bool)`
+
+GetFirmwareScheduledUpgradesEnabledOk returns a tuple with the FirmwareScheduledUpgradesEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFirmwareScheduledUpgradesEnabled
+
+`func (o *Server) SetFirmwareScheduledUpgradesEnabled(v bool)`
+
+SetFirmwareScheduledUpgradesEnabled sets FirmwareScheduledUpgradesEnabled field to given value.
+
+### HasFirmwareScheduledUpgradesEnabled
+
+`func (o *Server) HasFirmwareScheduledUpgradesEnabled() bool`
+
+HasFirmwareScheduledUpgradesEnabled returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -670,7 +670,7 @@ func (a *SubnetAPIService) GetSubnetCapacityExecute(r SubnetAPIGetSubnetCapacity
 type SubnetAPIGetSubnetIpRangesRequest struct {
 	ctx context.Context
 	ApiService *SubnetAPIService
-	subnetId float32
+	subnetId int64
 	page *float32
 	limit *float32
 	filterId *[]string
@@ -749,7 +749,7 @@ Returns list of all Subnet IP Ranges
  @param subnetId
  @return SubnetAPIGetSubnetIpRangesRequest
 */
-func (a *SubnetAPIService) GetSubnetIpRanges(ctx context.Context, subnetId float32) SubnetAPIGetSubnetIpRangesRequest {
+func (a *SubnetAPIService) GetSubnetIpRanges(ctx context.Context, subnetId int64) SubnetAPIGetSubnetIpRangesRequest {
 	return SubnetAPIGetSubnetIpRangesRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -911,7 +911,7 @@ func (a *SubnetAPIService) GetSubnetIpRangesExecute(r SubnetAPIGetSubnetIpRanges
 type SubnetAPIGetSubnetIpsRequest struct {
 	ctx context.Context
 	ApiService *SubnetAPIService
-	subnetId float32
+	subnetId int64
 	page *float32
 	limit *float32
 	filterId *[]string
@@ -990,7 +990,7 @@ Returns list of all Subnet IPs
  @param subnetId
  @return SubnetAPIGetSubnetIpsRequest
 */
-func (a *SubnetAPIService) GetSubnetIps(ctx context.Context, subnetId float32) SubnetAPIGetSubnetIpsRequest {
+func (a *SubnetAPIService) GetSubnetIps(ctx context.Context, subnetId int64) SubnetAPIGetSubnetIpsRequest {
 	return SubnetAPIGetSubnetIpsRequest{
 		ApiService: a,
 		ctx: ctx,

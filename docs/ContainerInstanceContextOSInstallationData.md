@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **FileShares** | [**[]FileShareVariables**](FileShareVariables.md) | The server instance file shares OS installation data. | 
 **Buckets** | [**[]BucketVariables**](BucketVariables.md) | The server instance buckets OS installation data. | 
 **SharedDrives** | [**[]SharedDriveVariables**](SharedDriveVariables.md) | The server instance shared drives OS installation data. | 
+**StoragePools** | [**[]StoragePoolOSInstallationData**](StoragePoolOSInstallationData.md) | The server instance storage pools OS installation data. | 
 **Network** | [**[]InstanceNetworkVariables**](InstanceNetworkVariables.md) | The server instance network variables. | 
 **Variables** | Pointer to **map[string]interface{}** | Additional variables | [optional] 
 **Secrets** | Pointer to **map[string]interface{}** | Secrets | [optional] 
@@ -25,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewContainerInstanceContextOSInstallationData
 
-`func NewContainerInstanceContextOSInstallationData(site SiteOSInstallationData, siteConfig SiteConfigOSInstallationData, server ServerOSInstallationData, serverInstance ServerInstanceOSInstallationData, serverInstanceGroup ServerInstanceGroupOSInstallationData, infrastructure InfrastructureOSInstallationData, driveGroups []DriveGroupVariables, drives []DriveVariables, fileShares []FileShareVariables, buckets []BucketVariables, sharedDrives []SharedDriveVariables, network []InstanceNetworkVariables, ) *ContainerInstanceContextOSInstallationData`
+`func NewContainerInstanceContextOSInstallationData(site SiteOSInstallationData, siteConfig SiteConfigOSInstallationData, server ServerOSInstallationData, serverInstance ServerInstanceOSInstallationData, serverInstanceGroup ServerInstanceGroupOSInstallationData, infrastructure InfrastructureOSInstallationData, driveGroups []DriveGroupVariables, drives []DriveVariables, fileShares []FileShareVariables, buckets []BucketVariables, sharedDrives []SharedDriveVariables, storagePools []StoragePoolOSInstallationData, network []InstanceNetworkVariables, ) *ContainerInstanceContextOSInstallationData`
 
 NewContainerInstanceContextOSInstallationData instantiates a new ContainerInstanceContextOSInstallationData object
 This constructor will assign default values to properties that have it defined,
@@ -258,6 +259,26 @@ and a boolean to check if the value has been set.
 `func (o *ContainerInstanceContextOSInstallationData) SetSharedDrives(v []SharedDriveVariables)`
 
 SetSharedDrives sets SharedDrives field to given value.
+
+
+### GetStoragePools
+
+`func (o *ContainerInstanceContextOSInstallationData) GetStoragePools() []StoragePoolOSInstallationData`
+
+GetStoragePools returns the StoragePools field if non-nil, zero value otherwise.
+
+### GetStoragePoolsOk
+
+`func (o *ContainerInstanceContextOSInstallationData) GetStoragePoolsOk() (*[]StoragePoolOSInstallationData, bool)`
+
+GetStoragePoolsOk returns a tuple with the StoragePools field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStoragePools
+
+`func (o *ContainerInstanceContextOSInstallationData) SetStoragePools(v []StoragePoolOSInstallationData)`
+
+SetStoragePools sets StoragePools field to given value.
 
 
 ### GetNetwork

@@ -17,11 +17,212 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"strings"
 )
 
 
 // UserAPIService UserAPI service
 type UserAPIService service
+
+type UserAPICreateUserApiTokenRequest struct {
+	ctx context.Context
+	ApiService *UserAPIService
+	createApiToken *CreateApiToken
+}
+
+func (r UserAPICreateUserApiTokenRequest) CreateApiToken(createApiToken CreateApiToken) UserAPICreateUserApiTokenRequest {
+	r.createApiToken = &createApiToken
+	return r
+}
+
+func (r UserAPICreateUserApiTokenRequest) Execute() (*ApiTokenCreated, *http.Response, error) {
+	return r.ApiService.CreateUserApiTokenExecute(r)
+}
+
+/*
+CreateUserApiToken Create an API token for the user
+
+The token value is returned only in this response.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return UserAPICreateUserApiTokenRequest
+*/
+func (a *UserAPIService) CreateUserApiToken(ctx context.Context) UserAPICreateUserApiTokenRequest {
+	return UserAPICreateUserApiTokenRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return ApiTokenCreated
+func (a *UserAPIService) CreateUserApiTokenExecute(r UserAPICreateUserApiTokenRequest) (*ApiTokenCreated, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ApiTokenCreated
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.CreateUserApiToken")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/user/api-tokens"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.createApiToken == nil {
+		return localVarReturnValue, nil, reportError("createApiToken is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createApiToken
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type UserAPIDeleteUserApiTokenRequest struct {
+	ctx context.Context
+	ApiService *UserAPIService
+	apiTokenId int64
+}
+
+func (r UserAPIDeleteUserApiTokenRequest) Execute() (*http.Response, error) {
+	return r.ApiService.DeleteUserApiTokenExecute(r)
+}
+
+/*
+DeleteUserApiToken Delete an API token of the user
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param apiTokenId
+ @return UserAPIDeleteUserApiTokenRequest
+*/
+func (a *UserAPIService) DeleteUserApiToken(ctx context.Context, apiTokenId int64) UserAPIDeleteUserApiTokenRequest {
+	return UserAPIDeleteUserApiTokenRequest{
+		ApiService: a,
+		ctx: ctx,
+		apiTokenId: apiTokenId,
+	}
+}
+
+// Execute executes the request
+func (a *UserAPIService) DeleteUserApiTokenExecute(r UserAPIDeleteUserApiTokenRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.DeleteUserApiToken")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/user/api-tokens/{apiTokenId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"apiTokenId"+"}", url.PathEscape(parameterValueToString(r.apiTokenId, "apiTokenId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
 
 type UserAPIDisableUser2FARequest struct {
 	ctx context.Context
@@ -334,44 +535,147 @@ func (a *UserAPIService) GenerateUser2FASecretExecute(r UserAPIGenerateUser2FASe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type UserAPIGetUserApiKeyRequest struct {
+type UserAPIGetUserApiTokenRequest struct {
+	ctx context.Context
+	ApiService *UserAPIService
+	apiTokenId int64
+}
+
+func (r UserAPIGetUserApiTokenRequest) Execute() (*ApiToken, *http.Response, error) {
+	return r.ApiService.GetUserApiTokenExecute(r)
+}
+
+/*
+GetUserApiToken Get an API token of the user
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param apiTokenId
+ @return UserAPIGetUserApiTokenRequest
+*/
+func (a *UserAPIService) GetUserApiToken(ctx context.Context, apiTokenId int64) UserAPIGetUserApiTokenRequest {
+	return UserAPIGetUserApiTokenRequest{
+		ApiService: a,
+		ctx: ctx,
+		apiTokenId: apiTokenId,
+	}
+}
+
+// Execute executes the request
+//  @return ApiToken
+func (a *UserAPIService) GetUserApiTokenExecute(r UserAPIGetUserApiTokenRequest) (*ApiToken, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ApiToken
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.GetUserApiToken")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/user/api-tokens/{apiTokenId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"apiTokenId"+"}", url.PathEscape(parameterValueToString(r.apiTokenId, "apiTokenId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type UserAPIGetUserApiTokenSettingsRequest struct {
 	ctx context.Context
 	ApiService *UserAPIService
 }
 
-func (r UserAPIGetUserApiKeyRequest) Execute() (*UserApiKey, *http.Response, error) {
-	return r.ApiService.GetUserApiKeyExecute(r)
+func (r UserAPIGetUserApiTokenSettingsRequest) Execute() (*ApiTokenSettings, *http.Response, error) {
+	return r.ApiService.GetUserApiTokenSettingsExecute(r)
 }
 
 /*
-GetUserApiKey Get user API key
+GetUserApiTokenSettings The API token settings the user needs to create or regenerate a token
+
+The default validity, the per-user limit and the latest allowed expiry, which a tenant cannot read from the global configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return UserAPIGetUserApiKeyRequest
+ @return UserAPIGetUserApiTokenSettingsRequest
 */
-func (a *UserAPIService) GetUserApiKey(ctx context.Context) UserAPIGetUserApiKeyRequest {
-	return UserAPIGetUserApiKeyRequest{
+func (a *UserAPIService) GetUserApiTokenSettings(ctx context.Context) UserAPIGetUserApiTokenSettingsRequest {
+	return UserAPIGetUserApiTokenSettingsRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//  @return UserApiKey
-func (a *UserAPIService) GetUserApiKeyExecute(r UserAPIGetUserApiKeyRequest) (*UserApiKey, *http.Response, error) {
+//  @return ApiTokenSettings
+func (a *UserAPIService) GetUserApiTokenSettingsExecute(r UserAPIGetUserApiTokenSettingsRequest) (*ApiTokenSettings, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UserApiKey
+		localVarReturnValue  *ApiTokenSettings
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.GetUserApiKey")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.GetUserApiTokenSettings")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/api/v2/user/api-key"
+	localVarPath := localBasePath + "/api/v2/user/api-tokens/settings"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -526,6 +830,204 @@ func (a *UserAPIService) GetUserPermissionsExecute(r UserAPIGetUserPermissionsRe
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type UserAPIHandleEmailVerifyRequest struct {
+	ctx context.Context
+	ApiService *UserAPIService
+	token *string
+}
+
+// The encrypted request token.
+func (r UserAPIHandleEmailVerifyRequest) Token(token string) UserAPIHandleEmailVerifyRequest {
+	r.token = &token
+	return r
+}
+
+func (r UserAPIHandleEmailVerifyRequest) Execute() (*http.Response, error) {
+	return r.ApiService.HandleEmailVerifyExecute(r)
+}
+
+/*
+HandleEmailVerify Handle user email verify action
+
+Handles the user email verification action
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return UserAPIHandleEmailVerifyRequest
+*/
+func (a *UserAPIService) HandleEmailVerify(ctx context.Context) UserAPIHandleEmailVerifyRequest {
+	return UserAPIHandleEmailVerifyRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+func (a *UserAPIService) HandleEmailVerifyExecute(r UserAPIHandleEmailVerifyRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.HandleEmailVerify")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/user/actions/verify-email"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.token == nil {
+		return nil, reportError("token is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "token", r.token, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type UserAPIHandleUserResetPasswordRequest struct {
+	ctx context.Context
+	ApiService *UserAPIService
+	token *string
+}
+
+// The encrypted request token.
+func (r UserAPIHandleUserResetPasswordRequest) Token(token string) UserAPIHandleUserResetPasswordRequest {
+	r.token = &token
+	return r
+}
+
+func (r UserAPIHandleUserResetPasswordRequest) Execute() (*http.Response, error) {
+	return r.ApiService.HandleUserResetPasswordExecute(r)
+}
+
+/*
+HandleUserResetPassword Handle user reset password action
+
+Handles the user reset password action
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return UserAPIHandleUserResetPasswordRequest
+*/
+func (a *UserAPIService) HandleUserResetPassword(ctx context.Context) UserAPIHandleUserResetPasswordRequest {
+	return UserAPIHandleUserResetPasswordRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+func (a *UserAPIService) HandleUserResetPasswordExecute(r UserAPIHandleUserResetPasswordRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.HandleUserResetPassword")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/user/actions/reset-password"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.token == nil {
+		return nil, reportError("token is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "token", r.token, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
 }
 
 type UserAPIInitiateEmailChangeRequest struct {
@@ -736,51 +1238,44 @@ func (a *UserAPIService) InitiatePasswordResetExecute(r UserAPIInitiatePasswordR
 	return localVarHTTPResponse, nil
 }
 
-type UserAPIRegenerateUserApiKeyRequest struct {
+type UserAPIListUserApiTokensRequest struct {
 	ctx context.Context
 	ApiService *UserAPIService
-	ifMatch *string
 }
 
-// Entity tag
-func (r UserAPIRegenerateUserApiKeyRequest) IfMatch(ifMatch string) UserAPIRegenerateUserApiKeyRequest {
-	r.ifMatch = &ifMatch
-	return r
-}
-
-func (r UserAPIRegenerateUserApiKeyRequest) Execute() (*UserApiKeyRegenerated, *http.Response, error) {
-	return r.ApiService.RegenerateUserApiKeyExecute(r)
+func (r UserAPIListUserApiTokensRequest) Execute() ([]ApiToken, *http.Response, error) {
+	return r.ApiService.ListUserApiTokensExecute(r)
 }
 
 /*
-RegenerateUserApiKey Regenerate user API key
+ListUserApiTokens List the API tokens of the user
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return UserAPIRegenerateUserApiKeyRequest
+ @return UserAPIListUserApiTokensRequest
 */
-func (a *UserAPIService) RegenerateUserApiKey(ctx context.Context) UserAPIRegenerateUserApiKeyRequest {
-	return UserAPIRegenerateUserApiKeyRequest{
+func (a *UserAPIService) ListUserApiTokens(ctx context.Context) UserAPIListUserApiTokensRequest {
+	return UserAPIListUserApiTokensRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//  @return UserApiKeyRegenerated
-func (a *UserAPIService) RegenerateUserApiKeyExecute(r UserAPIRegenerateUserApiKeyRequest) (*UserApiKeyRegenerated, *http.Response, error) {
+//  @return []ApiToken
+func (a *UserAPIService) ListUserApiTokensExecute(r UserAPIListUserApiTokensRequest) ([]ApiToken, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
+		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UserApiKeyRegenerated
+		localVarReturnValue  []ApiToken
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.RegenerateUserApiKey")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.ListUserApiTokens")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/api/v2/user/actions/regenerate-api-key"
+	localVarPath := localBasePath + "/api/v2/user/api-tokens"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -803,9 +1298,417 @@ func (a *UserAPIService) RegenerateUserApiKeyExecute(r UserAPIRegenerateUserApiK
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	if r.ifMatch != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "If-Match", r.ifMatch, "simple", "")
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type UserAPIReauthenticateUserRequest struct {
+	ctx context.Context
+	ApiService *UserAPIService
+	reauthenticate *Reauthenticate
+}
+
+func (r UserAPIReauthenticateUserRequest) Reauthenticate(reauthenticate Reauthenticate) UserAPIReauthenticateUserRequest {
+	r.reauthenticate = &reauthenticate
+	return r
+}
+
+func (r UserAPIReauthenticateUserRequest) Execute() (*http.Response, error) {
+	return r.ApiService.ReauthenticateUserExecute(r)
+}
+
+/*
+ReauthenticateUser Prove the identity of the signed-in user again
+
+Send the password, and the authenticator code when the user has 2FA. The session can then create or regenerate one API token within 5 minutes.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return UserAPIReauthenticateUserRequest
+*/
+func (a *UserAPIService) ReauthenticateUser(ctx context.Context) UserAPIReauthenticateUserRequest {
+	return UserAPIReauthenticateUserRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+func (a *UserAPIService) ReauthenticateUserExecute(r UserAPIReauthenticateUserRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.ReauthenticateUser")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/user/actions/reauthenticate"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.reauthenticate == nil {
+		return nil, reportError("reauthenticate is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.reauthenticate
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type UserAPIReauthenticateUserOidcRequest struct {
+	ctx context.Context
+	ApiService *UserAPIService
+	returnTo *string
+}
+
+// A path on this site, starting with a single \&quot;/\&quot;
+func (r UserAPIReauthenticateUserOidcRequest) ReturnTo(returnTo string) UserAPIReauthenticateUserOidcRequest {
+	r.returnTo = &returnTo
+	return r
+}
+
+func (r UserAPIReauthenticateUserOidcRequest) Execute() (*http.Response, error) {
+	return r.ApiService.ReauthenticateUserOidcExecute(r)
+}
+
+/*
+ReauthenticateUserOidc Prove the identity of the signed-in OIDC user again
+
+Redirects the browser to the OIDC identity provider for a forced fresh login. Afterwards the browser returns to returnTo, with reauth=2fa added when the user must still send the authenticator code to POST /user/actions/reauthenticate.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return UserAPIReauthenticateUserOidcRequest
+*/
+func (a *UserAPIService) ReauthenticateUserOidc(ctx context.Context) UserAPIReauthenticateUserOidcRequest {
+	return UserAPIReauthenticateUserOidcRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+func (a *UserAPIService) ReauthenticateUserOidcExecute(r UserAPIReauthenticateUserOidcRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.ReauthenticateUserOidc")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/user/actions/reauthenticate/oidc"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.returnTo == nil {
+		return nil, reportError("returnTo is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "returnTo", r.returnTo, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type UserAPIReauthenticateUserSamlRequest struct {
+	ctx context.Context
+	ApiService *UserAPIService
+	returnTo *string
+}
+
+// A path on this site, starting with a single \&quot;/\&quot;
+func (r UserAPIReauthenticateUserSamlRequest) ReturnTo(returnTo string) UserAPIReauthenticateUserSamlRequest {
+	r.returnTo = &returnTo
+	return r
+}
+
+func (r UserAPIReauthenticateUserSamlRequest) Execute() (*http.Response, error) {
+	return r.ApiService.ReauthenticateUserSamlExecute(r)
+}
+
+/*
+ReauthenticateUserSaml Prove the identity of the signed-in SAML user again
+
+Redirects the browser to the SAML identity provider for a forced fresh login (a form post from the page, not a fetch). Afterwards the browser returns to returnTo, with reauth=2fa added when the user must still send the authenticator code to POST /user/actions/reauthenticate.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return UserAPIReauthenticateUserSamlRequest
+*/
+func (a *UserAPIService) ReauthenticateUserSaml(ctx context.Context) UserAPIReauthenticateUserSamlRequest {
+	return UserAPIReauthenticateUserSamlRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+func (a *UserAPIService) ReauthenticateUserSamlExecute(r UserAPIReauthenticateUserSamlRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.ReauthenticateUserSaml")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/user/actions/reauthenticate/saml"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.returnTo == nil {
+		return nil, reportError("returnTo is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "returnTo", r.returnTo, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type UserAPIRegenerateUserApiTokenRequest struct {
+	ctx context.Context
+	ApiService *UserAPIService
+	apiTokenId int64
+	regenerateApiToken *RegenerateApiToken
+}
+
+func (r UserAPIRegenerateUserApiTokenRequest) RegenerateApiToken(regenerateApiToken RegenerateApiToken) UserAPIRegenerateUserApiTokenRequest {
+	r.regenerateApiToken = &regenerateApiToken
+	return r
+}
+
+func (r UserAPIRegenerateUserApiTokenRequest) Execute() (*ApiTokenCreated, *http.Response, error) {
+	return r.ApiService.RegenerateUserApiTokenExecute(r)
+}
+
+/*
+RegenerateUserApiToken Regenerate the value of an API token of the user
+
+The new token value is returned only in this response.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param apiTokenId
+ @return UserAPIRegenerateUserApiTokenRequest
+*/
+func (a *UserAPIService) RegenerateUserApiToken(ctx context.Context, apiTokenId int64) UserAPIRegenerateUserApiTokenRequest {
+	return UserAPIRegenerateUserApiTokenRequest{
+		ApiService: a,
+		ctx: ctx,
+		apiTokenId: apiTokenId,
+	}
+}
+
+// Execute executes the request
+//  @return ApiTokenCreated
+func (a *UserAPIService) RegenerateUserApiTokenExecute(r UserAPIRegenerateUserApiTokenRequest) (*ApiTokenCreated, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ApiTokenCreated
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.RegenerateUserApiToken")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/user/api-tokens/{apiTokenId}/actions/regenerate"
+	localVarPath = strings.Replace(localVarPath, "{"+"apiTokenId"+"}", url.PathEscape(parameterValueToString(r.apiTokenId, "apiTokenId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.regenerateApiToken == nil {
+		return localVarReturnValue, nil, reportError("regenerateApiToken is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.regenerateApiToken
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1066,198 +1969,4 @@ func (a *UserAPIService) UpdateUserPasswordExecute(r UserAPIUpdateUserPasswordRe
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type UserAPIUserControllerHandleEmailVerifyRequest struct {
-	ctx context.Context
-	ApiService *UserAPIService
-	token *string
-}
-
-// The encrypted request token.
-func (r UserAPIUserControllerHandleEmailVerifyRequest) Token(token string) UserAPIUserControllerHandleEmailVerifyRequest {
-	r.token = &token
-	return r
-}
-
-func (r UserAPIUserControllerHandleEmailVerifyRequest) Execute() (*http.Response, error) {
-	return r.ApiService.UserControllerHandleEmailVerifyExecute(r)
-}
-
-/*
-UserControllerHandleEmailVerify Handle user email verify action
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return UserAPIUserControllerHandleEmailVerifyRequest
-*/
-func (a *UserAPIService) UserControllerHandleEmailVerify(ctx context.Context) UserAPIUserControllerHandleEmailVerifyRequest {
-	return UserAPIUserControllerHandleEmailVerifyRequest{
-		ApiService: a,
-		ctx: ctx,
-	}
-}
-
-// Execute executes the request
-func (a *UserAPIService) UserControllerHandleEmailVerifyExecute(r UserAPIUserControllerHandleEmailVerifyRequest) (*http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.UserControllerHandleEmailVerify")
-	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/api/v2/user/actions/verify-email"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.token == nil {
-		return nil, reportError("token is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "token", r.token, "form", "")
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarHTTPResponse, newErr
-	}
-
-	return localVarHTTPResponse, nil
-}
-
-type UserAPIUserControllerHandleUserResetPasswordRequest struct {
-	ctx context.Context
-	ApiService *UserAPIService
-	token *string
-}
-
-// The encrypted request token.
-func (r UserAPIUserControllerHandleUserResetPasswordRequest) Token(token string) UserAPIUserControllerHandleUserResetPasswordRequest {
-	r.token = &token
-	return r
-}
-
-func (r UserAPIUserControllerHandleUserResetPasswordRequest) Execute() (*http.Response, error) {
-	return r.ApiService.UserControllerHandleUserResetPasswordExecute(r)
-}
-
-/*
-UserControllerHandleUserResetPassword Handle user reset password action
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return UserAPIUserControllerHandleUserResetPasswordRequest
-*/
-func (a *UserAPIService) UserControllerHandleUserResetPassword(ctx context.Context) UserAPIUserControllerHandleUserResetPasswordRequest {
-	return UserAPIUserControllerHandleUserResetPasswordRequest{
-		ApiService: a,
-		ctx: ctx,
-	}
-}
-
-// Execute executes the request
-func (a *UserAPIService) UserControllerHandleUserResetPasswordExecute(r UserAPIUserControllerHandleUserResetPasswordRequest) (*http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.UserControllerHandleUserResetPassword")
-	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/api/v2/user/actions/reset-password"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.token == nil {
-		return nil, reportError("token is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "token", r.token, "form", "")
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarHTTPResponse, newErr
-	}
-
-	return localVarHTTPResponse, nil
 }

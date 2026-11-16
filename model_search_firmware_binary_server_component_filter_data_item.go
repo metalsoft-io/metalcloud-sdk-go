@@ -21,6 +21,7 @@ type SearchFirmwareBinaryServerComponentFilterDataItem struct {
 	DellComponentFilter *DellComponentFilter
 	HpeComponentFilter *HpeComponentFilter
 	LenovoComponentFilter *LenovoComponentFilter
+	NvidiaComponentFilter *NvidiaComponentFilter
 	SupermicroComponentFilter *SupermicroComponentFilter
 }
 
@@ -42,6 +43,13 @@ func HpeComponentFilterAsSearchFirmwareBinaryServerComponentFilterDataItem(v *Hp
 func LenovoComponentFilterAsSearchFirmwareBinaryServerComponentFilterDataItem(v *LenovoComponentFilter) SearchFirmwareBinaryServerComponentFilterDataItem {
 	return SearchFirmwareBinaryServerComponentFilterDataItem{
 		LenovoComponentFilter: v,
+	}
+}
+
+// NvidiaComponentFilterAsSearchFirmwareBinaryServerComponentFilterDataItem is a convenience function that returns NvidiaComponentFilter wrapped in SearchFirmwareBinaryServerComponentFilterDataItem
+func NvidiaComponentFilterAsSearchFirmwareBinaryServerComponentFilterDataItem(v *NvidiaComponentFilter) SearchFirmwareBinaryServerComponentFilterDataItem {
+	return SearchFirmwareBinaryServerComponentFilterDataItem{
+		NvidiaComponentFilter: v,
 	}
 }
 
@@ -99,6 +107,18 @@ func (dst *SearchFirmwareBinaryServerComponentFilterDataItem) UnmarshalJSON(data
 		}
 	}
 
+	// check if the discriminator value is 'nvidia'
+	if jsonDict["vendor"] == "nvidia" {
+		// try to unmarshal JSON data into NvidiaComponentFilter
+		err = json.Unmarshal(data, &dst.NvidiaComponentFilter)
+		if err == nil {
+			return nil // data stored in dst.NvidiaComponentFilter, return on the first match
+		} else {
+			dst.NvidiaComponentFilter = nil
+			return fmt.Errorf("failed to unmarshal SearchFirmwareBinaryServerComponentFilterDataItem as NvidiaComponentFilter: %s", err.Error())
+		}
+	}
+
 	// check if the discriminator value is 'supermicro'
 	if jsonDict["vendor"] == "supermicro" {
 		// try to unmarshal JSON data into SupermicroComponentFilter
@@ -128,6 +148,10 @@ func (src SearchFirmwareBinaryServerComponentFilterDataItem) MarshalJSON() ([]by
 		return json.Marshal(&src.LenovoComponentFilter)
 	}
 
+	if src.NvidiaComponentFilter != nil {
+		return json.Marshal(&src.NvidiaComponentFilter)
+	}
+
 	if src.SupermicroComponentFilter != nil {
 		return json.Marshal(&src.SupermicroComponentFilter)
 	}
@@ -152,6 +176,10 @@ func (obj *SearchFirmwareBinaryServerComponentFilterDataItem) GetActualInstance(
 		return obj.LenovoComponentFilter
 	}
 
+	if obj.NvidiaComponentFilter != nil {
+		return obj.NvidiaComponentFilter
+	}
+
 	if obj.SupermicroComponentFilter != nil {
 		return obj.SupermicroComponentFilter
 	}
@@ -172,6 +200,10 @@ func (obj SearchFirmwareBinaryServerComponentFilterDataItem) GetActualInstanceVa
 
 	if obj.LenovoComponentFilter != nil {
 		return *obj.LenovoComponentFilter
+	}
+
+	if obj.NvidiaComponentFilter != nil {
+		return *obj.NvidiaComponentFilter
 	}
 
 	if obj.SupermicroComponentFilter != nil {

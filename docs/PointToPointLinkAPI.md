@@ -78,7 +78,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -109,7 +109,7 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
 	ifMatch := "ifMatch_example" // string | Candidate revision (entity tag)
 	createPointToPointLinkConfigIpv4SubnetAllocationStrategyRequest := openapiclient.createPointToPointLinkConfigIpv4SubnetAllocationStrategy_request{CreateAutoIpv4PointToPointAllocationStrategy: openapiclient.NewCreateAutoIpv4PointToPointAllocationStrategy("Kind_example", *openapiclient.NewCreateResourceScope(openapiclient.ResourceScopeKind("global")), []int64{int64(123)})} // CreatePointToPointLinkConfigIpv4SubnetAllocationStrategyRequest | 
 
@@ -131,7 +131,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
 
 ### Other Parameters
 
@@ -150,7 +150,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -181,7 +181,7 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
 	ifMatch := "ifMatch_example" // string | Candidate revision (entity tag)
 	createPointToPointLinkConfigIpv6SubnetAllocationStrategyRequest := openapiclient.createPointToPointLinkConfigIpv6SubnetAllocationStrategy_request{CreateAutoIpv6PointToPointAllocationStrategy: openapiclient.NewCreateAutoIpv6PointToPointAllocationStrategy("Kind_example", *openapiclient.NewCreateResourceScope(openapiclient.ResourceScopeKind("global")), []int64{int64(123)})} // CreatePointToPointLinkConfigIpv6SubnetAllocationStrategyRequest | 
 
@@ -203,7 +203,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
 
 ### Other Parameters
 
@@ -222,7 +222,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -253,7 +253,7 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
 	family := "family_example" // string | 
 	ifMatch := "ifMatch_example" // string | Candidate revision (entity tag)
 	createPointToPointStaticRoute := *openapiclient.NewCreatePointToPointStaticRoute("10.0.0.0/24") // CreatePointToPointStaticRoute | 
@@ -276,7 +276,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
 **family** | **string** |  | 
 
 ### Other Parameters
@@ -297,7 +297,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -328,7 +328,7 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
 	ifMatch := "ifMatch_example" // string | Entity tag (revision)
 
 	configuration := openapiclient.NewConfiguration()
@@ -347,7 +347,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
 
 ### Other Parameters
 
@@ -365,7 +365,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -396,8 +396,8 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
-	strategyId := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
+	strategyId := int64(789) // int64 | 
 	ifMatch := "ifMatch_example" // string | Candidate revision (entity tag)
 
 	configuration := openapiclient.NewConfiguration()
@@ -416,8 +416,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
-**strategyId** | **float32** |  | 
+**id** | **int64** |  | 
+**strategyId** | **int64** |  | 
 
 ### Other Parameters
 
@@ -436,7 +436,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -467,8 +467,8 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
-	strategyId := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
+	strategyId := int64(789) // int64 | 
 	ifMatch := "ifMatch_example" // string | Candidate revision (entity tag)
 
 	configuration := openapiclient.NewConfiguration()
@@ -487,8 +487,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
-**strategyId** | **float32** |  | 
+**id** | **int64** |  | 
+**strategyId** | **int64** |  | 
 
 ### Other Parameters
 
@@ -507,7 +507,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -521,7 +521,7 @@ Name | Type | Description  | Notes
 
 ## DeletePointToPointLinkConfigStaticRoute
 
-> DeletePointToPointLinkConfigStaticRoute(ctx, id, family, routeId).IfMatch(ifMatch).Execute()
+> DeletePointToPointLinkConfigStaticRoute(ctx, id, routeId, family).IfMatch(ifMatch).Execute()
 
 Delete a static route from the candidate.
 
@@ -538,14 +538,14 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
+	routeId := int64(789) // int64 | 
 	family := "family_example" // string | 
-	routeId := float32(8.14) // float32 | 
 	ifMatch := "ifMatch_example" // string | Candidate revision (entity tag)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.PointToPointLinkAPI.DeletePointToPointLinkConfigStaticRoute(context.Background(), id, family, routeId).IfMatch(ifMatch).Execute()
+	r, err := apiClient.PointToPointLinkAPI.DeletePointToPointLinkConfigStaticRoute(context.Background(), id, routeId, family).IfMatch(ifMatch).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PointToPointLinkAPI.DeletePointToPointLinkConfigStaticRoute``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -559,9 +559,9 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
+**routeId** | **int64** |  | 
 **family** | **string** |  | 
-**routeId** | **float32** |  | 
 
 ### Other Parameters
 
@@ -581,7 +581,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -612,7 +612,7 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -632,7 +632,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
 
 ### Other Parameters
 
@@ -649,7 +649,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -680,7 +680,7 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -700,7 +700,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
 
 ### Other Parameters
 
@@ -717,7 +717,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -748,7 +748,7 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -766,7 +766,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
 
 ### Other Parameters
 
@@ -783,7 +783,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -814,8 +814,8 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
-	strategyId := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
+	strategyId := int64(789) // int64 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -833,8 +833,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
-**strategyId** | **float32** |  | 
+**id** | **int64** |  | 
+**strategyId** | **int64** |  | 
 
 ### Other Parameters
 
@@ -852,7 +852,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -883,7 +883,7 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -901,7 +901,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
 
 ### Other Parameters
 
@@ -918,7 +918,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -949,8 +949,8 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
-	strategyId := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
+	strategyId := int64(789) // int64 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -968,8 +968,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
-**strategyId** | **float32** |  | 
+**id** | **int64** |  | 
+**strategyId** | **int64** |  | 
 
 ### Other Parameters
 
@@ -987,7 +987,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1001,7 +1001,7 @@ Name | Type | Description  | Notes
 
 ## GetPointToPointLinkConfigStaticRoute
 
-> PointToPointStaticRoute GetPointToPointLinkConfigStaticRoute(ctx, id, family, routeId).Execute()
+> PointToPointStaticRoute GetPointToPointLinkConfigStaticRoute(ctx, id, routeId, family).Execute()
 
 Get one static route.
 
@@ -1018,13 +1018,13 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
+	routeId := int64(789) // int64 | 
 	family := "family_example" // string | 
-	routeId := float32(8.14) // float32 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PointToPointLinkAPI.GetPointToPointLinkConfigStaticRoute(context.Background(), id, family, routeId).Execute()
+	resp, r, err := apiClient.PointToPointLinkAPI.GetPointToPointLinkConfigStaticRoute(context.Background(), id, routeId, family).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PointToPointLinkAPI.GetPointToPointLinkConfigStaticRoute``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1040,9 +1040,9 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
+**routeId** | **int64** |  | 
 **family** | **string** |  | 
-**routeId** | **float32** |  | 
 
 ### Other Parameters
 
@@ -1061,7 +1061,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1092,7 +1092,7 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
 	family := "family_example" // string | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -1113,7 +1113,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
 **family** | **string** |  | 
 
 ### Other Parameters
@@ -1132,7 +1132,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1198,7 +1198,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1229,7 +1229,7 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
 	ifMatch := "ifMatch_example" // string | Entity tag (revision)
 	updatePointToPointLink := *openapiclient.NewUpdatePointToPointLink() // UpdatePointToPointLink | 
 
@@ -1251,7 +1251,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
 
 ### Other Parameters
 
@@ -1270,7 +1270,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1301,7 +1301,7 @@ import (
 )
 
 func main() {
-	id := float32(8.14) // float32 | 
+	id := int64(789) // int64 | 
 	ifMatch := "ifMatch_example" // string | Entity tag (revision)
 	updatePointToPointLinkConfig := *openapiclient.NewUpdatePointToPointLinkConfig() // UpdatePointToPointLinkConfig | 
 
@@ -1323,7 +1323,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **float32** |  | 
+**id** | **int64** |  | 
 
 ### Other Parameters
 
@@ -1342,7 +1342,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 

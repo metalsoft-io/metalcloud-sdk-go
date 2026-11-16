@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**UserExternalIdentifier** | **map[string]interface{}** | ID token claim used as the unique user identifier | 
-**Username** | **map[string]interface{}** | ID token claim mapped to the username | 
-**Email** | **map[string]interface{}** | ID token claim mapped to the email address | 
+**UserExternalIdentifier** | **string** | ID token claim used as the unique user identifier | 
+**Username** | **string** | ID token claim mapped to the username | 
+**Email** | **string** | ID token claim mapped to the email address | 
 **Role** | Pointer to **string** | ID token claim mapped to the user role — fallback when no group mapping matches | [optional] 
-**Group** | **map[string]interface{}** | ID token claim containing group memberships | 
+**Group** | **string** | ID token claim containing group memberships | 
 
 ## Methods
 
 ### NewOidcProfileMapping
 
-`func NewOidcProfileMapping(userExternalIdentifier map[string]interface{}, username map[string]interface{}, email map[string]interface{}, group map[string]interface{}, ) *OidcProfileMapping`
+`func NewOidcProfileMapping(userExternalIdentifier string, username string, email string, group string, ) *OidcProfileMapping`
 
 NewOidcProfileMapping instantiates a new OidcProfileMapping object
 This constructor will assign default values to properties that have it defined,
@@ -31,60 +31,60 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetUserExternalIdentifier
 
-`func (o *OidcProfileMapping) GetUserExternalIdentifier() map[string]interface{}`
+`func (o *OidcProfileMapping) GetUserExternalIdentifier() string`
 
 GetUserExternalIdentifier returns the UserExternalIdentifier field if non-nil, zero value otherwise.
 
 ### GetUserExternalIdentifierOk
 
-`func (o *OidcProfileMapping) GetUserExternalIdentifierOk() (*map[string]interface{}, bool)`
+`func (o *OidcProfileMapping) GetUserExternalIdentifierOk() (*string, bool)`
 
 GetUserExternalIdentifierOk returns a tuple with the UserExternalIdentifier field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUserExternalIdentifier
 
-`func (o *OidcProfileMapping) SetUserExternalIdentifier(v map[string]interface{})`
+`func (o *OidcProfileMapping) SetUserExternalIdentifier(v string)`
 
 SetUserExternalIdentifier sets UserExternalIdentifier field to given value.
 
 
 ### GetUsername
 
-`func (o *OidcProfileMapping) GetUsername() map[string]interface{}`
+`func (o *OidcProfileMapping) GetUsername() string`
 
 GetUsername returns the Username field if non-nil, zero value otherwise.
 
 ### GetUsernameOk
 
-`func (o *OidcProfileMapping) GetUsernameOk() (*map[string]interface{}, bool)`
+`func (o *OidcProfileMapping) GetUsernameOk() (*string, bool)`
 
 GetUsernameOk returns a tuple with the Username field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUsername
 
-`func (o *OidcProfileMapping) SetUsername(v map[string]interface{})`
+`func (o *OidcProfileMapping) SetUsername(v string)`
 
 SetUsername sets Username field to given value.
 
 
 ### GetEmail
 
-`func (o *OidcProfileMapping) GetEmail() map[string]interface{}`
+`func (o *OidcProfileMapping) GetEmail() string`
 
 GetEmail returns the Email field if non-nil, zero value otherwise.
 
 ### GetEmailOk
 
-`func (o *OidcProfileMapping) GetEmailOk() (*map[string]interface{}, bool)`
+`func (o *OidcProfileMapping) GetEmailOk() (*string, bool)`
 
 GetEmailOk returns a tuple with the Email field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEmail
 
-`func (o *OidcProfileMapping) SetEmail(v map[string]interface{})`
+`func (o *OidcProfileMapping) SetEmail(v string)`
 
 SetEmail sets Email field to given value.
 
@@ -116,20 +116,20 @@ HasRole returns a boolean if a field has been set.
 
 ### GetGroup
 
-`func (o *OidcProfileMapping) GetGroup() map[string]interface{}`
+`func (o *OidcProfileMapping) GetGroup() string`
 
 GetGroup returns the Group field if non-nil, zero value otherwise.
 
 ### GetGroupOk
 
-`func (o *OidcProfileMapping) GetGroupOk() (*map[string]interface{}, bool)`
+`func (o *OidcProfileMapping) GetGroupOk() (*string, bool)`
 
 GetGroupOk returns a tuple with the Group field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroup
 
-`func (o *OidcProfileMapping) SetGroup(v map[string]interface{})`
+`func (o *OidcProfileMapping) SetGroup(v string)`
 
 SetGroup sets Group field to given value.
 

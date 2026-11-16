@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Favicon** | Pointer to [**Favicon**](Favicon.md) | Favicon images in multiple formats | [optional] 
-**CompanyName** | Pointer to **map[string]interface{}** | Company name displayed in the UI | [optional] 
-**UseUITemplate** | Pointer to **map[string]interface{}** | UI theme template identifier | [optional] 
+**CompanyName** | Pointer to **string** | Company name displayed in the UI | [optional] 
+**UseUITemplate** | Pointer to **string** | UI theme template identifier | [optional] 
 **Logo** | Pointer to [**Logo**](Logo.md) | Logo images for different backgrounds | [optional] 
 **Default** | Pointer to [**BrandingBase**](BrandingBase.md) | Default branding overrides | [optional] 
 
@@ -56,20 +56,20 @@ HasFavicon returns a boolean if a field has been set.
 
 ### GetCompanyName
 
-`func (o *Branding) GetCompanyName() map[string]interface{}`
+`func (o *Branding) GetCompanyName() string`
 
 GetCompanyName returns the CompanyName field if non-nil, zero value otherwise.
 
 ### GetCompanyNameOk
 
-`func (o *Branding) GetCompanyNameOk() (*map[string]interface{}, bool)`
+`func (o *Branding) GetCompanyNameOk() (*string, bool)`
 
 GetCompanyNameOk returns a tuple with the CompanyName field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCompanyName
 
-`func (o *Branding) SetCompanyName(v map[string]interface{})`
+`func (o *Branding) SetCompanyName(v string)`
 
 SetCompanyName sets CompanyName field to given value.
 
@@ -81,20 +81,20 @@ HasCompanyName returns a boolean if a field has been set.
 
 ### GetUseUITemplate
 
-`func (o *Branding) GetUseUITemplate() map[string]interface{}`
+`func (o *Branding) GetUseUITemplate() string`
 
 GetUseUITemplate returns the UseUITemplate field if non-nil, zero value otherwise.
 
 ### GetUseUITemplateOk
 
-`func (o *Branding) GetUseUITemplateOk() (*map[string]interface{}, bool)`
+`func (o *Branding) GetUseUITemplateOk() (*string, bool)`
 
 GetUseUITemplateOk returns a tuple with the UseUITemplate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUseUITemplate
 
-`func (o *Branding) SetUseUITemplate(v map[string]interface{})`
+`func (o *Branding) SetUseUITemplate(v string)`
 
 SetUseUITemplate sets UseUITemplate field to given value.
 

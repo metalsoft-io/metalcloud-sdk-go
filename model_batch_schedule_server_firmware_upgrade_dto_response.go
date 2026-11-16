@@ -23,6 +23,8 @@ var _ MappedNullable = &BatchScheduleServerFirmwareUpgradeDtoResponse{}
 type BatchScheduleServerFirmwareUpgradeDtoResponse struct {
 	// The error message for the failed firmware upgrade of a server.
 	Failed map[string]interface{} `json:"failed"`
+	// The list of server ids for which the firmware upgrade was successfully scheduled.
+	Successful []int64 `json:"successful"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,9 +34,10 @@ type _BatchScheduleServerFirmwareUpgradeDtoResponse BatchScheduleServerFirmwareU
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBatchScheduleServerFirmwareUpgradeDtoResponse(failed map[string]interface{}) *BatchScheduleServerFirmwareUpgradeDtoResponse {
+func NewBatchScheduleServerFirmwareUpgradeDtoResponse(failed map[string]interface{}, successful []int64) *BatchScheduleServerFirmwareUpgradeDtoResponse {
 	this := BatchScheduleServerFirmwareUpgradeDtoResponse{}
 	this.Failed = failed
+	this.Successful = successful
 	return &this
 }
 
@@ -70,6 +73,30 @@ func (o *BatchScheduleServerFirmwareUpgradeDtoResponse) SetFailed(v map[string]i
 	o.Failed = v
 }
 
+// GetSuccessful returns the Successful field value
+func (o *BatchScheduleServerFirmwareUpgradeDtoResponse) GetSuccessful() []int64 {
+	if o == nil {
+		var ret []int64
+		return ret
+	}
+
+	return o.Successful
+}
+
+// GetSuccessfulOk returns a tuple with the Successful field value
+// and a boolean to check if the value has been set.
+func (o *BatchScheduleServerFirmwareUpgradeDtoResponse) GetSuccessfulOk() ([]int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Successful, true
+}
+
+// SetSuccessful sets field value
+func (o *BatchScheduleServerFirmwareUpgradeDtoResponse) SetSuccessful(v []int64) {
+	o.Successful = v
+}
+
 func (o BatchScheduleServerFirmwareUpgradeDtoResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -81,6 +108,7 @@ func (o BatchScheduleServerFirmwareUpgradeDtoResponse) MarshalJSON() ([]byte, er
 func (o BatchScheduleServerFirmwareUpgradeDtoResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["failed"] = o.Failed
+	toSerialize["successful"] = o.Successful
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -95,6 +123,7 @@ func (o *BatchScheduleServerFirmwareUpgradeDtoResponse) UnmarshalJSON(data []byt
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"failed",
+		"successful",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -125,6 +154,7 @@ func (o *BatchScheduleServerFirmwareUpgradeDtoResponse) UnmarshalJSON(data []byt
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "failed")
+		delete(additionalProperties, "successful")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -88,6 +88,8 @@ Name | Type | Description | Notes
 **HealthState** | Pointer to **string** | The health state of the server. | [optional] 
 **HealthDetails** | Pointer to **[]string** | The health details of the server. | [optional] 
 **HealthLastCheckedTimestamp** | Pointer to **string** | The timestamp of the last successful health check. | [optional] 
+**HealthMonitoringEnabled** | Pointer to **bool** | Whether health monitoring is enabled for this server. Combined with the site policy: the server is polled only when both allow it. Defaults to true. | [optional] [default to true]
+**FirmwareScheduledUpgradesEnabled** | Pointer to **bool** | Whether scheduled firmware upgrades are enabled for this server. Combined with the site policy: the server is upgraded automatically only when both allow it. Defaults to true. | [optional] [default to true]
 **PasswordEncrypted** | Pointer to **string** | The ipmi password encrypted. | [optional] 
 **MgmtSnmpPasswordEncrypted** | Pointer to **string** | The management SNMP password encrypted. | [optional] 
 **VncPasswordEncrypted** | Pointer to **string** | The VNC password encrypted. | [optional] 
@@ -2190,6 +2192,56 @@ SetHealthLastCheckedTimestamp sets HealthLastCheckedTimestamp field to given val
 `func (o *ServerVariables) HasHealthLastCheckedTimestamp() bool`
 
 HasHealthLastCheckedTimestamp returns a boolean if a field has been set.
+
+### GetHealthMonitoringEnabled
+
+`func (o *ServerVariables) GetHealthMonitoringEnabled() bool`
+
+GetHealthMonitoringEnabled returns the HealthMonitoringEnabled field if non-nil, zero value otherwise.
+
+### GetHealthMonitoringEnabledOk
+
+`func (o *ServerVariables) GetHealthMonitoringEnabledOk() (*bool, bool)`
+
+GetHealthMonitoringEnabledOk returns a tuple with the HealthMonitoringEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHealthMonitoringEnabled
+
+`func (o *ServerVariables) SetHealthMonitoringEnabled(v bool)`
+
+SetHealthMonitoringEnabled sets HealthMonitoringEnabled field to given value.
+
+### HasHealthMonitoringEnabled
+
+`func (o *ServerVariables) HasHealthMonitoringEnabled() bool`
+
+HasHealthMonitoringEnabled returns a boolean if a field has been set.
+
+### GetFirmwareScheduledUpgradesEnabled
+
+`func (o *ServerVariables) GetFirmwareScheduledUpgradesEnabled() bool`
+
+GetFirmwareScheduledUpgradesEnabled returns the FirmwareScheduledUpgradesEnabled field if non-nil, zero value otherwise.
+
+### GetFirmwareScheduledUpgradesEnabledOk
+
+`func (o *ServerVariables) GetFirmwareScheduledUpgradesEnabledOk() (*bool, bool)`
+
+GetFirmwareScheduledUpgradesEnabledOk returns a tuple with the FirmwareScheduledUpgradesEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFirmwareScheduledUpgradesEnabled
+
+`func (o *ServerVariables) SetFirmwareScheduledUpgradesEnabled(v bool)`
+
+SetFirmwareScheduledUpgradesEnabled sets FirmwareScheduledUpgradesEnabled field to given value.
+
+### HasFirmwareScheduledUpgradesEnabled
+
+`func (o *ServerVariables) HasFirmwareScheduledUpgradesEnabled() bool`
+
+HasFirmwareScheduledUpgradesEnabled returns a boolean if a field has been set.
 
 ### GetPasswordEncrypted
 
