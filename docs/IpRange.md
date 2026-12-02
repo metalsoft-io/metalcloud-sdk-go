@@ -15,12 +15,13 @@ Name | Type | Description | Notes
 **StartAddress** | **string** |  | 
 **EndAddress** | **string** |  | 
 **SubnetId** | **int64** |  | 
+**AllocationSourceId** | **NullableInt64** | The allocation source a provider allocated the range from; null when IPAM itself serves it | 
 
 ## Methods
 
 ### NewIpRange
 
-`func NewIpRange(id int64, name string, annotations map[string]string, createdAt time.Time, updatedAt time.Time, revision int64, tags map[string]string, ipVersion IpVersion, startAddress string, endAddress string, subnetId int64, ) *IpRange`
+`func NewIpRange(id int64, name string, annotations map[string]string, createdAt time.Time, updatedAt time.Time, revision int64, tags map[string]string, ipVersion IpVersion, startAddress string, endAddress string, subnetId int64, allocationSourceId NullableInt64, ) *IpRange`
 
 NewIpRange instantiates a new IpRange object
 This constructor will assign default values to properties that have it defined,
@@ -255,6 +256,36 @@ and a boolean to check if the value has been set.
 SetSubnetId sets SubnetId field to given value.
 
 
+### GetAllocationSourceId
+
+`func (o *IpRange) GetAllocationSourceId() int64`
+
+GetAllocationSourceId returns the AllocationSourceId field if non-nil, zero value otherwise.
+
+### GetAllocationSourceIdOk
+
+`func (o *IpRange) GetAllocationSourceIdOk() (*int64, bool)`
+
+GetAllocationSourceIdOk returns a tuple with the AllocationSourceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAllocationSourceId
+
+`func (o *IpRange) SetAllocationSourceId(v int64)`
+
+SetAllocationSourceId sets AllocationSourceId field to given value.
+
+
+### SetAllocationSourceIdNil
+
+`func (o *IpRange) SetAllocationSourceIdNil(b bool)`
+
+ SetAllocationSourceIdNil sets the value for AllocationSourceId to be an explicit nil
+
+### UnsetAllocationSourceId
+`func (o *IpRange) UnsetAllocationSourceId()`
+
+UnsetAllocationSourceId ensures that no value is present for AllocationSourceId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

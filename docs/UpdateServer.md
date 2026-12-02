@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ServerTypeId** | Pointer to **int64** | The id of the server type. | [optional] 
 **ManagementAddress** | Pointer to **string** | The Management Address of the server. | [optional] 
+**RedfishPort** | Pointer to **NullableFloat32** | The port of the Redfish API on the server BMC. When not set, the default HTTPS port is used. | [optional] 
 **Username** | Pointer to **string** | The username to use. | [optional] 
 **Vendor** | Pointer to **string** | The vendor of the server. | [optional] 
 **ServerCleanupPolicyId** | Pointer to **NullableInt64** | The cleanup policy id of the server. | [optional] 
@@ -97,6 +98,41 @@ SetManagementAddress sets ManagementAddress field to given value.
 
 HasManagementAddress returns a boolean if a field has been set.
 
+### GetRedfishPort
+
+`func (o *UpdateServer) GetRedfishPort() float32`
+
+GetRedfishPort returns the RedfishPort field if non-nil, zero value otherwise.
+
+### GetRedfishPortOk
+
+`func (o *UpdateServer) GetRedfishPortOk() (*float32, bool)`
+
+GetRedfishPortOk returns a tuple with the RedfishPort field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRedfishPort
+
+`func (o *UpdateServer) SetRedfishPort(v float32)`
+
+SetRedfishPort sets RedfishPort field to given value.
+
+### HasRedfishPort
+
+`func (o *UpdateServer) HasRedfishPort() bool`
+
+HasRedfishPort returns a boolean if a field has been set.
+
+### SetRedfishPortNil
+
+`func (o *UpdateServer) SetRedfishPortNil(b bool)`
+
+ SetRedfishPortNil sets the value for RedfishPort to be an explicit nil
+
+### UnsetRedfishPort
+`func (o *UpdateServer) UnsetRedfishPort()`
+
+UnsetRedfishPort ensures that no value is present for RedfishPort, not even an explicit nil
 ### GetUsername
 
 `func (o *UpdateServer) GetUsername() string`

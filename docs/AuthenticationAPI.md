@@ -16,8 +16,11 @@ Method | HTTP request | Description
 [**LoginOidcCallback**](AuthenticationAPI.md#LoginOidcCallback) | **Get** /api/v2/login-oidc/callback | OIDC login callback URL
 [**LoginSAML**](AuthenticationAPI.md#LoginSAML) | **Post** /api/v2/login-saml | User SAML login callback URL
 [**Logout**](AuthenticationAPI.md#Logout) | **Post** /api/v2/logout | Logout user
+[**PollCliLogin**](AuthenticationAPI.md#PollCliLogin) | **Post** /api/v2/cli-login/token | Poll a CLI sign-in
 [**RegenerateSamlCertificate**](AuthenticationAPI.md#RegenerateSamlCertificate) | **Post** /api/v2/authentication/saml/actions/regenerate-certificate | Replace the SAML service provider certificate
+[**SignInServiceAccount**](AuthenticationAPI.md#SignInServiceAccount) | **Post** /api/v2/service-accounts/actions/sign-in | Sign in a service account
 [**SignUp**](AuthenticationAPI.md#SignUp) | **Post** /api/v2/sign-up | Sign up
+[**StartCliLogin**](AuthenticationAPI.md#StartCliLogin) | **Post** /api/v2/cli-login | Start a CLI sign-in through the browser
 [**TestLdap**](AuthenticationAPI.md#TestLdap) | **Post** /api/v2/authentication/ldap/actions/test | Test authentication against the stored LDAP configuration
 [**ValidateLdap**](AuthenticationAPI.md#ValidateLdap) | **Post** /api/v2/authentication/ldap/actions/validate | Validate the stored LDAP configuration
 [**ValidateOidc**](AuthenticationAPI.md#ValidateOidc) | **Post** /api/v2/authentication/oidc/actions/validate | Validate the stored OIDC configuration
@@ -780,6 +783,72 @@ Other parameters are passed through a pointer to a apiLogoutRequest struct via t
 [[Back to README]](../README.md)
 
 
+## PollCliLogin
+
+> CliLoginToken PollCliLogin(ctx).PollCliLogin(pollCliLogin).Execute()
+
+Poll a CLI sign-in
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	pollCliLogin := *openapiclient.NewPollCliLogin("DeviceCode_example") // PollCliLogin | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AuthenticationAPI.PollCliLogin(context.Background()).PollCliLogin(pollCliLogin).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AuthenticationAPI.PollCliLogin``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PollCliLogin`: CliLoginToken
+	fmt.Fprintf(os.Stdout, "Response from `AuthenticationAPI.PollCliLogin`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPollCliLoginRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pollCliLogin** | [**PollCliLogin**](PollCliLogin.md) |  | 
+
+### Return type
+
+[**CliLoginToken**](CliLoginToken.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## RegenerateSamlCertificate
 
 > SamlCertificateRotationResult RegenerateSamlCertificate(ctx).Execute()
@@ -841,6 +910,72 @@ Other parameters are passed through a pointer to a apiRegenerateSamlCertificateR
 [[Back to README]](../README.md)
 
 
+## SignInServiceAccount
+
+> ServiceAccountSession SignInServiceAccount(ctx).ServiceAccountSignIn(serviceAccountSignIn).Execute()
+
+Sign in a service account
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	serviceAccountSignIn := *openapiclient.NewServiceAccountSignIn("Token_example") // ServiceAccountSignIn | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AuthenticationAPI.SignInServiceAccount(context.Background()).ServiceAccountSignIn(serviceAccountSignIn).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AuthenticationAPI.SignInServiceAccount``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SignInServiceAccount`: ServiceAccountSession
+	fmt.Fprintf(os.Stdout, "Response from `AuthenticationAPI.SignInServiceAccount`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSignInServiceAccountRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **serviceAccountSignIn** | [**ServiceAccountSignIn**](ServiceAccountSignIn.md) |  | 
+
+### Return type
+
+[**ServiceAccountSession**](ServiceAccountSession.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## SignUp
 
 > User SignUp(ctx).CreateUser(createUser).Execute()
@@ -892,6 +1027,72 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**User**](User.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## StartCliLogin
+
+> CliLoginStarted StartCliLogin(ctx).StartCliLogin(startCliLogin).Execute()
+
+Start a CLI sign-in through the browser
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	startCliLogin := *openapiclient.NewStartCliLogin("ClientName_example", "ClientVersion_example") // StartCliLogin | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AuthenticationAPI.StartCliLogin(context.Background()).StartCliLogin(startCliLogin).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AuthenticationAPI.StartCliLogin``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `StartCliLogin`: CliLoginStarted
+	fmt.Fprintf(os.Stdout, "Response from `AuthenticationAPI.StartCliLogin`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiStartCliLoginRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **startCliLogin** | [**StartCliLogin**](StartCliLogin.md) |  | 
+
+### Return type
+
+[**CliLoginStarted**](CliLoginStarted.md)
 
 ### Authorization
 

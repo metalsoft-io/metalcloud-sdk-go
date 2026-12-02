@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **CreatedTimestamp** | **string** | ISO-8601 timestamp (UTC) when the token was created | 
 **RegeneratedTimestamp** | **NullableString** | ISO-8601 timestamp (UTC) of the last regeneration, if any | 
 **ExpiresTimestamp** | **string** | ISO-8601 timestamp (UTC) when the token expires | 
+**LastUsedTimestamp** | **NullableString** | ISO-8601 timestamp (UTC) of the last use the gateway recorded, at most once an hour; null if never used | 
 **IsLegacy** | **bool** | Whether the token was migrated from the legacy per-user API key | 
 **Status** | [**ApiTokenStatus**](ApiTokenStatus.md) | Current status of the token | 
 **Token** | **string** | The token value; shown only in this response | 
@@ -21,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewApiTokenCreated
 
-`func NewApiTokenCreated(id float32, name string, label string, description NullableString, scope ApiTokenScope, permissions ApiTokenPermissionDocument, createdTimestamp string, regeneratedTimestamp NullableString, expiresTimestamp string, isLegacy bool, status ApiTokenStatus, token string, ) *ApiTokenCreated`
+`func NewApiTokenCreated(id float32, name string, label string, description NullableString, scope ApiTokenScope, permissions ApiTokenPermissionDocument, createdTimestamp string, regeneratedTimestamp NullableString, expiresTimestamp string, lastUsedTimestamp NullableString, isLegacy bool, status ApiTokenStatus, token string, ) *ApiTokenCreated`
 
 NewApiTokenCreated instantiates a new ApiTokenCreated object
 This constructor will assign default values to properties that have it defined,
@@ -236,6 +237,36 @@ and a boolean to check if the value has been set.
 SetExpiresTimestamp sets ExpiresTimestamp field to given value.
 
 
+### GetLastUsedTimestamp
+
+`func (o *ApiTokenCreated) GetLastUsedTimestamp() string`
+
+GetLastUsedTimestamp returns the LastUsedTimestamp field if non-nil, zero value otherwise.
+
+### GetLastUsedTimestampOk
+
+`func (o *ApiTokenCreated) GetLastUsedTimestampOk() (*string, bool)`
+
+GetLastUsedTimestampOk returns a tuple with the LastUsedTimestamp field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLastUsedTimestamp
+
+`func (o *ApiTokenCreated) SetLastUsedTimestamp(v string)`
+
+SetLastUsedTimestamp sets LastUsedTimestamp field to given value.
+
+
+### SetLastUsedTimestampNil
+
+`func (o *ApiTokenCreated) SetLastUsedTimestampNil(b bool)`
+
+ SetLastUsedTimestampNil sets the value for LastUsedTimestamp to be an explicit nil
+
+### UnsetLastUsedTimestamp
+`func (o *ApiTokenCreated) UnsetLastUsedTimestamp()`
+
+UnsetLastUsedTimestamp ensures that no value is present for LastUsedTimestamp, not even an explicit nil
 ### GetIsLegacy
 
 `func (o *ApiTokenCreated) GetIsLegacy() bool`

@@ -37,6 +37,8 @@ type CreateUser struct {
 	AccountId *int64 `json:"accountId,omitempty"`
 	// CAPTCHA verification token from the client-side widget
 	CaptchaToken *string `json:"captchaToken,omitempty"`
+	// Creates a service account: a user with no password that signs in with a token from the OIDC provider whose sub claim equals this subject (1 to 255 characters after trimming). Must not be combined with password or createWithAccount.
+	ServiceAccountSubject *string `json:"serviceAccountSubject,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -302,6 +304,38 @@ func (o *CreateUser) SetCaptchaToken(v string) {
 	o.CaptchaToken = &v
 }
 
+// GetServiceAccountSubject returns the ServiceAccountSubject field value if set, zero value otherwise.
+func (o *CreateUser) GetServiceAccountSubject() string {
+	if o == nil || IsNil(o.ServiceAccountSubject) {
+		var ret string
+		return ret
+	}
+	return *o.ServiceAccountSubject
+}
+
+// GetServiceAccountSubjectOk returns a tuple with the ServiceAccountSubject field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateUser) GetServiceAccountSubjectOk() (*string, bool) {
+	if o == nil || IsNil(o.ServiceAccountSubject) {
+		return nil, false
+	}
+	return o.ServiceAccountSubject, true
+}
+
+// HasServiceAccountSubject returns a boolean if a field has been set.
+func (o *CreateUser) HasServiceAccountSubject() bool {
+	if o != nil && !IsNil(o.ServiceAccountSubject) {
+		return true
+	}
+
+	return false
+}
+
+// SetServiceAccountSubject gets a reference to the given string and assigns it to the ServiceAccountSubject field.
+func (o *CreateUser) SetServiceAccountSubject(v string) {
+	o.ServiceAccountSubject = &v
+}
+
 func (o CreateUser) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -329,6 +363,9 @@ func (o CreateUser) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CaptchaToken) {
 		toSerialize["captchaToken"] = o.CaptchaToken
+	}
+	if !IsNil(o.ServiceAccountSubject) {
+		toSerialize["serviceAccountSubject"] = o.ServiceAccountSubject
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -383,6 +420,7 @@ func (o *CreateUser) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "createWithAccount")
 		delete(additionalProperties, "accountId")
 		delete(additionalProperties, "captchaToken")
+		delete(additionalProperties, "serviceAccountSubject")
 		o.AdditionalProperties = additionalProperties
 	}
 

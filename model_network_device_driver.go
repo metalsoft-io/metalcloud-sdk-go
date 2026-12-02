@@ -25,12 +25,7 @@ const (
 	NETWORKDEVICEDRIVER_CISCO_NDFC NetworkDeviceDriver = "cisco_ndfc"
 	NETWORKDEVICEDRIVER_NVIDIA_UFM NetworkDeviceDriver = "nvidia_ufm"
 	NETWORKDEVICEDRIVER_NEXUS9000 NetworkDeviceDriver = "nexus9000"
-	NETWORKDEVICEDRIVER_CUMULUS42 NetworkDeviceDriver = "cumulus42"
 	NETWORKDEVICEDRIVER_ARISTA_EOS NetworkDeviceDriver = "arista_eos"
-	NETWORKDEVICEDRIVER_DELL_S4048 NetworkDeviceDriver = "dell_s4048"
-	NETWORKDEVICEDRIVER_HP5800 NetworkDeviceDriver = "hp5800"
-	NETWORKDEVICEDRIVER_HP5900 NetworkDeviceDriver = "hp5900"
-	NETWORKDEVICEDRIVER_HP5950 NetworkDeviceDriver = "hp5950"
 	NETWORKDEVICEDRIVER_DUMMY NetworkDeviceDriver = "dummy"
 	NETWORKDEVICEDRIVER_JUNOS NetworkDeviceDriver = "junos"
 	NETWORKDEVICEDRIVER_OS_10 NetworkDeviceDriver = "os_10"
@@ -39,9 +34,6 @@ const (
 	NETWORKDEVICEDRIVER_CUMULUS_LINUX NetworkDeviceDriver = "cumulus_linux"
 	NETWORKDEVICEDRIVER_BROCADE NetworkDeviceDriver = "brocade"
 	NETWORKDEVICEDRIVER_NVIDIA_DPU NetworkDeviceDriver = "nvidia_dpu"
-	NETWORKDEVICEDRIVER_DELL_S4000 NetworkDeviceDriver = "dell_s4000"
-	NETWORKDEVICEDRIVER_DELL_S6010 NetworkDeviceDriver = "dell_s6010"
-	NETWORKDEVICEDRIVER_JUNOS18 NetworkDeviceDriver = "junos18"
 	NETWORKDEVICEDRIVER_UNKNOWN_DEFAULT_OPEN_API NetworkDeviceDriver = "unknown_default_open_api"
 )
 
@@ -51,12 +43,7 @@ var AllowedNetworkDeviceDriverEnumValues = []NetworkDeviceDriver{
 	"cisco_ndfc",
 	"nvidia_ufm",
 	"nexus9000",
-	"cumulus42",
 	"arista_eos",
-	"dell_s4048",
-	"hp5800",
-	"hp5900",
-	"hp5950",
 	"dummy",
 	"junos",
 	"os_10",
@@ -65,9 +52,6 @@ var AllowedNetworkDeviceDriverEnumValues = []NetworkDeviceDriver{
 	"cumulus_linux",
 	"brocade",
 	"nvidia_dpu",
-	"dell_s4000",
-	"dell_s6010",
-	"junos18",
 	"unknown_default_open_api",
 }
 

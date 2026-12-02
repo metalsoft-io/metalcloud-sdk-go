@@ -48,9 +48,9 @@ type ExtensionInstance struct {
 	// Id of the permanent DNS subdomain for the Extension Instance.
 	DnsSubdomainPermanentId *int64 `json:"dnsSubdomainPermanentId,omitempty"`
 	// Input variables values.
-	InputVariables []ExtensionVariable `json:"inputVariables"`
+	InputVariables []ExtensionVariable `json:"inputVariables,omitempty"`
 	// Output variables values.
-	OutputVariables []ExtensionVariable `json:"outputVariables"`
+	OutputVariables []ExtensionVariable `json:"outputVariables,omitempty"`
 	// The current changes to be deployed for the Extension Instance.
 	Config ExtensionInstanceConfiguration `json:"config"`
 	// Reference links
@@ -64,7 +64,7 @@ type _ExtensionInstance ExtensionInstance
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewExtensionInstance(revision int64, label string, automaticManagement float32, updatedTimestamp string, id int64, infrastructureId int64, infrastructure ParentInfrastructure, extensionId int64, serviceStatus string, inputVariables []ExtensionVariable, outputVariables []ExtensionVariable, config ExtensionInstanceConfiguration) *ExtensionInstance {
+func NewExtensionInstance(revision int64, label string, automaticManagement float32, updatedTimestamp string, id int64, infrastructureId int64, infrastructure ParentInfrastructure, extensionId int64, serviceStatus string, config ExtensionInstanceConfiguration) *ExtensionInstance {
 	this := ExtensionInstance{}
 	this.Revision = revision
 	this.Label = label
@@ -75,8 +75,6 @@ func NewExtensionInstance(revision int64, label string, automaticManagement floa
 	this.Infrastructure = infrastructure
 	this.ExtensionId = extensionId
 	this.ServiceStatus = serviceStatus
-	this.InputVariables = inputVariables
-	this.OutputVariables = outputVariables
 	this.Config = config
 	return &this
 }
@@ -433,50 +431,66 @@ func (o *ExtensionInstance) SetDnsSubdomainPermanentId(v int64) {
 	o.DnsSubdomainPermanentId = &v
 }
 
-// GetInputVariables returns the InputVariables field value
+// GetInputVariables returns the InputVariables field value if set, zero value otherwise.
 func (o *ExtensionInstance) GetInputVariables() []ExtensionVariable {
-	if o == nil {
+	if o == nil || IsNil(o.InputVariables) {
 		var ret []ExtensionVariable
 		return ret
 	}
-
 	return o.InputVariables
 }
 
-// GetInputVariablesOk returns a tuple with the InputVariables field value
+// GetInputVariablesOk returns a tuple with the InputVariables field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ExtensionInstance) GetInputVariablesOk() ([]ExtensionVariable, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.InputVariables) {
 		return nil, false
 	}
 	return o.InputVariables, true
 }
 
-// SetInputVariables sets field value
+// HasInputVariables returns a boolean if a field has been set.
+func (o *ExtensionInstance) HasInputVariables() bool {
+	if o != nil && !IsNil(o.InputVariables) {
+		return true
+	}
+
+	return false
+}
+
+// SetInputVariables gets a reference to the given []ExtensionVariable and assigns it to the InputVariables field.
 func (o *ExtensionInstance) SetInputVariables(v []ExtensionVariable) {
 	o.InputVariables = v
 }
 
-// GetOutputVariables returns the OutputVariables field value
+// GetOutputVariables returns the OutputVariables field value if set, zero value otherwise.
 func (o *ExtensionInstance) GetOutputVariables() []ExtensionVariable {
-	if o == nil {
+	if o == nil || IsNil(o.OutputVariables) {
 		var ret []ExtensionVariable
 		return ret
 	}
-
 	return o.OutputVariables
 }
 
-// GetOutputVariablesOk returns a tuple with the OutputVariables field value
+// GetOutputVariablesOk returns a tuple with the OutputVariables field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ExtensionInstance) GetOutputVariablesOk() ([]ExtensionVariable, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.OutputVariables) {
 		return nil, false
 	}
 	return o.OutputVariables, true
 }
 
-// SetOutputVariables sets field value
+// HasOutputVariables returns a boolean if a field has been set.
+func (o *ExtensionInstance) HasOutputVariables() bool {
+	if o != nil && !IsNil(o.OutputVariables) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutputVariables gets a reference to the given []ExtensionVariable and assigns it to the OutputVariables field.
 func (o *ExtensionInstance) SetOutputVariables(v []ExtensionVariable) {
 	o.OutputVariables = v
 }
@@ -568,8 +582,12 @@ func (o ExtensionInstance) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DnsSubdomainPermanentId) {
 		toSerialize["dnsSubdomainPermanentId"] = o.DnsSubdomainPermanentId
 	}
-	toSerialize["inputVariables"] = o.InputVariables
-	toSerialize["outputVariables"] = o.OutputVariables
+	if !IsNil(o.InputVariables) {
+		toSerialize["inputVariables"] = o.InputVariables
+	}
+	if !IsNil(o.OutputVariables) {
+		toSerialize["outputVariables"] = o.OutputVariables
+	}
 	toSerialize["config"] = o.Config
 	if !IsNil(o.Links) {
 		toSerialize["links"] = o.Links
@@ -596,8 +614,6 @@ func (o *ExtensionInstance) UnmarshalJSON(data []byte) (err error) {
 		"infrastructure",
 		"extensionId",
 		"serviceStatus",
-		"inputVariables",
-		"outputVariables",
 		"config",
 	}
 

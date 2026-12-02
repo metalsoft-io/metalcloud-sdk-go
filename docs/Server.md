@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **ServerUUID** | Pointer to **string** | The UUID of the server. | [optional] 
 **SerialNumber** | Pointer to **string** | The Serial Number of the server. | [optional] 
 **ManagementAddress** | Pointer to **string** | The Management Address of the server. | [optional] 
+**RedfishPort** | Pointer to **NullableFloat32** | The port of the Redfish API on the server BMC. When not set, the default HTTPS port is used. | [optional] 
 **Username** | Pointer to **string** | The username to use. | [optional] 
 **IpmiVersion** | Pointer to **string** | The ipmi version of the server. | [optional] 
 **RamGbytes** | Pointer to **float32** | The RAM GB of the server. | [optional] 
@@ -72,6 +73,7 @@ Name | Type | Description | Notes
 **PowerStatusLastUpdateTimestamp** | **string** | The last power update timestamp of the server. | 
 **ServerAllocationTimestamp** | Pointer to **string** | The timestamp when the server was allocated. | [optional] 
 **JobInfo** | Pointer to [**JobInfo**](JobInfo.md) |  | [optional] 
+**ManagementAddressClaim** | Pointer to [**NullableManagementAddressClaimState**](ManagementAddressClaimState.md) | State of the claim that books the management address; null when the address is not claim-backed. Filled by the list and get endpoints; read only. | [optional] 
 **ChassisRackId** | Pointer to **int64** | The chassis rack id of the server. | [optional] 
 **RackName** | Pointer to **string** | The chassis rack name of the server. | [optional] 
 **RackPositionUpperUnit** | Pointer to **string** | The chassis rack upper unit position of the server. | [optional] 
@@ -291,6 +293,41 @@ SetManagementAddress sets ManagementAddress field to given value.
 
 HasManagementAddress returns a boolean if a field has been set.
 
+### GetRedfishPort
+
+`func (o *Server) GetRedfishPort() float32`
+
+GetRedfishPort returns the RedfishPort field if non-nil, zero value otherwise.
+
+### GetRedfishPortOk
+
+`func (o *Server) GetRedfishPortOk() (*float32, bool)`
+
+GetRedfishPortOk returns a tuple with the RedfishPort field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRedfishPort
+
+`func (o *Server) SetRedfishPort(v float32)`
+
+SetRedfishPort sets RedfishPort field to given value.
+
+### HasRedfishPort
+
+`func (o *Server) HasRedfishPort() bool`
+
+HasRedfishPort returns a boolean if a field has been set.
+
+### SetRedfishPortNil
+
+`func (o *Server) SetRedfishPortNil(b bool)`
+
+ SetRedfishPortNil sets the value for RedfishPort to be an explicit nil
+
+### UnsetRedfishPort
+`func (o *Server) UnsetRedfishPort()`
+
+UnsetRedfishPort ensures that no value is present for RedfishPort, not even an explicit nil
 ### GetUsername
 
 `func (o *Server) GetUsername() string`
@@ -1781,6 +1818,41 @@ SetJobInfo sets JobInfo field to given value.
 
 HasJobInfo returns a boolean if a field has been set.
 
+### GetManagementAddressClaim
+
+`func (o *Server) GetManagementAddressClaim() ManagementAddressClaimState`
+
+GetManagementAddressClaim returns the ManagementAddressClaim field if non-nil, zero value otherwise.
+
+### GetManagementAddressClaimOk
+
+`func (o *Server) GetManagementAddressClaimOk() (*ManagementAddressClaimState, bool)`
+
+GetManagementAddressClaimOk returns a tuple with the ManagementAddressClaim field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManagementAddressClaim
+
+`func (o *Server) SetManagementAddressClaim(v ManagementAddressClaimState)`
+
+SetManagementAddressClaim sets ManagementAddressClaim field to given value.
+
+### HasManagementAddressClaim
+
+`func (o *Server) HasManagementAddressClaim() bool`
+
+HasManagementAddressClaim returns a boolean if a field has been set.
+
+### SetManagementAddressClaimNil
+
+`func (o *Server) SetManagementAddressClaimNil(b bool)`
+
+ SetManagementAddressClaimNil sets the value for ManagementAddressClaim to be an explicit nil
+
+### UnsetManagementAddressClaim
+`func (o *Server) UnsetManagementAddressClaim()`
+
+UnsetManagementAddressClaim ensures that no value is present for ManagementAddressClaim, not even an explicit nil
 ### GetChassisRackId
 
 `func (o *Server) GetChassisRackId() int64`

@@ -99,6 +99,10 @@
 
 * `EXTERNAL_CONNECTION_WRITE` (value: `"external_connection_write"`)
 
+* `EXTERNAL_IPAM_READ` (value: `"external_ipam_read"`)
+
+* `EXTERNAL_IPAM_WRITE` (value: `"external_ipam_write"`)
+
 * `EXTERNAL_SYSTEM_READ` (value: `"external_system_read"`)
 
 * `EXTERNAL_SYSTEM_WRITE` (value: `"external_system_write"`)

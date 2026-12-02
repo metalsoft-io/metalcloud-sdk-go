@@ -69,6 +69,8 @@ const (
 	METALSOFTPERMISSIONS_EXTENSION_INSTANCE_CREDENTIALS_READ MetalsoftPermissions = "extension_instance_credentials_read"
 	METALSOFTPERMISSIONS_EXTERNAL_CONNECTION_READ MetalsoftPermissions = "external_connection_read"
 	METALSOFTPERMISSIONS_EXTERNAL_CONNECTION_WRITE MetalsoftPermissions = "external_connection_write"
+	METALSOFTPERMISSIONS_EXTERNAL_IPAM_READ MetalsoftPermissions = "external_ipam_read"
+	METALSOFTPERMISSIONS_EXTERNAL_IPAM_WRITE MetalsoftPermissions = "external_ipam_write"
 	METALSOFTPERMISSIONS_EXTERNAL_SYSTEM_READ MetalsoftPermissions = "external_system_read"
 	METALSOFTPERMISSIONS_EXTERNAL_SYSTEM_WRITE MetalsoftPermissions = "external_system_write"
 	METALSOFTPERMISSIONS_FILE_SHARES_READ MetalsoftPermissions = "file_shares_read"
@@ -234,6 +236,8 @@ var AllowedMetalsoftPermissionsEnumValues = []MetalsoftPermissions{
 	"extension_instance_credentials_read",
 	"external_connection_read",
 	"external_connection_write",
+	"external_ipam_read",
+	"external_ipam_write",
 	"external_system_read",
 	"external_system_write",
 	"file_shares_read",

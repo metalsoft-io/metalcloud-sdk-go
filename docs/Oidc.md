@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **RedirectUrl** | **string** | Redirect URI registered at the identity provider (the gateway OIDC callback URL) | 
 **PostLogoutRedirectUrl** | Pointer to **string** | URL the identity provider redirects to after RP-initiated logout | [optional] 
 **Prompt** | Pointer to **string** | OIDC prompt parameter sent on login requests (&#39;login&#39; forces re-authentication at the IdP) | [optional] 
+**ServiceAccountAudience** | Pointer to **string** | Audience that tokens for service accounts must carry; service-account sign-in is off while unset | [optional] 
 **ProfileMapping** | [**OidcProfileMapping**](OidcProfileMapping.md) | Mapping of ID token claims to user profile fields | 
 **GroupsMapping** | [**[]GroupMapping**](GroupMapping.md) | Mapping of groups claim values to application roles | 
 
@@ -182,6 +183,31 @@ SetPrompt sets Prompt field to given value.
 `func (o *Oidc) HasPrompt() bool`
 
 HasPrompt returns a boolean if a field has been set.
+
+### GetServiceAccountAudience
+
+`func (o *Oidc) GetServiceAccountAudience() string`
+
+GetServiceAccountAudience returns the ServiceAccountAudience field if non-nil, zero value otherwise.
+
+### GetServiceAccountAudienceOk
+
+`func (o *Oidc) GetServiceAccountAudienceOk() (*string, bool)`
+
+GetServiceAccountAudienceOk returns a tuple with the ServiceAccountAudience field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServiceAccountAudience
+
+`func (o *Oidc) SetServiceAccountAudience(v string)`
+
+SetServiceAccountAudience sets ServiceAccountAudience field to given value.
+
+### HasServiceAccountAudience
+
+`func (o *Oidc) HasServiceAccountAudience() bool`
+
+HasServiceAccountAudience returns a boolean if a field has been set.
 
 ### GetProfileMapping
 

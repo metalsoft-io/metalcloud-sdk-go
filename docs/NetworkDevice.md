@@ -76,6 +76,7 @@ Name | Type | Description | Notes
 **AuthenticationOptions** | Pointer to [**[]NetworkDeviceAuthOption**](NetworkDeviceAuthOption.md) | Ordered list of authentication options. Credentials are resolved from the first active entry. | [optional] 
 **PortCount** | **int32** | Total count of network device ports | 
 **Links** | Pointer to [**[]Link**](Link.md) | Reference links | [optional] 
+**ManagementAddressClaim** | Pointer to [**NullableManagementAddressClaimState**](ManagementAddressClaimState.md) | State of the claim that books the management address; null when the address is not claim-backed. Filled by the list and get endpoints; read only. | [optional] 
 
 ## Methods
 
@@ -1726,6 +1727,41 @@ SetLinks sets Links field to given value.
 
 HasLinks returns a boolean if a field has been set.
 
+### GetManagementAddressClaim
+
+`func (o *NetworkDevice) GetManagementAddressClaim() ManagementAddressClaimState`
+
+GetManagementAddressClaim returns the ManagementAddressClaim field if non-nil, zero value otherwise.
+
+### GetManagementAddressClaimOk
+
+`func (o *NetworkDevice) GetManagementAddressClaimOk() (*ManagementAddressClaimState, bool)`
+
+GetManagementAddressClaimOk returns a tuple with the ManagementAddressClaim field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManagementAddressClaim
+
+`func (o *NetworkDevice) SetManagementAddressClaim(v ManagementAddressClaimState)`
+
+SetManagementAddressClaim sets ManagementAddressClaim field to given value.
+
+### HasManagementAddressClaim
+
+`func (o *NetworkDevice) HasManagementAddressClaim() bool`
+
+HasManagementAddressClaim returns a boolean if a field has been set.
+
+### SetManagementAddressClaimNil
+
+`func (o *NetworkDevice) SetManagementAddressClaimNil(b bool)`
+
+ SetManagementAddressClaimNil sets the value for ManagementAddressClaim to be an explicit nil
+
+### UnsetManagementAddressClaim
+`func (o *NetworkDevice) UnsetManagementAddressClaim()`
+
+UnsetManagementAddressClaim ensures that no value is present for ManagementAddressClaim, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

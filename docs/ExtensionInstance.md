@@ -17,8 +17,8 @@ Name | Type | Description | Notes
 **SubdomainPermanent** | Pointer to **string** | Subdomain permanent of the Extension Instance. | [optional] 
 **DnsSubdomainId** | Pointer to **int64** | Id of the DNS subdomain for the Extension Instance. | [optional] 
 **DnsSubdomainPermanentId** | Pointer to **int64** | Id of the permanent DNS subdomain for the Extension Instance. | [optional] 
-**InputVariables** | [**[]ExtensionVariable**](ExtensionVariable.md) | Input variables values. | 
-**OutputVariables** | [**[]ExtensionVariable**](ExtensionVariable.md) | Output variables values. | 
+**InputVariables** | Pointer to [**[]ExtensionVariable**](ExtensionVariable.md) | Input variables values. | [optional] 
+**OutputVariables** | Pointer to [**[]ExtensionVariable**](ExtensionVariable.md) | Output variables values. | [optional] 
 **Config** | [**ExtensionInstanceConfiguration**](ExtensionInstanceConfiguration.md) | The current changes to be deployed for the Extension Instance. | 
 **Links** | Pointer to [**[]Link**](Link.md) | Reference links | [optional] 
 
@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewExtensionInstance
 
-`func NewExtensionInstance(revision int64, label string, automaticManagement float32, updatedTimestamp string, id int64, infrastructureId int64, infrastructure ParentInfrastructure, extensionId int64, serviceStatus string, inputVariables []ExtensionVariable, outputVariables []ExtensionVariable, config ExtensionInstanceConfiguration, ) *ExtensionInstance`
+`func NewExtensionInstance(revision int64, label string, automaticManagement float32, updatedTimestamp string, id int64, infrastructureId int64, infrastructure ParentInfrastructure, extensionId int64, serviceStatus string, config ExtensionInstanceConfiguration, ) *ExtensionInstance`
 
 NewExtensionInstance instantiates a new ExtensionInstance object
 This constructor will assign default values to properties that have it defined,
@@ -340,6 +340,11 @@ and a boolean to check if the value has been set.
 
 SetInputVariables sets InputVariables field to given value.
 
+### HasInputVariables
+
+`func (o *ExtensionInstance) HasInputVariables() bool`
+
+HasInputVariables returns a boolean if a field has been set.
 
 ### GetOutputVariables
 
@@ -360,6 +365,11 @@ and a boolean to check if the value has been set.
 
 SetOutputVariables sets OutputVariables field to given value.
 
+### HasOutputVariables
+
+`func (o *ExtensionInstance) HasOutputVariables() bool`
+
+HasOutputVariables returns a boolean if a field has been set.
 
 ### GetConfig
 

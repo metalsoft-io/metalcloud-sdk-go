@@ -96,6 +96,8 @@ type APIClient struct {
 
 	ExternalConnectionAPI *ExternalConnectionAPIService
 
+	ExternalIPAMAPI *ExternalIPAMAPIService
+
 	ExternalSystemAPI *ExternalSystemAPIService
 
 	FileShareAPI *FileShareAPIService
@@ -232,6 +234,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.ExtensionAPI = (*ExtensionAPIService)(&c.common)
 	c.ExtensionInstanceAPI = (*ExtensionInstanceAPIService)(&c.common)
 	c.ExternalConnectionAPI = (*ExternalConnectionAPIService)(&c.common)
+	c.ExternalIPAMAPI = (*ExternalIPAMAPIService)(&c.common)
 	c.ExternalSystemAPI = (*ExternalSystemAPIService)(&c.common)
 	c.FileShareAPI = (*FileShareAPIService)(&c.common)
 	c.FirmwareBaselineAPI = (*FirmwareBaselineAPIService)(&c.common)

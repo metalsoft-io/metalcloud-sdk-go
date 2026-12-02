@@ -24,6 +24,98 @@ import (
 // UserAPIService UserAPI service
 type UserAPIService service
 
+type UserAPIApproveCliLoginRequestRequest struct {
+	ctx context.Context
+	ApiService *UserAPIService
+	userCode string
+}
+
+func (r UserAPIApproveCliLoginRequestRequest) Execute() (*http.Response, error) {
+	return r.ApiService.ApproveCliLoginRequestExecute(r)
+}
+
+/*
+ApproveCliLoginRequest Approve a CLI sign-in request: the CLI gets a session of the user
+
+Needs a re-authentication within 5 minutes (POST /user/actions/reauthenticate), which this call uses up. The session goes to the CLI that polls for it, never into this response.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param userCode The code the CLI shows, XXXX-XXXX
+ @return UserAPIApproveCliLoginRequestRequest
+*/
+func (a *UserAPIService) ApproveCliLoginRequest(ctx context.Context, userCode string) UserAPIApproveCliLoginRequestRequest {
+	return UserAPIApproveCliLoginRequestRequest{
+		ApiService: a,
+		ctx: ctx,
+		userCode: userCode,
+	}
+}
+
+// Execute executes the request
+func (a *UserAPIService) ApproveCliLoginRequestExecute(r UserAPIApproveCliLoginRequestRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.ApproveCliLoginRequest")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/user/cli-login/{userCode}/actions/approve"
+	localVarPath = strings.Replace(localVarPath, "{"+"userCode"+"}", url.PathEscape(parameterValueToString(r.userCode, "userCode")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
 type UserAPICreateUserApiTokenRequest struct {
 	ctx context.Context
 	ApiService *UserAPIService
@@ -174,6 +266,96 @@ func (a *UserAPIService) DeleteUserApiTokenExecute(r UserAPIDeleteUserApiTokenRe
 
 	localVarPath := localBasePath + "/api/v2/user/api-tokens/{apiTokenId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"apiTokenId"+"}", url.PathEscape(parameterValueToString(r.apiTokenId, "apiTokenId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type UserAPIDenyCliLoginRequestRequest struct {
+	ctx context.Context
+	ApiService *UserAPIService
+	userCode string
+}
+
+func (r UserAPIDenyCliLoginRequestRequest) Execute() (*http.Response, error) {
+	return r.ApiService.DenyCliLoginRequestExecute(r)
+}
+
+/*
+DenyCliLoginRequest Deny a CLI sign-in request
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param userCode The code the CLI shows, XXXX-XXXX
+ @return UserAPIDenyCliLoginRequestRequest
+*/
+func (a *UserAPIService) DenyCliLoginRequest(ctx context.Context, userCode string) UserAPIDenyCliLoginRequestRequest {
+	return UserAPIDenyCliLoginRequestRequest{
+		ApiService: a,
+		ctx: ctx,
+		userCode: userCode,
+	}
+}
+
+// Execute executes the request
+func (a *UserAPIService) DenyCliLoginRequestExecute(r UserAPIDenyCliLoginRequestRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.DenyCliLoginRequest")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/user/cli-login/{userCode}/actions/deny"
+	localVarPath = strings.Replace(localVarPath, "{"+"userCode"+"}", url.PathEscape(parameterValueToString(r.userCode, "userCode")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -535,6 +717,109 @@ func (a *UserAPIService) GenerateUser2FASecretExecute(r UserAPIGenerateUser2FASe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type UserAPIGetCliLoginRequestRequest struct {
+	ctx context.Context
+	ApiService *UserAPIService
+	userCode string
+}
+
+func (r UserAPIGetCliLoginRequestRequest) Execute() (*CliLoginRequest, *http.Response, error) {
+	return r.ApiService.GetCliLoginRequestExecute(r)
+}
+
+/*
+GetCliLoginRequest Show a CLI sign-in request to the user who is asked to approve it
+
+Shows the client, its address and its user agent, so the user can tell whether it is theirs.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param userCode The code the CLI shows, XXXX-XXXX
+ @return UserAPIGetCliLoginRequestRequest
+*/
+func (a *UserAPIService) GetCliLoginRequest(ctx context.Context, userCode string) UserAPIGetCliLoginRequestRequest {
+	return UserAPIGetCliLoginRequestRequest{
+		ApiService: a,
+		ctx: ctx,
+		userCode: userCode,
+	}
+}
+
+// Execute executes the request
+//  @return CliLoginRequest
+func (a *UserAPIService) GetCliLoginRequestExecute(r UserAPIGetCliLoginRequestRequest) (*CliLoginRequest, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CliLoginRequest
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAPIService.GetCliLoginRequest")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/user/cli-login/{userCode}"
+	localVarPath = strings.Replace(localVarPath, "{"+"userCode"+"}", url.PathEscape(parameterValueToString(r.userCode, "userCode")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type UserAPIGetUserApiTokenRequest struct {
 	ctx context.Context
 	ApiService *UserAPIService
@@ -648,7 +933,7 @@ func (r UserAPIGetUserApiTokenSettingsRequest) Execute() (*ApiTokenSettings, *ht
 /*
 GetUserApiTokenSettings The API token settings the user needs to create or regenerate a token
 
-The default validity, the per-user limit and the latest allowed expiry, which a tenant cannot read from the global configuration.
+The default validity, the per-user limit and the latest allowed expiry, which a tenant cannot read from the global configuration, and per scope the subjects and actions the rules of a new token may grant the user and the permissions it may list.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return UserAPIGetUserApiTokenSettingsRequest

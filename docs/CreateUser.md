@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **CreateWithAccount** | Pointer to **bool** | Whether an account should be created with the user | [optional] [default to false]
 **AccountId** | Pointer to **int64** | The account ID of the user | [optional] 
 **CaptchaToken** | Pointer to **string** | CAPTCHA verification token from the client-side widget | [optional] 
+**ServiceAccountSubject** | Pointer to **string** | Creates a service account: a user with no password that signs in with a token from the OIDC provider whose sub claim equals this subject (1 to 255 characters after trimming). Must not be combined with password or createWithAccount. | [optional] 
 
 ## Methods
 
@@ -216,6 +217,31 @@ SetCaptchaToken sets CaptchaToken field to given value.
 `func (o *CreateUser) HasCaptchaToken() bool`
 
 HasCaptchaToken returns a boolean if a field has been set.
+
+### GetServiceAccountSubject
+
+`func (o *CreateUser) GetServiceAccountSubject() string`
+
+GetServiceAccountSubject returns the ServiceAccountSubject field if non-nil, zero value otherwise.
+
+### GetServiceAccountSubjectOk
+
+`func (o *CreateUser) GetServiceAccountSubjectOk() (*string, bool)`
+
+GetServiceAccountSubjectOk returns a tuple with the ServiceAccountSubject field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServiceAccountSubject
+
+`func (o *CreateUser) SetServiceAccountSubject(v string)`
+
+SetServiceAccountSubject sets ServiceAccountSubject field to given value.
+
+### HasServiceAccountSubject
+
+`func (o *CreateUser) HasServiceAccountSubject() bool`
+
+HasServiceAccountSubject returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

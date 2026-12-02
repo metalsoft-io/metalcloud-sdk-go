@@ -613,6 +613,12 @@
 
 * `USER_SESSIONS_TERMINATED` (value: `"user_sessions_terminated"`)
 
+* `USER_CLI_LOGIN_APPROVED` (value: `"user_cli_login_approved"`)
+
+* `USER_CLI_LOGIN_DENIED` (value: `"user_cli_login_denied"`)
+
+* `USER_SERVICE_ACCOUNT_SIGNED_IN` (value: `"user_service_account_signed_in"`)
+
 * `SERVER_HEALTH_STATE_DEGRADED` (value: `"server_health_state_degraded"`)
 
 * `SERVER_SKIPPED_DURING_DEPLOY` (value: `"server_skipped_during_deploy"`)

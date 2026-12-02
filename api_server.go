@@ -3222,7 +3222,7 @@ func (r ServerAPIResetServerToFactoryDefaultsRequest) Execute() (*http.Response,
 /*
 ResetServerToFactoryDefaults Resets a server to factory defaults
 
-Resets a server to factory defaults
+Resets a server to factory defaults. If the server starts sending DHCP requests and you want to automatically start its registration, make sure the MAC is in the list of allowed DHCP BMC MAC addresses on the site.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param serverId

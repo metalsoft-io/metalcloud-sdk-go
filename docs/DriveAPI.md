@@ -866,7 +866,7 @@ import (
 func main() {
 	infrastructureId := int64(789) // int64 | 
 	driveId := int64(789) // int64 | 
-	updateSharedDriveMeta := *openapiclient.NewUpdateSharedDriveMeta("Name_example") // UpdateSharedDriveMeta | 
+	updateSharedDriveMeta := *openapiclient.NewUpdateSharedDriveMeta() // UpdateSharedDriveMeta | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

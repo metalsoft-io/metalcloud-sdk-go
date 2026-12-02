@@ -787,7 +787,7 @@ import (
 func main() {
 	infrastructureId := int64(789) // int64 | 
 	fileShareId := int64(789) // int64 | 
-	updateFileShareMeta := *openapiclient.NewUpdateFileShareMeta("Name_example") // UpdateFileShareMeta | 
+	updateFileShareMeta := *openapiclient.NewUpdateFileShareMeta() // UpdateFileShareMeta | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

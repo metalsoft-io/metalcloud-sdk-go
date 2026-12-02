@@ -349,6 +349,20 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test NetworkDeviceAPIService GetNetworkDeviceDriftDetectionStatus", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var networkDeviceId int64
+
+		resp, httpRes, err := apiClient.NetworkDeviceAPI.GetNetworkDeviceDriftDetectionStatus(context.Background(), networkDeviceId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test NetworkDeviceAPIService GetNetworkDeviceDriftHistory", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

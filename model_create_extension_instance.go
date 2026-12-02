@@ -13,6 +13,7 @@ package sdk
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the CreateExtensionInstance type satisfies the MappedNullable interface at compile time
@@ -22,10 +23,10 @@ var _ MappedNullable = &CreateExtensionInstance{}
 type CreateExtensionInstance struct {
 	// The extension instance label. Will be automatically generated if not provided.
 	Label *string `json:"label,omitempty"`
-	// The extension ID.
-	ExtensionId *int64 `json:"extensionId,omitempty"`
 	// Input variables values.
 	InputVariables []ExtensionVariable `json:"inputVariables,omitempty"`
+	// The extension ID.
+	ExtensionId int64 `json:"extensionId"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -35,8 +36,9 @@ type _CreateExtensionInstance CreateExtensionInstance
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateExtensionInstance() *CreateExtensionInstance {
+func NewCreateExtensionInstance(extensionId int64) *CreateExtensionInstance {
 	this := CreateExtensionInstance{}
+	this.ExtensionId = extensionId
 	return &this
 }
 
@@ -80,38 +82,6 @@ func (o *CreateExtensionInstance) SetLabel(v string) {
 	o.Label = &v
 }
 
-// GetExtensionId returns the ExtensionId field value if set, zero value otherwise.
-func (o *CreateExtensionInstance) GetExtensionId() int64 {
-	if o == nil || IsNil(o.ExtensionId) {
-		var ret int64
-		return ret
-	}
-	return *o.ExtensionId
-}
-
-// GetExtensionIdOk returns a tuple with the ExtensionId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateExtensionInstance) GetExtensionIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.ExtensionId) {
-		return nil, false
-	}
-	return o.ExtensionId, true
-}
-
-// HasExtensionId returns a boolean if a field has been set.
-func (o *CreateExtensionInstance) HasExtensionId() bool {
-	if o != nil && !IsNil(o.ExtensionId) {
-		return true
-	}
-
-	return false
-}
-
-// SetExtensionId gets a reference to the given int64 and assigns it to the ExtensionId field.
-func (o *CreateExtensionInstance) SetExtensionId(v int64) {
-	o.ExtensionId = &v
-}
-
 // GetInputVariables returns the InputVariables field value if set, zero value otherwise.
 func (o *CreateExtensionInstance) GetInputVariables() []ExtensionVariable {
 	if o == nil || IsNil(o.InputVariables) {
@@ -144,6 +114,30 @@ func (o *CreateExtensionInstance) SetInputVariables(v []ExtensionVariable) {
 	o.InputVariables = v
 }
 
+// GetExtensionId returns the ExtensionId field value
+func (o *CreateExtensionInstance) GetExtensionId() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.ExtensionId
+}
+
+// GetExtensionIdOk returns a tuple with the ExtensionId field value
+// and a boolean to check if the value has been set.
+func (o *CreateExtensionInstance) GetExtensionIdOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ExtensionId, true
+}
+
+// SetExtensionId sets field value
+func (o *CreateExtensionInstance) SetExtensionId(v int64) {
+	o.ExtensionId = v
+}
+
 func (o CreateExtensionInstance) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -157,12 +151,10 @@ func (o CreateExtensionInstance) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Label) {
 		toSerialize["label"] = o.Label
 	}
-	if !IsNil(o.ExtensionId) {
-		toSerialize["extensionId"] = o.ExtensionId
-	}
 	if !IsNil(o.InputVariables) {
 		toSerialize["inputVariables"] = o.InputVariables
 	}
+	toSerialize["extensionId"] = o.ExtensionId
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -172,6 +164,27 @@ func (o CreateExtensionInstance) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *CreateExtensionInstance) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"extensionId",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varCreateExtensionInstance := _CreateExtensionInstance{}
 
 	err = json.Unmarshal(data, &varCreateExtensionInstance)
@@ -186,8 +199,8 @@ func (o *CreateExtensionInstance) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "label")
-		delete(additionalProperties, "extensionId")
 		delete(additionalProperties, "inputVariables")
+		delete(additionalProperties, "extensionId")
 		o.AdditionalProperties = additionalProperties
 	}
 

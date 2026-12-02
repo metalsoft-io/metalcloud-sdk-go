@@ -94,8 +94,11 @@ Class | Method | HTTP request | Description
 *AuthenticationAPI* | [**LoginOidcCallback**](docs/AuthenticationAPI.md#loginoidccallback) | **Get** /api/v2/login-oidc/callback | OIDC login callback URL
 *AuthenticationAPI* | [**LoginSAML**](docs/AuthenticationAPI.md#loginsaml) | **Post** /api/v2/login-saml | User SAML login callback URL
 *AuthenticationAPI* | [**Logout**](docs/AuthenticationAPI.md#logout) | **Post** /api/v2/logout | Logout user
+*AuthenticationAPI* | [**PollCliLogin**](docs/AuthenticationAPI.md#pollclilogin) | **Post** /api/v2/cli-login/token | Poll a CLI sign-in
 *AuthenticationAPI* | [**RegenerateSamlCertificate**](docs/AuthenticationAPI.md#regeneratesamlcertificate) | **Post** /api/v2/authentication/saml/actions/regenerate-certificate | Replace the SAML service provider certificate
+*AuthenticationAPI* | [**SignInServiceAccount**](docs/AuthenticationAPI.md#signinserviceaccount) | **Post** /api/v2/service-accounts/actions/sign-in | Sign in a service account
 *AuthenticationAPI* | [**SignUp**](docs/AuthenticationAPI.md#signup) | **Post** /api/v2/sign-up | Sign up
+*AuthenticationAPI* | [**StartCliLogin**](docs/AuthenticationAPI.md#startclilogin) | **Post** /api/v2/cli-login | Start a CLI sign-in through the browser
 *AuthenticationAPI* | [**TestLdap**](docs/AuthenticationAPI.md#testldap) | **Post** /api/v2/authentication/ldap/actions/test | Test authentication against the stored LDAP configuration
 *AuthenticationAPI* | [**ValidateLdap**](docs/AuthenticationAPI.md#validateldap) | **Post** /api/v2/authentication/ldap/actions/validate | Validate the stored LDAP configuration
 *AuthenticationAPI* | [**ValidateOidc**](docs/AuthenticationAPI.md#validateoidc) | **Post** /api/v2/authentication/oidc/actions/validate | Validate the stored OIDC configuration
@@ -292,6 +295,20 @@ Class | Method | HTTP request | Description
 *ExternalConnectionAPI* | [**GetNetworkDeviceInterfacesAndExternalConnections**](docs/ExternalConnectionAPI.md#getnetworkdeviceinterfacesandexternalconnections) | **Get** /api/v2/external-connections/network-devices/{networkDeviceId}/interfaces | List network device interfaces associated with external connections
 *ExternalConnectionAPI* | [**UpdateExternalConnection**](docs/ExternalConnectionAPI.md#updateexternalconnection) | **Patch** /api/v2/external-connections/{externalConnectionId} | Update external connection
 *ExternalConnectionAPI* | [**UpdateExternalConnectionInterface**](docs/ExternalConnectionAPI.md#updateexternalconnectioninterface) | **Patch** /api/v2/external-connections/{externalConnectionId}/interfaces/{externalConnectionInterfaceId} | Update external connection interface
+*ExternalIPAMAPI* | [**CompleteProviderTask**](docs/ExternalIPAMAPI.md#completeprovidertask) | **Post** /api/v2/ipam/allocation-providers/{providerId}/tasks/{taskId}/actions/complete | Report the outcome of a task
+*ExternalIPAMAPI* | [**CreateAllocationProvider**](docs/ExternalIPAMAPI.md#createallocationprovider) | **Post** /api/v2/ipam/allocation-providers | Create an allocation provider
+*ExternalIPAMAPI* | [**CreateAllocationSource**](docs/ExternalIPAMAPI.md#createallocationsource) | **Post** /api/v2/ipam/allocation-sources | Create an allocation source
+*ExternalIPAMAPI* | [**DeleteAllocationProvider**](docs/ExternalIPAMAPI.md#deleteallocationprovider) | **Delete** /api/v2/ipam/allocation-providers/{providerId} | Delete an allocation provider
+*ExternalIPAMAPI* | [**DeleteAllocationSource**](docs/ExternalIPAMAPI.md#deleteallocationsource) | **Delete** /api/v2/ipam/allocation-sources/{sourceId} | Delete an allocation source
+*ExternalIPAMAPI* | [**GetAllocationProvider**](docs/ExternalIPAMAPI.md#getallocationprovider) | **Get** /api/v2/ipam/allocation-providers/{providerId} | Retrieve an allocation provider
+*ExternalIPAMAPI* | [**GetAllocationProviders**](docs/ExternalIPAMAPI.md#getallocationproviders) | **Get** /api/v2/ipam/allocation-providers | List allocation providers
+*ExternalIPAMAPI* | [**GetAllocationSource**](docs/ExternalIPAMAPI.md#getallocationsource) | **Get** /api/v2/ipam/allocation-sources/{sourceId} | Retrieve an allocation source
+*ExternalIPAMAPI* | [**GetAllocationSources**](docs/ExternalIPAMAPI.md#getallocationsources) | **Get** /api/v2/ipam/allocation-sources | List allocation sources
+*ExternalIPAMAPI* | [**GetProviderTask**](docs/ExternalIPAMAPI.md#getprovidertask) | **Get** /api/v2/ipam/allocation-providers/{providerId}/tasks/{taskId} | Retrieve a task of an allocation provider
+*ExternalIPAMAPI* | [**GetProviderTasks**](docs/ExternalIPAMAPI.md#getprovidertasks) | **Get** /api/v2/ipam/allocation-providers/{providerId}/tasks | List the open tasks of an allocation provider
+*ExternalIPAMAPI* | [**UpdateAllocationProvider**](docs/ExternalIPAMAPI.md#updateallocationprovider) | **Patch** /api/v2/ipam/allocation-providers/{providerId} | Update an allocation provider
+*ExternalIPAMAPI* | [**UpdateAllocationSource**](docs/ExternalIPAMAPI.md#updateallocationsource) | **Patch** /api/v2/ipam/allocation-sources/{sourceId} | Update an allocation source
+*ExternalIPAMAPI* | [**ValidateAllocationSource**](docs/ExternalIPAMAPI.md#validateallocationsource) | **Post** /api/v2/ipam/allocation-sources/{sourceId}/actions/validate | Validate an allocation source
 *ExternalSystemAPI* | [**CreateExternalSystem**](docs/ExternalSystemAPI.md#createexternalsystem) | **Post** /api/v2/external-systems | Create a new external system
 *ExternalSystemAPI* | [**DeleteExternalSystem**](docs/ExternalSystemAPI.md#deleteexternalsystem) | **Delete** /api/v2/external-systems/{externalSystemId} | Delete external system
 *ExternalSystemAPI* | [**GetExternalSystemById**](docs/ExternalSystemAPI.md#getexternalsystembyid) | **Get** /api/v2/external-systems/{externalSystemId} | Get external system details
@@ -335,6 +352,7 @@ Class | Method | HTTP request | Description
 *InfrastructureAPI* | [**GetAllInfrastructureStatistics**](docs/InfrastructureAPI.md#getallinfrastructurestatistics) | **Get** /api/v2/infrastructures/statistics | Retrieves statistics for all infrastructures
 *InfrastructureAPI* | [**GetInfrastructure**](docs/InfrastructureAPI.md#getinfrastructure) | **Get** /api/v2/infrastructures/{infrastructureId} | Retrieves the specified infrastructure
 *InfrastructureAPI* | [**GetInfrastructureConfigInfo**](docs/InfrastructureAPI.md#getinfrastructureconfiginfo) | **Get** /api/v2/infrastructures/{infrastructureId}/config | Get configuration information about the specified Infrastructure
+*InfrastructureAPI* | [**GetInfrastructureNetworkConfigurationConnections**](docs/InfrastructureAPI.md#getinfrastructurenetworkconfigurationconnections) | **Get** /api/v2/infrastructures/{infrastructureId}/config/networking/connections | Get the network connections of the infrastructure&#39;s instance groups
 *InfrastructureAPI* | [**GetInfrastructureResourceUtilizationDetailed**](docs/InfrastructureAPI.md#getinfrastructureresourceutilizationdetailed) | **Post** /api/v2/infrastructures/actions/get/resource-utilization-detailed | Gets detailed resource utilization for infrastructures
 *InfrastructureAPI* | [**GetInfrastructureResourceUtilizationSummary**](docs/InfrastructureAPI.md#getinfrastructureresourceutilizationsummary) | **Post** /api/v2/infrastructures/actions/get/resource-utilization-summarized | Gets summary resource utilization for infrastructures
 *InfrastructureAPI* | [**GetInfrastructureStatistics**](docs/InfrastructureAPI.md#getinfrastructurestatistics) | **Get** /api/v2/infrastructures/{infrastructureId}/statistics | Retrieves statistics for the specified infrastructure
@@ -473,6 +491,7 @@ Class | Method | HTTP request | Description
 *NetworkDeviceAPI* | [**GetNetworkDeviceBreakout**](docs/NetworkDeviceAPI.md#getnetworkdevicebreakout) | **Get** /api/v2/network-devices/{networkDeviceId}/breakouts/{breakoutId} | Get a port breakout by id
 *NetworkDeviceAPI* | [**GetNetworkDeviceBreakoutConfig**](docs/NetworkDeviceAPI.md#getnetworkdevicebreakoutconfig) | **Get** /api/v2/network-devices/{networkDeviceId}/breakouts/{breakoutId}/config | Get the staged (desired) breakout groups for a port breakout
 *NetworkDeviceAPI* | [**GetNetworkDeviceCredentials**](docs/NetworkDeviceAPI.md#getnetworkdevicecredentials) | **Get** /api/v2/network-devices/{networkDeviceId}/credentials | Get Network Device credentials
+*NetworkDeviceAPI* | [**GetNetworkDeviceDriftDetectionStatus**](docs/NetworkDeviceAPI.md#getnetworkdevicedriftdetectionstatus) | **Get** /api/v2/network-devices/{networkDeviceId}/drift-detection/status | Get drift detection status for a specific network device
 *NetworkDeviceAPI* | [**GetNetworkDeviceDriftHistory**](docs/NetworkDeviceAPI.md#getnetworkdevicedrifthistory) | **Get** /api/v2/network-devices/{networkDeviceId}/drift-history | Get drift history for a specific network device
 *NetworkDeviceAPI* | [**GetNetworkDeviceDriftHistoryById**](docs/NetworkDeviceAPI.md#getnetworkdevicedrifthistorybyid) | **Get** /api/v2/network-devices/{networkDeviceId}/drift-history/{driftId} | Get a specific drift history for a specific network device
 *NetworkDeviceAPI* | [**GetNetworkDeviceDriverCapabilities**](docs/NetworkDeviceAPI.md#getnetworkdevicedrivercapabilities) | **Get** /api/v2/network-devices/drivers/capabilities | Get Network Device driver capabilities
@@ -858,11 +877,14 @@ Class | Method | HTTP request | Description
 *TemplateAssetAPI* | [**GetTemplateAssets**](docs/TemplateAssetAPI.md#gettemplateassets) | **Get** /api/v2/template-assets | Get a list of available template assets
 *TemplateAssetAPI* | [**UpdateTemplateAsset**](docs/TemplateAssetAPI.md#updatetemplateasset) | **Put** /api/v2/template-assets/{templateAssetId} | Update template asset
 *UnmanagedServersAPI* | [**ImportUnmanagedServer**](docs/UnmanagedServersAPI.md#importunmanagedserver) | **Post** /api/v2/servers/unmanaged/import | Import Unmanaged Server
+*UserAPI* | [**ApproveCliLoginRequest**](docs/UserAPI.md#approvecliloginrequest) | **Post** /api/v2/user/cli-login/{userCode}/actions/approve | Approve a CLI sign-in request: the CLI gets a session of the user
 *UserAPI* | [**CreateUserApiToken**](docs/UserAPI.md#createuserapitoken) | **Post** /api/v2/user/api-tokens | Create an API token for the user
 *UserAPI* | [**DeleteUserApiToken**](docs/UserAPI.md#deleteuserapitoken) | **Delete** /api/v2/user/api-tokens/{apiTokenId} | Delete an API token of the user
+*UserAPI* | [**DenyCliLoginRequest**](docs/UserAPI.md#denycliloginrequest) | **Post** /api/v2/user/cli-login/{userCode}/actions/deny | Deny a CLI sign-in request
 *UserAPI* | [**DisableUser2FA**](docs/UserAPI.md#disableuser2fa) | **Post** /api/v2/user/actions/2fa-disable | Disable 2FA
 *UserAPI* | [**EnableUser2FA**](docs/UserAPI.md#enableuser2fa) | **Post** /api/v2/user/actions/2fa-enable | Enable 2FA
 *UserAPI* | [**GenerateUser2FASecret**](docs/UserAPI.md#generateuser2fasecret) | **Post** /api/v2/user/actions/2fa-generate | Generate 2FA secret
+*UserAPI* | [**GetCliLoginRequest**](docs/UserAPI.md#getcliloginrequest) | **Get** /api/v2/user/cli-login/{userCode} | Show a CLI sign-in request to the user who is asked to approve it
 *UserAPI* | [**GetUserApiToken**](docs/UserAPI.md#getuserapitoken) | **Get** /api/v2/user/api-tokens/{apiTokenId} | Get an API token of the user
 *UserAPI* | [**GetUserApiTokenSettings**](docs/UserAPI.md#getuserapitokensettings) | **Get** /api/v2/user/api-tokens/settings | The API token settings the user needs to create or regenerate a token
 *UserAPI* | [**GetUserPermissions**](docs/UserAPI.md#getuserpermissions) | **Get** /api/v2/user/permissions | Get the permissions of the logged in user
@@ -877,7 +899,7 @@ Class | Method | HTTP request | Description
 *UserAPI* | [**RegenerateUserApiToken**](docs/UserAPI.md#regenerateuserapitoken) | **Post** /api/v2/user/api-tokens/{apiTokenId}/actions/regenerate | Regenerate the value of an API token of the user
 *UserAPI* | [**RegenerateUserJwtSalt**](docs/UserAPI.md#regenerateuserjwtsalt) | **Post** /api/v2/user/actions/regenerate-jwt-salt | Regenerate user JWT salt. Also logs out all user sessions.
 *UserAPI* | [**UpdateUserPassword**](docs/UserAPI.md#updateuserpassword) | **Post** /api/v2/user/actions/change-password | Change user password
-*UsersAPI* | [**AddUserDelegate**](docs/UsersAPI.md#adduserdelegate) | **Post** /api/v2/users/{userId}/actions/add-delegate/{delegateId} | Add a delegate to a user
+*UsersAPI* | [**AddUserDelegate**](docs/UsersAPI.md#adduserdelegate) | **Post** /api/v2/users/{userId}/actions/add-delegate | Add a delegate to a user
 *UsersAPI* | [**AddUserSshKey**](docs/UsersAPI.md#addusersshkey) | **Post** /api/v2/users/{userId}/ssh-keys | Add SSH key for user
 *UsersAPI* | [**ArchiveUser**](docs/UsersAPI.md#archiveuser) | **Post** /api/v2/users/{userId}/actions/archive | Archive user
 *UsersAPI* | [**ChangeUserAccount**](docs/UsersAPI.md#changeuseraccount) | **Post** /api/v2/users/{userId}/actions/change-account | Change account for user
@@ -998,14 +1020,24 @@ Class | Method | HTTP request | Description
  - [AddLicenseResponse](docs/AddLicenseResponse.md)
  - [AddLogicalNetworkToInterconnect](docs/AddLogicalNetworkToInterconnect.md)
  - [AddNetworkEquipmentInterfaceIp](docs/AddNetworkEquipmentInterfaceIp.md)
+ - [AddUserDelegate](docs/AddUserDelegate.md)
  - [AddUserToInfrastructure](docs/AddUserToInfrastructure.md)
  - [AddressRange](docs/AddressRange.md)
  - [AgentCapabilities](docs/AgentCapabilities.md)
  - [AgentConnectedInfo](docs/AgentConnectedInfo.md)
  - [AgentInfo](docs/AgentInfo.md)
  - [AgentIpInfo](docs/AgentIpInfo.md)
+ - [AllocationProvider](docs/AllocationProvider.md)
+ - [AllocationProviderList](docs/AllocationProviderList.md)
+ - [AllocationSource](docs/AllocationSource.md)
+ - [AllocationSourceGatewayPlacement](docs/AllocationSourceGatewayPlacement.md)
+ - [AllocationSourceList](docs/AllocationSourceList.md)
+ - [AllocationSourceState](docs/AllocationSourceState.md)
  - [ApiToken](docs/ApiToken.md)
  - [ApiTokenCreated](docs/ApiTokenCreated.md)
+ - [ApiTokenGrantable](docs/ApiTokenGrantable.md)
+ - [ApiTokenGrantablePermission](docs/ApiTokenGrantablePermission.md)
+ - [ApiTokenGrantableSubject](docs/ApiTokenGrantableSubject.md)
  - [ApiTokenPermissionDocument](docs/ApiTokenPermissionDocument.md)
  - [ApiTokenScope](docs/ApiTokenScope.md)
  - [ApiTokenSettings](docs/ApiTokenSettings.md)
@@ -1053,6 +1085,11 @@ Class | Method | HTTP request | Description
  - [CaptchaSiteKeysDto](docs/CaptchaSiteKeysDto.md)
  - [ChangeUserAccount](docs/ChangeUserAccount.md)
  - [ChangeUserEmail](docs/ChangeUserEmail.md)
+ - [CliLoginRequest](docs/CliLoginRequest.md)
+ - [CliLoginStarted](docs/CliLoginStarted.md)
+ - [CliLoginToken](docs/CliLoginToken.md)
+ - [CliLoginTokenUser](docs/CliLoginTokenUser.md)
+ - [CompleteProviderTask](docs/CompleteProviderTask.md)
  - [Configurations](docs/Configurations.md)
  - [Container](docs/Container.md)
  - [ContainerDisk](docs/ContainerDisk.md)
@@ -1066,6 +1103,7 @@ Class | Method | HTTP request | Description
  - [ContainerInstanceGroupInterface](docs/ContainerInstanceGroupInterface.md)
  - [ContainerInstanceGroupInterfacePaginatedList](docs/ContainerInstanceGroupInterfacePaginatedList.md)
  - [ContainerInstanceGroupNetworkConnection](docs/ContainerInstanceGroupNetworkConnection.md)
+ - [ContainerInstanceGroupNetworkConnections](docs/ContainerInstanceGroupNetworkConnections.md)
  - [ContainerInstanceGroupNetworkConnectionsList](docs/ContainerInstanceGroupNetworkConnectionsList.md)
  - [ContainerInstanceGroupPaginatedList](docs/ContainerInstanceGroupPaginatedList.md)
  - [ContainerInstanceMeta](docs/ContainerInstanceMeta.md)
@@ -1076,6 +1114,8 @@ Class | Method | HTTP request | Description
  - [ContainerTypePaginatedList](docs/ContainerTypePaginatedList.md)
  - [ControllerPolicy](docs/ControllerPolicy.md)
  - [CreateAccount](docs/CreateAccount.md)
+ - [CreateAllocationProvider](docs/CreateAllocationProvider.md)
+ - [CreateAllocationSource](docs/CreateAllocationSource.md)
  - [CreateApiToken](docs/CreateApiToken.md)
  - [CreateAutoIpv4PointToPointAllocationStrategy](docs/CreateAutoIpv4PointToPointAllocationStrategy.md)
  - [CreateAutoIpv4SubnetAllocationStrategy](docs/CreateAutoIpv4SubnetAllocationStrategy.md)
@@ -1244,6 +1284,7 @@ Class | Method | HTTP request | Description
  - [EndpointInstanceGroupConfiguration](docs/EndpointInstanceGroupConfiguration.md)
  - [EndpointInstanceGroupCreate](docs/EndpointInstanceGroupCreate.md)
  - [EndpointInstanceGroupNetworkConnection](docs/EndpointInstanceGroupNetworkConnection.md)
+ - [EndpointInstanceGroupNetworkConnections](docs/EndpointInstanceGroupNetworkConnections.md)
  - [EndpointInstanceGroupNetworkConnectionsList](docs/EndpointInstanceGroupNetworkConnectionsList.md)
  - [EndpointInstanceGroupPaginatedList](docs/EndpointInstanceGroupPaginatedList.md)
  - [EndpointInstanceGroupUpdate](docs/EndpointInstanceGroupUpdate.md)
@@ -1401,6 +1442,7 @@ Class | Method | HTTP request | Description
  - [InfrastructureExtensionActionsTasksDataItem](docs/InfrastructureExtensionActionsTasksDataItem.md)
  - [InfrastructureItem](docs/InfrastructureItem.md)
  - [InfrastructureMeta](docs/InfrastructureMeta.md)
+ - [InfrastructureNetworkConnections](docs/InfrastructureNetworkConnections.md)
  - [InfrastructureOSInstallationData](docs/InfrastructureOSInstallationData.md)
  - [InfrastructurePaginatedList](docs/InfrastructurePaginatedList.md)
  - [InfrastructureResourceUtilizationResponse](docs/InfrastructureResourceUtilizationResponse.md)
@@ -1494,6 +1536,8 @@ Class | Method | HTTP request | Description
  - [LogicalOperator](docs/LogicalOperator.md)
  - [Logo](docs/Logo.md)
  - [LogoutRequest](docs/LogoutRequest.md)
+ - [ManagementAddressClaimCondition](docs/ManagementAddressClaimCondition.md)
+ - [ManagementAddressClaimState](docs/ManagementAddressClaimState.md)
  - [ManualIpv4PointToPointAllocationStrategy](docs/ManualIpv4PointToPointAllocationStrategy.md)
  - [ManualIpv4SubnetAllocationStrategy](docs/ManualIpv4SubnetAllocationStrategy.md)
  - [ManualIpv6PointToPointAllocationStrategy](docs/ManualIpv6PointToPointAllocationStrategy.md)
@@ -1524,6 +1568,7 @@ Class | Method | HTTP request | Description
  - [NetworkDeviceControllerPaginatedList](docs/NetworkDeviceControllerPaginatedList.md)
  - [NetworkDeviceCredentials](docs/NetworkDeviceCredentials.md)
  - [NetworkDeviceDetectedIssueDto](docs/NetworkDeviceDetectedIssueDto.md)
+ - [NetworkDeviceDriftDetectionStatus](docs/NetworkDeviceDriftDetectionStatus.md)
  - [NetworkDeviceDriftHistory](docs/NetworkDeviceDriftHistory.md)
  - [NetworkDeviceDriftHistoryPaginatedList](docs/NetworkDeviceDriftHistoryPaginatedList.md)
  - [NetworkDeviceDriver](docs/NetworkDeviceDriver.md)
@@ -1672,7 +1717,18 @@ Class | Method | HTTP request | Description
  - [PointToPointLinkRoutingActivation](docs/PointToPointLinkRoutingActivation.md)
  - [PointToPointStaticRoute](docs/PointToPointStaticRoute.md)
  - [PolicyEntry](docs/PolicyEntry.md)
+ - [PollCliLogin](docs/PollCliLogin.md)
  - [PrefixLengthCount](docs/PrefixLengthCount.md)
+ - [ProviderTask](docs/ProviderTask.md)
+ - [ProviderTaskCompletion](docs/ProviderTaskCompletion.md)
+ - [ProviderTaskCompletionFailure](docs/ProviderTaskCompletionFailure.md)
+ - [ProviderTaskCompletionFinding](docs/ProviderTaskCompletionFinding.md)
+ - [ProviderTaskCompletionObject](docs/ProviderTaskCompletionObject.md)
+ - [ProviderTaskCompletionSource](docs/ProviderTaskCompletionSource.md)
+ - [ProviderTaskFindingSeverity](docs/ProviderTaskFindingSeverity.md)
+ - [ProviderTaskList](docs/ProviderTaskList.md)
+ - [ProviderTaskResult](docs/ProviderTaskResult.md)
+ - [ProviderTaskType](docs/ProviderTaskType.md)
  - [PublicSignupDisabled](docs/PublicSignupDisabled.md)
  - [QuotaLimitsBreakdown](docs/QuotaLimitsBreakdown.md)
  - [QuotaProfile](docs/QuotaProfile.md)
@@ -1786,6 +1842,7 @@ Class | Method | HTTP request | Description
  - [ServerInstanceGroupInterfaceConfiguration](docs/ServerInstanceGroupInterfaceConfiguration.md)
  - [ServerInstanceGroupInterfacePaginatedList](docs/ServerInstanceGroupInterfacePaginatedList.md)
  - [ServerInstanceGroupNetworkConnection](docs/ServerInstanceGroupNetworkConnection.md)
+ - [ServerInstanceGroupNetworkConnections](docs/ServerInstanceGroupNetworkConnections.md)
  - [ServerInstanceGroupNetworkConnectionsList](docs/ServerInstanceGroupNetworkConnectionsList.md)
  - [ServerInstanceGroupOSInstallationData](docs/ServerInstanceGroupOSInstallationData.md)
  - [ServerInstanceGroupPaginatedList](docs/ServerInstanceGroupPaginatedList.md)
@@ -1858,6 +1915,8 @@ Class | Method | HTTP request | Description
  - [ServerVNCInfo](docs/ServerVNCInfo.md)
  - [ServerVariables](docs/ServerVariables.md)
  - [ServerVendorInfo](docs/ServerVendorInfo.md)
+ - [ServiceAccountSession](docs/ServiceAccountSession.md)
+ - [ServiceAccountSignIn](docs/ServiceAccountSignIn.md)
  - [ServiceMonitor](docs/ServiceMonitor.md)
  - [SetNetworkDeviceSecret](docs/SetNetworkDeviceSecret.md)
  - [SetUserPasswordByAdmin](docs/SetUserPasswordByAdmin.md)
@@ -1885,6 +1944,7 @@ Class | Method | HTTP request | Description
  - [SiteStatistics](docs/SiteStatistics.md)
  - [SiteUpdate](docs/SiteUpdate.md)
  - [SiteVariables](docs/SiteVariables.md)
+ - [StartCliLogin](docs/StartCliLogin.md)
  - [Storage](docs/Storage.md)
  - [StorageCredentials](docs/StorageCredentials.md)
  - [StorageInterface](docs/StorageInterface.md)
@@ -1947,6 +2007,8 @@ Class | Method | HTTP request | Description
  - [UnnumberedIpv4PointToPointAllocationStrategy](docs/UnnumberedIpv4PointToPointAllocationStrategy.md)
  - [UnnumberedIpv6PointToPointAllocationStrategy](docs/UnnumberedIpv6PointToPointAllocationStrategy.md)
  - [UpdateAccount](docs/UpdateAccount.md)
+ - [UpdateAllocationProvider](docs/UpdateAllocationProvider.md)
+ - [UpdateAllocationSource](docs/UpdateAllocationSource.md)
  - [UpdateBucket](docs/UpdateBucket.md)
  - [UpdateBucketMeta](docs/UpdateBucketMeta.md)
  - [UpdateContainer](docs/UpdateContainer.md)
@@ -2057,6 +2119,7 @@ Class | Method | HTTP request | Description
  - [VMInstanceGroupInterfacePaginatedList](docs/VMInstanceGroupInterfacePaginatedList.md)
  - [VMInstanceGroupMeta](docs/VMInstanceGroupMeta.md)
  - [VMInstanceGroupNetworkConnection](docs/VMInstanceGroupNetworkConnection.md)
+ - [VMInstanceGroupNetworkConnections](docs/VMInstanceGroupNetworkConnections.md)
  - [VMInstanceGroupNetworkConnectionsList](docs/VMInstanceGroupNetworkConnectionsList.md)
  - [VMInstanceGroupPaginatedList](docs/VMInstanceGroupPaginatedList.md)
  - [VMInstanceMeta](docs/VMInstanceMeta.md)

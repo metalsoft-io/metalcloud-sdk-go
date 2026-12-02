@@ -326,6 +326,9 @@ const (
 	EVENTTYPES_USER_API_TOKEN_EXPIRED EventTypes = "user_api_token_expired"
 	EVENTTYPES_USER_API_TOKEN_PAUSED EventTypes = "user_api_token_paused"
 	EVENTTYPES_USER_SESSIONS_TERMINATED EventTypes = "user_sessions_terminated"
+	EVENTTYPES_USER_CLI_LOGIN_APPROVED EventTypes = "user_cli_login_approved"
+	EVENTTYPES_USER_CLI_LOGIN_DENIED EventTypes = "user_cli_login_denied"
+	EVENTTYPES_USER_SERVICE_ACCOUNT_SIGNED_IN EventTypes = "user_service_account_signed_in"
 	EVENTTYPES_SERVER_HEALTH_STATE_DEGRADED EventTypes = "server_health_state_degraded"
 	EVENTTYPES_SERVER_SKIPPED_DURING_DEPLOY EventTypes = "server_skipped_during_deploy"
 	EVENTTYPES_SERVER_HEALTH_STATE_IMPROVED EventTypes = "server_health_state_improved"
@@ -652,6 +655,9 @@ var AllowedEventTypesEnumValues = []EventTypes{
 	"user_api_token_expired",
 	"user_api_token_paused",
 	"user_sessions_terminated",
+	"user_cli_login_approved",
+	"user_cli_login_denied",
+	"user_service_account_signed_in",
 	"server_health_state_degraded",
 	"server_skipped_during_deploy",
 	"server_health_state_improved",

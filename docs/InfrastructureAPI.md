@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**GetAllInfrastructureStatistics**](InfrastructureAPI.md#GetAllInfrastructureStatistics) | **Get** /api/v2/infrastructures/statistics | Retrieves statistics for all infrastructures
 [**GetInfrastructure**](InfrastructureAPI.md#GetInfrastructure) | **Get** /api/v2/infrastructures/{infrastructureId} | Retrieves the specified infrastructure
 [**GetInfrastructureConfigInfo**](InfrastructureAPI.md#GetInfrastructureConfigInfo) | **Get** /api/v2/infrastructures/{infrastructureId}/config | Get configuration information about the specified Infrastructure
+[**GetInfrastructureNetworkConfigurationConnections**](InfrastructureAPI.md#GetInfrastructureNetworkConfigurationConnections) | **Get** /api/v2/infrastructures/{infrastructureId}/config/networking/connections | Get the network connections of the infrastructure&#39;s instance groups
 [**GetInfrastructureResourceUtilizationDetailed**](InfrastructureAPI.md#GetInfrastructureResourceUtilizationDetailed) | **Post** /api/v2/infrastructures/actions/get/resource-utilization-detailed | Gets detailed resource utilization for infrastructures
 [**GetInfrastructureResourceUtilizationSummary**](InfrastructureAPI.md#GetInfrastructureResourceUtilizationSummary) | **Post** /api/v2/infrastructures/actions/get/resource-utilization-summarized | Gets summary resource utilization for infrastructures
 [**GetInfrastructureStatistics**](InfrastructureAPI.md#GetInfrastructureStatistics) | **Get** /api/v2/infrastructures/{infrastructureId}/statistics | Retrieves statistics for the specified infrastructure
@@ -571,6 +572,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetInfrastructureNetworkConfigurationConnections
+
+> InfrastructureNetworkConnections GetInfrastructureNetworkConfigurationConnections(ctx, infrastructureId).Execute()
+
+Get the network connections of the infrastructure's instance groups
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	infrastructureId := int64(789) // int64 | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InfrastructureAPI.GetInfrastructureNetworkConfigurationConnections(context.Background(), infrastructureId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InfrastructureAPI.GetInfrastructureNetworkConfigurationConnections``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetInfrastructureNetworkConfigurationConnections`: InfrastructureNetworkConnections
+	fmt.Fprintf(os.Stdout, "Response from `InfrastructureAPI.GetInfrastructureNetworkConfigurationConnections`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**infrastructureId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetInfrastructureNetworkConfigurationConnectionsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**InfrastructureNetworkConnections**](InfrastructureNetworkConnections.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetInfrastructureResourceUtilizationDetailed
 
 > InfrastructureResourceUtilizationResponse GetInfrastructureResourceUtilizationDetailed(ctx).GetResourceUtilizationDetailed(getResourceUtilizationDetailed).Execute()
@@ -845,7 +916,7 @@ Name | Type | Description  | Notes
 
 ## GetInfrastructures
 
-> InfrastructurePaginatedList GetInfrastructures(ctx).Page(page).Limit(limit).FilterLabel(filterLabel).FilterSiteId(filterSiteId).FilterUserIdOwner(filterUserIdOwner).FilterSubdomain(filterSubdomain).FilterSubdomainPermanent(filterSubdomainPermanent).FilterDeployId(filterDeployId).FilterServiceStatus(filterServiceStatus).FilterConfigDeployStatus(filterConfigDeployStatus).FilterConfigDeployType(filterConfigDeployType).SortBy(sortBy).Search(search).SearchBy(searchBy).AccountId(accountId).Execute()
+> InfrastructurePaginatedList GetInfrastructures(ctx).Page(page).Limit(limit).FilterLabel(filterLabel).FilterSiteId(filterSiteId).FilterUserIdOwner(filterUserIdOwner).FilterSubdomain(filterSubdomain).FilterSubdomainPermanent(filterSubdomainPermanent).FilterDeployId(filterDeployId).FilterServiceStatus(filterServiceStatus).FilterConfigDeployStatus(filterConfigDeployStatus).FilterConfigDeployType(filterConfigDeployType).FilterOwnedOrShared(filterOwnedOrShared).SortBy(sortBy).Search(search).SearchBy(searchBy).AccountId(accountId).Execute()
 
 Get all infrastructures
 
@@ -875,6 +946,7 @@ func main() {
 	filterServiceStatus := []string{"Inner_example"} // []string | Filter by serviceStatus query param.  **Format:** filter.serviceStatus={$not}:OPERATION:VALUE    **Example:** filter.serviceStatus=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
 	filterConfigDeployStatus := []string{"Inner_example"} // []string | Filter by config.deployStatus query param.  **Format:** filter.config.deployStatus={$not}:OPERATION:VALUE    **Example:** filter.config.deployStatus=$eq:John Doe&filter.config.deployStatus=$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or (optional)
 	filterConfigDeployType := []string{"Inner_example"} // []string | Filter by config.deployType query param.  **Format:** filter.config.deployType={$not}:OPERATION:VALUE    **Example:** filter.config.deployType=$eq:John Doe&filter.config.deployType=$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or (optional)
+	filterOwnedOrShared := []string{"Inner_example"} // []string | Filter by ownedOrShared query param.  **Format:** filter.ownedOrShared={$not}:OPERATION:VALUE    **Example:** filter.ownedOrShared=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
 	sortBy := []string{"SortBy_example"} // []string | Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy=id:DESC&sortBy=siteId:DESC   **Default Value:** id:DESC  **Available Fields** - id  - siteId  - subdomain  - subdomainPermanent  - serviceStatus  (optional)
 	search := "search_example" // string | Search term to filter result values  **Example:** John   **Default Value:** No default value   (optional)
 	searchBy := []string{"Inner_example"} // []string | List of fields to search by term to filter result values  **Example:** id,label,siteId,subdomain,subdomainPermanent   **Default Value:** By default all fields mentioned below will be used to search by term  **Available Fields** - id  - label  - siteId  - subdomain  - subdomainPermanent  - serviceStatus  (optional)
@@ -882,7 +954,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.InfrastructureAPI.GetInfrastructures(context.Background()).Page(page).Limit(limit).FilterLabel(filterLabel).FilterSiteId(filterSiteId).FilterUserIdOwner(filterUserIdOwner).FilterSubdomain(filterSubdomain).FilterSubdomainPermanent(filterSubdomainPermanent).FilterDeployId(filterDeployId).FilterServiceStatus(filterServiceStatus).FilterConfigDeployStatus(filterConfigDeployStatus).FilterConfigDeployType(filterConfigDeployType).SortBy(sortBy).Search(search).SearchBy(searchBy).AccountId(accountId).Execute()
+	resp, r, err := apiClient.InfrastructureAPI.GetInfrastructures(context.Background()).Page(page).Limit(limit).FilterLabel(filterLabel).FilterSiteId(filterSiteId).FilterUserIdOwner(filterUserIdOwner).FilterSubdomain(filterSubdomain).FilterSubdomainPermanent(filterSubdomainPermanent).FilterDeployId(filterDeployId).FilterServiceStatus(filterServiceStatus).FilterConfigDeployStatus(filterConfigDeployStatus).FilterConfigDeployType(filterConfigDeployType).FilterOwnedOrShared(filterOwnedOrShared).SortBy(sortBy).Search(search).SearchBy(searchBy).AccountId(accountId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `InfrastructureAPI.GetInfrastructures``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -914,6 +986,7 @@ Name | Type | Description  | Notes
  **filterServiceStatus** | **[]string** | Filter by serviceStatus query param.  **Format:** filter.serviceStatus&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.serviceStatus&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
  **filterConfigDeployStatus** | **[]string** | Filter by config.deployStatus query param.  **Format:** filter.config.deployStatus&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deployStatus&#x3D;$eq:John Doe&amp;filter.config.deployStatus&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or | 
  **filterConfigDeployType** | **[]string** | Filter by config.deployType query param.  **Format:** filter.config.deployType&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deployType&#x3D;$eq:John Doe&amp;filter.config.deployType&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or | 
+ **filterOwnedOrShared** | **[]string** | Filter by ownedOrShared query param.  **Format:** filter.ownedOrShared&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.ownedOrShared&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
  **sortBy** | **[]string** | Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;id:DESC&amp;sortBy&#x3D;siteId:DESC   **Default Value:** id:DESC  **Available Fields** - id  - siteId  - subdomain  - subdomainPermanent  - serviceStatus  | 
  **search** | **string** | Search term to filter result values  **Example:** John   **Default Value:** No default value   | 
  **searchBy** | **[]string** | List of fields to search by term to filter result values  **Example:** id,label,siteId,subdomain,subdomainPermanent   **Default Value:** By default all fields mentioned below will be used to search by term  **Available Fields** - id  - label  - siteId  - subdomain  - subdomainPermanent  - serviceStatus  | 
@@ -1174,7 +1247,7 @@ import (
 
 func main() {
 	infrastructureId := int64(789) // int64 | 
-	updateInfrastructureMeta := *openapiclient.NewUpdateInfrastructureMeta("Name_example") // UpdateInfrastructureMeta | The infrastructure metadata to update
+	updateInfrastructureMeta := *openapiclient.NewUpdateInfrastructureMeta() // UpdateInfrastructureMeta | The infrastructure metadata to update
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

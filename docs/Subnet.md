@@ -21,12 +21,13 @@ Name | Type | Description | Notes
 **IsPool** | **bool** |  | 
 **AllocationDenylist** | [**[]AddressRange**](AddressRange.md) |  | 
 **ChildOverlapAllowRules** | **[]string** |  | 
+**AllocationSourceId** | **NullableInt64** | The allocation source a provider pool is, or the one the subnet was allocated from; null when IPAM itself serves it | 
 
 ## Methods
 
 ### NewSubnet
 
-`func NewSubnet(id int64, label string, name string, annotations map[string]string, createdAt time.Time, updatedAt time.Time, revision int64, tags map[string]string, parentSubnetId int64, ipVersion IpVersion, networkAddress string, prefixLength int32, netmask string, defaultGatewayAddress string, isPool bool, allocationDenylist []AddressRange, childOverlapAllowRules []string, ) *Subnet`
+`func NewSubnet(id int64, label string, name string, annotations map[string]string, createdAt time.Time, updatedAt time.Time, revision int64, tags map[string]string, parentSubnetId int64, ipVersion IpVersion, networkAddress string, prefixLength int32, netmask string, defaultGatewayAddress string, isPool bool, allocationDenylist []AddressRange, childOverlapAllowRules []string, allocationSourceId NullableInt64, ) *Subnet`
 
 NewSubnet instantiates a new Subnet object
 This constructor will assign default values to properties that have it defined,
@@ -381,6 +382,36 @@ and a boolean to check if the value has been set.
 SetChildOverlapAllowRules sets ChildOverlapAllowRules field to given value.
 
 
+### GetAllocationSourceId
+
+`func (o *Subnet) GetAllocationSourceId() int64`
+
+GetAllocationSourceId returns the AllocationSourceId field if non-nil, zero value otherwise.
+
+### GetAllocationSourceIdOk
+
+`func (o *Subnet) GetAllocationSourceIdOk() (*int64, bool)`
+
+GetAllocationSourceIdOk returns a tuple with the AllocationSourceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAllocationSourceId
+
+`func (o *Subnet) SetAllocationSourceId(v int64)`
+
+SetAllocationSourceId sets AllocationSourceId field to given value.
+
+
+### SetAllocationSourceIdNil
+
+`func (o *Subnet) SetAllocationSourceIdNil(b bool)`
+
+ SetAllocationSourceIdNil sets the value for AllocationSourceId to be an explicit nil
+
+### UnsetAllocationSourceId
+`func (o *Subnet) UnsetAllocationSourceId()`
+
+UnsetAllocationSourceId ensures that no value is present for AllocationSourceId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

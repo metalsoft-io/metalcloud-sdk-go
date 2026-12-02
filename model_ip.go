@@ -32,6 +32,8 @@ type Ip struct {
 	IpVersion IpVersion `json:"ipVersion"`
 	Address string `json:"address"`
 	SubnetId int64 `json:"subnetId"`
+	// The allocation source a provider allocated the address from; null when IPAM itself serves it
+	AllocationSourceId NullableInt64 `json:"allocationSourceId"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -41,7 +43,7 @@ type _Ip Ip
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIp(id int64, name string, annotations map[string]string, createdAt time.Time, updatedAt time.Time, revision int64, tags map[string]string, ipVersion IpVersion, address string, subnetId int64) *Ip {
+func NewIp(id int64, name string, annotations map[string]string, createdAt time.Time, updatedAt time.Time, revision int64, tags map[string]string, ipVersion IpVersion, address string, subnetId int64, allocationSourceId NullableInt64) *Ip {
 	this := Ip{}
 	this.Id = id
 	this.Name = name
@@ -53,6 +55,7 @@ func NewIp(id int64, name string, annotations map[string]string, createdAt time.
 	this.IpVersion = ipVersion
 	this.Address = address
 	this.SubnetId = subnetId
+	this.AllocationSourceId = allocationSourceId
 	return &this
 }
 
@@ -304,6 +307,32 @@ func (o *Ip) SetSubnetId(v int64) {
 	o.SubnetId = v
 }
 
+// GetAllocationSourceId returns the AllocationSourceId field value
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *Ip) GetAllocationSourceId() int64 {
+	if o == nil || o.AllocationSourceId.Get() == nil {
+		var ret int64
+		return ret
+	}
+
+	return *o.AllocationSourceId.Get()
+}
+
+// GetAllocationSourceIdOk returns a tuple with the AllocationSourceId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Ip) GetAllocationSourceIdOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AllocationSourceId.Get(), o.AllocationSourceId.IsSet()
+}
+
+// SetAllocationSourceId sets field value
+func (o *Ip) SetAllocationSourceId(v int64) {
+	o.AllocationSourceId.Set(&v)
+}
+
 func (o Ip) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -324,6 +353,7 @@ func (o Ip) ToMap() (map[string]interface{}, error) {
 	toSerialize["ipVersion"] = o.IpVersion
 	toSerialize["address"] = o.Address
 	toSerialize["subnetId"] = o.SubnetId
+	toSerialize["allocationSourceId"] = o.AllocationSourceId.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -347,6 +377,7 @@ func (o *Ip) UnmarshalJSON(data []byte) (err error) {
 		"ipVersion",
 		"address",
 		"subnetId",
+		"allocationSourceId",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -386,6 +417,7 @@ func (o *Ip) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "ipVersion")
 		delete(additionalProperties, "address")
 		delete(additionalProperties, "subnetId")
+		delete(additionalProperties, "allocationSourceId")
 		o.AdditionalProperties = additionalProperties
 	}
 

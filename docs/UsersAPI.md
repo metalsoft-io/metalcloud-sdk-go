@@ -4,7 +4,7 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**AddUserDelegate**](UsersAPI.md#AddUserDelegate) | **Post** /api/v2/users/{userId}/actions/add-delegate/{delegateId} | Add a delegate to a user
+[**AddUserDelegate**](UsersAPI.md#AddUserDelegate) | **Post** /api/v2/users/{userId}/actions/add-delegate | Add a delegate to a user
 [**AddUserSshKey**](UsersAPI.md#AddUserSshKey) | **Post** /api/v2/users/{userId}/ssh-keys | Add SSH key for user
 [**ArchiveUser**](UsersAPI.md#ArchiveUser) | **Post** /api/v2/users/{userId}/actions/archive | Archive user
 [**ChangeUserAccount**](UsersAPI.md#ChangeUserAccount) | **Post** /api/v2/users/{userId}/actions/change-account | Change account for user
@@ -35,9 +35,11 @@ Method | HTTP request | Description
 
 ## AddUserDelegate
 
-> User AddUserDelegate(ctx, userId, delegateId).Execute()
+> User AddUserDelegate(ctx, userId).AddUserDelegate(addUserDelegate).Execute()
 
 Add a delegate to a user
+
+
 
 ### Example
 
@@ -53,11 +55,11 @@ import (
 
 func main() {
 	userId := int64(789) // int64 | ID of the user
-	delegateId := int64(789) // int64 | ID of the delegate to add
+	addUserDelegate := *openapiclient.NewAddUserDelegate() // AddUserDelegate | The delegate to add, by userId or userEmail
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.AddUserDelegate(context.Background(), userId, delegateId).Execute()
+	resp, r, err := apiClient.UsersAPI.AddUserDelegate(context.Background(), userId).AddUserDelegate(addUserDelegate).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.AddUserDelegate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -74,7 +76,6 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **userId** | **int64** | ID of the user | 
-**delegateId** | **int64** | ID of the delegate to add | 
 
 ### Other Parameters
 
@@ -84,7 +85,7 @@ Other parameters are passed through a pointer to a apiAddUserDelegateRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
-
+ **addUserDelegate** | [**AddUserDelegate**](AddUserDelegate.md) | The delegate to add, by userId or userEmail | 
 
 ### Return type
 
@@ -96,7 +97,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

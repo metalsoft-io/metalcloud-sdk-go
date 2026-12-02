@@ -2500,6 +2500,109 @@ func (a *NetworkDeviceAPIService) GetNetworkDeviceCredentialsExecute(r NetworkDe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type NetworkDeviceAPIGetNetworkDeviceDriftDetectionStatusRequest struct {
+	ctx context.Context
+	ApiService *NetworkDeviceAPIService
+	networkDeviceId int64
+}
+
+func (r NetworkDeviceAPIGetNetworkDeviceDriftDetectionStatusRequest) Execute() (*NetworkDeviceDriftDetectionStatus, *http.Response, error) {
+	return r.ApiService.GetNetworkDeviceDriftDetectionStatusExecute(r)
+}
+
+/*
+GetNetworkDeviceDriftDetectionStatus Get drift detection status for a specific network device
+
+Whether the network device's configuration backups run drift detection, and what disables it: a missing site config, the site's network device policy, the device's own flags, no connected site agent or none with command execution enabled, a device status other than active, or a connectivity error
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param networkDeviceId Network device ID
+ @return NetworkDeviceAPIGetNetworkDeviceDriftDetectionStatusRequest
+*/
+func (a *NetworkDeviceAPIService) GetNetworkDeviceDriftDetectionStatus(ctx context.Context, networkDeviceId int64) NetworkDeviceAPIGetNetworkDeviceDriftDetectionStatusRequest {
+	return NetworkDeviceAPIGetNetworkDeviceDriftDetectionStatusRequest{
+		ApiService: a,
+		ctx: ctx,
+		networkDeviceId: networkDeviceId,
+	}
+}
+
+// Execute executes the request
+//  @return NetworkDeviceDriftDetectionStatus
+func (a *NetworkDeviceAPIService) GetNetworkDeviceDriftDetectionStatusExecute(r NetworkDeviceAPIGetNetworkDeviceDriftDetectionStatusRequest) (*NetworkDeviceDriftDetectionStatus, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *NetworkDeviceDriftDetectionStatus
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NetworkDeviceAPIService.GetNetworkDeviceDriftDetectionStatus")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/network-devices/{networkDeviceId}/drift-detection/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"networkDeviceId"+"}", url.PathEscape(parameterValueToString(r.networkDeviceId, "networkDeviceId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type NetworkDeviceAPIGetNetworkDeviceDriftHistoryRequest struct {
 	ctx context.Context
 	ApiService *NetworkDeviceAPIService

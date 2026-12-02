@@ -28,6 +28,7 @@ Method | HTTP request | Description
 [**GetNetworkDeviceBreakout**](NetworkDeviceAPI.md#GetNetworkDeviceBreakout) | **Get** /api/v2/network-devices/{networkDeviceId}/breakouts/{breakoutId} | Get a port breakout by id
 [**GetNetworkDeviceBreakoutConfig**](NetworkDeviceAPI.md#GetNetworkDeviceBreakoutConfig) | **Get** /api/v2/network-devices/{networkDeviceId}/breakouts/{breakoutId}/config | Get the staged (desired) breakout groups for a port breakout
 [**GetNetworkDeviceCredentials**](NetworkDeviceAPI.md#GetNetworkDeviceCredentials) | **Get** /api/v2/network-devices/{networkDeviceId}/credentials | Get Network Device credentials
+[**GetNetworkDeviceDriftDetectionStatus**](NetworkDeviceAPI.md#GetNetworkDeviceDriftDetectionStatus) | **Get** /api/v2/network-devices/{networkDeviceId}/drift-detection/status | Get drift detection status for a specific network device
 [**GetNetworkDeviceDriftHistory**](NetworkDeviceAPI.md#GetNetworkDeviceDriftHistory) | **Get** /api/v2/network-devices/{networkDeviceId}/drift-history | Get drift history for a specific network device
 [**GetNetworkDeviceDriftHistoryById**](NetworkDeviceAPI.md#GetNetworkDeviceDriftHistoryById) | **Get** /api/v2/network-devices/{networkDeviceId}/drift-history/{driftId} | Get a specific drift history for a specific network device
 [**GetNetworkDeviceDriverCapabilities**](NetworkDeviceAPI.md#GetNetworkDeviceDriverCapabilities) | **Get** /api/v2/network-devices/drivers/capabilities | Get Network Device driver capabilities
@@ -1717,6 +1718,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**NetworkDeviceCredentials**](NetworkDeviceCredentials.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetNetworkDeviceDriftDetectionStatus
+
+> NetworkDeviceDriftDetectionStatus GetNetworkDeviceDriftDetectionStatus(ctx, networkDeviceId).Execute()
+
+Get drift detection status for a specific network device
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	networkDeviceId := int64(789) // int64 | Network device ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.NetworkDeviceAPI.GetNetworkDeviceDriftDetectionStatus(context.Background(), networkDeviceId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkDeviceAPI.GetNetworkDeviceDriftDetectionStatus``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetNetworkDeviceDriftDetectionStatus`: NetworkDeviceDriftDetectionStatus
+	fmt.Fprintf(os.Stdout, "Response from `NetworkDeviceAPI.GetNetworkDeviceDriftDetectionStatus`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**networkDeviceId** | **int64** | Network device ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetNetworkDeviceDriftDetectionStatusRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**NetworkDeviceDriftDetectionStatus**](NetworkDeviceDriftDetectionStatus.md)
 
 ### Authorization
 

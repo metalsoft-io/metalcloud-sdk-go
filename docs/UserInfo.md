@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **AccessLevel** | **string** | The access level of the user | 
 **IsArchived** | **bool** | Whether the user is a archived | 
 **AccountId** | Pointer to **int64** | The account ID of the user | [optional] 
+**Provider** | **string** | The provider of the user | [default to "built-in"]
 **Id** | **int64** | User ID | 
 **Revision** | **int64** | Revision of the user | 
 **Email** | **string** | The email address of the user | 
@@ -21,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewUserInfo
 
-`func NewUserInfo(displayName string, emailStatus string, language string, lastLoginTimestamp string, accessLevel string, isArchived bool, id int64, revision int64, email string, createdTimestamp string, ) *UserInfo`
+`func NewUserInfo(displayName string, emailStatus string, language string, lastLoginTimestamp string, accessLevel string, isArchived bool, provider string, id int64, revision int64, email string, createdTimestamp string, ) *UserInfo`
 
 NewUserInfo instantiates a new UserInfo object
 This constructor will assign default values to properties that have it defined,
@@ -180,6 +181,26 @@ SetAccountId sets AccountId field to given value.
 `func (o *UserInfo) HasAccountId() bool`
 
 HasAccountId returns a boolean if a field has been set.
+
+### GetProvider
+
+`func (o *UserInfo) GetProvider() string`
+
+GetProvider returns the Provider field if non-nil, zero value otherwise.
+
+### GetProviderOk
+
+`func (o *UserInfo) GetProviderOk() (*string, bool)`
+
+GetProviderOk returns a tuple with the Provider field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProvider
+
+`func (o *UserInfo) SetProvider(v string)`
+
+SetProvider sets Provider field to given value.
+
 
 ### GetId
 

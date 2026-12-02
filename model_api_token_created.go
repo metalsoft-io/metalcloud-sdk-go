@@ -39,6 +39,8 @@ type ApiTokenCreated struct {
 	RegeneratedTimestamp NullableString `json:"regeneratedTimestamp"`
 	// ISO-8601 timestamp (UTC) when the token expires
 	ExpiresTimestamp string `json:"expiresTimestamp"`
+	// ISO-8601 timestamp (UTC) of the last use the gateway recorded, at most once an hour; null if never used
+	LastUsedTimestamp NullableString `json:"lastUsedTimestamp"`
 	// Whether the token was migrated from the legacy per-user API key
 	IsLegacy bool `json:"isLegacy"`
 	// Current status of the token
@@ -54,7 +56,7 @@ type _ApiTokenCreated ApiTokenCreated
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiTokenCreated(id float32, name string, label string, description NullableString, scope ApiTokenScope, permissions ApiTokenPermissionDocument, createdTimestamp string, regeneratedTimestamp NullableString, expiresTimestamp string, isLegacy bool, status ApiTokenStatus, token string) *ApiTokenCreated {
+func NewApiTokenCreated(id float32, name string, label string, description NullableString, scope ApiTokenScope, permissions ApiTokenPermissionDocument, createdTimestamp string, regeneratedTimestamp NullableString, expiresTimestamp string, lastUsedTimestamp NullableString, isLegacy bool, status ApiTokenStatus, token string) *ApiTokenCreated {
 	this := ApiTokenCreated{}
 	this.Id = id
 	this.Name = name
@@ -65,6 +67,7 @@ func NewApiTokenCreated(id float32, name string, label string, description Nulla
 	this.CreatedTimestamp = createdTimestamp
 	this.RegeneratedTimestamp = regeneratedTimestamp
 	this.ExpiresTimestamp = expiresTimestamp
+	this.LastUsedTimestamp = lastUsedTimestamp
 	this.IsLegacy = isLegacy
 	this.Status = status
 	this.Token = token
@@ -299,6 +302,32 @@ func (o *ApiTokenCreated) SetExpiresTimestamp(v string) {
 	o.ExpiresTimestamp = v
 }
 
+// GetLastUsedTimestamp returns the LastUsedTimestamp field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ApiTokenCreated) GetLastUsedTimestamp() string {
+	if o == nil || o.LastUsedTimestamp.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.LastUsedTimestamp.Get()
+}
+
+// GetLastUsedTimestampOk returns a tuple with the LastUsedTimestamp field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApiTokenCreated) GetLastUsedTimestampOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LastUsedTimestamp.Get(), o.LastUsedTimestamp.IsSet()
+}
+
+// SetLastUsedTimestamp sets field value
+func (o *ApiTokenCreated) SetLastUsedTimestamp(v string) {
+	o.LastUsedTimestamp.Set(&v)
+}
+
 // GetIsLegacy returns the IsLegacy field value
 func (o *ApiTokenCreated) GetIsLegacy() bool {
 	if o == nil {
@@ -390,6 +419,7 @@ func (o ApiTokenCreated) ToMap() (map[string]interface{}, error) {
 	toSerialize["createdTimestamp"] = o.CreatedTimestamp
 	toSerialize["regeneratedTimestamp"] = o.RegeneratedTimestamp.Get()
 	toSerialize["expiresTimestamp"] = o.ExpiresTimestamp
+	toSerialize["lastUsedTimestamp"] = o.LastUsedTimestamp.Get()
 	toSerialize["isLegacy"] = o.IsLegacy
 	toSerialize["status"] = o.Status
 	toSerialize["token"] = o.Token
@@ -415,6 +445,7 @@ func (o *ApiTokenCreated) UnmarshalJSON(data []byte) (err error) {
 		"createdTimestamp",
 		"regeneratedTimestamp",
 		"expiresTimestamp",
+		"lastUsedTimestamp",
 		"isLegacy",
 		"status",
 		"token",
@@ -456,6 +487,7 @@ func (o *ApiTokenCreated) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "createdTimestamp")
 		delete(additionalProperties, "regeneratedTimestamp")
 		delete(additionalProperties, "expiresTimestamp")
+		delete(additionalProperties, "lastUsedTimestamp")
 		delete(additionalProperties, "isLegacy")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "token")

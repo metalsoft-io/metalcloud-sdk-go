@@ -39,6 +39,8 @@ type Subnet struct {
 	IsPool bool `json:"isPool"`
 	AllocationDenylist []AddressRange `json:"allocationDenylist"`
 	ChildOverlapAllowRules []string `json:"childOverlapAllowRules"`
+	// The allocation source a provider pool is, or the one the subnet was allocated from; null when IPAM itself serves it
+	AllocationSourceId NullableInt64 `json:"allocationSourceId"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -48,7 +50,7 @@ type _Subnet Subnet
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSubnet(id int64, label string, name string, annotations map[string]string, createdAt time.Time, updatedAt time.Time, revision int64, tags map[string]string, parentSubnetId int64, ipVersion IpVersion, networkAddress string, prefixLength int32, netmask string, defaultGatewayAddress string, isPool bool, allocationDenylist []AddressRange, childOverlapAllowRules []string) *Subnet {
+func NewSubnet(id int64, label string, name string, annotations map[string]string, createdAt time.Time, updatedAt time.Time, revision int64, tags map[string]string, parentSubnetId int64, ipVersion IpVersion, networkAddress string, prefixLength int32, netmask string, defaultGatewayAddress string, isPool bool, allocationDenylist []AddressRange, childOverlapAllowRules []string, allocationSourceId NullableInt64) *Subnet {
 	this := Subnet{}
 	this.Id = id
 	this.Label = label
@@ -67,6 +69,7 @@ func NewSubnet(id int64, label string, name string, annotations map[string]strin
 	this.IsPool = isPool
 	this.AllocationDenylist = allocationDenylist
 	this.ChildOverlapAllowRules = childOverlapAllowRules
+	this.AllocationSourceId = allocationSourceId
 	return &this
 }
 
@@ -486,6 +489,32 @@ func (o *Subnet) SetChildOverlapAllowRules(v []string) {
 	o.ChildOverlapAllowRules = v
 }
 
+// GetAllocationSourceId returns the AllocationSourceId field value
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *Subnet) GetAllocationSourceId() int64 {
+	if o == nil || o.AllocationSourceId.Get() == nil {
+		var ret int64
+		return ret
+	}
+
+	return *o.AllocationSourceId.Get()
+}
+
+// GetAllocationSourceIdOk returns a tuple with the AllocationSourceId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Subnet) GetAllocationSourceIdOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AllocationSourceId.Get(), o.AllocationSourceId.IsSet()
+}
+
+// SetAllocationSourceId sets field value
+func (o *Subnet) SetAllocationSourceId(v int64) {
+	o.AllocationSourceId.Set(&v)
+}
+
 func (o Subnet) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -513,6 +542,7 @@ func (o Subnet) ToMap() (map[string]interface{}, error) {
 	toSerialize["isPool"] = o.IsPool
 	toSerialize["allocationDenylist"] = o.AllocationDenylist
 	toSerialize["childOverlapAllowRules"] = o.ChildOverlapAllowRules
+	toSerialize["allocationSourceId"] = o.AllocationSourceId.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -543,6 +573,7 @@ func (o *Subnet) UnmarshalJSON(data []byte) (err error) {
 		"isPool",
 		"allocationDenylist",
 		"childOverlapAllowRules",
+		"allocationSourceId",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -589,6 +620,7 @@ func (o *Subnet) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "isPool")
 		delete(additionalProperties, "allocationDenylist")
 		delete(additionalProperties, "childOverlapAllowRules")
+		delete(additionalProperties, "allocationSourceId")
 		o.AdditionalProperties = additionalProperties
 	}
 

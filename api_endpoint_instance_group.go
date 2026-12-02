@@ -898,7 +898,7 @@ func (r EndpointInstanceGroupAPIGetEndpointInstanceGroupEndpointInstancesRequest
 	return r
 }
 
-// Filter by infrastructureId query param.  **Format:** filter.infrastructureId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.infrastructureId&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+// Filter by infrastructureId query param.  **Format:** filter.infrastructureId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.infrastructureId&#x3D;$eq:John Doe&amp;filter.infrastructureId&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r EndpointInstanceGroupAPIGetEndpointInstanceGroupEndpointInstancesRequest) FilterInfrastructureId(filterInfrastructureId []string) EndpointInstanceGroupAPIGetEndpointInstanceGroupEndpointInstancesRequest {
 	r.filterInfrastructureId = &filterInfrastructureId
 	return r

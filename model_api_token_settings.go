@@ -27,6 +27,8 @@ type ApiTokenSettings struct {
 	MaxPerUser float32 `json:"maxPerUser"`
 	// ISO-8601 timestamp (UTC): the latest expiry a token created or regenerated now may have
 	MaxExpiresTimestamp string `json:"maxExpiresTimestamp"`
+	// What the rules of a new token may grant, and the permissions it may list, per scope
+	Grantable ApiTokenGrantable `json:"grantable"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,11 +38,12 @@ type _ApiTokenSettings ApiTokenSettings
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiTokenSettings(defaultValidityDuration float32, maxPerUser float32, maxExpiresTimestamp string) *ApiTokenSettings {
+func NewApiTokenSettings(defaultValidityDuration float32, maxPerUser float32, maxExpiresTimestamp string, grantable ApiTokenGrantable) *ApiTokenSettings {
 	this := ApiTokenSettings{}
 	this.DefaultValidityDuration = defaultValidityDuration
 	this.MaxPerUser = maxPerUser
 	this.MaxExpiresTimestamp = maxExpiresTimestamp
+	this.Grantable = grantable
 	return &this
 }
 
@@ -124,6 +127,30 @@ func (o *ApiTokenSettings) SetMaxExpiresTimestamp(v string) {
 	o.MaxExpiresTimestamp = v
 }
 
+// GetGrantable returns the Grantable field value
+func (o *ApiTokenSettings) GetGrantable() ApiTokenGrantable {
+	if o == nil {
+		var ret ApiTokenGrantable
+		return ret
+	}
+
+	return o.Grantable
+}
+
+// GetGrantableOk returns a tuple with the Grantable field value
+// and a boolean to check if the value has been set.
+func (o *ApiTokenSettings) GetGrantableOk() (*ApiTokenGrantable, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Grantable, true
+}
+
+// SetGrantable sets field value
+func (o *ApiTokenSettings) SetGrantable(v ApiTokenGrantable) {
+	o.Grantable = v
+}
+
 func (o ApiTokenSettings) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -137,6 +164,7 @@ func (o ApiTokenSettings) ToMap() (map[string]interface{}, error) {
 	toSerialize["defaultValidityDuration"] = o.DefaultValidityDuration
 	toSerialize["maxPerUser"] = o.MaxPerUser
 	toSerialize["maxExpiresTimestamp"] = o.MaxExpiresTimestamp
+	toSerialize["grantable"] = o.Grantable
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -153,6 +181,7 @@ func (o *ApiTokenSettings) UnmarshalJSON(data []byte) (err error) {
 		"defaultValidityDuration",
 		"maxPerUser",
 		"maxExpiresTimestamp",
+		"grantable",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -185,6 +214,7 @@ func (o *ApiTokenSettings) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "defaultValidityDuration")
 		delete(additionalProperties, "maxPerUser")
 		delete(additionalProperties, "maxExpiresTimestamp")
+		delete(additionalProperties, "grantable")
 		o.AdditionalProperties = additionalProperties
 	}
 

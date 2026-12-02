@@ -35,6 +35,8 @@ type Oidc struct {
 	PostLogoutRedirectUrl *string `json:"postLogoutRedirectUrl,omitempty"`
 	// OIDC prompt parameter sent on login requests ('login' forces re-authentication at the IdP)
 	Prompt *string `json:"prompt,omitempty"`
+	// Audience that tokens for service accounts must carry; service-account sign-in is off while unset
+	ServiceAccountAudience *string `json:"serviceAccountAudience,omitempty"`
 	// Mapping of ID token claims to user profile fields
 	ProfileMapping OidcProfileMapping `json:"profileMapping"`
 	// Mapping of groups claim values to application roles
@@ -252,6 +254,38 @@ func (o *Oidc) SetPrompt(v string) {
 	o.Prompt = &v
 }
 
+// GetServiceAccountAudience returns the ServiceAccountAudience field value if set, zero value otherwise.
+func (o *Oidc) GetServiceAccountAudience() string {
+	if o == nil || IsNil(o.ServiceAccountAudience) {
+		var ret string
+		return ret
+	}
+	return *o.ServiceAccountAudience
+}
+
+// GetServiceAccountAudienceOk returns a tuple with the ServiceAccountAudience field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Oidc) GetServiceAccountAudienceOk() (*string, bool) {
+	if o == nil || IsNil(o.ServiceAccountAudience) {
+		return nil, false
+	}
+	return o.ServiceAccountAudience, true
+}
+
+// HasServiceAccountAudience returns a boolean if a field has been set.
+func (o *Oidc) HasServiceAccountAudience() bool {
+	if o != nil && !IsNil(o.ServiceAccountAudience) {
+		return true
+	}
+
+	return false
+}
+
+// SetServiceAccountAudience gets a reference to the given string and assigns it to the ServiceAccountAudience field.
+func (o *Oidc) SetServiceAccountAudience(v string) {
+	o.ServiceAccountAudience = &v
+}
+
 // GetProfileMapping returns the ProfileMapping field value
 func (o *Oidc) GetProfileMapping() OidcProfileMapping {
 	if o == nil {
@@ -321,6 +355,9 @@ func (o Oidc) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Prompt) {
 		toSerialize["prompt"] = o.Prompt
 	}
+	if !IsNil(o.ServiceAccountAudience) {
+		toSerialize["serviceAccountAudience"] = o.ServiceAccountAudience
+	}
 	toSerialize["profileMapping"] = o.ProfileMapping
 	toSerialize["groupsMapping"] = o.GroupsMapping
 
@@ -379,6 +416,7 @@ func (o *Oidc) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "redirectUrl")
 		delete(additionalProperties, "postLogoutRedirectUrl")
 		delete(additionalProperties, "prompt")
+		delete(additionalProperties, "serviceAccountAudience")
 		delete(additionalProperties, "profileMapping")
 		delete(additionalProperties, "groupsMapping")
 		o.AdditionalProperties = additionalProperties

@@ -166,6 +166,8 @@ type NetworkDevice struct {
 	PortCount int32 `json:"portCount"`
 	// Reference links
 	Links []Link `json:"links,omitempty"`
+	// State of the claim that books the management address; null when the address is not claim-backed. Filled by the list and get endpoints; read only.
+	ManagementAddressClaim NullableManagementAddressClaimState `json:"managementAddressClaim,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -2211,6 +2213,48 @@ func (o *NetworkDevice) SetLinks(v []Link) {
 	o.Links = v
 }
 
+// GetManagementAddressClaim returns the ManagementAddressClaim field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NetworkDevice) GetManagementAddressClaim() ManagementAddressClaimState {
+	if o == nil || IsNil(o.ManagementAddressClaim.Get()) {
+		var ret ManagementAddressClaimState
+		return ret
+	}
+	return *o.ManagementAddressClaim.Get()
+}
+
+// GetManagementAddressClaimOk returns a tuple with the ManagementAddressClaim field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NetworkDevice) GetManagementAddressClaimOk() (*ManagementAddressClaimState, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ManagementAddressClaim.Get(), o.ManagementAddressClaim.IsSet()
+}
+
+// HasManagementAddressClaim returns a boolean if a field has been set.
+func (o *NetworkDevice) HasManagementAddressClaim() bool {
+	if o != nil && o.ManagementAddressClaim.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetManagementAddressClaim gets a reference to the given NullableManagementAddressClaimState and assigns it to the ManagementAddressClaim field.
+func (o *NetworkDevice) SetManagementAddressClaim(v ManagementAddressClaimState) {
+	o.ManagementAddressClaim.Set(&v)
+}
+// SetManagementAddressClaimNil sets the value for ManagementAddressClaim to be an explicit nil
+func (o *NetworkDevice) SetManagementAddressClaimNil() {
+	o.ManagementAddressClaim.Set(nil)
+}
+
+// UnsetManagementAddressClaim ensures that no value is present for ManagementAddressClaim, not even an explicit nil
+func (o *NetworkDevice) UnsetManagementAddressClaim() {
+	o.ManagementAddressClaim.Unset()
+}
+
 func (o NetworkDevice) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -2342,6 +2386,9 @@ func (o NetworkDevice) ToMap() (map[string]interface{}, error) {
 	toSerialize["portCount"] = o.PortCount
 	if !IsNil(o.Links) {
 		toSerialize["links"] = o.Links
+	}
+	if o.ManagementAddressClaim.IsSet() {
+		toSerialize["managementAddressClaim"] = o.ManagementAddressClaim.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -2505,6 +2552,7 @@ func (o *NetworkDevice) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "authenticationOptions")
 		delete(additionalProperties, "portCount")
 		delete(additionalProperties, "links")
+		delete(additionalProperties, "managementAddressClaim")
 		o.AdditionalProperties = additionalProperties
 	}
 

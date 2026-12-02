@@ -24,6 +24,7 @@ api_event.go
 api_extension.go
 api_extension_instance.go
 api_external_connection.go
+api_external_ipam.go
 api_external_system.go
 api_file_share.go
 api_firmware_baseline.go
@@ -91,14 +92,24 @@ docs/AddLicense.md
 docs/AddLicenseResponse.md
 docs/AddLogicalNetworkToInterconnect.md
 docs/AddNetworkEquipmentInterfaceIp.md
+docs/AddUserDelegate.md
 docs/AddUserToInfrastructure.md
 docs/AddressRange.md
 docs/AgentCapabilities.md
 docs/AgentConnectedInfo.md
 docs/AgentInfo.md
 docs/AgentIpInfo.md
+docs/AllocationProvider.md
+docs/AllocationProviderList.md
+docs/AllocationSource.md
+docs/AllocationSourceGatewayPlacement.md
+docs/AllocationSourceList.md
+docs/AllocationSourceState.md
 docs/ApiToken.md
 docs/ApiTokenCreated.md
+docs/ApiTokenGrantable.md
+docs/ApiTokenGrantablePermission.md
+docs/ApiTokenGrantableSubject.md
 docs/ApiTokenPermissionDocument.md
 docs/ApiTokenScope.md
 docs/ApiTokenSettings.md
@@ -148,6 +159,11 @@ docs/CaptchaConfig.md
 docs/CaptchaSiteKeysDto.md
 docs/ChangeUserAccount.md
 docs/ChangeUserEmail.md
+docs/CliLoginRequest.md
+docs/CliLoginStarted.md
+docs/CliLoginToken.md
+docs/CliLoginTokenUser.md
+docs/CompleteProviderTask.md
 docs/ConfigurationAPI.md
 docs/Configurations.md
 docs/Container.md
@@ -165,6 +181,7 @@ docs/ContainerInstanceGroupConfiguration.md
 docs/ContainerInstanceGroupInterface.md
 docs/ContainerInstanceGroupInterfacePaginatedList.md
 docs/ContainerInstanceGroupNetworkConnection.md
+docs/ContainerInstanceGroupNetworkConnections.md
 docs/ContainerInstanceGroupNetworkConnectionsList.md
 docs/ContainerInstanceGroupPaginatedList.md
 docs/ContainerInstanceMeta.md
@@ -176,6 +193,8 @@ docs/ContainerTypeGPUInfo.md
 docs/ContainerTypePaginatedList.md
 docs/ControllerPolicy.md
 docs/CreateAccount.md
+docs/CreateAllocationProvider.md
+docs/CreateAllocationSource.md
 docs/CreateApiToken.md
 docs/CreateAutoIpv4PointToPointAllocationStrategy.md
 docs/CreateAutoIpv4SubnetAllocationStrategy.md
@@ -354,6 +373,7 @@ docs/EndpointInstanceGroupAPI.md
 docs/EndpointInstanceGroupConfiguration.md
 docs/EndpointInstanceGroupCreate.md
 docs/EndpointInstanceGroupNetworkConnection.md
+docs/EndpointInstanceGroupNetworkConnections.md
 docs/EndpointInstanceGroupNetworkConnectionsList.md
 docs/EndpointInstanceGroupPaginatedList.md
 docs/EndpointInstanceGroupUpdate.md
@@ -429,6 +449,7 @@ docs/ExternalConnectionInterfacePaginatedList.md
 docs/ExternalConnectionLogicalNetwork.md
 docs/ExternalConnectionLogicalNetworkPaginatedList.md
 docs/ExternalConnectionPaginatedList.md
+docs/ExternalIPAMAPI.md
 docs/ExternalSystem.md
 docs/ExternalSystemAPI.md
 docs/ExternalSystemPaginatedList.md
@@ -522,6 +543,7 @@ docs/InfrastructureExtensionActions.md
 docs/InfrastructureExtensionActionsTasksDataItem.md
 docs/InfrastructureItem.md
 docs/InfrastructureMeta.md
+docs/InfrastructureNetworkConnections.md
 docs/InfrastructureOSInstallationData.md
 docs/InfrastructurePaginatedList.md
 docs/InfrastructureResourceUtilizationResponse.md
@@ -619,6 +641,8 @@ docs/LogicalNetworkZoneProperties.md
 docs/LogicalOperator.md
 docs/Logo.md
 docs/LogoutRequest.md
+docs/ManagementAddressClaimCondition.md
+docs/ManagementAddressClaimState.md
 docs/ManualIpv4PointToPointAllocationStrategy.md
 docs/ManualIpv4SubnetAllocationStrategy.md
 docs/ManualIpv6PointToPointAllocationStrategy.md
@@ -653,6 +677,7 @@ docs/NetworkDeviceControllerCredentials.md
 docs/NetworkDeviceControllerPaginatedList.md
 docs/NetworkDeviceCredentials.md
 docs/NetworkDeviceDetectedIssueDto.md
+docs/NetworkDeviceDriftDetectionStatus.md
 docs/NetworkDeviceDriftHistory.md
 docs/NetworkDeviceDriftHistoryPaginatedList.md
 docs/NetworkDeviceDriver.md
@@ -807,7 +832,18 @@ docs/PointToPointLinkIpv6Properties.md
 docs/PointToPointLinkRoutingActivation.md
 docs/PointToPointStaticRoute.md
 docs/PolicyEntry.md
+docs/PollCliLogin.md
 docs/PrefixLengthCount.md
+docs/ProviderTask.md
+docs/ProviderTaskCompletion.md
+docs/ProviderTaskCompletionFailure.md
+docs/ProviderTaskCompletionFinding.md
+docs/ProviderTaskCompletionObject.md
+docs/ProviderTaskCompletionSource.md
+docs/ProviderTaskFindingSeverity.md
+docs/ProviderTaskList.md
+docs/ProviderTaskResult.md
+docs/ProviderTaskType.md
 docs/PublicSignupDisabled.md
 docs/QuotaLimitsBreakdown.md
 docs/QuotaProfile.md
@@ -930,6 +966,7 @@ docs/ServerInstanceGroupInterface.md
 docs/ServerInstanceGroupInterfaceConfiguration.md
 docs/ServerInstanceGroupInterfacePaginatedList.md
 docs/ServerInstanceGroupNetworkConnection.md
+docs/ServerInstanceGroupNetworkConnections.md
 docs/ServerInstanceGroupNetworkConnectionsList.md
 docs/ServerInstanceGroupOSInstallationData.md
 docs/ServerInstanceGroupPaginatedList.md
@@ -1004,6 +1041,8 @@ docs/ServerUnmanagedImportInternalInterface.md
 docs/ServerVNCInfo.md
 docs/ServerVariables.md
 docs/ServerVendorInfo.md
+docs/ServiceAccountSession.md
+docs/ServiceAccountSignIn.md
 docs/ServiceMonitor.md
 docs/SetNetworkDeviceSecret.md
 docs/SetUserPasswordByAdmin.md
@@ -1033,6 +1072,7 @@ docs/SiteStatistics.md
 docs/SiteUpdate.md
 docs/SiteVariables.md
 docs/SpecialPurposeTagsAPI.md
+docs/StartCliLogin.md
 docs/Storage.md
 docs/StorageAPI.md
 docs/StorageCredentials.md
@@ -1101,6 +1141,8 @@ docs/UnmanagedServersAPI.md
 docs/UnnumberedIpv4PointToPointAllocationStrategy.md
 docs/UnnumberedIpv6PointToPointAllocationStrategy.md
 docs/UpdateAccount.md
+docs/UpdateAllocationProvider.md
+docs/UpdateAllocationSource.md
 docs/UpdateBucket.md
 docs/UpdateBucketMeta.md
 docs/UpdateContainer.md
@@ -1216,6 +1258,7 @@ docs/VMInstanceGroupInterfaceConfiguration.md
 docs/VMInstanceGroupInterfacePaginatedList.md
 docs/VMInstanceGroupMeta.md
 docs/VMInstanceGroupNetworkConnection.md
+docs/VMInstanceGroupNetworkConnections.md
 docs/VMInstanceGroupNetworkConnectionsList.md
 docs/VMInstanceGroupPaginatedList.md
 docs/VMInstanceMeta.md
@@ -1283,6 +1326,7 @@ model_add_license.go
 model_add_license_response.go
 model_add_logical_network_to_interconnect.go
 model_add_network_equipment_interface_ip.go
+model_add_user_delegate.go
 model_add_user_to_infrastructure.go
 model_address_range.go
 model_agent_capabilities.go
@@ -1291,8 +1335,17 @@ model_agent_info.go
 model_agent_ip_info.go
 model_ai_generate_request.go
 model_ai_generate_response.go
+model_allocation_provider.go
+model_allocation_provider_list.go
+model_allocation_source.go
+model_allocation_source_gateway_placement.go
+model_allocation_source_list.go
+model_allocation_source_state.go
 model_api_token.go
 model_api_token_created.go
+model_api_token_grantable.go
+model_api_token_grantable_permission.go
+model_api_token_grantable_subject.go
 model_api_token_permission_document.go
 model_api_token_scope.go
 model_api_token_settings.go
@@ -1340,6 +1393,11 @@ model_captcha_config.go
 model_captcha_site_keys_dto.go
 model_change_user_account.go
 model_change_user_email.go
+model_cli_login_request.go
+model_cli_login_started.go
+model_cli_login_token.go
+model_cli_login_token_user.go
+model_complete_provider_task.go
 model_configurations.go
 model_container.go
 model_container_disk.go
@@ -1353,6 +1411,7 @@ model_container_instance_group_configuration.go
 model_container_instance_group_interface.go
 model_container_instance_group_interface_paginated_list.go
 model_container_instance_group_network_connection.go
+model_container_instance_group_network_connections.go
 model_container_instance_group_network_connections_list.go
 model_container_instance_group_paginated_list.go
 model_container_instance_meta.go
@@ -1363,6 +1422,8 @@ model_container_type_gpu_info.go
 model_container_type_paginated_list.go
 model_controller_policy.go
 model_create_account.go
+model_create_allocation_provider.go
+model_create_allocation_source.go
 model_create_api_token.go
 model_create_auto_ipv4_point_to_point_allocation_strategy.go
 model_create_auto_ipv4_subnet_allocation_strategy.go
@@ -1531,6 +1592,7 @@ model_endpoint_instance_group.go
 model_endpoint_instance_group_configuration.go
 model_endpoint_instance_group_create.go
 model_endpoint_instance_group_network_connection.go
+model_endpoint_instance_group_network_connections.go
 model_endpoint_instance_group_network_connections_list.go
 model_endpoint_instance_group_paginated_list.go
 model_endpoint_instance_group_update.go
@@ -1688,6 +1750,7 @@ model_infrastructure_extension_actions.go
 model_infrastructure_extension_actions_tasks_data_item.go
 model_infrastructure_item.go
 model_infrastructure_meta.go
+model_infrastructure_network_connections.go
 model_infrastructure_os_installation_data.go
 model_infrastructure_paginated_list.go
 model_infrastructure_resource_utilization_response.go
@@ -1781,6 +1844,8 @@ model_logical_network_zone_properties.go
 model_logical_operator.go
 model_logo.go
 model_logout_request.go
+model_management_address_claim_condition.go
+model_management_address_claim_state.go
 model_manual_ipv4_point_to_point_allocation_strategy.go
 model_manual_ipv4_subnet_allocation_strategy.go
 model_manual_ipv6_point_to_point_allocation_strategy.go
@@ -1811,6 +1876,7 @@ model_network_device_controller_credentials.go
 model_network_device_controller_paginated_list.go
 model_network_device_credentials.go
 model_network_device_detected_issue_dto.go
+model_network_device_drift_detection_status.go
 model_network_device_drift_history.go
 model_network_device_drift_history_paginated_list.go
 model_network_device_driver.go
@@ -1959,7 +2025,18 @@ model_point_to_point_link_ipv6_properties.go
 model_point_to_point_link_routing_activation.go
 model_point_to_point_static_route.go
 model_policy_entry.go
+model_poll_cli_login.go
 model_prefix_length_count.go
+model_provider_task.go
+model_provider_task_completion.go
+model_provider_task_completion_failure.go
+model_provider_task_completion_finding.go
+model_provider_task_completion_object.go
+model_provider_task_completion_source.go
+model_provider_task_finding_severity.go
+model_provider_task_list.go
+model_provider_task_result.go
+model_provider_task_type.go
 model_public_signup_disabled.go
 model_quota_limits_breakdown.go
 model_quota_profile.go
@@ -2071,6 +2148,7 @@ model_server_instance_group_interface.go
 model_server_instance_group_interface_configuration.go
 model_server_instance_group_interface_paginated_list.go
 model_server_instance_group_network_connection.go
+model_server_instance_group_network_connections.go
 model_server_instance_group_network_connections_list.go
 model_server_instance_group_os_installation_data.go
 model_server_instance_group_paginated_list.go
@@ -2143,6 +2221,8 @@ model_server_unmanaged_import_internal_interface.go
 model_server_variables.go
 model_server_vendor_info.go
 model_server_vnc_info.go
+model_service_account_session.go
+model_service_account_sign_in.go
 model_service_monitor.go
 model_set_network_device_secret.go
 model_set_user_password_by_admin.go
@@ -2172,6 +2252,7 @@ model_site_update.go
 model_site_variables.go
 model_snmpoid_group_config.go
 model_snmpoidto_metric_mapping.go
+model_start_cli_login.go
 model_storage.go
 model_storage_credentials.go
 model_storage_interface.go
@@ -2234,6 +2315,8 @@ model_two_factor_authentication_token.go
 model_unnumbered_ipv4_point_to_point_allocation_strategy.go
 model_unnumbered_ipv6_point_to_point_allocation_strategy.go
 model_update_account.go
+model_update_allocation_provider.go
+model_update_allocation_source.go
 model_update_bucket.go
 model_update_bucket_meta.go
 model_update_container.go
@@ -2355,6 +2438,7 @@ model_vm_instance_group_interface_configuration.go
 model_vm_instance_group_interface_paginated_list.go
 model_vm_instance_group_meta.go
 model_vm_instance_group_network_connection.go
+model_vm_instance_group_network_connections.go
 model_vm_instance_group_network_connections_list.go
 model_vm_instance_group_paginated_list.go
 model_vm_instance_meta.go
@@ -2418,6 +2502,7 @@ test/api_event_test.go
 test/api_extension_instance_test.go
 test/api_extension_test.go
 test/api_external_connection_test.go
+test/api_external_ipam_test.go
 test/api_external_system_test.go
 test/api_file_share_test.go
 test/api_firmware_baseline_search_test.go

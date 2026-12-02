@@ -22,6 +22,19 @@ func Test_sdk_UserAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test UserAPIService ApproveCliLoginRequest", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var userCode string
+
+		httpRes, err := apiClient.UserAPI.ApproveCliLoginRequest(context.Background(), userCode).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test UserAPIService CreateUserApiToken", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -41,6 +54,19 @@ func Test_sdk_UserAPIService(t *testing.T) {
 		var apiTokenId int64
 
 		httpRes, err := apiClient.UserAPI.DeleteUserApiToken(context.Background(), apiTokenId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test UserAPIService DenyCliLoginRequest", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var userCode string
+
+		httpRes, err := apiClient.UserAPI.DenyCliLoginRequest(context.Background(), userCode).Execute()
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
@@ -75,6 +101,20 @@ func Test_sdk_UserAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.UserAPI.GenerateUser2FASecret(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test UserAPIService GetCliLoginRequest", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var userCode string
+
+		resp, httpRes, err := apiClient.UserAPI.GetCliLoginRequest(context.Background(), userCode).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

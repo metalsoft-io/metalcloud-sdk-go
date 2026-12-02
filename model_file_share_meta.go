@@ -13,7 +13,6 @@ package sdk
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the FileShareMeta type satisfies the MappedNullable interface at compile time
@@ -22,7 +21,7 @@ var _ MappedNullable = &FileShareMeta{}
 // FileShareMeta struct for FileShareMeta
 type FileShareMeta struct {
 	// Name of the File Share
-	Name string `json:"name"`
+	Name *string `json:"name,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,9 +31,8 @@ type _FileShareMeta FileShareMeta
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFileShareMeta(name string) *FileShareMeta {
+func NewFileShareMeta() *FileShareMeta {
 	this := FileShareMeta{}
-	this.Name = name
 	return &this
 }
 
@@ -46,28 +44,36 @@ func NewFileShareMetaWithDefaults() *FileShareMeta {
 	return &this
 }
 
-// GetName returns the Name field value
+// GetName returns the Name field value if set, zero value otherwise.
 func (o *FileShareMeta) GetName() string {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
 	}
-
-	return o.Name
+	return *o.Name
 }
 
-// GetNameOk returns a tuple with the Name field value
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *FileShareMeta) GetNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
-	return &o.Name, true
+	return o.Name, true
 }
 
-// SetName sets field value
+// HasName returns a boolean if a field has been set.
+func (o *FileShareMeta) HasName() bool {
+	if o != nil && !IsNil(o.Name) {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
 func (o *FileShareMeta) SetName(v string) {
-	o.Name = v
+	o.Name = &v
 }
 
 func (o FileShareMeta) MarshalJSON() ([]byte, error) {
@@ -80,7 +86,9 @@ func (o FileShareMeta) MarshalJSON() ([]byte, error) {
 
 func (o FileShareMeta) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["name"] = o.Name
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -90,27 +98,6 @@ func (o FileShareMeta) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *FileShareMeta) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"name",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
 	varFileShareMeta := _FileShareMeta{}
 
 	err = json.Unmarshal(data, &varFileShareMeta)

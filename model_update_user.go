@@ -70,6 +70,8 @@ type UpdateUser struct {
 	Provider *string `json:"provider,omitempty"`
 	// The timestamp when the user last changed their password
 	PasswordLastChangedTimestamp *string `json:"passwordLastChangedTimestamp,omitempty"`
+	// The subject (the provider token's sub claim) a service account signs in with. Null for users who are not service accounts.
+	ServiceAccountSubject NullableString `json:"serviceAccountSubject,omitempty"`
 	// The timestamp when the user API key was last regenerated
 	ApiKeyLastChangedTimestamp *string `json:"apiKeyLastChangedTimestamp,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -906,6 +908,48 @@ func (o *UpdateUser) SetPasswordLastChangedTimestamp(v string) {
 	o.PasswordLastChangedTimestamp = &v
 }
 
+// GetServiceAccountSubject returns the ServiceAccountSubject field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateUser) GetServiceAccountSubject() string {
+	if o == nil || IsNil(o.ServiceAccountSubject.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ServiceAccountSubject.Get()
+}
+
+// GetServiceAccountSubjectOk returns a tuple with the ServiceAccountSubject field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateUser) GetServiceAccountSubjectOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ServiceAccountSubject.Get(), o.ServiceAccountSubject.IsSet()
+}
+
+// HasServiceAccountSubject returns a boolean if a field has been set.
+func (o *UpdateUser) HasServiceAccountSubject() bool {
+	if o != nil && o.ServiceAccountSubject.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetServiceAccountSubject gets a reference to the given NullableString and assigns it to the ServiceAccountSubject field.
+func (o *UpdateUser) SetServiceAccountSubject(v string) {
+	o.ServiceAccountSubject.Set(&v)
+}
+// SetServiceAccountSubjectNil sets the value for ServiceAccountSubject to be an explicit nil
+func (o *UpdateUser) SetServiceAccountSubjectNil() {
+	o.ServiceAccountSubject.Set(nil)
+}
+
+// UnsetServiceAccountSubject ensures that no value is present for ServiceAccountSubject, not even an explicit nil
+func (o *UpdateUser) UnsetServiceAccountSubject() {
+	o.ServiceAccountSubject.Unset()
+}
+
 // GetApiKeyLastChangedTimestamp returns the ApiKeyLastChangedTimestamp field value if set, zero value otherwise.
 func (o *UpdateUser) GetApiKeyLastChangedTimestamp() string {
 	if o == nil || IsNil(o.ApiKeyLastChangedTimestamp) {
@@ -1023,6 +1067,9 @@ func (o UpdateUser) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PasswordLastChangedTimestamp) {
 		toSerialize["passwordLastChangedTimestamp"] = o.PasswordLastChangedTimestamp
 	}
+	if o.ServiceAccountSubject.IsSet() {
+		toSerialize["serviceAccountSubject"] = o.ServiceAccountSubject.Get()
+	}
 	if !IsNil(o.ApiKeyLastChangedTimestamp) {
 		toSerialize["apiKeyLastChangedTimestamp"] = o.ApiKeyLastChangedTimestamp
 	}
@@ -1073,6 +1120,7 @@ func (o *UpdateUser) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "accountId")
 		delete(additionalProperties, "provider")
 		delete(additionalProperties, "passwordLastChangedTimestamp")
+		delete(additionalProperties, "serviceAccountSubject")
 		delete(additionalProperties, "apiKeyLastChangedTimestamp")
 		o.AdditionalProperties = additionalProperties
 	}

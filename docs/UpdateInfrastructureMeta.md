@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Tags** | Pointer to **[]string** | Tags for the Infrastructure. | [optional] 
-**Name** | **string** | name of the Infrastructure | 
+**Name** | Pointer to **string** | name of the Infrastructure | [optional] 
 **Description** | Pointer to **string** | Description of the infrastructure. | [optional] 
 
 ## Methods
 
 ### NewUpdateInfrastructureMeta
 
-`func NewUpdateInfrastructureMeta(name string, ) *UpdateInfrastructureMeta`
+`func NewUpdateInfrastructureMeta() *UpdateInfrastructureMeta`
 
 NewUpdateInfrastructureMeta instantiates a new UpdateInfrastructureMeta object
 This constructor will assign default values to properties that have it defined,
@@ -71,6 +71,11 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+### HasName
+
+`func (o *UpdateInfrastructureMeta) HasName() bool`
+
+HasName returns a boolean if a field has been set.
 
 ### GetDescription
 

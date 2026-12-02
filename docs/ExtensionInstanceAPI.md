@@ -35,7 +35,7 @@ import (
 
 func main() {
 	infrastructureId := int64(789) // int64 | 
-	createExtensionInstance := *openapiclient.NewCreateExtensionInstance() // CreateExtensionInstance | The extension instance to create
+	createExtensionInstance := *openapiclient.NewCreateExtensionInstance(int64(12)) // CreateExtensionInstance | The extension instance to create
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

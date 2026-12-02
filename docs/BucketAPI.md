@@ -646,7 +646,7 @@ import (
 func main() {
 	infrastructureId := int64(789) // int64 | 
 	bucketId := int64(789) // int64 | 
-	updateBucketMeta := *openapiclient.NewUpdateBucketMeta("Name_example") // UpdateBucketMeta | 
+	updateBucketMeta := *openapiclient.NewUpdateBucketMeta() // UpdateBucketMeta | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

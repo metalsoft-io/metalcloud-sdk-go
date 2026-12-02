@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | Name of the Drive Group | 
+**Name** | Pointer to **string** | Name of the Drive Group | [optional] 
 **Tags** | Pointer to **[]string** | Tags for the Drive Group. | [optional] 
 
 ## Methods
 
 ### NewDriveGroupMeta
 
-`func NewDriveGroupMeta(name string, ) *DriveGroupMeta`
+`func NewDriveGroupMeta() *DriveGroupMeta`
 
 NewDriveGroupMeta instantiates a new DriveGroupMeta object
 This constructor will assign default values to properties that have it defined,
@@ -45,6 +45,11 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+### HasName
+
+`func (o *DriveGroupMeta) HasName() bool`
+
+HasName returns a boolean if a field has been set.
 
 ### GetTags
 

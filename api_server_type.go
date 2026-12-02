@@ -365,13 +365,13 @@ func (r ServerTypeAPIGetServerTypesRequest) Limit(limit float32) ServerTypeAPIGe
 	return r
 }
 
-// Filter by name query param.  **Format:** filter.name&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.name&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+// Filter by name query param.  **Format:** filter.name&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.name&#x3D;$eq:John Doe&amp;filter.name&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r ServerTypeAPIGetServerTypesRequest) FilterName(filterName []string) ServerTypeAPIGetServerTypesRequest {
 	r.filterName = &filterName
 	return r
 }
 
-// Filter by label query param.  **Format:** filter.label&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.label&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+// Filter by label query param.  **Format:** filter.label&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.label&#x3D;$eq:John Doe&amp;filter.label&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r ServerTypeAPIGetServerTypesRequest) FilterLabel(filterLabel []string) ServerTypeAPIGetServerTypesRequest {
 	r.filterLabel = &filterLabel
 	return r
