@@ -37,6 +37,8 @@ type ServerVariables struct {
 	SerialNumber *string `json:"serialNumber,omitempty"`
 	// The Management Address of the server.
 	ManagementAddress *string `json:"managementAddress,omitempty"`
+	// The port of the Redfish API on the server BMC. When not set, the default HTTPS port is used.
+	RedfishPort NullableFloat32 `json:"redfishPort,omitempty"`
 	// The username to use.
 	Username *string `json:"username,omitempty"`
 	// The ipmi version of the server.
@@ -156,6 +158,8 @@ type ServerVariables struct {
 	// The timestamp when the server was allocated.
 	ServerAllocationTimestamp *string `json:"serverAllocationTimestamp,omitempty"`
 	JobInfo *JobInfo `json:"jobInfo,omitempty"`
+	// State of the claim that books the management address; null when the address is not claim-backed. Filled by the list and get endpoints; read only.
+	ManagementAddressClaim NullableManagementAddressClaimState `json:"managementAddressClaim,omitempty"`
 	// The chassis rack id of the server.
 	ChassisRackId *int64 `json:"chassisRackId,omitempty"`
 	// The chassis rack name of the server.
@@ -188,6 +192,10 @@ type ServerVariables struct {
 	HealthDetails []string `json:"healthDetails,omitempty"`
 	// The timestamp of the last successful health check.
 	HealthLastCheckedTimestamp *string `json:"healthLastCheckedTimestamp,omitempty"`
+	// Whether health monitoring is enabled for this server. Combined with the site policy: the server is polled only when both allow it. Defaults to true.
+	HealthMonitoringEnabled *bool `json:"healthMonitoringEnabled,omitempty"`
+	// Whether scheduled firmware upgrades are enabled for this server. Combined with the site policy: the server is upgraded automatically only when both allow it. Defaults to true.
+	FirmwareScheduledUpgradesEnabled *bool `json:"firmwareScheduledUpgradesEnabled,omitempty"`
 	// The ipmi password encrypted.
 	PasswordEncrypted *string `json:"passwordEncrypted,omitempty"`
 	// The management SNMP password encrypted.
@@ -223,6 +231,10 @@ func NewServerVariables(serverId int64, revision int64, siteId int64, datacenter
 	this.ServerCreatedTimestamp = serverCreatedTimestamp
 	this.PowerStatus = powerStatus
 	this.PowerStatusLastUpdateTimestamp = powerStatusLastUpdateTimestamp
+	var healthMonitoringEnabled bool = true
+	this.HealthMonitoringEnabled = &healthMonitoringEnabled
+	var firmwareScheduledUpgradesEnabled bool = true
+	this.FirmwareScheduledUpgradesEnabled = &firmwareScheduledUpgradesEnabled
 	return &this
 }
 
@@ -235,6 +247,10 @@ func NewServerVariablesWithDefaults() *ServerVariables {
 	this.FirmwareBackupEnabled = &firmwareBackupEnabled
 	var firmwareDriftDetectionEnabled bool = true
 	this.FirmwareDriftDetectionEnabled = &firmwareDriftDetectionEnabled
+	var healthMonitoringEnabled bool = true
+	this.HealthMonitoringEnabled = &healthMonitoringEnabled
+	var firmwareScheduledUpgradesEnabled bool = true
+	this.FirmwareScheduledUpgradesEnabled = &firmwareScheduledUpgradesEnabled
 	return &this
 }
 
@@ -460,6 +476,48 @@ func (o *ServerVariables) HasManagementAddress() bool {
 // SetManagementAddress gets a reference to the given string and assigns it to the ManagementAddress field.
 func (o *ServerVariables) SetManagementAddress(v string) {
 	o.ManagementAddress = &v
+}
+
+// GetRedfishPort returns the RedfishPort field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ServerVariables) GetRedfishPort() float32 {
+	if o == nil || IsNil(o.RedfishPort.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.RedfishPort.Get()
+}
+
+// GetRedfishPortOk returns a tuple with the RedfishPort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ServerVariables) GetRedfishPortOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RedfishPort.Get(), o.RedfishPort.IsSet()
+}
+
+// HasRedfishPort returns a boolean if a field has been set.
+func (o *ServerVariables) HasRedfishPort() bool {
+	if o != nil && o.RedfishPort.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRedfishPort gets a reference to the given NullableFloat32 and assigns it to the RedfishPort field.
+func (o *ServerVariables) SetRedfishPort(v float32) {
+	o.RedfishPort.Set(&v)
+}
+// SetRedfishPortNil sets the value for RedfishPort to be an explicit nil
+func (o *ServerVariables) SetRedfishPortNil() {
+	o.RedfishPort.Set(nil)
+}
+
+// UnsetRedfishPort ensures that no value is present for RedfishPort, not even an explicit nil
+func (o *ServerVariables) UnsetRedfishPort() {
+	o.RedfishPort.Unset()
 }
 
 // GetUsername returns the Username field value if set, zero value otherwise.
@@ -2342,6 +2400,48 @@ func (o *ServerVariables) SetJobInfo(v JobInfo) {
 	o.JobInfo = &v
 }
 
+// GetManagementAddressClaim returns the ManagementAddressClaim field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ServerVariables) GetManagementAddressClaim() ManagementAddressClaimState {
+	if o == nil || IsNil(o.ManagementAddressClaim.Get()) {
+		var ret ManagementAddressClaimState
+		return ret
+	}
+	return *o.ManagementAddressClaim.Get()
+}
+
+// GetManagementAddressClaimOk returns a tuple with the ManagementAddressClaim field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ServerVariables) GetManagementAddressClaimOk() (*ManagementAddressClaimState, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ManagementAddressClaim.Get(), o.ManagementAddressClaim.IsSet()
+}
+
+// HasManagementAddressClaim returns a boolean if a field has been set.
+func (o *ServerVariables) HasManagementAddressClaim() bool {
+	if o != nil && o.ManagementAddressClaim.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetManagementAddressClaim gets a reference to the given NullableManagementAddressClaimState and assigns it to the ManagementAddressClaim field.
+func (o *ServerVariables) SetManagementAddressClaim(v ManagementAddressClaimState) {
+	o.ManagementAddressClaim.Set(&v)
+}
+// SetManagementAddressClaimNil sets the value for ManagementAddressClaim to be an explicit nil
+func (o *ServerVariables) SetManagementAddressClaimNil() {
+	o.ManagementAddressClaim.Set(nil)
+}
+
+// UnsetManagementAddressClaim ensures that no value is present for ManagementAddressClaim, not even an explicit nil
+func (o *ServerVariables) UnsetManagementAddressClaim() {
+	o.ManagementAddressClaim.Unset()
+}
+
 // GetChassisRackId returns the ChassisRackId field value if set, zero value otherwise.
 func (o *ServerVariables) GetChassisRackId() int64 {
 	if o == nil || IsNil(o.ChassisRackId) {
@@ -2864,6 +2964,70 @@ func (o *ServerVariables) SetHealthLastCheckedTimestamp(v string) {
 	o.HealthLastCheckedTimestamp = &v
 }
 
+// GetHealthMonitoringEnabled returns the HealthMonitoringEnabled field value if set, zero value otherwise.
+func (o *ServerVariables) GetHealthMonitoringEnabled() bool {
+	if o == nil || IsNil(o.HealthMonitoringEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.HealthMonitoringEnabled
+}
+
+// GetHealthMonitoringEnabledOk returns a tuple with the HealthMonitoringEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerVariables) GetHealthMonitoringEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.HealthMonitoringEnabled) {
+		return nil, false
+	}
+	return o.HealthMonitoringEnabled, true
+}
+
+// HasHealthMonitoringEnabled returns a boolean if a field has been set.
+func (o *ServerVariables) HasHealthMonitoringEnabled() bool {
+	if o != nil && !IsNil(o.HealthMonitoringEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetHealthMonitoringEnabled gets a reference to the given bool and assigns it to the HealthMonitoringEnabled field.
+func (o *ServerVariables) SetHealthMonitoringEnabled(v bool) {
+	o.HealthMonitoringEnabled = &v
+}
+
+// GetFirmwareScheduledUpgradesEnabled returns the FirmwareScheduledUpgradesEnabled field value if set, zero value otherwise.
+func (o *ServerVariables) GetFirmwareScheduledUpgradesEnabled() bool {
+	if o == nil || IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.FirmwareScheduledUpgradesEnabled
+}
+
+// GetFirmwareScheduledUpgradesEnabledOk returns a tuple with the FirmwareScheduledUpgradesEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerVariables) GetFirmwareScheduledUpgradesEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		return nil, false
+	}
+	return o.FirmwareScheduledUpgradesEnabled, true
+}
+
+// HasFirmwareScheduledUpgradesEnabled returns a boolean if a field has been set.
+func (o *ServerVariables) HasFirmwareScheduledUpgradesEnabled() bool {
+	if o != nil && !IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetFirmwareScheduledUpgradesEnabled gets a reference to the given bool and assigns it to the FirmwareScheduledUpgradesEnabled field.
+func (o *ServerVariables) SetFirmwareScheduledUpgradesEnabled(v bool) {
+	o.FirmwareScheduledUpgradesEnabled = &v
+}
+
 // GetPasswordEncrypted returns the PasswordEncrypted field value if set, zero value otherwise.
 func (o *ServerVariables) GetPasswordEncrypted() string {
 	if o == nil || IsNil(o.PasswordEncrypted) {
@@ -2985,6 +3149,9 @@ func (o ServerVariables) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ManagementAddress) {
 		toSerialize["managementAddress"] = o.ManagementAddress
+	}
+	if o.RedfishPort.IsSet() {
+		toSerialize["redfishPort"] = o.RedfishPort.Get()
 	}
 	if !IsNil(o.Username) {
 		toSerialize["username"] = o.Username
@@ -3146,6 +3313,9 @@ func (o ServerVariables) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.JobInfo) {
 		toSerialize["jobInfo"] = o.JobInfo
 	}
+	if o.ManagementAddressClaim.IsSet() {
+		toSerialize["managementAddressClaim"] = o.ManagementAddressClaim.Get()
+	}
 	if !IsNil(o.ChassisRackId) {
 		toSerialize["chassisRackId"] = o.ChassisRackId
 	}
@@ -3193,6 +3363,12 @@ func (o ServerVariables) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.HealthLastCheckedTimestamp) {
 		toSerialize["healthLastCheckedTimestamp"] = o.HealthLastCheckedTimestamp
+	}
+	if !IsNil(o.HealthMonitoringEnabled) {
+		toSerialize["healthMonitoringEnabled"] = o.HealthMonitoringEnabled
+	}
+	if !IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		toSerialize["firmwareScheduledUpgradesEnabled"] = o.FirmwareScheduledUpgradesEnabled
 	}
 	if !IsNil(o.PasswordEncrypted) {
 		toSerialize["passwordEncrypted"] = o.PasswordEncrypted
@@ -3267,6 +3443,7 @@ func (o *ServerVariables) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "serverUUID")
 		delete(additionalProperties, "serialNumber")
 		delete(additionalProperties, "managementAddress")
+		delete(additionalProperties, "redfishPort")
 		delete(additionalProperties, "username")
 		delete(additionalProperties, "ipmiVersion")
 		delete(additionalProperties, "ramGbytes")
@@ -3327,6 +3504,7 @@ func (o *ServerVariables) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "powerStatusLastUpdateTimestamp")
 		delete(additionalProperties, "serverAllocationTimestamp")
 		delete(additionalProperties, "jobInfo")
+		delete(additionalProperties, "managementAddressClaim")
 		delete(additionalProperties, "chassisRackId")
 		delete(additionalProperties, "rackName")
 		delete(additionalProperties, "rackPositionUpperUnit")
@@ -3343,6 +3521,8 @@ func (o *ServerVariables) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "healthState")
 		delete(additionalProperties, "healthDetails")
 		delete(additionalProperties, "healthLastCheckedTimestamp")
+		delete(additionalProperties, "healthMonitoringEnabled")
+		delete(additionalProperties, "firmwareScheduledUpgradesEnabled")
 		delete(additionalProperties, "passwordEncrypted")
 		delete(additionalProperties, "mgmtSnmpPasswordEncrypted")
 		delete(additionalProperties, "vncPasswordEncrypted")

@@ -83,7 +83,7 @@ func Test_sdk_BucketAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var infrastructureId float32
+		var infrastructureId int64
 		var bucketId int64
 
 		resp, httpRes, err := apiClient.BucketAPI.GetBucketCredentials(context.Background(), infrastructureId, bucketId).Execute()

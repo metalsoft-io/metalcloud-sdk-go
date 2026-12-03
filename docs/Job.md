@@ -15,7 +15,6 @@ Name | Type | Description | Notes
 **JobIdBlocked** | Pointer to **int32** | The id of the next job that should be executed after this job | [optional] 
 **JobIdBlockedBy** | Pointer to **int32** | The id of the job that is blocking this job from executing | [optional] 
 **JobGroupId** | Pointer to **int64** | The id of the group that this job belongs to | [optional] 
-**Type** | **string** | The type of the job | 
 **Status** | **string** | The status of the job | 
 **FunctionName** | **string** | The name of the function that should be executed | 
 **Response** | Pointer to **map[string]interface{}** | The response of the function | [optional] 
@@ -23,8 +22,6 @@ Name | Type | Description | Notes
 **RetryMax** | **int32** | The maximum number of times the job should be retried | 
 **RetryCount** | **int32** | The number of times the job has been retried | 
 **RetryMinSeconds** | **int32** | The minimum number of seconds that should pass before the job is retried | 
-**Exception** | Pointer to **map[string]interface{}** | The exception that was thrown by the function | [optional] 
-**ExtraInfo** | Pointer to **map[string]interface{}** | Extra information about the job | [optional] 
 **DurationMilliseconds** | Pointer to **int32** | The time in milliseconds that the job took to execute | [optional] 
 **RequiresConfirmation** | **bool** | Whether the job requires confirmation before execution | [default to false]
 **Options** | [**JobOptionsDto**](JobOptionsDto.md) | Options for the job | 
@@ -39,7 +36,7 @@ Name | Type | Description | Notes
 
 ### NewJob
 
-`func NewJob(jobId int64, type_ string, status string, functionName string, callCount int32, retryMax int32, retryCount int32, retryMinSeconds int32, requiresConfirmation bool, options JobOptionsDto, createdTimestamp string, updatedTimestamp string, links []Link, ) *Job`
+`func NewJob(jobId int64, status string, functionName string, callCount int32, retryMax int32, retryCount int32, retryMinSeconds int32, requiresConfirmation bool, options JobOptionsDto, createdTimestamp string, updatedTimestamp string, links []Link, ) *Job`
 
 NewJob instantiates a new Job object
 This constructor will assign default values to properties that have it defined,
@@ -324,26 +321,6 @@ SetJobGroupId sets JobGroupId field to given value.
 
 HasJobGroupId returns a boolean if a field has been set.
 
-### GetType
-
-`func (o *Job) GetType() string`
-
-GetType returns the Type field if non-nil, zero value otherwise.
-
-### GetTypeOk
-
-`func (o *Job) GetTypeOk() (*string, bool)`
-
-GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetType
-
-`func (o *Job) SetType(v string)`
-
-SetType sets Type field to given value.
-
-
 ### GetStatus
 
 `func (o *Job) GetStatus() string`
@@ -488,56 +465,6 @@ and a boolean to check if the value has been set.
 
 SetRetryMinSeconds sets RetryMinSeconds field to given value.
 
-
-### GetException
-
-`func (o *Job) GetException() map[string]interface{}`
-
-GetException returns the Exception field if non-nil, zero value otherwise.
-
-### GetExceptionOk
-
-`func (o *Job) GetExceptionOk() (*map[string]interface{}, bool)`
-
-GetExceptionOk returns a tuple with the Exception field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetException
-
-`func (o *Job) SetException(v map[string]interface{})`
-
-SetException sets Exception field to given value.
-
-### HasException
-
-`func (o *Job) HasException() bool`
-
-HasException returns a boolean if a field has been set.
-
-### GetExtraInfo
-
-`func (o *Job) GetExtraInfo() map[string]interface{}`
-
-GetExtraInfo returns the ExtraInfo field if non-nil, zero value otherwise.
-
-### GetExtraInfoOk
-
-`func (o *Job) GetExtraInfoOk() (*map[string]interface{}, bool)`
-
-GetExtraInfoOk returns a tuple with the ExtraInfo field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetExtraInfo
-
-`func (o *Job) SetExtraInfo(v map[string]interface{})`
-
-SetExtraInfo sets ExtraInfo field to given value.
-
-### HasExtraInfo
-
-`func (o *Job) HasExtraInfo() bool`
-
-HasExtraInfo returns a boolean if a field has been set.
 
 ### GetDurationMilliseconds
 

@@ -96,6 +96,8 @@ type APIClient struct {
 
 	ExternalConnectionAPI *ExternalConnectionAPIService
 
+	ExternalIPAMAPI *ExternalIPAMAPIService
+
 	ExternalSystemAPI *ExternalSystemAPIService
 
 	FileShareAPI *FileShareAPIService
@@ -150,8 +152,6 @@ type APIClient struct {
 
 	ServerCleanupPolicyAPI *ServerCleanupPolicyAPIService
 
-	ServerDefaultCredentialsAPI *ServerDefaultCredentialsAPIService
-
 	ServerFirmwareAPI *ServerFirmwareAPIService
 
 	ServerInstanceAPI *ServerInstanceAPIService
@@ -164,11 +164,15 @@ type APIClient struct {
 
 	SiteAPI *SiteAPIService
 
+	SpecialPurposeTagsAPI *SpecialPurposeTagsAPIService
+
 	StorageAPI *StorageAPIService
 
 	SubnetAPI *SubnetAPIService
 
 	SystemAPI *SystemAPIService
+
+	SystemMonitorAPI *SystemMonitorAPIService
 
 	TemplateAssetAPI *TemplateAssetAPIService
 
@@ -230,6 +234,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.ExtensionAPI = (*ExtensionAPIService)(&c.common)
 	c.ExtensionInstanceAPI = (*ExtensionInstanceAPIService)(&c.common)
 	c.ExternalConnectionAPI = (*ExternalConnectionAPIService)(&c.common)
+	c.ExternalIPAMAPI = (*ExternalIPAMAPIService)(&c.common)
 	c.ExternalSystemAPI = (*ExternalSystemAPIService)(&c.common)
 	c.FileShareAPI = (*FileShareAPIService)(&c.common)
 	c.FirmwareBaselineAPI = (*FirmwareBaselineAPIService)(&c.common)
@@ -257,16 +262,17 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.SecurityAPI = (*SecurityAPIService)(&c.common)
 	c.ServerAPI = (*ServerAPIService)(&c.common)
 	c.ServerCleanupPolicyAPI = (*ServerCleanupPolicyAPIService)(&c.common)
-	c.ServerDefaultCredentialsAPI = (*ServerDefaultCredentialsAPIService)(&c.common)
 	c.ServerFirmwareAPI = (*ServerFirmwareAPIService)(&c.common)
 	c.ServerInstanceAPI = (*ServerInstanceAPIService)(&c.common)
 	c.ServerInstanceGroupAPI = (*ServerInstanceGroupAPIService)(&c.common)
 	c.ServerRegistrationProfileAPI = (*ServerRegistrationProfileAPIService)(&c.common)
 	c.ServerTypeAPI = (*ServerTypeAPIService)(&c.common)
 	c.SiteAPI = (*SiteAPIService)(&c.common)
+	c.SpecialPurposeTagsAPI = (*SpecialPurposeTagsAPIService)(&c.common)
 	c.StorageAPI = (*StorageAPIService)(&c.common)
 	c.SubnetAPI = (*SubnetAPIService)(&c.common)
 	c.SystemAPI = (*SystemAPIService)(&c.common)
+	c.SystemMonitorAPI = (*SystemMonitorAPIService)(&c.common)
 	c.TemplateAssetAPI = (*TemplateAssetAPIService)(&c.common)
 	c.UnmanagedServersAPI = (*UnmanagedServersAPIService)(&c.common)
 	c.UserAPI = (*UserAPIService)(&c.common)
@@ -387,14 +393,10 @@ func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix stri
 				for i:=0;i<lenIndValue;i++ {
 					var arrayValue = indValue.Index(i)
 					var keyPrefixForCollectionType = keyPrefix
-					var styleForElement = style
 					if style == "deepObject" {
 						keyPrefixForCollectionType = keyPrefix + "[" + strconv.Itoa(i) + "]"
-					} else if style == "form" {
-						// only the parameter's own map is flattened; a map inside an array keeps its bracketed path
-						styleForElement = ""
 					}
-					parameterAddToHeaderOrQuery(headerOrQueryParams, keyPrefixForCollectionType, arrayValue.Interface(), styleForElement, collectionType)
+					parameterAddToHeaderOrQuery(headerOrQueryParams, keyPrefixForCollectionType, arrayValue.Interface(), style, collectionType)
 				}
 				return
 
@@ -406,36 +408,13 @@ func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix stri
 				iter := indValue.MapRange()
 				for iter.Next() {
 					k,v := iter.Key(), iter.Value()
-					var keyPrefixForMapEntry = fmt.Sprintf("%s[%s]", keyPrefix, k.String())
-					var styleForMapEntry = style
-					if style == "form" {
-						// form style: one query parameter per entry, keyed by the property name; anything nested keeps its bracketed path
-						keyPrefixForMapEntry = k.String()
-						styleForMapEntry = ""
-						// a nil entry, or a nil item of a list entry, is left out rather than sent as "null"
-						entry, ok := parameterValueIndirect(v)
-						if !ok {
-							continue
-						}
-						if entry.Kind() == reflect.Slice {
-							for i := 0; i < entry.Len(); i++ {
-								if element, ok := parameterValueIndirect(entry.Index(i)); ok {
-									parameterAddToHeaderOrQuery(headerOrQueryParams, keyPrefixForMapEntry, element.Interface(), styleForMapEntry, collectionType)
-								}
-							}
-							continue
-						}
-					}
-					parameterAddToHeaderOrQuery(headerOrQueryParams, keyPrefixForMapEntry, v.Interface(), styleForMapEntry, collectionType)
+					parameterAddToHeaderOrQuery(headerOrQueryParams, fmt.Sprintf("%s[%s]", keyPrefix, k.String()), v.Interface(), style, collectionType)
 				}
 				return
 
 			case reflect.Interface:
 				fallthrough
 			case reflect.Ptr:
-				if v.IsNil() {
-					return
-				}
 				parameterAddToHeaderOrQuery(headerOrQueryParams, keyPrefix, v.Elem().Interface(), style, collectionType)
 				return
 
@@ -468,18 +447,6 @@ func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix stri
 			valuesMap[keyPrefix] = value
 			break
 	}
-}
-
-// parameterValueIndirect unwraps interfaces and pointers down to the value they hold,
-// reporting false when that value is nil
-func parameterValueIndirect(v reflect.Value) (reflect.Value, bool) {
-	for v.Kind() == reflect.Interface || v.Kind() == reflect.Ptr {
-		if v.IsNil() {
-			return v, false
-		}
-		v = v.Elem()
-	}
-	return v, v.IsValid()
 }
 
 // helper for converting interface{} parameters to json strings
@@ -684,15 +651,6 @@ func (c *APIClient) decode(v interface{}, b []byte, contentType string) (err err
 	}
 	if s, ok := v.(*string); ok {
 		*s = string(b)
-		return nil
-	}
-	if r, ok := v.(*io.Reader); ok {
-		*r = bytes.NewReader(b)
-		return nil
-	}
-	// Must stay before the JSON branch: json.Unmarshal would base64-decode into *[]byte.
-	if p, ok := v.(*[]byte); ok {
-		*p = b
 		return nil
 	}
 	if f, ok := v.(*os.File); ok {

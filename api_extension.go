@@ -854,7 +854,7 @@ type ExtensionAPIGetExtensionSiteCredentialsRequest struct {
 	siteId int64
 }
 
-func (r ExtensionAPIGetExtensionSiteCredentialsRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ExtensionAPIGetExtensionSiteCredentialsRequest) Execute() (map[string]string, *http.Response, error) {
 	return r.ApiService.GetExtensionSiteCredentialsExecute(r)
 }
 
@@ -878,13 +878,13 @@ func (a *ExtensionAPIService) GetExtensionSiteCredentials(ctx context.Context, e
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
-func (a *ExtensionAPIService) GetExtensionSiteCredentialsExecute(r ExtensionAPIGetExtensionSiteCredentialsRequest) (map[string]interface{}, *http.Response, error) {
+//  @return map[string]string
+func (a *ExtensionAPIService) GetExtensionSiteCredentialsExecute(r ExtensionAPIGetExtensionSiteCredentialsRequest) (map[string]string, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
+		localVarReturnValue  map[string]string
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExtensionAPIService.GetExtensionSiteCredentials")

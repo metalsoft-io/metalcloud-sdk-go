@@ -138,7 +138,7 @@ func (a *VariablesAPIService) CreateVariableExecute(r VariablesAPICreateVariable
 type VariablesAPIDeleteVariableRequest struct {
 	ctx context.Context
 	ApiService *VariablesAPIService
-	id float32
+	id int64
 }
 
 func (r VariablesAPIDeleteVariableRequest) Execute() (*http.Response, error) {
@@ -154,7 +154,7 @@ Deletes a variable by ID
  @param id
  @return VariablesAPIDeleteVariableRequest
 */
-func (a *VariablesAPIService) DeleteVariable(ctx context.Context, id float32) VariablesAPIDeleteVariableRequest {
+func (a *VariablesAPIService) DeleteVariable(ctx context.Context, id int64) VariablesAPIDeleteVariableRequest {
 	return VariablesAPIDeleteVariableRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -230,7 +230,7 @@ func (a *VariablesAPIService) DeleteVariableExecute(r VariablesAPIDeleteVariable
 type VariablesAPIGetVariableRequest struct {
 	ctx context.Context
 	ApiService *VariablesAPIService
-	id float32
+	id int64
 }
 
 func (r VariablesAPIGetVariableRequest) Execute() (*Variable, *http.Response, error) {
@@ -246,7 +246,7 @@ Returns a variable by ID
  @param id
  @return VariablesAPIGetVariableRequest
 */
-func (a *VariablesAPIService) GetVariable(ctx context.Context, id float32) VariablesAPIGetVariableRequest {
+func (a *VariablesAPIService) GetVariable(ctx context.Context, id int64) VariablesAPIGetVariableRequest {
 	return VariablesAPIGetVariableRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -552,7 +552,7 @@ func (a *VariablesAPIService) GetVariablesExecute(r VariablesAPIGetVariablesRequ
 type VariablesAPIUpdateVariableRequest struct {
 	ctx context.Context
 	ApiService *VariablesAPIService
-	id float32
+	id int64
 	updateVariable *UpdateVariable
 }
 
@@ -574,7 +574,7 @@ Updates a variable by ID
  @param id
  @return VariablesAPIUpdateVariableRequest
 */
-func (a *VariablesAPIService) UpdateVariable(ctx context.Context, id float32) VariablesAPIUpdateVariableRequest {
+func (a *VariablesAPIService) UpdateVariable(ctx context.Context, id int64) VariablesAPIUpdateVariableRequest {
 	return VariablesAPIUpdateVariableRequest{
 		ApiService: a,
 		ctx: ctx,

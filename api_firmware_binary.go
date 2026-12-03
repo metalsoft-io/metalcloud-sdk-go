@@ -241,6 +241,8 @@ type FirmwareBinaryAPIGetFirmwareBinariesRequest struct {
 	filterRebootRequired *[]string
 	filterVendorReleaseTimestamp *[]string
 	filterPackageVersion *[]string
+	filterIsBundle *[]string
+	filterComponentClass *[]string
 	sortBy *[]string
 	search *string
 	searchBy *[]string
@@ -310,6 +312,18 @@ func (r FirmwareBinaryAPIGetFirmwareBinariesRequest) FilterVendorReleaseTimestam
 // Filter by packageVersion query param.  **Format:** filter.packageVersion&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.packageVersion&#x3D;$btw:John Doe&amp;filter.packageVersion&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
 func (r FirmwareBinaryAPIGetFirmwareBinariesRequest) FilterPackageVersion(filterPackageVersion []string) FirmwareBinaryAPIGetFirmwareBinariesRequest {
 	r.filterPackageVersion = &filterPackageVersion
+	return r
+}
+
+// Filter by isBundle query param.  **Format:** filter.isBundle&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.isBundle&#x3D;$btw:John Doe&amp;filter.isBundle&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
+func (r FirmwareBinaryAPIGetFirmwareBinariesRequest) FilterIsBundle(filterIsBundle []string) FirmwareBinaryAPIGetFirmwareBinariesRequest {
+	r.filterIsBundle = &filterIsBundle
+	return r
+}
+
+// Filter by componentClass query param.  **Format:** filter.componentClass&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.componentClass&#x3D;$btw:John Doe&amp;filter.componentClass&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
+func (r FirmwareBinaryAPIGetFirmwareBinariesRequest) FilterComponentClass(filterComponentClass []string) FirmwareBinaryAPIGetFirmwareBinariesRequest {
+	r.filterComponentClass = &filterComponentClass
 	return r
 }
 
@@ -482,6 +496,28 @@ func (a *FirmwareBinaryAPIService) GetFirmwareBinariesExecute(r FirmwareBinaryAP
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.packageVersion", t, "form", "multi")
 		}
 	}
+	if r.filterIsBundle != nil {
+		t := *r.filterIsBundle
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.isBundle", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.isBundle", t, "form", "multi")
+		}
+	}
+	if r.filterComponentClass != nil {
+		t := *r.filterComponentClass
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.componentClass", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.componentClass", t, "form", "multi")
+		}
+	}
 	if r.sortBy != nil {
 		t := *r.sortBy
 		if reflect.TypeOf(t).Kind() == reflect.Slice {
@@ -630,6 +666,120 @@ func (a *FirmwareBinaryAPIService) GetFirmwareBinaryExecute(r FirmwareBinaryAPIG
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type FirmwareBinaryAPISetFirmwareBinaryRequest struct {
+	ctx context.Context
+	ApiService *FirmwareBinaryAPIService
+	firmwareBinaryId int64
+	createFirmwareBinary *CreateFirmwareBinary
+}
+
+func (r FirmwareBinaryAPISetFirmwareBinaryRequest) CreateFirmwareBinary(createFirmwareBinary CreateFirmwareBinary) FirmwareBinaryAPISetFirmwareBinaryRequest {
+	r.createFirmwareBinary = &createFirmwareBinary
+	return r
+}
+
+func (r FirmwareBinaryAPISetFirmwareBinaryRequest) Execute() (*FirmwareBinary, *http.Response, error) {
+	return r.ApiService.SetFirmwareBinaryExecute(r)
+}
+
+/*
+SetFirmwareBinary Set Firmware Binary
+
+Sets a firmware binary and returns it
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param firmwareBinaryId The firmware binary id
+ @return FirmwareBinaryAPISetFirmwareBinaryRequest
+*/
+func (a *FirmwareBinaryAPIService) SetFirmwareBinary(ctx context.Context, firmwareBinaryId int64) FirmwareBinaryAPISetFirmwareBinaryRequest {
+	return FirmwareBinaryAPISetFirmwareBinaryRequest{
+		ApiService: a,
+		ctx: ctx,
+		firmwareBinaryId: firmwareBinaryId,
+	}
+}
+
+// Execute executes the request
+//  @return FirmwareBinary
+func (a *FirmwareBinaryAPIService) SetFirmwareBinaryExecute(r FirmwareBinaryAPISetFirmwareBinaryRequest) (*FirmwareBinary, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *FirmwareBinary
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FirmwareBinaryAPIService.SetFirmwareBinary")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/firmware/binary/{firmwareBinaryId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"firmwareBinaryId"+"}", url.PathEscape(parameterValueToString(r.firmwareBinaryId, "firmwareBinaryId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.createFirmwareBinary == nil {
+		return localVarReturnValue, nil, reportError("createFirmwareBinary is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createFirmwareBinary
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

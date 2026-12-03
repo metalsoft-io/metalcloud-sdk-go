@@ -21,11 +21,11 @@ var _ MappedNullable = &Logo{}
 // Logo struct for Logo
 type Logo struct {
 	// Logo for light backgrounds (base64 SVG)
-	Light map[string]interface{} `json:"light,omitempty"`
+	Light *string `json:"light,omitempty"`
 	// Logo for dark backgrounds (base64 SVG)
-	Dark map[string]interface{} `json:"dark,omitempty"`
+	Dark *string `json:"dark,omitempty"`
 	// Logo for email templates (base64 SVG)
-	Email map[string]interface{} `json:"email,omitempty"`
+	Email *string `json:"email,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -49,19 +49,19 @@ func NewLogoWithDefaults() *Logo {
 }
 
 // GetLight returns the Light field value if set, zero value otherwise.
-func (o *Logo) GetLight() map[string]interface{} {
+func (o *Logo) GetLight() string {
 	if o == nil || IsNil(o.Light) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.Light
+	return *o.Light
 }
 
 // GetLightOk returns a tuple with the Light field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Logo) GetLightOk() (map[string]interface{}, bool) {
+func (o *Logo) GetLightOk() (*string, bool) {
 	if o == nil || IsNil(o.Light) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Light, true
 }
@@ -75,25 +75,25 @@ func (o *Logo) HasLight() bool {
 	return false
 }
 
-// SetLight gets a reference to the given map[string]interface{} and assigns it to the Light field.
-func (o *Logo) SetLight(v map[string]interface{}) {
-	o.Light = v
+// SetLight gets a reference to the given string and assigns it to the Light field.
+func (o *Logo) SetLight(v string) {
+	o.Light = &v
 }
 
 // GetDark returns the Dark field value if set, zero value otherwise.
-func (o *Logo) GetDark() map[string]interface{} {
+func (o *Logo) GetDark() string {
 	if o == nil || IsNil(o.Dark) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.Dark
+	return *o.Dark
 }
 
 // GetDarkOk returns a tuple with the Dark field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Logo) GetDarkOk() (map[string]interface{}, bool) {
+func (o *Logo) GetDarkOk() (*string, bool) {
 	if o == nil || IsNil(o.Dark) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Dark, true
 }
@@ -107,25 +107,25 @@ func (o *Logo) HasDark() bool {
 	return false
 }
 
-// SetDark gets a reference to the given map[string]interface{} and assigns it to the Dark field.
-func (o *Logo) SetDark(v map[string]interface{}) {
-	o.Dark = v
+// SetDark gets a reference to the given string and assigns it to the Dark field.
+func (o *Logo) SetDark(v string) {
+	o.Dark = &v
 }
 
 // GetEmail returns the Email field value if set, zero value otherwise.
-func (o *Logo) GetEmail() map[string]interface{} {
+func (o *Logo) GetEmail() string {
 	if o == nil || IsNil(o.Email) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.Email
+	return *o.Email
 }
 
 // GetEmailOk returns a tuple with the Email field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Logo) GetEmailOk() (map[string]interface{}, bool) {
+func (o *Logo) GetEmailOk() (*string, bool) {
 	if o == nil || IsNil(o.Email) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Email, true
 }
@@ -139,9 +139,9 @@ func (o *Logo) HasEmail() bool {
 	return false
 }
 
-// SetEmail gets a reference to the given map[string]interface{} and assigns it to the Email field.
-func (o *Logo) SetEmail(v map[string]interface{}) {
-	o.Email = v
+// SetEmail gets a reference to the given string and assigns it to the Email field.
+func (o *Logo) SetEmail(v string) {
+	o.Email = &v
 }
 
 func (o Logo) MarshalJSON() ([]byte, error) {

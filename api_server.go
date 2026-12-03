@@ -232,6 +232,109 @@ func (a *ServerAPIService) ArchiveServerExecute(r ServerAPIArchiveServerRequest)
 	return localVarHTTPResponse, nil
 }
 
+type ServerAPICleanupReplacedServerRequest struct {
+	ctx context.Context
+	ApiService *ServerAPIService
+	serverId int64
+}
+
+func (r ServerAPICleanupReplacedServerRequest) Execute() (*JobInfo, *http.Response, error) {
+	return r.ApiService.CleanupReplacedServerExecute(r)
+}
+
+/*
+CleanupReplacedServer Cleans a server that was replaced in its instance
+
+Wipes a replaced server. The server stays defective; set it available by hand once it is fixed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param serverId
+ @return ServerAPICleanupReplacedServerRequest
+*/
+func (a *ServerAPIService) CleanupReplacedServer(ctx context.Context, serverId int64) ServerAPICleanupReplacedServerRequest {
+	return ServerAPICleanupReplacedServerRequest{
+		ApiService: a,
+		ctx: ctx,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return JobInfo
+func (a *ServerAPIService) CleanupReplacedServerExecute(r ServerAPICleanupReplacedServerRequest) (*JobInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *JobInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ServerAPIService.CleanupReplacedServer")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/servers/{serverId}/actions/cleanup"
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ServerAPIConnectServerInterfaceRequest struct {
 	ctx context.Context
 	ApiService *ServerAPIService
@@ -334,6 +437,117 @@ func (a *ServerAPIService) ConnectServerInterfaceExecute(r ServerAPIConnectServe
 	}
 
 	return localVarHTTPResponse, nil
+}
+
+type ServerAPICreateServerRequest struct {
+	ctx context.Context
+	ApiService *ServerAPIService
+	createServer *CreateServer
+}
+
+// The server registration information
+func (r ServerAPICreateServerRequest) CreateServer(createServer CreateServer) ServerAPICreateServerRequest {
+	r.createServer = &createServer
+	return r
+}
+
+func (r ServerAPICreateServerRequest) Execute() (*CreateServerResponse, *http.Response, error) {
+	return r.ApiService.CreateServerExecute(r)
+}
+
+/*
+CreateServer Create a new server
+
+Creates a new server and optionally starts the registration process
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ServerAPICreateServerRequest
+*/
+func (a *ServerAPIService) CreateServer(ctx context.Context) ServerAPICreateServerRequest {
+	return ServerAPICreateServerRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return CreateServerResponse
+func (a *ServerAPIService) CreateServerExecute(r ServerAPICreateServerRequest) (*CreateServerResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreateServerResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ServerAPIService.CreateServer")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/servers"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.createServer == nil {
+		return localVarReturnValue, nil, reportError("createServer is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createServer
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
 type ServerAPIDeleteServerRequest struct {
@@ -451,7 +665,7 @@ func (r ServerAPIEnableServerSyslogRequest) IfMatch(ifMatch string) ServerAPIEna
 	return r
 }
 
-func (r ServerAPIEnableServerSyslogRequest) Execute() (*http.Response, error) {
+func (r ServerAPIEnableServerSyslogRequest) Execute() (*JobInfo, *http.Response, error) {
 	return r.ApiService.EnableServerSyslogExecute(r)
 }
 
@@ -473,16 +687,18 @@ func (a *ServerAPIService) EnableServerSyslog(ctx context.Context, serverId int6
 }
 
 // Execute executes the request
-func (a *ServerAPIService) EnableServerSyslogExecute(r ServerAPIEnableServerSyslogRequest) (*http.Response, error) {
+//  @return JobInfo
+func (a *ServerAPIService) EnableServerSyslogExecute(r ServerAPIEnableServerSyslogRequest) (*JobInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
+		localVarReturnValue  *JobInfo
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ServerAPIService.EnableServerSyslog")
 	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/api/v2/servers/{serverId}/actions/syslog-subscribe"
@@ -502,7 +718,7 @@ func (a *ServerAPIService) EnableServerSyslogExecute(r ServerAPIEnableServerSysl
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{}
+	localVarHTTPHeaderAccepts := []string{"application/json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -514,19 +730,19 @@ func (a *ServerAPIService) EnableServerSyslogExecute(r ServerAPIEnableServerSysl
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return nil, err
+		return localVarReturnValue, nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarHTTPResponse, err
+		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarHTTPResponse, err
+		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -534,10 +750,19 @@ func (a *ServerAPIService) EnableServerSyslogExecute(r ServerAPIEnableServerSysl
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		return localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
-	return localVarHTTPResponse, nil
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
 type ServerAPIGetServerCapabilitiesRequest struct {
@@ -749,7 +974,7 @@ func (a *ServerAPIService) GetServerCredentialsExecute(r ServerAPIGetServerCrede
 type ServerAPIGetServerDriftHistoryRequest struct {
 	ctx context.Context
 	ApiService *ServerAPIService
-	serverId float32
+	serverId int64
 	page *float32
 	limit *float32
 	filterId *[]string
@@ -819,7 +1044,7 @@ GetServerDriftHistory Get drift history for a specific server
  @param serverId
  @return ServerAPIGetServerDriftHistoryRequest
 */
-func (a *ServerAPIService) GetServerDriftHistory(ctx context.Context, serverId float32) ServerAPIGetServerDriftHistoryRequest {
+func (a *ServerAPIService) GetServerDriftHistory(ctx context.Context, serverId int64) ServerAPIGetServerDriftHistoryRequest {
 	return ServerAPIGetServerDriftHistoryRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -970,8 +1195,8 @@ func (a *ServerAPIService) GetServerDriftHistoryExecute(r ServerAPIGetServerDrif
 type ServerAPIGetServerDriftHistoryByIdRequest struct {
 	ctx context.Context
 	ApiService *ServerAPIService
-	serverId float32
-	driftId float32
+	serverId int64
+	driftId int64
 }
 
 func (r ServerAPIGetServerDriftHistoryByIdRequest) Execute() (*ServerDriftHistory, *http.Response, error) {
@@ -986,7 +1211,7 @@ GetServerDriftHistoryById Get a specific drift history for a specific server
  @param driftId
  @return ServerAPIGetServerDriftHistoryByIdRequest
 */
-func (a *ServerAPIService) GetServerDriftHistoryById(ctx context.Context, serverId float32, driftId float32) ServerAPIGetServerDriftHistoryByIdRequest {
+func (a *ServerAPIService) GetServerDriftHistoryById(ctx context.Context, serverId int64, driftId int64) ServerAPIGetServerDriftHistoryByIdRequest {
 	return ServerAPIGetServerDriftHistoryByIdRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -1381,6 +1606,109 @@ func (a *ServerAPIService) GetServerRemoteConsoleInfoExecute(r ServerAPIGetServe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ServerAPIGetServerReplacementCandidatesRequest struct {
+	ctx context.Context
+	ApiService *ServerAPIService
+	serverId int64
+}
+
+func (r ServerAPIGetServerReplacementCandidatesRequest) Execute() (*ServerReplacementCandidates, *http.Response, error) {
+	return r.ApiService.GetServerReplacementCandidatesExecute(r)
+}
+
+/*
+GetServerReplacementCandidates Lists the servers that can replace this server in its instance
+
+Lists the available servers that can replace this server in its instance, eligible ones best first, each ineligible one with its reasons.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param serverId
+ @return ServerAPIGetServerReplacementCandidatesRequest
+*/
+func (a *ServerAPIService) GetServerReplacementCandidates(ctx context.Context, serverId int64) ServerAPIGetServerReplacementCandidatesRequest {
+	return ServerAPIGetServerReplacementCandidatesRequest{
+		ApiService: a,
+		ctx: ctx,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return ServerReplacementCandidates
+func (a *ServerAPIService) GetServerReplacementCandidatesExecute(r ServerAPIGetServerReplacementCandidatesRequest) (*ServerReplacementCandidates, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ServerReplacementCandidates
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ServerAPIService.GetServerReplacementCandidates")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/servers/{serverId}/replacement-candidates"
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ServerAPIGetServerSnapshotsRequest struct {
 	ctx context.Context
 	ApiService *ServerAPIService
@@ -1659,6 +1987,8 @@ type ServerAPIGetServersRequest struct {
 	filterFirmwareBaselineComplianceStatus *[]string
 	filterFirmwareBackupEnabled *[]string
 	filterFirmwareDriftDetectionEnabled *[]string
+	filterHealthMonitoringEnabled *[]string
+	filterFirmwareScheduledUpgradesEnabled *[]string
 	filterTags *[]string
 	filterInstanceInfrastructureInfrastructureId *[]string
 	filterInstanceInfrastructureUserIdOwner *[]string
@@ -1793,6 +2123,18 @@ func (r ServerAPIGetServersRequest) FilterFirmwareDriftDetectionEnabled(filterFi
 	return r
 }
 
+// Filter by healthMonitoringEnabled query param.  **Format:** filter.healthMonitoringEnabled&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.healthMonitoringEnabled&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+func (r ServerAPIGetServersRequest) FilterHealthMonitoringEnabled(filterHealthMonitoringEnabled []string) ServerAPIGetServersRequest {
+	r.filterHealthMonitoringEnabled = &filterHealthMonitoringEnabled
+	return r
+}
+
+// Filter by firmwareScheduledUpgradesEnabled query param.  **Format:** filter.firmwareScheduledUpgradesEnabled&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.firmwareScheduledUpgradesEnabled&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+func (r ServerAPIGetServersRequest) FilterFirmwareScheduledUpgradesEnabled(filterFirmwareScheduledUpgradesEnabled []string) ServerAPIGetServersRequest {
+	r.filterFirmwareScheduledUpgradesEnabled = &filterFirmwareScheduledUpgradesEnabled
+	return r
+}
+
 // Filter by tags query param.  **Format:** filter.tags&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.tags&#x3D;$eq:John Doe&amp;filter.tags&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r ServerAPIGetServersRequest) FilterTags(filterTags []string) ServerAPIGetServersRequest {
 	r.filterTags = &filterTags
@@ -1811,7 +2153,7 @@ func (r ServerAPIGetServersRequest) FilterInstanceInfrastructureUserIdOwner(filt
 	return r
 }
 
-// Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;serverId:DESC&amp;sortBy&#x3D;serverTypeId:DESC   **Default Value:** serverId:DESC  **Available Fields** - serverId  - serverTypeId 
+// Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;serverId:DESC&amp;sortBy&#x3D;serverTypeId:DESC   **Default Value:** serverId:DESC  **Available Fields** - serverId  - serverTypeId  - healthState  - firmwareBaselineComplianceStatus 
 func (r ServerAPIGetServersRequest) SortBy(sortBy []string) ServerAPIGetServersRequest {
 	r.sortBy = &sortBy
 	return r
@@ -2082,6 +2424,28 @@ func (a *ServerAPIService) GetServersExecute(r ServerAPIGetServersRequest) (*Ser
 			}
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.firmwareDriftDetectionEnabled", t, "form", "multi")
+		}
+	}
+	if r.filterHealthMonitoringEnabled != nil {
+		t := *r.filterHealthMonitoringEnabled
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.healthMonitoringEnabled", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.healthMonitoringEnabled", t, "form", "multi")
+		}
+	}
+	if r.filterFirmwareScheduledUpgradesEnabled != nil {
+		t := *r.filterFirmwareScheduledUpgradesEnabled
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.firmwareScheduledUpgradesEnabled", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.firmwareScheduledUpgradesEnabled", t, "form", "multi")
 		}
 	}
 	if r.filterTags != nil {
@@ -2614,12 +2978,13 @@ func (a *ServerAPIService) RegisterProductionServerExecute(r ServerAPIRegisterPr
 type ServerAPIRegisterServerRequest struct {
 	ctx context.Context
 	ApiService *ServerAPIService
-	registerServer *RegisterServer
+	serverId int64
+	ifMatch *string
 }
 
-// The server registration information
-func (r ServerAPIRegisterServerRequest) RegisterServer(registerServer RegisterServer) ServerAPIRegisterServerRequest {
-	r.registerServer = &registerServer
+// Entity tag
+func (r ServerAPIRegisterServerRequest) IfMatch(ifMatch string) ServerAPIRegisterServerRequest {
+	r.ifMatch = &ifMatch
 	return r
 }
 
@@ -2628,17 +2993,19 @@ func (r ServerAPIRegisterServerRequest) Execute() (*RegisterServerResponse, *htt
 }
 
 /*
-RegisterServer Initialize server registration
+RegisterServer Register a server
 
-Initializes server registration process
+Starts the registration process of a server in a "planned" state
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param serverId
  @return ServerAPIRegisterServerRequest
 */
-func (a *ServerAPIService) RegisterServer(ctx context.Context) ServerAPIRegisterServerRequest {
+func (a *ServerAPIService) RegisterServer(ctx context.Context, serverId int64) ServerAPIRegisterServerRequest {
 	return ServerAPIRegisterServerRequest{
 		ApiService: a,
 		ctx: ctx,
+		serverId: serverId,
 	}
 }
 
@@ -2657,13 +3024,126 @@ func (a *ServerAPIService) RegisterServerExecute(r ServerAPIRegisterServerReques
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/api/v2/servers"
+	localVarPath := localBasePath + "/api/v2/servers/{serverId}/actions/register"
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.registerServer == nil {
-		return localVarReturnValue, nil, reportError("registerServer is required and must be specified")
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ifMatch != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "If-Match", r.ifMatch, "simple", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ServerAPIReplaceServerRequest struct {
+	ctx context.Context
+	ApiService *ServerAPIService
+	serverId int64
+	replaceServer *ReplaceServer
+}
+
+func (r ServerAPIReplaceServerRequest) ReplaceServer(replaceServer ReplaceServer) ServerAPIReplaceServerRequest {
+	r.replaceServer = &replaceServer
+	return r
+}
+
+func (r ServerAPIReplaceServerRequest) Execute() (*ServerReplacement, *http.Response, error) {
+	return r.ApiService.ReplaceServerExecute(r)
+}
+
+/*
+ReplaceServer Replaces this server in its instance
+
+Puts another server in the instance and deploys its infrastructure, which moves the instance onto the new server with the same networking and OS. The old server becomes defective and needs cleanup.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param serverId
+ @return ServerAPIReplaceServerRequest
+*/
+func (a *ServerAPIService) ReplaceServer(ctx context.Context, serverId int64) ServerAPIReplaceServerRequest {
+	return ServerAPIReplaceServerRequest{
+		ApiService: a,
+		ctx: ctx,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return ServerReplacement
+func (a *ServerAPIService) ReplaceServerExecute(r ServerAPIReplaceServerRequest) (*ServerReplacement, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ServerReplacement
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ServerAPIService.ReplaceServer")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/servers/{serverId}/actions/replace"
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.replaceServer == nil {
+		return localVarReturnValue, nil, reportError("replaceServer is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2684,7 +3164,7 @@ func (a *ServerAPIService) RegisterServerExecute(r ServerAPIRegisterServerReques
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.registerServer
+	localVarPostBody = r.replaceServer
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2742,7 +3222,7 @@ func (r ServerAPIResetServerToFactoryDefaultsRequest) Execute() (*http.Response,
 /*
 ResetServerToFactoryDefaults Resets a server to factory defaults
 
-Resets a server to factory defaults
+Resets a server to factory defaults. If the server starts sending DHCP requests and you want to automatically start its registration, make sure the MAC is in the list of allowed DHCP BMC MAC addresses on the site.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param serverId
@@ -3008,6 +3488,108 @@ func (a *ServerAPIService) ServerSyncTargetSnapshotWithLatestSnapshotExecute(r S
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type ServerAPISetRegistrationReadyServerRequest struct {
+	ctx context.Context
+	ApiService *ServerAPIService
+	serverId int64
+	ifMatch *string
+}
+
+// Entity tag
+func (r ServerAPISetRegistrationReadyServerRequest) IfMatch(ifMatch string) ServerAPISetRegistrationReadyServerRequest {
+	r.ifMatch = &ifMatch
+	return r
+}
+
+func (r ServerAPISetRegistrationReadyServerRequest) Execute() (*http.Response, error) {
+	return r.ApiService.SetRegistrationReadyServerExecute(r)
+}
+
+/*
+SetRegistrationReadyServer Set server status to registration ready
+
+Sets the status of a server to "registration_ready"
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param serverId
+ @return ServerAPISetRegistrationReadyServerRequest
+*/
+func (a *ServerAPIService) SetRegistrationReadyServer(ctx context.Context, serverId int64) ServerAPISetRegistrationReadyServerRequest {
+	return ServerAPISetRegistrationReadyServerRequest{
+		ApiService: a,
+		ctx: ctx,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+func (a *ServerAPIService) SetRegistrationReadyServerExecute(r ServerAPISetRegistrationReadyServerRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ServerAPIService.SetRegistrationReadyServer")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/servers/{serverId}/actions/set-registration-ready"
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ifMatch != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "If-Match", r.ifMatch, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {

@@ -55,9 +55,6 @@ Name | Type | Description | Notes
 **VtepAddressIpv4** | Pointer to **string** | VTEP IPv4 address | [optional] 
 **VtepAddressIpv6** | **string** | VTEP IPv6 address | 
 **ExternalVtepAddressIpv4** | Pointer to **string** | External VTEP IPv4 address | [optional] 
-**MlagSystemMac** | **string** | MLAG system MAC address | 
-**MlagDomainId** | **int64** | MLAG domain ID | 
-**QuarantineVlan** | **float32** | Quarantine VLAN ID | 
 **VariablesMaterializedForOSAssets** | **map[string]interface{}** | Variables materialized for OS assets | 
 **SecretsMaterializedForOSAssets** | **map[string]interface{}** | Secrets materialized for OS assets | 
 **BootstrapReadinessCheckResult** | **map[string]interface{}** | Bootstrap readiness check result | 
@@ -74,15 +71,18 @@ Name | Type | Description | Notes
 **HealthStatus** | Pointer to [**NullableNetworkDeviceHealthStatus**](NetworkDeviceHealthStatus.md) | Health status of the network device | [optional] 
 **HealthDetails** | Pointer to **map[string]interface{}** | Detailed health check results of the network device | [optional] 
 **HealthLastCheckedTimestamp** | Pointer to **NullableTime** | Timestamp of the last health check | [optional] 
+**ConnectivityError** | Pointer to **NullableString** | The error of the last operation or check that could not reach the network device or use its management API: device down, timeout, credentials rejected, management protocol not enabled. Set only while the device is active or registration_failed; a registration that failed on reachability or credentials sets it to the failure reason. Deploys skip the device until a periodic check succeeds and clears it; it is also cleared when the device moves to any status but active. Null when there is no known connectivity problem. | [optional] 
+**ConnectivityErrorTimestamp** | Pointer to **NullableTime** | When the connectivity error was first recorded | [optional] 
 **AuthenticationOptions** | Pointer to [**[]NetworkDeviceAuthOption**](NetworkDeviceAuthOption.md) | Ordered list of authentication options. Credentials are resolved from the first active entry. | [optional] 
 **PortCount** | **int32** | Total count of network device ports | 
 **Links** | Pointer to [**[]Link**](Link.md) | Reference links | [optional] 
+**ManagementAddressClaim** | Pointer to [**NullableManagementAddressClaimState**](ManagementAddressClaimState.md) | State of the claim that books the management address; null when the address is not claim-backed. Filled by the list and get endpoints; read only. | [optional] 
 
 ## Methods
 
 ### NewNetworkDevice
 
-`func NewNetworkDevice(id string, revision int64, status string, vendorId int64, siteId int64, identifierString string, applyIdentifierAsHostnameOnNextDeploy bool, description string, chassisIdentifier string, country string, city string, datacenterMeta string, datacenterRoom string, datacenterRack string, rackPositionUpperUnit float32, rackPositionLowerUnit float32, managementAddress string, managementAddressPrefixLength float32, managementAddressGateway string, managementPort float32, syslogEnabled float32, snmpServiceEnabled bool, snmpMonitoringEnabled bool, username string, managementMacAddress string, serialNumber string, driver NetworkDeviceDriver, position string, backupEnabled bool, driftDetectionEnabled bool, driftDetectionSyncStatus string, orderIndex float32, tags []string, tagsMap map[string]string, readyForInitialConfiguration float32, bootstrapReadinessCheckInProgress float32, subnetOobId int64, subnetOobIndex float32, requiresOsInstall bool, bootstrapExpectedPartnerHostname string, loopbackAddressIpv6 string, asn int64, vtepAddressIpv6 string, mlagSystemMac string, mlagDomainId int64, quarantineVlan float32, variablesMaterializedForOSAssets map[string]interface{}, secretsMaterializedForOSAssets map[string]interface{}, bootstrapReadinessCheckResult map[string]interface{}, isGateway bool, portCount int32, ) *NetworkDevice`
+`func NewNetworkDevice(id string, revision int64, status string, vendorId int64, siteId int64, identifierString string, applyIdentifierAsHostnameOnNextDeploy bool, description string, chassisIdentifier string, country string, city string, datacenterMeta string, datacenterRoom string, datacenterRack string, rackPositionUpperUnit float32, rackPositionLowerUnit float32, managementAddress string, managementAddressPrefixLength float32, managementAddressGateway string, managementPort float32, syslogEnabled float32, snmpServiceEnabled bool, snmpMonitoringEnabled bool, username string, managementMacAddress string, serialNumber string, driver NetworkDeviceDriver, position string, backupEnabled bool, driftDetectionEnabled bool, driftDetectionSyncStatus string, orderIndex float32, tags []string, tagsMap map[string]string, readyForInitialConfiguration float32, bootstrapReadinessCheckInProgress float32, subnetOobId int64, subnetOobIndex float32, requiresOsInstall bool, bootstrapExpectedPartnerHostname string, loopbackAddressIpv6 string, asn int64, vtepAddressIpv6 string, variablesMaterializedForOSAssets map[string]interface{}, secretsMaterializedForOSAssets map[string]interface{}, bootstrapReadinessCheckResult map[string]interface{}, isGateway bool, portCount int32, ) *NetworkDevice`
 
 NewNetworkDevice instantiates a new NetworkDevice object
 This constructor will assign default values to properties that have it defined,
@@ -1177,66 +1177,6 @@ SetExternalVtepAddressIpv4 sets ExternalVtepAddressIpv4 field to given value.
 
 HasExternalVtepAddressIpv4 returns a boolean if a field has been set.
 
-### GetMlagSystemMac
-
-`func (o *NetworkDevice) GetMlagSystemMac() string`
-
-GetMlagSystemMac returns the MlagSystemMac field if non-nil, zero value otherwise.
-
-### GetMlagSystemMacOk
-
-`func (o *NetworkDevice) GetMlagSystemMacOk() (*string, bool)`
-
-GetMlagSystemMacOk returns a tuple with the MlagSystemMac field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetMlagSystemMac
-
-`func (o *NetworkDevice) SetMlagSystemMac(v string)`
-
-SetMlagSystemMac sets MlagSystemMac field to given value.
-
-
-### GetMlagDomainId
-
-`func (o *NetworkDevice) GetMlagDomainId() int64`
-
-GetMlagDomainId returns the MlagDomainId field if non-nil, zero value otherwise.
-
-### GetMlagDomainIdOk
-
-`func (o *NetworkDevice) GetMlagDomainIdOk() (*int64, bool)`
-
-GetMlagDomainIdOk returns a tuple with the MlagDomainId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetMlagDomainId
-
-`func (o *NetworkDevice) SetMlagDomainId(v int64)`
-
-SetMlagDomainId sets MlagDomainId field to given value.
-
-
-### GetQuarantineVlan
-
-`func (o *NetworkDevice) GetQuarantineVlan() float32`
-
-GetQuarantineVlan returns the QuarantineVlan field if non-nil, zero value otherwise.
-
-### GetQuarantineVlanOk
-
-`func (o *NetworkDevice) GetQuarantineVlanOk() (*float32, bool)`
-
-GetQuarantineVlanOk returns a tuple with the QuarantineVlan field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetQuarantineVlan
-
-`func (o *NetworkDevice) SetQuarantineVlan(v float32)`
-
-SetQuarantineVlan sets QuarantineVlan field to given value.
-
-
 ### GetVariablesMaterializedForOSAssets
 
 `func (o *NetworkDevice) GetVariablesMaterializedForOSAssets() map[string]interface{}`
@@ -1647,6 +1587,76 @@ HasHealthLastCheckedTimestamp returns a boolean if a field has been set.
 `func (o *NetworkDevice) UnsetHealthLastCheckedTimestamp()`
 
 UnsetHealthLastCheckedTimestamp ensures that no value is present for HealthLastCheckedTimestamp, not even an explicit nil
+### GetConnectivityError
+
+`func (o *NetworkDevice) GetConnectivityError() string`
+
+GetConnectivityError returns the ConnectivityError field if non-nil, zero value otherwise.
+
+### GetConnectivityErrorOk
+
+`func (o *NetworkDevice) GetConnectivityErrorOk() (*string, bool)`
+
+GetConnectivityErrorOk returns a tuple with the ConnectivityError field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConnectivityError
+
+`func (o *NetworkDevice) SetConnectivityError(v string)`
+
+SetConnectivityError sets ConnectivityError field to given value.
+
+### HasConnectivityError
+
+`func (o *NetworkDevice) HasConnectivityError() bool`
+
+HasConnectivityError returns a boolean if a field has been set.
+
+### SetConnectivityErrorNil
+
+`func (o *NetworkDevice) SetConnectivityErrorNil(b bool)`
+
+ SetConnectivityErrorNil sets the value for ConnectivityError to be an explicit nil
+
+### UnsetConnectivityError
+`func (o *NetworkDevice) UnsetConnectivityError()`
+
+UnsetConnectivityError ensures that no value is present for ConnectivityError, not even an explicit nil
+### GetConnectivityErrorTimestamp
+
+`func (o *NetworkDevice) GetConnectivityErrorTimestamp() time.Time`
+
+GetConnectivityErrorTimestamp returns the ConnectivityErrorTimestamp field if non-nil, zero value otherwise.
+
+### GetConnectivityErrorTimestampOk
+
+`func (o *NetworkDevice) GetConnectivityErrorTimestampOk() (*time.Time, bool)`
+
+GetConnectivityErrorTimestampOk returns a tuple with the ConnectivityErrorTimestamp field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConnectivityErrorTimestamp
+
+`func (o *NetworkDevice) SetConnectivityErrorTimestamp(v time.Time)`
+
+SetConnectivityErrorTimestamp sets ConnectivityErrorTimestamp field to given value.
+
+### HasConnectivityErrorTimestamp
+
+`func (o *NetworkDevice) HasConnectivityErrorTimestamp() bool`
+
+HasConnectivityErrorTimestamp returns a boolean if a field has been set.
+
+### SetConnectivityErrorTimestampNil
+
+`func (o *NetworkDevice) SetConnectivityErrorTimestampNil(b bool)`
+
+ SetConnectivityErrorTimestampNil sets the value for ConnectivityErrorTimestamp to be an explicit nil
+
+### UnsetConnectivityErrorTimestamp
+`func (o *NetworkDevice) UnsetConnectivityErrorTimestamp()`
+
+UnsetConnectivityErrorTimestamp ensures that no value is present for ConnectivityErrorTimestamp, not even an explicit nil
 ### GetAuthenticationOptions
 
 `func (o *NetworkDevice) GetAuthenticationOptions() []NetworkDeviceAuthOption`
@@ -1717,6 +1727,41 @@ SetLinks sets Links field to given value.
 
 HasLinks returns a boolean if a field has been set.
 
+### GetManagementAddressClaim
+
+`func (o *NetworkDevice) GetManagementAddressClaim() ManagementAddressClaimState`
+
+GetManagementAddressClaim returns the ManagementAddressClaim field if non-nil, zero value otherwise.
+
+### GetManagementAddressClaimOk
+
+`func (o *NetworkDevice) GetManagementAddressClaimOk() (*ManagementAddressClaimState, bool)`
+
+GetManagementAddressClaimOk returns a tuple with the ManagementAddressClaim field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManagementAddressClaim
+
+`func (o *NetworkDevice) SetManagementAddressClaim(v ManagementAddressClaimState)`
+
+SetManagementAddressClaim sets ManagementAddressClaim field to given value.
+
+### HasManagementAddressClaim
+
+`func (o *NetworkDevice) HasManagementAddressClaim() bool`
+
+HasManagementAddressClaim returns a boolean if a field has been set.
+
+### SetManagementAddressClaimNil
+
+`func (o *NetworkDevice) SetManagementAddressClaimNil(b bool)`
+
+ SetManagementAddressClaimNil sets the value for ManagementAddressClaim to be an explicit nil
+
+### UnsetManagementAddressClaim
+`func (o *NetworkDevice) UnsetManagementAddressClaim()`
+
+UnsetManagementAddressClaim ensures that no value is present for ManagementAddressClaim, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

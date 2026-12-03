@@ -51,7 +51,7 @@ func Test_sdk_ContainerTypeAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var containerTypeId float32
+		var containerTypeId int64
 
 		resp, httpRes, err := apiClient.ContainerTypeAPI.GetContainerType(context.Background(), containerTypeId).Execute()
 

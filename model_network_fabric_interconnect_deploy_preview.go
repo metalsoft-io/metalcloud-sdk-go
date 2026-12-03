@@ -33,8 +33,10 @@ type NetworkFabricInterconnectDeployPreview struct {
 	GlobalTemplateDeactivate []string `json:"globalTemplateDeactivate"`
 	// Preview of BGP neighbor configuration deactivation template
 	NeighborTemplateDeactivate []string `json:"neighborTemplateDeactivate"`
-	// Apply-ready command list. Concatenation of the mode-appropriate generated templates (activate or deactivate side) with the sonic-cli / configure terminal prefix prepended once. Sent to switch.ssh_exec verbatim by the apply step.
+	// Apply-ready command list. Concatenation of the mode-appropriate generated templates (activate or deactivate side), wrapped once in the sonic-cli / configure terminal prefix and the end / write memory suffix that saves the running configuration to startup. The session commands a template starts or ends with are dropped. Sent to switch.ssh_exec verbatim by the apply step.
 	Changes []string `json:"changes"`
+	// True when changes holds the full DCI configuration of a network device joining or leaving the interconnect, whose links become ACTIVE or DRAFT once it is applied. False when changes only adds or removes neighbors of a network device that stays on the interconnect.
+	FullConfiguration *bool `json:"fullConfiguration,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -232,6 +234,38 @@ func (o *NetworkFabricInterconnectDeployPreview) SetChanges(v []string) {
 	o.Changes = v
 }
 
+// GetFullConfiguration returns the FullConfiguration field value if set, zero value otherwise.
+func (o *NetworkFabricInterconnectDeployPreview) GetFullConfiguration() bool {
+	if o == nil || IsNil(o.FullConfiguration) {
+		var ret bool
+		return ret
+	}
+	return *o.FullConfiguration
+}
+
+// GetFullConfigurationOk returns a tuple with the FullConfiguration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NetworkFabricInterconnectDeployPreview) GetFullConfigurationOk() (*bool, bool) {
+	if o == nil || IsNil(o.FullConfiguration) {
+		return nil, false
+	}
+	return o.FullConfiguration, true
+}
+
+// HasFullConfiguration returns a boolean if a field has been set.
+func (o *NetworkFabricInterconnectDeployPreview) HasFullConfiguration() bool {
+	if o != nil && !IsNil(o.FullConfiguration) {
+		return true
+	}
+
+	return false
+}
+
+// SetFullConfiguration gets a reference to the given bool and assigns it to the FullConfiguration field.
+func (o *NetworkFabricInterconnectDeployPreview) SetFullConfiguration(v bool) {
+	o.FullConfiguration = &v
+}
+
 func (o NetworkFabricInterconnectDeployPreview) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -249,6 +283,9 @@ func (o NetworkFabricInterconnectDeployPreview) ToMap() (map[string]interface{},
 	toSerialize["globalTemplateDeactivate"] = o.GlobalTemplateDeactivate
 	toSerialize["neighborTemplateDeactivate"] = o.NeighborTemplateDeactivate
 	toSerialize["changes"] = o.Changes
+	if !IsNil(o.FullConfiguration) {
+		toSerialize["fullConfiguration"] = o.FullConfiguration
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -305,6 +342,7 @@ func (o *NetworkFabricInterconnectDeployPreview) UnmarshalJSON(data []byte) (err
 		delete(additionalProperties, "globalTemplateDeactivate")
 		delete(additionalProperties, "neighborTemplateDeactivate")
 		delete(additionalProperties, "changes")
+		delete(additionalProperties, "fullConfiguration")
 		o.AdditionalProperties = additionalProperties
 	}
 

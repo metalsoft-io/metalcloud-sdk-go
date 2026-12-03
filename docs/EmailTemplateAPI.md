@@ -6,9 +6,9 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateEmailTemplate**](EmailTemplateAPI.md#CreateEmailTemplate) | **Post** /api/v2/email-templates | Creates an Email Template.
 [**DeleteEmailTemplate**](EmailTemplateAPI.md#DeleteEmailTemplate) | **Delete** /api/v2/email-templates/{emailTemplateName} | Delete Email Template
-[**EmailTemplatesControllerPatchEmailTemplate**](EmailTemplateAPI.md#EmailTemplatesControllerPatchEmailTemplate) | **Patch** /api/v2/email-templates/{emailTemplateName} | Update a EmailTemplate
 [**GetEmailTemplateByName**](EmailTemplateAPI.md#GetEmailTemplateByName) | **Get** /api/v2/email-templates/{emailTemplateName} | Get Email Template by Name
 [**GetEmailTemplates**](EmailTemplateAPI.md#GetEmailTemplates) | **Get** /api/v2/email-templates | Get all Email Templates
+[**PatchEmailTemplate**](EmailTemplateAPI.md#PatchEmailTemplate) | **Patch** /api/v2/email-templates/{emailTemplateName} | Update a EmailTemplate
 
 
 
@@ -64,7 +64,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -130,84 +130,12 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: Not defined
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## EmailTemplatesControllerPatchEmailTemplate
-
-> EmailTemplate EmailTemplatesControllerPatchEmailTemplate(ctx, emailTemplateName).EmailTemplateUpdate(emailTemplateUpdate).IfMatch(ifMatch).Execute()
-
-Update a EmailTemplate
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
-)
-
-func main() {
-	emailTemplateName := "emailTemplateName_example" // string | 
-	emailTemplateUpdate := *openapiclient.NewEmailTemplateUpdate() // EmailTemplateUpdate | 
-	ifMatch := "ifMatch_example" // string | Entity tag (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EmailTemplateAPI.EmailTemplatesControllerPatchEmailTemplate(context.Background(), emailTemplateName).EmailTemplateUpdate(emailTemplateUpdate).IfMatch(ifMatch).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EmailTemplateAPI.EmailTemplatesControllerPatchEmailTemplate``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `EmailTemplatesControllerPatchEmailTemplate`: EmailTemplate
-	fmt.Fprintf(os.Stdout, "Response from `EmailTemplateAPI.EmailTemplatesControllerPatchEmailTemplate`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**emailTemplateName** | **string** |  | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiEmailTemplatesControllerPatchEmailTemplateRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **emailTemplateUpdate** | [**EmailTemplateUpdate**](EmailTemplateUpdate.md) |  | 
- **ifMatch** | **string** | Entity tag | 
-
-### Return type
-
-[**EmailTemplate**](EmailTemplate.md)
-
-### Authorization
-
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -270,7 +198,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -348,11 +276,85 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## PatchEmailTemplate
+
+> EmailTemplate PatchEmailTemplate(ctx, emailTemplateName).EmailTemplateUpdate(emailTemplateUpdate).IfMatch(ifMatch).Execute()
+
+Update a EmailTemplate
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	emailTemplateName := "emailTemplateName_example" // string | 
+	emailTemplateUpdate := *openapiclient.NewEmailTemplateUpdate() // EmailTemplateUpdate | 
+	ifMatch := "ifMatch_example" // string | Entity tag (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.EmailTemplateAPI.PatchEmailTemplate(context.Background(), emailTemplateName).EmailTemplateUpdate(emailTemplateUpdate).IfMatch(ifMatch).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EmailTemplateAPI.PatchEmailTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PatchEmailTemplate`: EmailTemplate
+	fmt.Fprintf(os.Stdout, "Response from `EmailTemplateAPI.PatchEmailTemplate`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**emailTemplateName** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPatchEmailTemplateRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **emailTemplateUpdate** | [**EmailTemplateUpdate**](EmailTemplateUpdate.md) |  | 
+ **ifMatch** | **string** | Entity tag | 
+
+### Return type
+
+[**EmailTemplate**](EmailTemplate.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

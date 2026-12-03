@@ -50,6 +50,20 @@ func Test_sdk_ServerAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ServerAPIService CleanupReplacedServer", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var serverId int64
+
+		resp, httpRes, err := apiClient.ServerAPI.CleanupReplacedServer(context.Background(), serverId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ServerAPIService ConnectServerInterface", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -59,6 +73,18 @@ func Test_sdk_ServerAPIService(t *testing.T) {
 		httpRes, err := apiClient.ServerAPI.ConnectServerInterface(context.Background(), serverId).Execute()
 
 		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ServerAPIService CreateServer", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.ServerAPI.CreateServer(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -82,9 +108,10 @@ func Test_sdk_ServerAPIService(t *testing.T) {
 
 		var serverId int64
 
-		httpRes, err := apiClient.ServerAPI.EnableServerSyslog(context.Background(), serverId).Execute()
+		resp, httpRes, err := apiClient.ServerAPI.EnableServerSyslog(context.Background(), serverId).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -121,7 +148,7 @@ func Test_sdk_ServerAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var serverId float32
+		var serverId int64
 
 		resp, httpRes, err := apiClient.ServerAPI.GetServerDriftHistory(context.Background(), serverId).Execute()
 
@@ -135,8 +162,8 @@ func Test_sdk_ServerAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var serverId float32
-		var driftId float32
+		var serverId int64
+		var driftId int64
 
 		resp, httpRes, err := apiClient.ServerAPI.GetServerDriftHistoryById(context.Background(), serverId, driftId).Execute()
 
@@ -181,6 +208,20 @@ func Test_sdk_ServerAPIService(t *testing.T) {
 		var serverId int64
 
 		resp, httpRes, err := apiClient.ServerAPI.GetServerRemoteConsoleInfo(context.Background(), serverId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ServerAPIService GetServerReplacementCandidates", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var serverId int64
+
+		resp, httpRes, err := apiClient.ServerAPI.GetServerReplacementCandidates(context.Background(), serverId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -283,7 +324,23 @@ func Test_sdk_ServerAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.ServerAPI.RegisterServer(context.Background()).Execute()
+		var serverId int64
+
+		resp, httpRes, err := apiClient.ServerAPI.RegisterServer(context.Background(), serverId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ServerAPIService ReplaceServer", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var serverId int64
+
+		resp, httpRes, err := apiClient.ServerAPI.ReplaceServer(context.Background(), serverId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -325,6 +382,19 @@ func Test_sdk_ServerAPIService(t *testing.T) {
 		var serverId int64
 
 		httpRes, err := apiClient.ServerAPI.ServerSyncTargetSnapshotWithLatestSnapshot(context.Background(), serverId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ServerAPIService SetRegistrationReadyServer", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var serverId int64
+
+		httpRes, err := apiClient.ServerAPI.SetRegistrationReadyServer(context.Background(), serverId).Execute()
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)

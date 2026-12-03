@@ -145,7 +145,7 @@ func Test_sdk_EndpointAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var networkDeviceId float32
+		var networkDeviceId int64
 
 		resp, httpRes, err := apiClient.EndpointAPI.GetNetworkDeviceInterfacesAndEndpoints(context.Background(), networkDeviceId).Execute()
 

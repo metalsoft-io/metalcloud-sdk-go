@@ -124,12 +124,6 @@ type NetworkDevice struct {
 	VtepAddressIpv6 string `json:"vtepAddressIpv6"`
 	// External VTEP IPv4 address
 	ExternalVtepAddressIpv4 *string `json:"externalVtepAddressIpv4,omitempty"`
-	// MLAG system MAC address
-	MlagSystemMac string `json:"mlagSystemMac"`
-	// MLAG domain ID
-	MlagDomainId int64 `json:"mlagDomainId"`
-	// Quarantine VLAN ID
-	QuarantineVlan float32 `json:"quarantineVlan"`
 	// Variables materialized for OS assets
 	VariablesMaterializedForOSAssets map[string]interface{} `json:"variablesMaterializedForOSAssets"`
 	// Secrets materialized for OS assets
@@ -162,12 +156,18 @@ type NetworkDevice struct {
 	HealthDetails map[string]interface{} `json:"healthDetails,omitempty"`
 	// Timestamp of the last health check
 	HealthLastCheckedTimestamp NullableTime `json:"healthLastCheckedTimestamp,omitempty"`
+	// The error of the last operation or check that could not reach the network device or use its management API: device down, timeout, credentials rejected, management protocol not enabled. Set only while the device is active or registration_failed; a registration that failed on reachability or credentials sets it to the failure reason. Deploys skip the device until a periodic check succeeds and clears it; it is also cleared when the device moves to any status but active. Null when there is no known connectivity problem.
+	ConnectivityError NullableString `json:"connectivityError,omitempty"`
+	// When the connectivity error was first recorded
+	ConnectivityErrorTimestamp NullableTime `json:"connectivityErrorTimestamp,omitempty"`
 	// Ordered list of authentication options. Credentials are resolved from the first active entry.
 	AuthenticationOptions []NetworkDeviceAuthOption `json:"authenticationOptions,omitempty"`
 	// Total count of network device ports
 	PortCount int32 `json:"portCount"`
 	// Reference links
 	Links []Link `json:"links,omitempty"`
+	// State of the claim that books the management address; null when the address is not claim-backed. Filled by the list and get endpoints; read only.
+	ManagementAddressClaim NullableManagementAddressClaimState `json:"managementAddressClaim,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -177,7 +177,7 @@ type _NetworkDevice NetworkDevice
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNetworkDevice(id string, revision int64, status string, vendorId int64, siteId int64, identifierString string, applyIdentifierAsHostnameOnNextDeploy bool, description string, chassisIdentifier string, country string, city string, datacenterMeta string, datacenterRoom string, datacenterRack string, rackPositionUpperUnit float32, rackPositionLowerUnit float32, managementAddress string, managementAddressPrefixLength float32, managementAddressGateway string, managementPort float32, syslogEnabled float32, snmpServiceEnabled bool, snmpMonitoringEnabled bool, username string, managementMacAddress string, serialNumber string, driver NetworkDeviceDriver, position string, backupEnabled bool, driftDetectionEnabled bool, driftDetectionSyncStatus string, orderIndex float32, tags []string, tagsMap map[string]string, readyForInitialConfiguration float32, bootstrapReadinessCheckInProgress float32, subnetOobId int64, subnetOobIndex float32, requiresOsInstall bool, bootstrapExpectedPartnerHostname string, loopbackAddressIpv6 string, asn int64, vtepAddressIpv6 string, mlagSystemMac string, mlagDomainId int64, quarantineVlan float32, variablesMaterializedForOSAssets map[string]interface{}, secretsMaterializedForOSAssets map[string]interface{}, bootstrapReadinessCheckResult map[string]interface{}, isGateway bool, portCount int32) *NetworkDevice {
+func NewNetworkDevice(id string, revision int64, status string, vendorId int64, siteId int64, identifierString string, applyIdentifierAsHostnameOnNextDeploy bool, description string, chassisIdentifier string, country string, city string, datacenterMeta string, datacenterRoom string, datacenterRack string, rackPositionUpperUnit float32, rackPositionLowerUnit float32, managementAddress string, managementAddressPrefixLength float32, managementAddressGateway string, managementPort float32, syslogEnabled float32, snmpServiceEnabled bool, snmpMonitoringEnabled bool, username string, managementMacAddress string, serialNumber string, driver NetworkDeviceDriver, position string, backupEnabled bool, driftDetectionEnabled bool, driftDetectionSyncStatus string, orderIndex float32, tags []string, tagsMap map[string]string, readyForInitialConfiguration float32, bootstrapReadinessCheckInProgress float32, subnetOobId int64, subnetOobIndex float32, requiresOsInstall bool, bootstrapExpectedPartnerHostname string, loopbackAddressIpv6 string, asn int64, vtepAddressIpv6 string, variablesMaterializedForOSAssets map[string]interface{}, secretsMaterializedForOSAssets map[string]interface{}, bootstrapReadinessCheckResult map[string]interface{}, isGateway bool, portCount int32) *NetworkDevice {
 	this := NetworkDevice{}
 	this.Id = id
 	this.Revision = revision
@@ -222,9 +222,6 @@ func NewNetworkDevice(id string, revision int64, status string, vendorId int64, 
 	this.LoopbackAddressIpv6 = loopbackAddressIpv6
 	this.Asn = asn
 	this.VtepAddressIpv6 = vtepAddressIpv6
-	this.MlagSystemMac = mlagSystemMac
-	this.MlagDomainId = mlagDomainId
-	this.QuarantineVlan = quarantineVlan
 	this.VariablesMaterializedForOSAssets = variablesMaterializedForOSAssets
 	this.SecretsMaterializedForOSAssets = secretsMaterializedForOSAssets
 	this.BootstrapReadinessCheckResult = bootstrapReadinessCheckResult
@@ -1543,78 +1540,6 @@ func (o *NetworkDevice) SetExternalVtepAddressIpv4(v string) {
 	o.ExternalVtepAddressIpv4 = &v
 }
 
-// GetMlagSystemMac returns the MlagSystemMac field value
-func (o *NetworkDevice) GetMlagSystemMac() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.MlagSystemMac
-}
-
-// GetMlagSystemMacOk returns a tuple with the MlagSystemMac field value
-// and a boolean to check if the value has been set.
-func (o *NetworkDevice) GetMlagSystemMacOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.MlagSystemMac, true
-}
-
-// SetMlagSystemMac sets field value
-func (o *NetworkDevice) SetMlagSystemMac(v string) {
-	o.MlagSystemMac = v
-}
-
-// GetMlagDomainId returns the MlagDomainId field value
-func (o *NetworkDevice) GetMlagDomainId() int64 {
-	if o == nil {
-		var ret int64
-		return ret
-	}
-
-	return o.MlagDomainId
-}
-
-// GetMlagDomainIdOk returns a tuple with the MlagDomainId field value
-// and a boolean to check if the value has been set.
-func (o *NetworkDevice) GetMlagDomainIdOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.MlagDomainId, true
-}
-
-// SetMlagDomainId sets field value
-func (o *NetworkDevice) SetMlagDomainId(v int64) {
-	o.MlagDomainId = v
-}
-
-// GetQuarantineVlan returns the QuarantineVlan field value
-func (o *NetworkDevice) GetQuarantineVlan() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.QuarantineVlan
-}
-
-// GetQuarantineVlanOk returns a tuple with the QuarantineVlan field value
-// and a boolean to check if the value has been set.
-func (o *NetworkDevice) GetQuarantineVlanOk() (*float32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.QuarantineVlan, true
-}
-
-// SetQuarantineVlan sets field value
-func (o *NetworkDevice) SetQuarantineVlan(v float32) {
-	o.QuarantineVlan = v
-}
-
 // GetVariablesMaterializedForOSAssets returns the VariablesMaterializedForOSAssets field value
 func (o *NetworkDevice) GetVariablesMaterializedForOSAssets() map[string]interface{} {
 	if o == nil {
@@ -2116,6 +2041,90 @@ func (o *NetworkDevice) UnsetHealthLastCheckedTimestamp() {
 	o.HealthLastCheckedTimestamp.Unset()
 }
 
+// GetConnectivityError returns the ConnectivityError field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NetworkDevice) GetConnectivityError() string {
+	if o == nil || IsNil(o.ConnectivityError.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ConnectivityError.Get()
+}
+
+// GetConnectivityErrorOk returns a tuple with the ConnectivityError field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NetworkDevice) GetConnectivityErrorOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ConnectivityError.Get(), o.ConnectivityError.IsSet()
+}
+
+// HasConnectivityError returns a boolean if a field has been set.
+func (o *NetworkDevice) HasConnectivityError() bool {
+	if o != nil && o.ConnectivityError.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConnectivityError gets a reference to the given NullableString and assigns it to the ConnectivityError field.
+func (o *NetworkDevice) SetConnectivityError(v string) {
+	o.ConnectivityError.Set(&v)
+}
+// SetConnectivityErrorNil sets the value for ConnectivityError to be an explicit nil
+func (o *NetworkDevice) SetConnectivityErrorNil() {
+	o.ConnectivityError.Set(nil)
+}
+
+// UnsetConnectivityError ensures that no value is present for ConnectivityError, not even an explicit nil
+func (o *NetworkDevice) UnsetConnectivityError() {
+	o.ConnectivityError.Unset()
+}
+
+// GetConnectivityErrorTimestamp returns the ConnectivityErrorTimestamp field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NetworkDevice) GetConnectivityErrorTimestamp() time.Time {
+	if o == nil || IsNil(o.ConnectivityErrorTimestamp.Get()) {
+		var ret time.Time
+		return ret
+	}
+	return *o.ConnectivityErrorTimestamp.Get()
+}
+
+// GetConnectivityErrorTimestampOk returns a tuple with the ConnectivityErrorTimestamp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NetworkDevice) GetConnectivityErrorTimestampOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ConnectivityErrorTimestamp.Get(), o.ConnectivityErrorTimestamp.IsSet()
+}
+
+// HasConnectivityErrorTimestamp returns a boolean if a field has been set.
+func (o *NetworkDevice) HasConnectivityErrorTimestamp() bool {
+	if o != nil && o.ConnectivityErrorTimestamp.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConnectivityErrorTimestamp gets a reference to the given NullableTime and assigns it to the ConnectivityErrorTimestamp field.
+func (o *NetworkDevice) SetConnectivityErrorTimestamp(v time.Time) {
+	o.ConnectivityErrorTimestamp.Set(&v)
+}
+// SetConnectivityErrorTimestampNil sets the value for ConnectivityErrorTimestamp to be an explicit nil
+func (o *NetworkDevice) SetConnectivityErrorTimestampNil() {
+	o.ConnectivityErrorTimestamp.Set(nil)
+}
+
+// UnsetConnectivityErrorTimestamp ensures that no value is present for ConnectivityErrorTimestamp, not even an explicit nil
+func (o *NetworkDevice) UnsetConnectivityErrorTimestamp() {
+	o.ConnectivityErrorTimestamp.Unset()
+}
+
 // GetAuthenticationOptions returns the AuthenticationOptions field value if set, zero value otherwise.
 func (o *NetworkDevice) GetAuthenticationOptions() []NetworkDeviceAuthOption {
 	if o == nil || IsNil(o.AuthenticationOptions) {
@@ -2204,6 +2213,48 @@ func (o *NetworkDevice) SetLinks(v []Link) {
 	o.Links = v
 }
 
+// GetManagementAddressClaim returns the ManagementAddressClaim field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NetworkDevice) GetManagementAddressClaim() ManagementAddressClaimState {
+	if o == nil || IsNil(o.ManagementAddressClaim.Get()) {
+		var ret ManagementAddressClaimState
+		return ret
+	}
+	return *o.ManagementAddressClaim.Get()
+}
+
+// GetManagementAddressClaimOk returns a tuple with the ManagementAddressClaim field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NetworkDevice) GetManagementAddressClaimOk() (*ManagementAddressClaimState, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ManagementAddressClaim.Get(), o.ManagementAddressClaim.IsSet()
+}
+
+// HasManagementAddressClaim returns a boolean if a field has been set.
+func (o *NetworkDevice) HasManagementAddressClaim() bool {
+	if o != nil && o.ManagementAddressClaim.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetManagementAddressClaim gets a reference to the given NullableManagementAddressClaimState and assigns it to the ManagementAddressClaim field.
+func (o *NetworkDevice) SetManagementAddressClaim(v ManagementAddressClaimState) {
+	o.ManagementAddressClaim.Set(&v)
+}
+// SetManagementAddressClaimNil sets the value for ManagementAddressClaim to be an explicit nil
+func (o *NetworkDevice) SetManagementAddressClaimNil() {
+	o.ManagementAddressClaim.Set(nil)
+}
+
+// UnsetManagementAddressClaim ensures that no value is present for ManagementAddressClaim, not even an explicit nil
+func (o *NetworkDevice) UnsetManagementAddressClaim() {
+	o.ManagementAddressClaim.Unset()
+}
+
 func (o NetworkDevice) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -2283,9 +2334,6 @@ func (o NetworkDevice) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ExternalVtepAddressIpv4) {
 		toSerialize["externalVtepAddressIpv4"] = o.ExternalVtepAddressIpv4
 	}
-	toSerialize["mlagSystemMac"] = o.MlagSystemMac
-	toSerialize["mlagDomainId"] = o.MlagDomainId
-	toSerialize["quarantineVlan"] = o.QuarantineVlan
 	toSerialize["variablesMaterializedForOSAssets"] = o.VariablesMaterializedForOSAssets
 	toSerialize["secretsMaterializedForOSAssets"] = o.SecretsMaterializedForOSAssets
 	toSerialize["bootstrapReadinessCheckResult"] = o.BootstrapReadinessCheckResult
@@ -2326,12 +2374,21 @@ func (o NetworkDevice) ToMap() (map[string]interface{}, error) {
 	if o.HealthLastCheckedTimestamp.IsSet() {
 		toSerialize["healthLastCheckedTimestamp"] = o.HealthLastCheckedTimestamp.Get()
 	}
+	if o.ConnectivityError.IsSet() {
+		toSerialize["connectivityError"] = o.ConnectivityError.Get()
+	}
+	if o.ConnectivityErrorTimestamp.IsSet() {
+		toSerialize["connectivityErrorTimestamp"] = o.ConnectivityErrorTimestamp.Get()
+	}
 	if !IsNil(o.AuthenticationOptions) {
 		toSerialize["authenticationOptions"] = o.AuthenticationOptions
 	}
 	toSerialize["portCount"] = o.PortCount
 	if !IsNil(o.Links) {
 		toSerialize["links"] = o.Links
+	}
+	if o.ManagementAddressClaim.IsSet() {
+		toSerialize["managementAddressClaim"] = o.ManagementAddressClaim.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -2389,9 +2446,6 @@ func (o *NetworkDevice) UnmarshalJSON(data []byte) (err error) {
 		"loopbackAddressIpv6",
 		"asn",
 		"vtepAddressIpv6",
-		"mlagSystemMac",
-		"mlagDomainId",
-		"quarantineVlan",
 		"variablesMaterializedForOSAssets",
 		"secretsMaterializedForOSAssets",
 		"bootstrapReadinessCheckResult",
@@ -2477,9 +2531,6 @@ func (o *NetworkDevice) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "vtepAddressIpv4")
 		delete(additionalProperties, "vtepAddressIpv6")
 		delete(additionalProperties, "externalVtepAddressIpv4")
-		delete(additionalProperties, "mlagSystemMac")
-		delete(additionalProperties, "mlagDomainId")
-		delete(additionalProperties, "quarantineVlan")
 		delete(additionalProperties, "variablesMaterializedForOSAssets")
 		delete(additionalProperties, "secretsMaterializedForOSAssets")
 		delete(additionalProperties, "bootstrapReadinessCheckResult")
@@ -2496,9 +2547,12 @@ func (o *NetworkDevice) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "healthStatus")
 		delete(additionalProperties, "healthDetails")
 		delete(additionalProperties, "healthLastCheckedTimestamp")
+		delete(additionalProperties, "connectivityError")
+		delete(additionalProperties, "connectivityErrorTimestamp")
 		delete(additionalProperties, "authenticationOptions")
 		delete(additionalProperties, "portCount")
 		delete(additionalProperties, "links")
+		delete(additionalProperties, "managementAddressClaim")
 		o.AdditionalProperties = additionalProperties
 	}
 

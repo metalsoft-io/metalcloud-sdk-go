@@ -2847,7 +2847,7 @@ func (a *JobAPIService) SkipJobExecute(r JobAPISkipJobRequest) (*http.Response, 
 type JobAPIUpdateScheduledJobRequest struct {
 	ctx context.Context
 	ApiService *JobAPIService
-	scheduledJobId float32
+	scheduledJobId int64
 	updateScheduledJob *UpdateScheduledJob
 }
 
@@ -2870,7 +2870,7 @@ Updates an existing scheduled job
  @param scheduledJobId
  @return JobAPIUpdateScheduledJobRequest
 */
-func (a *JobAPIService) UpdateScheduledJob(ctx context.Context, scheduledJobId float32) JobAPIUpdateScheduledJobRequest {
+func (a *JobAPIService) UpdateScheduledJob(ctx context.Context, scheduledJobId int64) JobAPIUpdateScheduledJobRequest {
 	return JobAPIUpdateScheduledJobRequest{
 		ApiService: a,
 		ctx: ctx,

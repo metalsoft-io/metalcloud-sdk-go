@@ -51,7 +51,7 @@ func Test_sdk_VMTypeAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var vmTypeId float32
+		var vmTypeId int64
 
 		resp, httpRes, err := apiClient.VMTypeAPI.GetVMType(context.Background(), vmTypeId).Execute()
 

@@ -32,6 +32,8 @@ type UpdateServerCleanupPolicy struct {
 	ResetRaidControllers *float32 `json:"resetRaidControllers,omitempty"`
 	// Disable embedded nics
 	DisableEmbeddedNics *float32 `json:"disableEmbeddedNics,omitempty"`
+	// Whether to shutdown the switch interfaces connected to the server when the server is not used
+	ShutdownSwitchInterfaces *float32 `json:"shutdownSwitchInterfaces,omitempty"`
 	// Raid one drive
 	RaidOneDrive *string `json:"raidOneDrive,omitempty"`
 	// Raid two drives
@@ -53,6 +55,8 @@ type _UpdateServerCleanupPolicy UpdateServerCleanupPolicy
 // will change when the set of required properties is changed
 func NewUpdateServerCleanupPolicy() *UpdateServerCleanupPolicy {
 	this := UpdateServerCleanupPolicy{}
+	var shutdownSwitchInterfaces float32 = 1
+	this.ShutdownSwitchInterfaces = &shutdownSwitchInterfaces
 	return &this
 }
 
@@ -61,6 +65,8 @@ func NewUpdateServerCleanupPolicy() *UpdateServerCleanupPolicy {
 // but it doesn't guarantee that properties required by API are set
 func NewUpdateServerCleanupPolicyWithDefaults() *UpdateServerCleanupPolicy {
 	this := UpdateServerCleanupPolicy{}
+	var shutdownSwitchInterfaces float32 = 1
+	this.ShutdownSwitchInterfaces = &shutdownSwitchInterfaces
 	return &this
 }
 
@@ -256,6 +262,38 @@ func (o *UpdateServerCleanupPolicy) SetDisableEmbeddedNics(v float32) {
 	o.DisableEmbeddedNics = &v
 }
 
+// GetShutdownSwitchInterfaces returns the ShutdownSwitchInterfaces field value if set, zero value otherwise.
+func (o *UpdateServerCleanupPolicy) GetShutdownSwitchInterfaces() float32 {
+	if o == nil || IsNil(o.ShutdownSwitchInterfaces) {
+		var ret float32
+		return ret
+	}
+	return *o.ShutdownSwitchInterfaces
+}
+
+// GetShutdownSwitchInterfacesOk returns a tuple with the ShutdownSwitchInterfaces field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateServerCleanupPolicy) GetShutdownSwitchInterfacesOk() (*float32, bool) {
+	if o == nil || IsNil(o.ShutdownSwitchInterfaces) {
+		return nil, false
+	}
+	return o.ShutdownSwitchInterfaces, true
+}
+
+// HasShutdownSwitchInterfaces returns a boolean if a field has been set.
+func (o *UpdateServerCleanupPolicy) HasShutdownSwitchInterfaces() bool {
+	if o != nil && !IsNil(o.ShutdownSwitchInterfaces) {
+		return true
+	}
+
+	return false
+}
+
+// SetShutdownSwitchInterfaces gets a reference to the given float32 and assigns it to the ShutdownSwitchInterfaces field.
+func (o *UpdateServerCleanupPolicy) SetShutdownSwitchInterfaces(v float32) {
+	o.ShutdownSwitchInterfaces = &v
+}
+
 // GetRaidOneDrive returns the RaidOneDrive field value if set, zero value otherwise.
 func (o *UpdateServerCleanupPolicy) GetRaidOneDrive() string {
 	if o == nil || IsNil(o.RaidOneDrive) {
@@ -444,6 +482,9 @@ func (o UpdateServerCleanupPolicy) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DisableEmbeddedNics) {
 		toSerialize["disableEmbeddedNics"] = o.DisableEmbeddedNics
 	}
+	if !IsNil(o.ShutdownSwitchInterfaces) {
+		toSerialize["shutdownSwitchInterfaces"] = o.ShutdownSwitchInterfaces
+	}
 	if !IsNil(o.RaidOneDrive) {
 		toSerialize["raidOneDrive"] = o.RaidOneDrive
 	}
@@ -487,6 +528,7 @@ func (o *UpdateServerCleanupPolicy) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "recreateRaid")
 		delete(additionalProperties, "resetRaidControllers")
 		delete(additionalProperties, "disableEmbeddedNics")
+		delete(additionalProperties, "shutdownSwitchInterfaces")
 		delete(additionalProperties, "raidOneDrive")
 		delete(additionalProperties, "raidTwoDrives")
 		delete(additionalProperties, "raidEvenNumberMoreThanTwoDrives")

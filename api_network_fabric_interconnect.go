@@ -137,7 +137,7 @@ func (r NetworkFabricInterconnectAPIActivateNetworkFabricInterconnectLinksReques
 /*
 ActivateNetworkFabricInterconnectLinks Activates links on an active fabric interconnect and makes them part of the interconnect
 
-Provisions BGP peering on new switches and updates existing switches with new neighbor entries. Also applies overlay configuration (VNI/RD/RT) for connected logical networks on the new switches.
+Provisions BGP peering on additional switches and updates existing switches with new neighbor entries. Also applies overlay configuration (VNI/RD/RT) for connected logical networks on the new switches.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The ID of the network fabric interconnect
@@ -2471,6 +2471,118 @@ func (a *NetworkFabricInterconnectAPIService) RejectNetworkFabricInterconnectDep
 	}
 
 	return localVarHTTPResponse, nil
+}
+
+type NetworkFabricInterconnectAPIRenderNetworkFabricInterconnectConfigurationRequest struct {
+	ctx context.Context
+	ApiService *NetworkFabricInterconnectAPIService
+	id int64
+	networkFabricInterconnectRenderRequest *NetworkFabricInterconnectRenderRequest
+}
+
+// Optional network device filter and render mode. Omit or pass an empty networkDeviceIds array to render all devices.
+func (r NetworkFabricInterconnectAPIRenderNetworkFabricInterconnectConfigurationRequest) NetworkFabricInterconnectRenderRequest(networkFabricInterconnectRenderRequest NetworkFabricInterconnectRenderRequest) NetworkFabricInterconnectAPIRenderNetworkFabricInterconnectConfigurationRequest {
+	r.networkFabricInterconnectRenderRequest = &networkFabricInterconnectRenderRequest
+	return r
+}
+
+func (r NetworkFabricInterconnectAPIRenderNetworkFabricInterconnectConfigurationRequest) Execute() ([]NetworkFabricInterconnectDeployPreview, *http.Response, error) {
+	return r.ApiService.RenderNetworkFabricInterconnectConfigurationExecute(r)
+}
+
+/*
+RenderNetworkFabricInterconnectConfiguration Renders the configuration of a network fabric interconnect
+
+Renders the Jinja2 DCI templates into the configuration that deploying (activate mode, the default) or detaching (deactivate mode) the interconnect pushes to its border network devices, one entry per device, without starting a job. The changes field of each entry holds the commands ready to run on the switch. Body may filter to specific networkDeviceIds; omitted = all network devices on the interconnect links.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id The ID of the network fabric interconnect
+ @return NetworkFabricInterconnectAPIRenderNetworkFabricInterconnectConfigurationRequest
+*/
+func (a *NetworkFabricInterconnectAPIService) RenderNetworkFabricInterconnectConfiguration(ctx context.Context, id int64) NetworkFabricInterconnectAPIRenderNetworkFabricInterconnectConfigurationRequest {
+	return NetworkFabricInterconnectAPIRenderNetworkFabricInterconnectConfigurationRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return []NetworkFabricInterconnectDeployPreview
+func (a *NetworkFabricInterconnectAPIService) RenderNetworkFabricInterconnectConfigurationExecute(r NetworkFabricInterconnectAPIRenderNetworkFabricInterconnectConfigurationRequest) ([]NetworkFabricInterconnectDeployPreview, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  []NetworkFabricInterconnectDeployPreview
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NetworkFabricInterconnectAPIService.RenderNetworkFabricInterconnectConfiguration")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/network-fabric-interconnects/{id}/actions/render"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.networkFabricInterconnectRenderRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
 type NetworkFabricInterconnectAPIUpdateNetworkFabricInterconnectRequest struct {

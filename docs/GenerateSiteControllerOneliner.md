@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **LocalScript** | **bool** | Use local script instead of curling it | [default to false]
 **SslHostname** | **string** | SSL hostname | 
 **ImagesTag** | **string** | Docker images tag version ( The version of tunnel microservice ) | 
-**MsTunnelSecret** | **string** | MS Tunnel Secret for secure connections | 
+**MsTunnelSecret** | Pointer to **string** | MS Tunnel Secret for secure connections; when omitted, the configured tunnel shared secret is used for callers allowed to read the configuration | [optional] 
 **OobHttpProxy** | **bool** | Enable OOB HTTP proxy capability | [default to false]
 **InbandHttpProxy** | **bool** | Enable inband HTTP proxy capability | [default to false]
 **FileTransfer** | **bool** | Enable file transfer capability | [default to false]
@@ -29,15 +29,16 @@ Name | Type | Description | Notes
 **SshCommand** | **bool** | Enable SSH command capability | [default to false]
 **BuildImage** | **bool** | Enable image building capability | [default to false]
 **SwitchSnmpHealth** | **bool** | Enable switch SNMP health monitoring capability | [default to false]
+**Metrics** | Pointer to **bool** | Expose Prometheus metrics on the agent (port 9464). Off unless requested. | [optional] [default to false]
 **InbandWebmks** | **bool** | Enable inband WebMKS capability | [default to false]
 **DeployNfs** | **bool** | Deploy NFS server | [default to true]
-**SecondIp** | Pointer to **string** | Second IP address | [optional] 
+**Tags** | Pointer to **[]string** | Site controller tags | [optional] 
 
 ## Methods
 
 ### NewGenerateSiteControllerOneliner
 
-`func NewGenerateSiteControllerOneliner(usePodman bool, inbandMode bool, dockerEnv bool, registry string, gitHubTag string, localScript bool, sslHostname string, imagesTag string, msTunnelSecret string, oobHttpProxy bool, inbandHttpProxy bool, fileTransfer bool, inbandFileTransfer bool, switchSubscription bool, commandExecution bool, netconf bool, vnc bool, spice bool, syslog bool, dhcpOob bool, ansibleRunner bool, httpRequest bool, sshCommand bool, buildImage bool, switchSnmpHealth bool, inbandWebmks bool, deployNfs bool, ) *GenerateSiteControllerOneliner`
+`func NewGenerateSiteControllerOneliner(usePodman bool, inbandMode bool, dockerEnv bool, registry string, gitHubTag string, localScript bool, sslHostname string, imagesTag string, oobHttpProxy bool, inbandHttpProxy bool, fileTransfer bool, inbandFileTransfer bool, switchSubscription bool, commandExecution bool, netconf bool, vnc bool, spice bool, syslog bool, dhcpOob bool, ansibleRunner bool, httpRequest bool, sshCommand bool, buildImage bool, switchSnmpHealth bool, inbandWebmks bool, deployNfs bool, ) *GenerateSiteControllerOneliner`
 
 NewGenerateSiteControllerOneliner instantiates a new GenerateSiteControllerOneliner object
 This constructor will assign default values to properties that have it defined,
@@ -231,6 +232,11 @@ and a boolean to check if the value has been set.
 
 SetMsTunnelSecret sets MsTunnelSecret field to given value.
 
+### HasMsTunnelSecret
+
+`func (o *GenerateSiteControllerOneliner) HasMsTunnelSecret() bool`
+
+HasMsTunnelSecret returns a boolean if a field has been set.
 
 ### GetOobHttpProxy
 
@@ -552,6 +558,31 @@ and a boolean to check if the value has been set.
 SetSwitchSnmpHealth sets SwitchSnmpHealth field to given value.
 
 
+### GetMetrics
+
+`func (o *GenerateSiteControllerOneliner) GetMetrics() bool`
+
+GetMetrics returns the Metrics field if non-nil, zero value otherwise.
+
+### GetMetricsOk
+
+`func (o *GenerateSiteControllerOneliner) GetMetricsOk() (*bool, bool)`
+
+GetMetricsOk returns a tuple with the Metrics field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMetrics
+
+`func (o *GenerateSiteControllerOneliner) SetMetrics(v bool)`
+
+SetMetrics sets Metrics field to given value.
+
+### HasMetrics
+
+`func (o *GenerateSiteControllerOneliner) HasMetrics() bool`
+
+HasMetrics returns a boolean if a field has been set.
+
 ### GetInbandWebmks
 
 `func (o *GenerateSiteControllerOneliner) GetInbandWebmks() bool`
@@ -592,30 +623,30 @@ and a boolean to check if the value has been set.
 SetDeployNfs sets DeployNfs field to given value.
 
 
-### GetSecondIp
+### GetTags
 
-`func (o *GenerateSiteControllerOneliner) GetSecondIp() string`
+`func (o *GenerateSiteControllerOneliner) GetTags() []string`
 
-GetSecondIp returns the SecondIp field if non-nil, zero value otherwise.
+GetTags returns the Tags field if non-nil, zero value otherwise.
 
-### GetSecondIpOk
+### GetTagsOk
 
-`func (o *GenerateSiteControllerOneliner) GetSecondIpOk() (*string, bool)`
+`func (o *GenerateSiteControllerOneliner) GetTagsOk() (*[]string, bool)`
 
-GetSecondIpOk returns a tuple with the SecondIp field if it's non-nil, zero value otherwise
+GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetSecondIp
+### SetTags
 
-`func (o *GenerateSiteControllerOneliner) SetSecondIp(v string)`
+`func (o *GenerateSiteControllerOneliner) SetTags(v []string)`
 
-SetSecondIp sets SecondIp field to given value.
+SetTags sets Tags field to given value.
 
-### HasSecondIp
+### HasTags
 
-`func (o *GenerateSiteControllerOneliner) HasSecondIp() bool`
+`func (o *GenerateSiteControllerOneliner) HasTags() bool`
 
-HasSecondIp returns a boolean if a field has been set.
+HasTags returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

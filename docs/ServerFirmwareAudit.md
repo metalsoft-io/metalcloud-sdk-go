@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **ServerId** | **int64** | The id of the audited server. | 
 **Baseline** | Pointer to [**ServerFirmwareAuditBaseline**](ServerFirmwareAuditBaseline.md) | The baseline the audit was computed against. Absent when the server could not be audited. | [optional] 
 **Components** | Pointer to [**[]ServerFirmwareAuditComponent**](ServerFirmwareAuditComponent.md) | The audit of every updateable component. Absent when the server could not be audited. | [optional] 
+**Baseboards** | Pointer to [**[]ServerFirmwareAuditBaseboard**](ServerFirmwareAuditBaseboard.md) | The GPU baseboards (HGX trays) of the server, with their updateable components. | [optional] 
+**Preflight** | Pointer to [**ServerFirmwareAuditPreflight**](ServerFirmwareAuditPreflight.md) | With includePreflight: the safety checks and the jobs of an upgrade of the components with a target version, started now. Nothing is changed. | [optional] 
 **Error** | Pointer to [**ServerFirmwareAuditError**](ServerFirmwareAuditError.md) | Set when this server could not be audited; the other servers are unaffected. | [optional] 
 
 ## Methods
@@ -97,6 +99,56 @@ SetComponents sets Components field to given value.
 `func (o *ServerFirmwareAudit) HasComponents() bool`
 
 HasComponents returns a boolean if a field has been set.
+
+### GetBaseboards
+
+`func (o *ServerFirmwareAudit) GetBaseboards() []ServerFirmwareAuditBaseboard`
+
+GetBaseboards returns the Baseboards field if non-nil, zero value otherwise.
+
+### GetBaseboardsOk
+
+`func (o *ServerFirmwareAudit) GetBaseboardsOk() (*[]ServerFirmwareAuditBaseboard, bool)`
+
+GetBaseboardsOk returns a tuple with the Baseboards field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBaseboards
+
+`func (o *ServerFirmwareAudit) SetBaseboards(v []ServerFirmwareAuditBaseboard)`
+
+SetBaseboards sets Baseboards field to given value.
+
+### HasBaseboards
+
+`func (o *ServerFirmwareAudit) HasBaseboards() bool`
+
+HasBaseboards returns a boolean if a field has been set.
+
+### GetPreflight
+
+`func (o *ServerFirmwareAudit) GetPreflight() ServerFirmwareAuditPreflight`
+
+GetPreflight returns the Preflight field if non-nil, zero value otherwise.
+
+### GetPreflightOk
+
+`func (o *ServerFirmwareAudit) GetPreflightOk() (*ServerFirmwareAuditPreflight, bool)`
+
+GetPreflightOk returns a tuple with the Preflight field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPreflight
+
+`func (o *ServerFirmwareAudit) SetPreflight(v ServerFirmwareAuditPreflight)`
+
+SetPreflight sets Preflight field to given value.
+
+### HasPreflight
+
+`func (o *ServerFirmwareAudit) HasPreflight() bool`
+
+HasPreflight returns a boolean if a field has been set.
 
 ### GetError
 

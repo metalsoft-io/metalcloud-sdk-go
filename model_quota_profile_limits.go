@@ -41,6 +41,8 @@ type QuotaProfileLimits struct {
 	VmInstanceGroupVmInstancesMaxCount float32 `json:"vmInstanceGroupVmInstancesMaxCount"`
 	// Maximum number of Container instances per Container instance group
 	ContainerInstanceGroupContainerInstancesMaxCount float32 `json:"containerInstanceGroupContainerInstancesMaxCount"`
+	// Maximum number of endpoint instances per endpoint instance group
+	EndpointInstanceGroupEndpointInstancesMaxCount float32 `json:"endpointInstanceGroupEndpointInstancesMaxCount"`
 	// Maximum disk size for a VM instance in megabytes
 	VmInstanceMaxDiskSizeMbytes float32 `json:"vmInstanceMaxDiskSizeMbytes"`
 	// Maximum disk size for a Container instance in megabytes
@@ -96,7 +98,7 @@ type _QuotaProfileLimits QuotaProfileLimits
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewQuotaProfileLimits(infrastructureServerGroupMaxCount float32, infrastructureDriveMaxCount float32, infrastructureFileShareMaxCount float32, infrastructureBucketMaxCount float32, infrastructureVmInstanceGroupMaxCount float32, infrastructureContainerInstanceGroupMaxCount float32, serverGroupInstancesMaxCount float32, serverGroupInstancesMinCount float32, vmInstanceGroupVmInstancesMaxCount float32, containerInstanceGroupContainerInstancesMaxCount float32, vmInstanceMaxDiskSizeMbytes float32, containerInstanceMaxDiskSizeMbytes float32, driveMaxSizeMbytes float32, driveMinSizeMbytes float32, fileShareMinSizeGb float32, fileShareMaxSizeGb float32, bucketMinSizeGb float32, bucketMaxSizeGb float32, showOperatingSystemImagesTab bool, showTemplateAssetsView bool, userResourceServerTypeNameToMaxCount map[string]interface{}, userSshKeysCountMax float32, showLegacyPages bool, showEliChatBot bool, enableCustomRaidConfiguration bool, enableInfrastructureVmInstance bool, enableInfrastructureContainerInstance bool, enableInfrastructureExtensions bool, allowedInfrastructureExtensions []string, allowedServerTypes []string, allowedSites []string, allowedLogicalNetworkProfiles []string, allowedPreCreatedLogicalNetworks []string) *QuotaProfileLimits {
+func NewQuotaProfileLimits(infrastructureServerGroupMaxCount float32, infrastructureDriveMaxCount float32, infrastructureFileShareMaxCount float32, infrastructureBucketMaxCount float32, infrastructureVmInstanceGroupMaxCount float32, infrastructureContainerInstanceGroupMaxCount float32, serverGroupInstancesMaxCount float32, serverGroupInstancesMinCount float32, vmInstanceGroupVmInstancesMaxCount float32, containerInstanceGroupContainerInstancesMaxCount float32, endpointInstanceGroupEndpointInstancesMaxCount float32, vmInstanceMaxDiskSizeMbytes float32, containerInstanceMaxDiskSizeMbytes float32, driveMaxSizeMbytes float32, driveMinSizeMbytes float32, fileShareMinSizeGb float32, fileShareMaxSizeGb float32, bucketMinSizeGb float32, bucketMaxSizeGb float32, showOperatingSystemImagesTab bool, showTemplateAssetsView bool, userResourceServerTypeNameToMaxCount map[string]interface{}, userSshKeysCountMax float32, showLegacyPages bool, showEliChatBot bool, enableCustomRaidConfiguration bool, enableInfrastructureVmInstance bool, enableInfrastructureContainerInstance bool, enableInfrastructureExtensions bool, allowedInfrastructureExtensions []string, allowedServerTypes []string, allowedSites []string, allowedLogicalNetworkProfiles []string, allowedPreCreatedLogicalNetworks []string) *QuotaProfileLimits {
 	this := QuotaProfileLimits{}
 	this.InfrastructureServerGroupMaxCount = infrastructureServerGroupMaxCount
 	this.InfrastructureDriveMaxCount = infrastructureDriveMaxCount
@@ -108,6 +110,7 @@ func NewQuotaProfileLimits(infrastructureServerGroupMaxCount float32, infrastruc
 	this.ServerGroupInstancesMinCount = serverGroupInstancesMinCount
 	this.VmInstanceGroupVmInstancesMaxCount = vmInstanceGroupVmInstancesMaxCount
 	this.ContainerInstanceGroupContainerInstancesMaxCount = containerInstanceGroupContainerInstancesMaxCount
+	this.EndpointInstanceGroupEndpointInstancesMaxCount = endpointInstanceGroupEndpointInstancesMaxCount
 	this.VmInstanceMaxDiskSizeMbytes = vmInstanceMaxDiskSizeMbytes
 	this.ContainerInstanceMaxDiskSizeMbytes = containerInstanceMaxDiskSizeMbytes
 	this.DriveMaxSizeMbytes = driveMaxSizeMbytes
@@ -380,6 +383,30 @@ func (o *QuotaProfileLimits) GetContainerInstanceGroupContainerInstancesMaxCount
 // SetContainerInstanceGroupContainerInstancesMaxCount sets field value
 func (o *QuotaProfileLimits) SetContainerInstanceGroupContainerInstancesMaxCount(v float32) {
 	o.ContainerInstanceGroupContainerInstancesMaxCount = v
+}
+
+// GetEndpointInstanceGroupEndpointInstancesMaxCount returns the EndpointInstanceGroupEndpointInstancesMaxCount field value
+func (o *QuotaProfileLimits) GetEndpointInstanceGroupEndpointInstancesMaxCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.EndpointInstanceGroupEndpointInstancesMaxCount
+}
+
+// GetEndpointInstanceGroupEndpointInstancesMaxCountOk returns a tuple with the EndpointInstanceGroupEndpointInstancesMaxCount field value
+// and a boolean to check if the value has been set.
+func (o *QuotaProfileLimits) GetEndpointInstanceGroupEndpointInstancesMaxCountOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.EndpointInstanceGroupEndpointInstancesMaxCount, true
+}
+
+// SetEndpointInstanceGroupEndpointInstancesMaxCount sets field value
+func (o *QuotaProfileLimits) SetEndpointInstanceGroupEndpointInstancesMaxCount(v float32) {
+	o.EndpointInstanceGroupEndpointInstancesMaxCount = v
 }
 
 // GetVmInstanceMaxDiskSizeMbytes returns the VmInstanceMaxDiskSizeMbytes field value
@@ -954,6 +981,7 @@ func (o QuotaProfileLimits) ToMap() (map[string]interface{}, error) {
 	toSerialize["serverGroupInstancesMinCount"] = o.ServerGroupInstancesMinCount
 	toSerialize["vmInstanceGroupVmInstancesMaxCount"] = o.VmInstanceGroupVmInstancesMaxCount
 	toSerialize["containerInstanceGroupContainerInstancesMaxCount"] = o.ContainerInstanceGroupContainerInstancesMaxCount
+	toSerialize["endpointInstanceGroupEndpointInstancesMaxCount"] = o.EndpointInstanceGroupEndpointInstancesMaxCount
 	toSerialize["vmInstanceMaxDiskSizeMbytes"] = o.VmInstanceMaxDiskSizeMbytes
 	toSerialize["containerInstanceMaxDiskSizeMbytes"] = o.ContainerInstanceMaxDiskSizeMbytes
 	toSerialize["driveMaxSizeMbytes"] = o.DriveMaxSizeMbytes
@@ -1000,6 +1028,7 @@ func (o *QuotaProfileLimits) UnmarshalJSON(data []byte) (err error) {
 		"serverGroupInstancesMinCount",
 		"vmInstanceGroupVmInstancesMaxCount",
 		"containerInstanceGroupContainerInstancesMaxCount",
+		"endpointInstanceGroupEndpointInstancesMaxCount",
 		"vmInstanceMaxDiskSizeMbytes",
 		"containerInstanceMaxDiskSizeMbytes",
 		"driveMaxSizeMbytes",
@@ -1062,6 +1091,7 @@ func (o *QuotaProfileLimits) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "serverGroupInstancesMinCount")
 		delete(additionalProperties, "vmInstanceGroupVmInstancesMaxCount")
 		delete(additionalProperties, "containerInstanceGroupContainerInstancesMaxCount")
+		delete(additionalProperties, "endpointInstanceGroupEndpointInstancesMaxCount")
 		delete(additionalProperties, "vmInstanceMaxDiskSizeMbytes")
 		delete(additionalProperties, "containerInstanceMaxDiskSizeMbytes")
 		delete(additionalProperties, "driveMaxSizeMbytes")

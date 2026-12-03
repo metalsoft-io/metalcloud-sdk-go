@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | Name of the Drive | 
+**Name** | Pointer to **string** | Name of the Drive | [optional] 
 
 ## Methods
 
 ### NewUpdateSharedDriveMeta
 
-`func NewUpdateSharedDriveMeta(name string, ) *UpdateSharedDriveMeta`
+`func NewUpdateSharedDriveMeta() *UpdateSharedDriveMeta`
 
 NewUpdateSharedDriveMeta instantiates a new UpdateSharedDriveMeta object
 This constructor will assign default values to properties that have it defined,
@@ -44,6 +44,11 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+### HasName
+
+`func (o *UpdateSharedDriveMeta) HasName() bool`
+
+HasName returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

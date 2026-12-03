@@ -1295,6 +1295,7 @@ type NetworkFabricAPIGetFabricNetworkDevicesRequest struct {
 	filterIdentifierString *[]string
 	filterServerId *[]string
 	filterHealthStatus *[]string
+	filterConnectivityError *[]string
 	filterDriftDetectionSyncStatus *[]string
 	filterBackupEnabled *[]string
 	filterDriftDetectionEnabled *[]string
@@ -1394,6 +1395,12 @@ func (r NetworkFabricAPIGetFabricNetworkDevicesRequest) FilterHealthStatus(filte
 	return r
 }
 
+// Filter by connectivityError query param.  **Format:** filter.connectivityError&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.connectivityError&#x3D;$btw:John Doe&amp;filter.connectivityError&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
+func (r NetworkFabricAPIGetFabricNetworkDevicesRequest) FilterConnectivityError(filterConnectivityError []string) NetworkFabricAPIGetFabricNetworkDevicesRequest {
+	r.filterConnectivityError = &filterConnectivityError
+	return r
+}
+
 // Filter by driftDetectionSyncStatus query param.  **Format:** filter.driftDetectionSyncStatus&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.driftDetectionSyncStatus&#x3D;$btw:John Doe&amp;filter.driftDetectionSyncStatus&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
 func (r NetworkFabricAPIGetFabricNetworkDevicesRequest) FilterDriftDetectionSyncStatus(filterDriftDetectionSyncStatus []string) NetworkFabricAPIGetFabricNetworkDevicesRequest {
 	r.filterDriftDetectionSyncStatus = &filterDriftDetectionSyncStatus
@@ -1418,7 +1425,7 @@ func (r NetworkFabricAPIGetFabricNetworkDevicesRequest) FilterNetworkFabricId(fi
 	return r
 }
 
-// Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;id:DESC&amp;sortBy&#x3D;identifierString:DESC   **Default Value:** id:ASC  **Available Fields** - id  - identifierString  - status  - siteId  - position  - driver  - managementAddress  - healthStatus  - driftDetectionSyncStatus  - backupEnabled  - driftDetectionEnabled 
+// Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;id:DESC&amp;sortBy&#x3D;identifierString:DESC   **Default Value:** id:ASC  **Available Fields** - id  - identifierString  - status  - siteId  - position  - driver  - managementAddress  - healthStatus  - connectivityErrorTimestamp  - driftDetectionSyncStatus  - backupEnabled  - driftDetectionEnabled 
 func (r NetworkFabricAPIGetFabricNetworkDevicesRequest) SortBy(sortBy []string) NetworkFabricAPIGetFabricNetworkDevicesRequest {
 	r.sortBy = &sortBy
 	return r
@@ -1624,6 +1631,17 @@ func (a *NetworkFabricAPIService) GetFabricNetworkDevicesExecute(r NetworkFabric
 			}
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.healthStatus", t, "form", "multi")
+		}
+	}
+	if r.filterConnectivityError != nil {
+		t := *r.filterConnectivityError
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.connectivityError", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.connectivityError", t, "form", "multi")
 		}
 	}
 	if r.filterDriftDetectionSyncStatus != nil {

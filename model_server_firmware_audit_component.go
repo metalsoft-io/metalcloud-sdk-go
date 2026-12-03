@@ -27,6 +27,14 @@ type ServerFirmwareAuditComponent struct {
 	Name string `json:"name"`
 	// The type of the server component.
 	Type *string `json:"type,omitempty"`
+	// The class of the server component, `other` when the classifier does not recognize it.
+	ComponentClass *string `json:"componentClass,omitempty"`
+	// The hardware vendor of the component.
+	ComponentVendor *string `json:"componentVendor,omitempty"`
+	// The hardware model of the component.
+	ComponentModel *string `json:"componentModel,omitempty"`
+	// The GPU baseboard (HGX tray) the component belongs to.
+	BaseboardId *string `json:"baseboardId,omitempty"`
 	// The firmware version currently installed.
 	CurrentVersion *string `json:"currentVersion,omitempty"`
 	// The firmware version the component is currently set to be upgraded to, if any.
@@ -43,6 +51,8 @@ type ServerFirmwareAuditComponent struct {
 	Upgrades []ServerFirmwareAuditVersionOption `json:"upgrades"`
 	// Versions older than the installed one, newest first.
 	Downgrades []ServerFirmwareAuditVersionOption `json:"downgrades"`
+	// With includePreflight, for a component with a target version: the outcome of every safety check a firmware job would run on it now, in order.
+	Checks []FirmwareCheckResult `json:"checks,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -148,6 +158,134 @@ func (o *ServerFirmwareAuditComponent) HasType() bool {
 // SetType gets a reference to the given string and assigns it to the Type field.
 func (o *ServerFirmwareAuditComponent) SetType(v string) {
 	o.Type = &v
+}
+
+// GetComponentClass returns the ComponentClass field value if set, zero value otherwise.
+func (o *ServerFirmwareAuditComponent) GetComponentClass() string {
+	if o == nil || IsNil(o.ComponentClass) {
+		var ret string
+		return ret
+	}
+	return *o.ComponentClass
+}
+
+// GetComponentClassOk returns a tuple with the ComponentClass field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerFirmwareAuditComponent) GetComponentClassOk() (*string, bool) {
+	if o == nil || IsNil(o.ComponentClass) {
+		return nil, false
+	}
+	return o.ComponentClass, true
+}
+
+// HasComponentClass returns a boolean if a field has been set.
+func (o *ServerFirmwareAuditComponent) HasComponentClass() bool {
+	if o != nil && !IsNil(o.ComponentClass) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentClass gets a reference to the given string and assigns it to the ComponentClass field.
+func (o *ServerFirmwareAuditComponent) SetComponentClass(v string) {
+	o.ComponentClass = &v
+}
+
+// GetComponentVendor returns the ComponentVendor field value if set, zero value otherwise.
+func (o *ServerFirmwareAuditComponent) GetComponentVendor() string {
+	if o == nil || IsNil(o.ComponentVendor) {
+		var ret string
+		return ret
+	}
+	return *o.ComponentVendor
+}
+
+// GetComponentVendorOk returns a tuple with the ComponentVendor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerFirmwareAuditComponent) GetComponentVendorOk() (*string, bool) {
+	if o == nil || IsNil(o.ComponentVendor) {
+		return nil, false
+	}
+	return o.ComponentVendor, true
+}
+
+// HasComponentVendor returns a boolean if a field has been set.
+func (o *ServerFirmwareAuditComponent) HasComponentVendor() bool {
+	if o != nil && !IsNil(o.ComponentVendor) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentVendor gets a reference to the given string and assigns it to the ComponentVendor field.
+func (o *ServerFirmwareAuditComponent) SetComponentVendor(v string) {
+	o.ComponentVendor = &v
+}
+
+// GetComponentModel returns the ComponentModel field value if set, zero value otherwise.
+func (o *ServerFirmwareAuditComponent) GetComponentModel() string {
+	if o == nil || IsNil(o.ComponentModel) {
+		var ret string
+		return ret
+	}
+	return *o.ComponentModel
+}
+
+// GetComponentModelOk returns a tuple with the ComponentModel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerFirmwareAuditComponent) GetComponentModelOk() (*string, bool) {
+	if o == nil || IsNil(o.ComponentModel) {
+		return nil, false
+	}
+	return o.ComponentModel, true
+}
+
+// HasComponentModel returns a boolean if a field has been set.
+func (o *ServerFirmwareAuditComponent) HasComponentModel() bool {
+	if o != nil && !IsNil(o.ComponentModel) {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentModel gets a reference to the given string and assigns it to the ComponentModel field.
+func (o *ServerFirmwareAuditComponent) SetComponentModel(v string) {
+	o.ComponentModel = &v
+}
+
+// GetBaseboardId returns the BaseboardId field value if set, zero value otherwise.
+func (o *ServerFirmwareAuditComponent) GetBaseboardId() string {
+	if o == nil || IsNil(o.BaseboardId) {
+		var ret string
+		return ret
+	}
+	return *o.BaseboardId
+}
+
+// GetBaseboardIdOk returns a tuple with the BaseboardId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerFirmwareAuditComponent) GetBaseboardIdOk() (*string, bool) {
+	if o == nil || IsNil(o.BaseboardId) {
+		return nil, false
+	}
+	return o.BaseboardId, true
+}
+
+// HasBaseboardId returns a boolean if a field has been set.
+func (o *ServerFirmwareAuditComponent) HasBaseboardId() bool {
+	if o != nil && !IsNil(o.BaseboardId) {
+		return true
+	}
+
+	return false
+}
+
+// SetBaseboardId gets a reference to the given string and assigns it to the BaseboardId field.
+func (o *ServerFirmwareAuditComponent) SetBaseboardId(v string) {
+	o.BaseboardId = &v
 }
 
 // GetCurrentVersion returns the CurrentVersion field value if set, zero value otherwise.
@@ -382,6 +520,38 @@ func (o *ServerFirmwareAuditComponent) SetDowngrades(v []ServerFirmwareAuditVers
 	o.Downgrades = v
 }
 
+// GetChecks returns the Checks field value if set, zero value otherwise.
+func (o *ServerFirmwareAuditComponent) GetChecks() []FirmwareCheckResult {
+	if o == nil || IsNil(o.Checks) {
+		var ret []FirmwareCheckResult
+		return ret
+	}
+	return o.Checks
+}
+
+// GetChecksOk returns a tuple with the Checks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerFirmwareAuditComponent) GetChecksOk() ([]FirmwareCheckResult, bool) {
+	if o == nil || IsNil(o.Checks) {
+		return nil, false
+	}
+	return o.Checks, true
+}
+
+// HasChecks returns a boolean if a field has been set.
+func (o *ServerFirmwareAuditComponent) HasChecks() bool {
+	if o != nil && !IsNil(o.Checks) {
+		return true
+	}
+
+	return false
+}
+
+// SetChecks gets a reference to the given []FirmwareCheckResult and assigns it to the Checks field.
+func (o *ServerFirmwareAuditComponent) SetChecks(v []FirmwareCheckResult) {
+	o.Checks = v
+}
+
 func (o ServerFirmwareAuditComponent) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -396,6 +566,18 @@ func (o ServerFirmwareAuditComponent) ToMap() (map[string]interface{}, error) {
 	toSerialize["name"] = o.Name
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
+	}
+	if !IsNil(o.ComponentClass) {
+		toSerialize["componentClass"] = o.ComponentClass
+	}
+	if !IsNil(o.ComponentVendor) {
+		toSerialize["componentVendor"] = o.ComponentVendor
+	}
+	if !IsNil(o.ComponentModel) {
+		toSerialize["componentModel"] = o.ComponentModel
+	}
+	if !IsNil(o.BaseboardId) {
+		toSerialize["baseboardId"] = o.BaseboardId
 	}
 	if !IsNil(o.CurrentVersion) {
 		toSerialize["currentVersion"] = o.CurrentVersion
@@ -415,6 +597,9 @@ func (o ServerFirmwareAuditComponent) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["upgrades"] = o.Upgrades
 	toSerialize["downgrades"] = o.Downgrades
+	if !IsNil(o.Checks) {
+		toSerialize["checks"] = o.Checks
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -465,6 +650,10 @@ func (o *ServerFirmwareAuditComponent) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "componentId")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "type")
+		delete(additionalProperties, "componentClass")
+		delete(additionalProperties, "componentVendor")
+		delete(additionalProperties, "componentModel")
+		delete(additionalProperties, "baseboardId")
 		delete(additionalProperties, "currentVersion")
 		delete(additionalProperties, "targetVersion")
 		delete(additionalProperties, "latestVersion")
@@ -473,6 +662,7 @@ func (o *ServerFirmwareAuditComponent) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "belowMinimumVersion")
 		delete(additionalProperties, "upgrades")
 		delete(additionalProperties, "downgrades")
+		delete(additionalProperties, "checks")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -21,10 +21,10 @@ var _ MappedNullable = &ExtensionInfrastructureLogicalNetwork{}
 
 // ExtensionInfrastructureLogicalNetwork struct for ExtensionInfrastructureLogicalNetwork
 type ExtensionInfrastructureLogicalNetwork struct {
-	// Label of the logical network.
+	// Label of the logical network. Can be set to the label of a public logical network (in which case profileLabel should be omitted) or a label for a private logical network (in which case profileLabel should be provided).
 	Label string `json:"label"`
-	// Logical network profile label.
-	ProfileLabel string `json:"profileLabel"`
+	// Logical network profile label. Used to create a private logical network. If not provided, will search for a public logical network.
+	ProfileLabel *string `json:"profileLabel,omitempty"`
 	// Extra IP allocation for the infrastructure.
 	IpAllocations []ExtensionInfrastructureIpAllocation `json:"ipAllocations,omitempty"`
 	// Extra IP allocation for the infrastructure.
@@ -38,10 +38,9 @@ type _ExtensionInfrastructureLogicalNetwork ExtensionInfrastructureLogicalNetwor
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewExtensionInfrastructureLogicalNetwork(label string, profileLabel string) *ExtensionInfrastructureLogicalNetwork {
+func NewExtensionInfrastructureLogicalNetwork(label string) *ExtensionInfrastructureLogicalNetwork {
 	this := ExtensionInfrastructureLogicalNetwork{}
 	this.Label = label
-	this.ProfileLabel = profileLabel
 	return &this
 }
 
@@ -77,28 +76,36 @@ func (o *ExtensionInfrastructureLogicalNetwork) SetLabel(v string) {
 	o.Label = v
 }
 
-// GetProfileLabel returns the ProfileLabel field value
+// GetProfileLabel returns the ProfileLabel field value if set, zero value otherwise.
 func (o *ExtensionInfrastructureLogicalNetwork) GetProfileLabel() string {
-	if o == nil {
+	if o == nil || IsNil(o.ProfileLabel) {
 		var ret string
 		return ret
 	}
-
-	return o.ProfileLabel
+	return *o.ProfileLabel
 }
 
-// GetProfileLabelOk returns a tuple with the ProfileLabel field value
+// GetProfileLabelOk returns a tuple with the ProfileLabel field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ExtensionInfrastructureLogicalNetwork) GetProfileLabelOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ProfileLabel) {
 		return nil, false
 	}
-	return &o.ProfileLabel, true
+	return o.ProfileLabel, true
 }
 
-// SetProfileLabel sets field value
+// HasProfileLabel returns a boolean if a field has been set.
+func (o *ExtensionInfrastructureLogicalNetwork) HasProfileLabel() bool {
+	if o != nil && !IsNil(o.ProfileLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetProfileLabel gets a reference to the given string and assigns it to the ProfileLabel field.
 func (o *ExtensionInfrastructureLogicalNetwork) SetProfileLabel(v string) {
-	o.ProfileLabel = v
+	o.ProfileLabel = &v
 }
 
 // GetIpAllocations returns the IpAllocations field value if set, zero value otherwise.
@@ -176,7 +183,9 @@ func (o ExtensionInfrastructureLogicalNetwork) MarshalJSON() ([]byte, error) {
 func (o ExtensionInfrastructureLogicalNetwork) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["label"] = o.Label
-	toSerialize["profileLabel"] = o.ProfileLabel
+	if !IsNil(o.ProfileLabel) {
+		toSerialize["profileLabel"] = o.ProfileLabel
+	}
 	if !IsNil(o.IpAllocations) {
 		toSerialize["ipAllocations"] = o.IpAllocations
 	}
@@ -197,7 +206,6 @@ func (o *ExtensionInfrastructureLogicalNetwork) UnmarshalJSON(data []byte) (err 
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"label",
-		"profileLabel",
 	}
 
 	allProperties := make(map[string]interface{})

@@ -21,21 +21,21 @@ var _ MappedNullable = &LdapServer{}
 // LdapServer struct for LdapServer
 type LdapServer struct {
 	// LDAP server URL (e.g. ldap://host:389 or ldaps://host:636)
-	Url map[string]interface{} `json:"url,omitempty"`
+	Url *string `json:"url,omitempty"`
 	// Base DN for user searches
-	SearchBase map[string]interface{} `json:"searchBase,omitempty"`
+	SearchBase *string `json:"searchBase,omitempty"`
 	// LDAP filter for locating user entries
-	SearchFilter map[string]interface{} `json:"searchFilter,omitempty"`
+	SearchFilter *string `json:"searchFilter,omitempty"`
 	// Base DN for group searches
-	GroupSearchBase map[string]interface{} `json:"groupSearchBase,omitempty"`
+	GroupSearchBase *string `json:"groupSearchBase,omitempty"`
 	// LDAP filter for locating group entries
-	GroupSearchFilter map[string]interface{} `json:"groupSearchFilter,omitempty"`
+	GroupSearchFilter *string `json:"groupSearchFilter,omitempty"`
 	// DN of the service account used to bind to the LDAP directory
-	BindDN map[string]interface{} `json:"bindDN,omitempty"`
-	// Password for the LDAP bind account
-	BindCredentials map[string]interface{} `json:"bindCredentials,omitempty"`
+	BindDN *string `json:"bindDN,omitempty"`
+	// Password for the LDAP bind account (write-only; never returned by the API)
+	BindCredentials *string `json:"bindCredentials,omitempty"`
 	// PEM-encoded TLS certificate for LDAPS connections
-	Certificate map[string]interface{} `json:"certificate,omitempty"`
+	Certificate *string `json:"certificate,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -59,19 +59,19 @@ func NewLdapServerWithDefaults() *LdapServer {
 }
 
 // GetUrl returns the Url field value if set, zero value otherwise.
-func (o *LdapServer) GetUrl() map[string]interface{} {
+func (o *LdapServer) GetUrl() string {
 	if o == nil || IsNil(o.Url) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.Url
+	return *o.Url
 }
 
 // GetUrlOk returns a tuple with the Url field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LdapServer) GetUrlOk() (map[string]interface{}, bool) {
+func (o *LdapServer) GetUrlOk() (*string, bool) {
 	if o == nil || IsNil(o.Url) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Url, true
 }
@@ -85,25 +85,25 @@ func (o *LdapServer) HasUrl() bool {
 	return false
 }
 
-// SetUrl gets a reference to the given map[string]interface{} and assigns it to the Url field.
-func (o *LdapServer) SetUrl(v map[string]interface{}) {
-	o.Url = v
+// SetUrl gets a reference to the given string and assigns it to the Url field.
+func (o *LdapServer) SetUrl(v string) {
+	o.Url = &v
 }
 
 // GetSearchBase returns the SearchBase field value if set, zero value otherwise.
-func (o *LdapServer) GetSearchBase() map[string]interface{} {
+func (o *LdapServer) GetSearchBase() string {
 	if o == nil || IsNil(o.SearchBase) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.SearchBase
+	return *o.SearchBase
 }
 
 // GetSearchBaseOk returns a tuple with the SearchBase field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LdapServer) GetSearchBaseOk() (map[string]interface{}, bool) {
+func (o *LdapServer) GetSearchBaseOk() (*string, bool) {
 	if o == nil || IsNil(o.SearchBase) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.SearchBase, true
 }
@@ -117,25 +117,25 @@ func (o *LdapServer) HasSearchBase() bool {
 	return false
 }
 
-// SetSearchBase gets a reference to the given map[string]interface{} and assigns it to the SearchBase field.
-func (o *LdapServer) SetSearchBase(v map[string]interface{}) {
-	o.SearchBase = v
+// SetSearchBase gets a reference to the given string and assigns it to the SearchBase field.
+func (o *LdapServer) SetSearchBase(v string) {
+	o.SearchBase = &v
 }
 
 // GetSearchFilter returns the SearchFilter field value if set, zero value otherwise.
-func (o *LdapServer) GetSearchFilter() map[string]interface{} {
+func (o *LdapServer) GetSearchFilter() string {
 	if o == nil || IsNil(o.SearchFilter) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.SearchFilter
+	return *o.SearchFilter
 }
 
 // GetSearchFilterOk returns a tuple with the SearchFilter field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LdapServer) GetSearchFilterOk() (map[string]interface{}, bool) {
+func (o *LdapServer) GetSearchFilterOk() (*string, bool) {
 	if o == nil || IsNil(o.SearchFilter) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.SearchFilter, true
 }
@@ -149,25 +149,25 @@ func (o *LdapServer) HasSearchFilter() bool {
 	return false
 }
 
-// SetSearchFilter gets a reference to the given map[string]interface{} and assigns it to the SearchFilter field.
-func (o *LdapServer) SetSearchFilter(v map[string]interface{}) {
-	o.SearchFilter = v
+// SetSearchFilter gets a reference to the given string and assigns it to the SearchFilter field.
+func (o *LdapServer) SetSearchFilter(v string) {
+	o.SearchFilter = &v
 }
 
 // GetGroupSearchBase returns the GroupSearchBase field value if set, zero value otherwise.
-func (o *LdapServer) GetGroupSearchBase() map[string]interface{} {
+func (o *LdapServer) GetGroupSearchBase() string {
 	if o == nil || IsNil(o.GroupSearchBase) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.GroupSearchBase
+	return *o.GroupSearchBase
 }
 
 // GetGroupSearchBaseOk returns a tuple with the GroupSearchBase field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LdapServer) GetGroupSearchBaseOk() (map[string]interface{}, bool) {
+func (o *LdapServer) GetGroupSearchBaseOk() (*string, bool) {
 	if o == nil || IsNil(o.GroupSearchBase) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.GroupSearchBase, true
 }
@@ -181,25 +181,25 @@ func (o *LdapServer) HasGroupSearchBase() bool {
 	return false
 }
 
-// SetGroupSearchBase gets a reference to the given map[string]interface{} and assigns it to the GroupSearchBase field.
-func (o *LdapServer) SetGroupSearchBase(v map[string]interface{}) {
-	o.GroupSearchBase = v
+// SetGroupSearchBase gets a reference to the given string and assigns it to the GroupSearchBase field.
+func (o *LdapServer) SetGroupSearchBase(v string) {
+	o.GroupSearchBase = &v
 }
 
 // GetGroupSearchFilter returns the GroupSearchFilter field value if set, zero value otherwise.
-func (o *LdapServer) GetGroupSearchFilter() map[string]interface{} {
+func (o *LdapServer) GetGroupSearchFilter() string {
 	if o == nil || IsNil(o.GroupSearchFilter) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.GroupSearchFilter
+	return *o.GroupSearchFilter
 }
 
 // GetGroupSearchFilterOk returns a tuple with the GroupSearchFilter field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LdapServer) GetGroupSearchFilterOk() (map[string]interface{}, bool) {
+func (o *LdapServer) GetGroupSearchFilterOk() (*string, bool) {
 	if o == nil || IsNil(o.GroupSearchFilter) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.GroupSearchFilter, true
 }
@@ -213,25 +213,25 @@ func (o *LdapServer) HasGroupSearchFilter() bool {
 	return false
 }
 
-// SetGroupSearchFilter gets a reference to the given map[string]interface{} and assigns it to the GroupSearchFilter field.
-func (o *LdapServer) SetGroupSearchFilter(v map[string]interface{}) {
-	o.GroupSearchFilter = v
+// SetGroupSearchFilter gets a reference to the given string and assigns it to the GroupSearchFilter field.
+func (o *LdapServer) SetGroupSearchFilter(v string) {
+	o.GroupSearchFilter = &v
 }
 
 // GetBindDN returns the BindDN field value if set, zero value otherwise.
-func (o *LdapServer) GetBindDN() map[string]interface{} {
+func (o *LdapServer) GetBindDN() string {
 	if o == nil || IsNil(o.BindDN) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.BindDN
+	return *o.BindDN
 }
 
 // GetBindDNOk returns a tuple with the BindDN field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LdapServer) GetBindDNOk() (map[string]interface{}, bool) {
+func (o *LdapServer) GetBindDNOk() (*string, bool) {
 	if o == nil || IsNil(o.BindDN) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.BindDN, true
 }
@@ -245,25 +245,25 @@ func (o *LdapServer) HasBindDN() bool {
 	return false
 }
 
-// SetBindDN gets a reference to the given map[string]interface{} and assigns it to the BindDN field.
-func (o *LdapServer) SetBindDN(v map[string]interface{}) {
-	o.BindDN = v
+// SetBindDN gets a reference to the given string and assigns it to the BindDN field.
+func (o *LdapServer) SetBindDN(v string) {
+	o.BindDN = &v
 }
 
 // GetBindCredentials returns the BindCredentials field value if set, zero value otherwise.
-func (o *LdapServer) GetBindCredentials() map[string]interface{} {
+func (o *LdapServer) GetBindCredentials() string {
 	if o == nil || IsNil(o.BindCredentials) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.BindCredentials
+	return *o.BindCredentials
 }
 
 // GetBindCredentialsOk returns a tuple with the BindCredentials field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LdapServer) GetBindCredentialsOk() (map[string]interface{}, bool) {
+func (o *LdapServer) GetBindCredentialsOk() (*string, bool) {
 	if o == nil || IsNil(o.BindCredentials) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.BindCredentials, true
 }
@@ -277,25 +277,25 @@ func (o *LdapServer) HasBindCredentials() bool {
 	return false
 }
 
-// SetBindCredentials gets a reference to the given map[string]interface{} and assigns it to the BindCredentials field.
-func (o *LdapServer) SetBindCredentials(v map[string]interface{}) {
-	o.BindCredentials = v
+// SetBindCredentials gets a reference to the given string and assigns it to the BindCredentials field.
+func (o *LdapServer) SetBindCredentials(v string) {
+	o.BindCredentials = &v
 }
 
 // GetCertificate returns the Certificate field value if set, zero value otherwise.
-func (o *LdapServer) GetCertificate() map[string]interface{} {
+func (o *LdapServer) GetCertificate() string {
 	if o == nil || IsNil(o.Certificate) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.Certificate
+	return *o.Certificate
 }
 
 // GetCertificateOk returns a tuple with the Certificate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LdapServer) GetCertificateOk() (map[string]interface{}, bool) {
+func (o *LdapServer) GetCertificateOk() (*string, bool) {
 	if o == nil || IsNil(o.Certificate) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Certificate, true
 }
@@ -309,9 +309,9 @@ func (o *LdapServer) HasCertificate() bool {
 	return false
 }
 
-// SetCertificate gets a reference to the given map[string]interface{} and assigns it to the Certificate field.
-func (o *LdapServer) SetCertificate(v map[string]interface{}) {
-	o.Certificate = v
+// SetCertificate gets a reference to the given string and assigns it to the Certificate field.
+func (o *LdapServer) SetCertificate(v string) {
+	o.Certificate = &v
 }
 
 func (o LdapServer) MarshalJSON() ([]byte, error) {

@@ -247,7 +247,7 @@ func (r ServerFirmwareAPIGenerateServersFirmwareUpgradeAuditRequest) Execute() (
 /*
 GenerateServersFirmwareUpgradeAudit Generates a Firmware Upgrade Audit for the specified Servers
 
-Generates a Firmware Upgrade Audit for the specified Servers.
+Generates a Firmware Upgrade Audit for the specified Servers: how every updateable component compares to the versions of its baseline, and the GPU baseboards. With `includePreflight`, it also runs the safety checks an upgrade of the components with a target version would run now (the server status, no other firmware job, the target version, driver support, prerequisites, and on the BMC: no firmware task running, component health, redundant power before a chassis power cycle) and lists the jobs it would create, in order. Nothing is changed or recorded.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ServerFirmwareAPIGenerateServersFirmwareUpgradeAuditRequest
@@ -461,6 +461,11 @@ type ServerFirmwareAPIGetServerComponentsRequest struct {
 	filterFirmwareUpdateTimestamp *[]string
 	filterFirmwareScheduledTimestamp *[]string
 	filterFirmwareStatus *[]string
+	filterType *[]string
+	filterComponentClass *[]string
+	filterComponentVendor *[]string
+	filterComponentModel *[]string
+	filterBaseboardId *[]string
 	sortBy *[]string
 	search *string
 	searchBy *[]string
@@ -532,7 +537,37 @@ func (r ServerFirmwareAPIGetServerComponentsRequest) FilterFirmwareStatus(filter
 	return r
 }
 
-// Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;id:DESC&amp;sortBy&#x3D;externalId:DESC   **Default Value:** id:ASC  **Available Fields** - id  - externalId  - serverId  - name  - firmwareVersion  - firmwareScheduledTimestamp  - firmwareStatus 
+// Filter by type query param.  **Format:** filter.type&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.type&#x3D;$btw:John Doe&amp;filter.type&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
+func (r ServerFirmwareAPIGetServerComponentsRequest) FilterType(filterType []string) ServerFirmwareAPIGetServerComponentsRequest {
+	r.filterType = &filterType
+	return r
+}
+
+// Filter by componentClass query param.  **Format:** filter.componentClass&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.componentClass&#x3D;$btw:John Doe&amp;filter.componentClass&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
+func (r ServerFirmwareAPIGetServerComponentsRequest) FilterComponentClass(filterComponentClass []string) ServerFirmwareAPIGetServerComponentsRequest {
+	r.filterComponentClass = &filterComponentClass
+	return r
+}
+
+// Filter by componentVendor query param.  **Format:** filter.componentVendor&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.componentVendor&#x3D;$btw:John Doe&amp;filter.componentVendor&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
+func (r ServerFirmwareAPIGetServerComponentsRequest) FilterComponentVendor(filterComponentVendor []string) ServerFirmwareAPIGetServerComponentsRequest {
+	r.filterComponentVendor = &filterComponentVendor
+	return r
+}
+
+// Filter by componentModel query param.  **Format:** filter.componentModel&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.componentModel&#x3D;$btw:John Doe&amp;filter.componentModel&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
+func (r ServerFirmwareAPIGetServerComponentsRequest) FilterComponentModel(filterComponentModel []string) ServerFirmwareAPIGetServerComponentsRequest {
+	r.filterComponentModel = &filterComponentModel
+	return r
+}
+
+// Filter by baseboardId query param.  **Format:** filter.baseboardId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.baseboardId&#x3D;$btw:John Doe&amp;filter.baseboardId&#x3D;$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or
+func (r ServerFirmwareAPIGetServerComponentsRequest) FilterBaseboardId(filterBaseboardId []string) ServerFirmwareAPIGetServerComponentsRequest {
+	r.filterBaseboardId = &filterBaseboardId
+	return r
+}
+
+// Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;id:DESC&amp;sortBy&#x3D;externalId:DESC   **Default Value:** id:ASC  **Available Fields** - id  - externalId  - serverId  - name  - firmwareVersion  - firmwareScheduledTimestamp  - firmwareStatus  - componentClass  - baseboardId 
 func (r ServerFirmwareAPIGetServerComponentsRequest) SortBy(sortBy []string) ServerFirmwareAPIGetServerComponentsRequest {
 	r.sortBy = &sortBy
 	return r
@@ -696,6 +731,61 @@ func (a *ServerFirmwareAPIService) GetServerComponentsExecute(r ServerFirmwareAP
 			}
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.firmwareStatus", t, "form", "multi")
+		}
+	}
+	if r.filterType != nil {
+		t := *r.filterType
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.type", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.type", t, "form", "multi")
+		}
+	}
+	if r.filterComponentClass != nil {
+		t := *r.filterComponentClass
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.componentClass", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.componentClass", t, "form", "multi")
+		}
+	}
+	if r.filterComponentVendor != nil {
+		t := *r.filterComponentVendor
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.componentVendor", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.componentVendor", t, "form", "multi")
+		}
+	}
+	if r.filterComponentModel != nil {
+		t := *r.filterComponentModel
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.componentModel", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.componentModel", t, "form", "multi")
+		}
+	}
+	if r.filterBaseboardId != nil {
+		t := *r.filterBaseboardId
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.baseboardId", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.baseboardId", t, "form", "multi")
 		}
 	}
 	if r.sortBy != nil {
@@ -984,6 +1074,117 @@ func (a *ServerFirmwareAPIService) ScheduleServerFirmwareUpgradeExecute(r Server
 	return localVarHTTPResponse, nil
 }
 
+type ServerFirmwareAPIServerFirmwareSearchDryRunRequest struct {
+	ctx context.Context
+	ApiService *ServerFirmwareAPIService
+	serverId int64
+	serverFirmwareSearchDryRun *ServerFirmwareSearchDryRun
+}
+
+func (r ServerFirmwareAPIServerFirmwareSearchDryRunRequest) ServerFirmwareSearchDryRun(serverFirmwareSearchDryRun ServerFirmwareSearchDryRun) ServerFirmwareAPIServerFirmwareSearchDryRunRequest {
+	r.serverFirmwareSearchDryRun = &serverFirmwareSearchDryRun
+	return r
+}
+
+func (r ServerFirmwareAPIServerFirmwareSearchDryRunRequest) Execute() (*IServerFirmwareBinaryResponse, *http.Response, error) {
+	return r.ApiService.ServerFirmwareSearchDryRunExecute(r)
+}
+
+/*
+ServerFirmwareSearchDryRun Dry run of the firmware binary search for a server
+
+Runs the firmware binary search a firmware upgrade would use for the updateable components of the server and reports, per component, the binaries that matched and the rules used, and the binaries that were rejected and why. Searches the server baseline unless baselineId or catalogIds is given, so a new catalog can be validated before any baseline references it. Nothing is stored and no job is created.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param serverId
+ @return ServerFirmwareAPIServerFirmwareSearchDryRunRequest
+*/
+func (a *ServerFirmwareAPIService) ServerFirmwareSearchDryRun(ctx context.Context, serverId int64) ServerFirmwareAPIServerFirmwareSearchDryRunRequest {
+	return ServerFirmwareAPIServerFirmwareSearchDryRunRequest{
+		ApiService: a,
+		ctx: ctx,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return IServerFirmwareBinaryResponse
+func (a *ServerFirmwareAPIService) ServerFirmwareSearchDryRunExecute(r ServerFirmwareAPIServerFirmwareSearchDryRunRequest) (*IServerFirmwareBinaryResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *IServerFirmwareBinaryResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ServerFirmwareAPIService.ServerFirmwareSearchDryRun")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/servers/{serverId}/firmware/actions/search-dry-run"
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.serverFirmwareSearchDryRun
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ServerFirmwareAPIUpdateServerComponentRequest struct {
 	ctx context.Context
 	ApiService *ServerFirmwareAPIService
@@ -1005,7 +1206,7 @@ func (r ServerFirmwareAPIUpdateServerComponentRequest) Execute() (*ServerCompone
 /*
 UpdateServerComponent Updates a Server Component
 
-Updates a Server Component
+Updates a Server Component. A `firmwareTargetVersion` that comes from a firmware bundle package delivered to a target other components share (an HGX tray: every tray component targets `FirmwareInventory/HGX_0`) is set on every component the package updates, each to the version of its own step, because the BMC applies the whole package; resetting it to null clears them together.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param serverId
@@ -1201,7 +1402,7 @@ type ServerFirmwareAPIUpgradeFirmwareOfServerRequest struct {
 	serverId int64
 }
 
-func (r ServerFirmwareAPIUpgradeFirmwareOfServerRequest) Execute() (*JobInfo, *http.Response, error) {
+func (r ServerFirmwareAPIUpgradeFirmwareOfServerRequest) Execute() (*FirmwareJobInfo, *http.Response, error) {
 	return r.ApiService.UpgradeFirmwareOfServerExecute(r)
 }
 
@@ -1223,13 +1424,13 @@ func (a *ServerFirmwareAPIService) UpgradeFirmwareOfServer(ctx context.Context, 
 }
 
 // Execute executes the request
-//  @return JobInfo
-func (a *ServerFirmwareAPIService) UpgradeFirmwareOfServerExecute(r ServerFirmwareAPIUpgradeFirmwareOfServerRequest) (*JobInfo, *http.Response, error) {
+//  @return FirmwareJobInfo
+func (a *ServerFirmwareAPIService) UpgradeFirmwareOfServerExecute(r ServerFirmwareAPIUpgradeFirmwareOfServerRequest) (*FirmwareJobInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *JobInfo
+		localVarReturnValue  *FirmwareJobInfo
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ServerFirmwareAPIService.UpgradeFirmwareOfServer")

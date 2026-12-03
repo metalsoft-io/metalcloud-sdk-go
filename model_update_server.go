@@ -24,8 +24,12 @@ type UpdateServer struct {
 	ServerTypeId *int64 `json:"serverTypeId,omitempty"`
 	// The Management Address of the server.
 	ManagementAddress *string `json:"managementAddress,omitempty"`
+	// The port of the Redfish API on the server BMC. When not set, the default HTTPS port is used.
+	RedfishPort NullableFloat32 `json:"redfishPort,omitempty"`
 	// The username to use.
 	Username *string `json:"username,omitempty"`
+	// The vendor of the server.
+	Vendor *string `json:"vendor,omitempty"`
 	// The cleanup policy id of the server.
 	ServerCleanupPolicyId NullableInt64 `json:"serverCleanupPolicyId,omitempty"`
 	// The target firmware baseline id on the server.
@@ -52,6 +56,10 @@ type UpdateServer struct {
 	Tags []string `json:"tags,omitempty"`
 	// Resource Pool ID
 	ResourcePoolId NullableInt64 `json:"resourcePoolId,omitempty"`
+	// Whether health monitoring is enabled for this server. Combined with the site policy: the server is polled only when both allow it. Defaults to true.
+	HealthMonitoringEnabled *bool `json:"healthMonitoringEnabled,omitempty"`
+	// Whether scheduled firmware upgrades are enabled for this server. Combined with the site policy: the server is upgraded automatically only when both allow it. Defaults to true.
+	FirmwareScheduledUpgradesEnabled *bool `json:"firmwareScheduledUpgradesEnabled,omitempty"`
 	// The password to use.
 	Password *string `json:"password,omitempty"`
 	// The status of the server.
@@ -75,6 +83,10 @@ func NewUpdateServer() *UpdateServer {
 	this.FirmwareBackupEnabled = &firmwareBackupEnabled
 	var firmwareDriftDetectionEnabled bool = true
 	this.FirmwareDriftDetectionEnabled = &firmwareDriftDetectionEnabled
+	var healthMonitoringEnabled bool = true
+	this.HealthMonitoringEnabled = &healthMonitoringEnabled
+	var firmwareScheduledUpgradesEnabled bool = true
+	this.FirmwareScheduledUpgradesEnabled = &firmwareScheduledUpgradesEnabled
 	return &this
 }
 
@@ -87,6 +99,10 @@ func NewUpdateServerWithDefaults() *UpdateServer {
 	this.FirmwareBackupEnabled = &firmwareBackupEnabled
 	var firmwareDriftDetectionEnabled bool = true
 	this.FirmwareDriftDetectionEnabled = &firmwareDriftDetectionEnabled
+	var healthMonitoringEnabled bool = true
+	this.HealthMonitoringEnabled = &healthMonitoringEnabled
+	var firmwareScheduledUpgradesEnabled bool = true
+	this.FirmwareScheduledUpgradesEnabled = &firmwareScheduledUpgradesEnabled
 	return &this
 }
 
@@ -154,6 +170,48 @@ func (o *UpdateServer) SetManagementAddress(v string) {
 	o.ManagementAddress = &v
 }
 
+// GetRedfishPort returns the RedfishPort field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateServer) GetRedfishPort() float32 {
+	if o == nil || IsNil(o.RedfishPort.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.RedfishPort.Get()
+}
+
+// GetRedfishPortOk returns a tuple with the RedfishPort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateServer) GetRedfishPortOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RedfishPort.Get(), o.RedfishPort.IsSet()
+}
+
+// HasRedfishPort returns a boolean if a field has been set.
+func (o *UpdateServer) HasRedfishPort() bool {
+	if o != nil && o.RedfishPort.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRedfishPort gets a reference to the given NullableFloat32 and assigns it to the RedfishPort field.
+func (o *UpdateServer) SetRedfishPort(v float32) {
+	o.RedfishPort.Set(&v)
+}
+// SetRedfishPortNil sets the value for RedfishPort to be an explicit nil
+func (o *UpdateServer) SetRedfishPortNil() {
+	o.RedfishPort.Set(nil)
+}
+
+// UnsetRedfishPort ensures that no value is present for RedfishPort, not even an explicit nil
+func (o *UpdateServer) UnsetRedfishPort() {
+	o.RedfishPort.Unset()
+}
+
 // GetUsername returns the Username field value if set, zero value otherwise.
 func (o *UpdateServer) GetUsername() string {
 	if o == nil || IsNil(o.Username) {
@@ -184,6 +242,38 @@ func (o *UpdateServer) HasUsername() bool {
 // SetUsername gets a reference to the given string and assigns it to the Username field.
 func (o *UpdateServer) SetUsername(v string) {
 	o.Username = &v
+}
+
+// GetVendor returns the Vendor field value if set, zero value otherwise.
+func (o *UpdateServer) GetVendor() string {
+	if o == nil || IsNil(o.Vendor) {
+		var ret string
+		return ret
+	}
+	return *o.Vendor
+}
+
+// GetVendorOk returns a tuple with the Vendor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateServer) GetVendorOk() (*string, bool) {
+	if o == nil || IsNil(o.Vendor) {
+		return nil, false
+	}
+	return o.Vendor, true
+}
+
+// HasVendor returns a boolean if a field has been set.
+func (o *UpdateServer) HasVendor() bool {
+	if o != nil && !IsNil(o.Vendor) {
+		return true
+	}
+
+	return false
+}
+
+// SetVendor gets a reference to the given string and assigns it to the Vendor field.
+func (o *UpdateServer) SetVendor(v string) {
+	o.Vendor = &v
 }
 
 // GetServerCleanupPolicyId returns the ServerCleanupPolicyId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -642,6 +732,70 @@ func (o *UpdateServer) UnsetResourcePoolId() {
 	o.ResourcePoolId.Unset()
 }
 
+// GetHealthMonitoringEnabled returns the HealthMonitoringEnabled field value if set, zero value otherwise.
+func (o *UpdateServer) GetHealthMonitoringEnabled() bool {
+	if o == nil || IsNil(o.HealthMonitoringEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.HealthMonitoringEnabled
+}
+
+// GetHealthMonitoringEnabledOk returns a tuple with the HealthMonitoringEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateServer) GetHealthMonitoringEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.HealthMonitoringEnabled) {
+		return nil, false
+	}
+	return o.HealthMonitoringEnabled, true
+}
+
+// HasHealthMonitoringEnabled returns a boolean if a field has been set.
+func (o *UpdateServer) HasHealthMonitoringEnabled() bool {
+	if o != nil && !IsNil(o.HealthMonitoringEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetHealthMonitoringEnabled gets a reference to the given bool and assigns it to the HealthMonitoringEnabled field.
+func (o *UpdateServer) SetHealthMonitoringEnabled(v bool) {
+	o.HealthMonitoringEnabled = &v
+}
+
+// GetFirmwareScheduledUpgradesEnabled returns the FirmwareScheduledUpgradesEnabled field value if set, zero value otherwise.
+func (o *UpdateServer) GetFirmwareScheduledUpgradesEnabled() bool {
+	if o == nil || IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.FirmwareScheduledUpgradesEnabled
+}
+
+// GetFirmwareScheduledUpgradesEnabledOk returns a tuple with the FirmwareScheduledUpgradesEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateServer) GetFirmwareScheduledUpgradesEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		return nil, false
+	}
+	return o.FirmwareScheduledUpgradesEnabled, true
+}
+
+// HasFirmwareScheduledUpgradesEnabled returns a boolean if a field has been set.
+func (o *UpdateServer) HasFirmwareScheduledUpgradesEnabled() bool {
+	if o != nil && !IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetFirmwareScheduledUpgradesEnabled gets a reference to the given bool and assigns it to the FirmwareScheduledUpgradesEnabled field.
+func (o *UpdateServer) SetFirmwareScheduledUpgradesEnabled(v bool) {
+	o.FirmwareScheduledUpgradesEnabled = &v
+}
+
 // GetPassword returns the Password field value if set, zero value otherwise.
 func (o *UpdateServer) GetPassword() string {
 	if o == nil || IsNil(o.Password) {
@@ -786,8 +940,14 @@ func (o UpdateServer) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ManagementAddress) {
 		toSerialize["managementAddress"] = o.ManagementAddress
 	}
+	if o.RedfishPort.IsSet() {
+		toSerialize["redfishPort"] = o.RedfishPort.Get()
+	}
 	if !IsNil(o.Username) {
 		toSerialize["username"] = o.Username
+	}
+	if !IsNil(o.Vendor) {
+		toSerialize["vendor"] = o.Vendor
 	}
 	if o.ServerCleanupPolicyId.IsSet() {
 		toSerialize["serverCleanupPolicyId"] = o.ServerCleanupPolicyId.Get()
@@ -828,6 +988,12 @@ func (o UpdateServer) ToMap() (map[string]interface{}, error) {
 	if o.ResourcePoolId.IsSet() {
 		toSerialize["resourcePoolId"] = o.ResourcePoolId.Get()
 	}
+	if !IsNil(o.HealthMonitoringEnabled) {
+		toSerialize["healthMonitoringEnabled"] = o.HealthMonitoringEnabled
+	}
+	if !IsNil(o.FirmwareScheduledUpgradesEnabled) {
+		toSerialize["firmwareScheduledUpgradesEnabled"] = o.FirmwareScheduledUpgradesEnabled
+	}
 	if !IsNil(o.Password) {
 		toSerialize["password"] = o.Password
 	}
@@ -864,7 +1030,9 @@ func (o *UpdateServer) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "serverTypeId")
 		delete(additionalProperties, "managementAddress")
+		delete(additionalProperties, "redfishPort")
 		delete(additionalProperties, "username")
+		delete(additionalProperties, "vendor")
 		delete(additionalProperties, "serverCleanupPolicyId")
 		delete(additionalProperties, "targetFirmwareBaselineId")
 		delete(additionalProperties, "firmwareBackupEnabled")
@@ -878,6 +1046,8 @@ func (o *UpdateServer) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "inventoryId")
 		delete(additionalProperties, "tags")
 		delete(additionalProperties, "resourcePoolId")
+		delete(additionalProperties, "healthMonitoringEnabled")
+		delete(additionalProperties, "firmwareScheduledUpgradesEnabled")
 		delete(additionalProperties, "password")
 		delete(additionalProperties, "serverStatus")
 		delete(additionalProperties, "serverClass")

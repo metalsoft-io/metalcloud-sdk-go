@@ -21,6 +21,7 @@ type ReplaceConfigurationRequest struct {
 	AuthConfiguration *AuthConfiguration
 	GatewayConfiguration *GatewayConfiguration
 	ImageBuilderConfiguration *ImageBuilderConfiguration
+	InventoryConfiguration *InventoryConfiguration
 	NotificationConfiguration *NotificationConfiguration
 	PlatformConfiguration *PlatformConfiguration
 	TunnelConfiguration *TunnelConfiguration
@@ -44,6 +45,13 @@ func GatewayConfigurationAsReplaceConfigurationRequest(v *GatewayConfiguration) 
 func ImageBuilderConfigurationAsReplaceConfigurationRequest(v *ImageBuilderConfiguration) ReplaceConfigurationRequest {
 	return ReplaceConfigurationRequest{
 		ImageBuilderConfiguration: v,
+	}
+}
+
+// InventoryConfigurationAsReplaceConfigurationRequest is a convenience function that returns InventoryConfiguration wrapped in ReplaceConfigurationRequest
+func InventoryConfigurationAsReplaceConfigurationRequest(v *InventoryConfiguration) ReplaceConfigurationRequest {
+	return ReplaceConfigurationRequest{
+		InventoryConfiguration: v,
 	}
 }
 
@@ -112,6 +120,19 @@ func (dst *ReplaceConfigurationRequest) UnmarshalJSON(data []byte) error {
 		dst.ImageBuilderConfiguration = nil
 	}
 
+	// try to unmarshal data into InventoryConfiguration
+	err = json.Unmarshal(data, &dst.InventoryConfiguration)
+	if err == nil {
+		jsonInventoryConfiguration, _ := json.Marshal(dst.InventoryConfiguration)
+		if string(jsonInventoryConfiguration) == "{}" { // empty struct
+			dst.InventoryConfiguration = nil
+		} else {
+			match++
+		}
+	} else {
+		dst.InventoryConfiguration = nil
+	}
+
 	// try to unmarshal data into NotificationConfiguration
 	err = json.Unmarshal(data, &dst.NotificationConfiguration)
 	if err == nil {
@@ -156,6 +177,7 @@ func (dst *ReplaceConfigurationRequest) UnmarshalJSON(data []byte) error {
 		dst.AuthConfiguration = nil
 		dst.GatewayConfiguration = nil
 		dst.ImageBuilderConfiguration = nil
+		dst.InventoryConfiguration = nil
 		dst.NotificationConfiguration = nil
 		dst.PlatformConfiguration = nil
 		dst.TunnelConfiguration = nil
@@ -164,10 +186,6 @@ func (dst *ReplaceConfigurationRequest) UnmarshalJSON(data []byte) error {
 	} else if match == 1 {
 		return nil // exactly one match
 	} else { // no match
-		if err != nil {
-			return fmt.Errorf("data failed to match schemas in oneOf(ReplaceConfigurationRequest): %v", err)
-		}
-
 		return fmt.Errorf("data failed to match schemas in oneOf(ReplaceConfigurationRequest)")
 	}
 }
@@ -184,6 +202,10 @@ func (src ReplaceConfigurationRequest) MarshalJSON() ([]byte, error) {
 
 	if src.ImageBuilderConfiguration != nil {
 		return json.Marshal(&src.ImageBuilderConfiguration)
+	}
+
+	if src.InventoryConfiguration != nil {
+		return json.Marshal(&src.InventoryConfiguration)
 	}
 
 	if src.NotificationConfiguration != nil {
@@ -218,6 +240,10 @@ func (obj *ReplaceConfigurationRequest) GetActualInstance() (interface{}) {
 		return obj.ImageBuilderConfiguration
 	}
 
+	if obj.InventoryConfiguration != nil {
+		return obj.InventoryConfiguration
+	}
+
 	if obj.NotificationConfiguration != nil {
 		return obj.NotificationConfiguration
 	}
@@ -246,6 +272,10 @@ func (obj ReplaceConfigurationRequest) GetActualInstanceValue() (interface{}) {
 
 	if obj.ImageBuilderConfiguration != nil {
 		return *obj.ImageBuilderConfiguration
+	}
+
+	if obj.InventoryConfiguration != nil {
+		return *obj.InventoryConfiguration
 	}
 
 	if obj.NotificationConfiguration != nil {

@@ -88,7 +88,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -160,7 +160,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -233,7 +233,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -304,7 +304,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -377,7 +377,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -391,7 +391,7 @@ Name | Type | Description  | Notes
 
 ## GetContainerInstanceOSInstallationData
 
-> ContainerInstanceContextOSInstallationData GetContainerInstanceOSInstallationData(ctx, infrastructureId, containerInstanceId).Usage(usage).RemoveEmpty(removeEmpty).Execute()
+> ContainerInstanceContextOSInstallationData GetContainerInstanceOSInstallationData(ctx, infrastructureId, containerInstanceId).RemoveEmpty(removeEmpty).Usage(usage).Execute()
 
 Get Container instance OS installation data
 
@@ -410,12 +410,12 @@ import (
 func main() {
 	infrastructureId := int64(789) // int64 | 
 	containerInstanceId := int64(789) // int64 | 
-	usage := openapiclient.VariableUsageType("HTTPRequest") // VariableUsageType | Filter by variable usage (optional)
 	removeEmpty := int32(56) // int32 | Remove empty fields from the response (optional)
+	usage := openapiclient.VariableUsageType("HTTPRequest") // VariableUsageType | Filter by variable usage (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ContainerInstanceAPI.GetContainerInstanceOSInstallationData(context.Background(), infrastructureId, containerInstanceId).Usage(usage).RemoveEmpty(removeEmpty).Execute()
+	resp, r, err := apiClient.ContainerInstanceAPI.GetContainerInstanceOSInstallationData(context.Background(), infrastructureId, containerInstanceId).RemoveEmpty(removeEmpty).Usage(usage).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ContainerInstanceAPI.GetContainerInstanceOSInstallationData``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -443,8 +443,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **usage** | [**VariableUsageType**](VariableUsageType.md) | Filter by variable usage | 
  **removeEmpty** | **int32** | Remove empty fields from the response | 
+ **usage** | [**VariableUsageType**](VariableUsageType.md) | Filter by variable usage | 
 
 ### Return type
 
@@ -452,7 +452,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -525,7 +525,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -598,7 +598,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -671,7 +671,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -767,7 +767,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -840,7 +840,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -911,7 +911,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -982,7 +982,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1053,7 +1053,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1130,7 +1130,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 

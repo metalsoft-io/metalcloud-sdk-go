@@ -27,9 +27,8 @@ func Test_sdk_UsersAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		var userId int64
-		var delegateId int64
 
-		resp, httpRes, err := apiClient.UsersAPI.AddUserDelegate(context.Background(), userId, delegateId).Execute()
+		resp, httpRes, err := apiClient.UsersAPI.AddUserDelegate(context.Background(), userId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

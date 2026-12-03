@@ -29,8 +29,8 @@ Name | Type | Description | Notes
 **AccountId** | Pointer to **int64** | The account ID of the user | [optional] 
 **Provider** | Pointer to **string** | The provider of the user | [optional] [default to "built-in"]
 **PasswordLastChangedTimestamp** | Pointer to **string** | The timestamp when the user last changed their password | [optional] 
+**ServiceAccountSubject** | Pointer to **NullableString** | The subject (the provider token&#39;s sub claim) a service account signs in with. Null for users who are not service accounts. | [optional] 
 **ApiKeyLastChangedTimestamp** | Pointer to **string** | The timestamp when the user API key was last regenerated | [optional] 
-**ApiKeyValidityDuration** | Pointer to **int32** | Per-user override for the API key validity duration in seconds; 0 means the API key never expires; unset means the account or global setting applies (MS-10501). Accepted range: 0 - 4294967295. | [optional] 
 
 ## Methods
 
@@ -676,6 +676,41 @@ SetPasswordLastChangedTimestamp sets PasswordLastChangedTimestamp field to given
 
 HasPasswordLastChangedTimestamp returns a boolean if a field has been set.
 
+### GetServiceAccountSubject
+
+`func (o *UpdateUser) GetServiceAccountSubject() string`
+
+GetServiceAccountSubject returns the ServiceAccountSubject field if non-nil, zero value otherwise.
+
+### GetServiceAccountSubjectOk
+
+`func (o *UpdateUser) GetServiceAccountSubjectOk() (*string, bool)`
+
+GetServiceAccountSubjectOk returns a tuple with the ServiceAccountSubject field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServiceAccountSubject
+
+`func (o *UpdateUser) SetServiceAccountSubject(v string)`
+
+SetServiceAccountSubject sets ServiceAccountSubject field to given value.
+
+### HasServiceAccountSubject
+
+`func (o *UpdateUser) HasServiceAccountSubject() bool`
+
+HasServiceAccountSubject returns a boolean if a field has been set.
+
+### SetServiceAccountSubjectNil
+
+`func (o *UpdateUser) SetServiceAccountSubjectNil(b bool)`
+
+ SetServiceAccountSubjectNil sets the value for ServiceAccountSubject to be an explicit nil
+
+### UnsetServiceAccountSubject
+`func (o *UpdateUser) UnsetServiceAccountSubject()`
+
+UnsetServiceAccountSubject ensures that no value is present for ServiceAccountSubject, not even an explicit nil
 ### GetApiKeyLastChangedTimestamp
 
 `func (o *UpdateUser) GetApiKeyLastChangedTimestamp() string`
@@ -700,31 +735,6 @@ SetApiKeyLastChangedTimestamp sets ApiKeyLastChangedTimestamp field to given val
 `func (o *UpdateUser) HasApiKeyLastChangedTimestamp() bool`
 
 HasApiKeyLastChangedTimestamp returns a boolean if a field has been set.
-
-### GetApiKeyValidityDuration
-
-`func (o *UpdateUser) GetApiKeyValidityDuration() int32`
-
-GetApiKeyValidityDuration returns the ApiKeyValidityDuration field if non-nil, zero value otherwise.
-
-### GetApiKeyValidityDurationOk
-
-`func (o *UpdateUser) GetApiKeyValidityDurationOk() (*int32, bool)`
-
-GetApiKeyValidityDurationOk returns a tuple with the ApiKeyValidityDuration field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetApiKeyValidityDuration
-
-`func (o *UpdateUser) SetApiKeyValidityDuration(v int32)`
-
-SetApiKeyValidityDuration sets ApiKeyValidityDuration field to given value.
-
-### HasApiKeyValidityDuration
-
-`func (o *UpdateUser) HasApiKeyValidityDuration() bool`
-
-HasApiKeyValidityDuration returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

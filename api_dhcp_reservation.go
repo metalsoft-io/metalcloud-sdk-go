@@ -146,8 +146,8 @@ type DHCPReservationAPIDeleteDhcpReservationRequest struct {
 	ctx context.Context
 	ApiService *DHCPReservationAPIService
 	siteId int64
-	ipVersion string
 	id int64
+	ipVersion string
 	ifMatch *string
 }
 
@@ -166,17 +166,17 @@ DeleteDhcpReservation Delete a DHCP reservation
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param siteId
- @param ipVersion
  @param id
+ @param ipVersion
  @return DHCPReservationAPIDeleteDhcpReservationRequest
 */
-func (a *DHCPReservationAPIService) DeleteDhcpReservation(ctx context.Context, siteId int64, ipVersion string, id int64) DHCPReservationAPIDeleteDhcpReservationRequest {
+func (a *DHCPReservationAPIService) DeleteDhcpReservation(ctx context.Context, siteId int64, id int64, ipVersion string) DHCPReservationAPIDeleteDhcpReservationRequest {
 	return DHCPReservationAPIDeleteDhcpReservationRequest{
 		ApiService: a,
 		ctx: ctx,
 		siteId: siteId,
-		ipVersion: ipVersion,
 		id: id,
+		ipVersion: ipVersion,
 	}
 }
 
@@ -195,8 +195,8 @@ func (a *DHCPReservationAPIService) DeleteDhcpReservationExecute(r DHCPReservati
 
 	localVarPath := localBasePath + "/api/v2/sites/{siteId}/dhcp/{ipVersion}/reservations/{id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"ipVersion"+"}", url.PathEscape(parameterValueToString(r.ipVersion, "ipVersion")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"ipVersion"+"}", url.PathEscape(parameterValueToString(r.ipVersion, "ipVersion")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -254,8 +254,8 @@ type DHCPReservationAPIGetDhcpReservationRequest struct {
 	ctx context.Context
 	ApiService *DHCPReservationAPIService
 	siteId int64
-	ipVersion string
 	id int64
+	ipVersion string
 }
 
 func (r DHCPReservationAPIGetDhcpReservationRequest) Execute() (*DhcpReservation, *http.Response, error) {
@@ -267,17 +267,17 @@ GetDhcpReservation Get a DHCP reservation
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param siteId
- @param ipVersion
  @param id
+ @param ipVersion
  @return DHCPReservationAPIGetDhcpReservationRequest
 */
-func (a *DHCPReservationAPIService) GetDhcpReservation(ctx context.Context, siteId int64, ipVersion string, id int64) DHCPReservationAPIGetDhcpReservationRequest {
+func (a *DHCPReservationAPIService) GetDhcpReservation(ctx context.Context, siteId int64, id int64, ipVersion string) DHCPReservationAPIGetDhcpReservationRequest {
 	return DHCPReservationAPIGetDhcpReservationRequest{
 		ApiService: a,
 		ctx: ctx,
 		siteId: siteId,
-		ipVersion: ipVersion,
 		id: id,
+		ipVersion: ipVersion,
 	}
 }
 
@@ -298,8 +298,8 @@ func (a *DHCPReservationAPIService) GetDhcpReservationExecute(r DHCPReservationA
 
 	localVarPath := localBasePath + "/api/v2/sites/{siteId}/dhcp/{ipVersion}/reservations/{id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"ipVersion"+"}", url.PathEscape(parameterValueToString(r.ipVersion, "ipVersion")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"ipVersion"+"}", url.PathEscape(parameterValueToString(r.ipVersion, "ipVersion")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -678,8 +678,8 @@ type DHCPReservationAPIUpdateDhcpReservationRequest struct {
 	ctx context.Context
 	ApiService *DHCPReservationAPIService
 	siteId int64
-	ipVersion string
 	id int64
+	ipVersion string
 	dhcpReservationUpdate *DhcpReservationUpdate
 	ifMatch *string
 }
@@ -705,17 +705,17 @@ UpdateDhcpReservation Update a DHCP reservation
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param siteId
- @param ipVersion
  @param id
+ @param ipVersion
  @return DHCPReservationAPIUpdateDhcpReservationRequest
 */
-func (a *DHCPReservationAPIService) UpdateDhcpReservation(ctx context.Context, siteId int64, ipVersion string, id int64) DHCPReservationAPIUpdateDhcpReservationRequest {
+func (a *DHCPReservationAPIService) UpdateDhcpReservation(ctx context.Context, siteId int64, id int64, ipVersion string) DHCPReservationAPIUpdateDhcpReservationRequest {
 	return DHCPReservationAPIUpdateDhcpReservationRequest{
 		ApiService: a,
 		ctx: ctx,
 		siteId: siteId,
-		ipVersion: ipVersion,
 		id: id,
+		ipVersion: ipVersion,
 	}
 }
 
@@ -736,8 +736,8 @@ func (a *DHCPReservationAPIService) UpdateDhcpReservationExecute(r DHCPReservati
 
 	localVarPath := localBasePath + "/api/v2/sites/{siteId}/dhcp/{ipVersion}/reservations/{id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"ipVersion"+"}", url.PathEscape(parameterValueToString(r.ipVersion, "ipVersion")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"ipVersion"+"}", url.PathEscape(parameterValueToString(r.ipVersion, "ipVersion")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

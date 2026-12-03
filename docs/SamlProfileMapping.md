@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**UserExternalIdentifier** | **map[string]interface{}** | SAML assertion attribute used as the unique user identifier | 
-**Username** | **map[string]interface{}** | SAML assertion attribute mapped to the username | 
-**Email** | **map[string]interface{}** | SAML assertion attribute mapped to the email address | 
-**Role** | **map[string]interface{}** | SAML assertion attribute mapped to the user role | 
-**Group** | **map[string]interface{}** | SAML assertion attribute containing group memberships | 
+**UserExternalIdentifier** | **string** | SAML assertion attribute used as the unique user identifier | 
+**Username** | **string** | SAML assertion attribute mapped to the username | 
+**Email** | **string** | SAML assertion attribute mapped to the email address | 
+**Role** | **string** | SAML assertion attribute mapped to the user role | 
+**Group** | **string** | SAML assertion attribute containing group memberships | 
 
 ## Methods
 
 ### NewSamlProfileMapping
 
-`func NewSamlProfileMapping(userExternalIdentifier map[string]interface{}, username map[string]interface{}, email map[string]interface{}, role map[string]interface{}, group map[string]interface{}, ) *SamlProfileMapping`
+`func NewSamlProfileMapping(userExternalIdentifier string, username string, email string, role string, group string, ) *SamlProfileMapping`
 
 NewSamlProfileMapping instantiates a new SamlProfileMapping object
 This constructor will assign default values to properties that have it defined,
@@ -31,100 +31,100 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetUserExternalIdentifier
 
-`func (o *SamlProfileMapping) GetUserExternalIdentifier() map[string]interface{}`
+`func (o *SamlProfileMapping) GetUserExternalIdentifier() string`
 
 GetUserExternalIdentifier returns the UserExternalIdentifier field if non-nil, zero value otherwise.
 
 ### GetUserExternalIdentifierOk
 
-`func (o *SamlProfileMapping) GetUserExternalIdentifierOk() (*map[string]interface{}, bool)`
+`func (o *SamlProfileMapping) GetUserExternalIdentifierOk() (*string, bool)`
 
 GetUserExternalIdentifierOk returns a tuple with the UserExternalIdentifier field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUserExternalIdentifier
 
-`func (o *SamlProfileMapping) SetUserExternalIdentifier(v map[string]interface{})`
+`func (o *SamlProfileMapping) SetUserExternalIdentifier(v string)`
 
 SetUserExternalIdentifier sets UserExternalIdentifier field to given value.
 
 
 ### GetUsername
 
-`func (o *SamlProfileMapping) GetUsername() map[string]interface{}`
+`func (o *SamlProfileMapping) GetUsername() string`
 
 GetUsername returns the Username field if non-nil, zero value otherwise.
 
 ### GetUsernameOk
 
-`func (o *SamlProfileMapping) GetUsernameOk() (*map[string]interface{}, bool)`
+`func (o *SamlProfileMapping) GetUsernameOk() (*string, bool)`
 
 GetUsernameOk returns a tuple with the Username field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUsername
 
-`func (o *SamlProfileMapping) SetUsername(v map[string]interface{})`
+`func (o *SamlProfileMapping) SetUsername(v string)`
 
 SetUsername sets Username field to given value.
 
 
 ### GetEmail
 
-`func (o *SamlProfileMapping) GetEmail() map[string]interface{}`
+`func (o *SamlProfileMapping) GetEmail() string`
 
 GetEmail returns the Email field if non-nil, zero value otherwise.
 
 ### GetEmailOk
 
-`func (o *SamlProfileMapping) GetEmailOk() (*map[string]interface{}, bool)`
+`func (o *SamlProfileMapping) GetEmailOk() (*string, bool)`
 
 GetEmailOk returns a tuple with the Email field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEmail
 
-`func (o *SamlProfileMapping) SetEmail(v map[string]interface{})`
+`func (o *SamlProfileMapping) SetEmail(v string)`
 
 SetEmail sets Email field to given value.
 
 
 ### GetRole
 
-`func (o *SamlProfileMapping) GetRole() map[string]interface{}`
+`func (o *SamlProfileMapping) GetRole() string`
 
 GetRole returns the Role field if non-nil, zero value otherwise.
 
 ### GetRoleOk
 
-`func (o *SamlProfileMapping) GetRoleOk() (*map[string]interface{}, bool)`
+`func (o *SamlProfileMapping) GetRoleOk() (*string, bool)`
 
 GetRoleOk returns a tuple with the Role field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRole
 
-`func (o *SamlProfileMapping) SetRole(v map[string]interface{})`
+`func (o *SamlProfileMapping) SetRole(v string)`
 
 SetRole sets Role field to given value.
 
 
 ### GetGroup
 
-`func (o *SamlProfileMapping) GetGroup() map[string]interface{}`
+`func (o *SamlProfileMapping) GetGroup() string`
 
 GetGroup returns the Group field if non-nil, zero value otherwise.
 
 ### GetGroupOk
 
-`func (o *SamlProfileMapping) GetGroupOk() (*map[string]interface{}, bool)`
+`func (o *SamlProfileMapping) GetGroupOk() (*string, bool)`
 
 GetGroupOk returns a tuple with the Group field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroup
 
-`func (o *SamlProfileMapping) SetGroup(v map[string]interface{})`
+`func (o *SamlProfileMapping) SetGroup(v string)`
 
 SetGroup sets Group field to given value.
 

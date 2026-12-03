@@ -43,6 +43,8 @@ type VMPool struct {
 	Status string `json:"status"`
 	// External identifier of the VM Pool
 	ExternalIdentifier *string `json:"externalIdentifier,omitempty"`
+	// Whether health monitoring is enabled for this VM Pool. Combined with the site policy: the VM Pool is checked only when both allow it. Defaults to true.
+	HealthMonitoringEnabled *bool `json:"healthMonitoringEnabled,omitempty"`
 	// Flag to indicate if the VM Pool is in maintenance mode. 1 for true, 0 for false. Default is 0.
 	InMaintenance *float32 `json:"inMaintenance,omitempty"`
 	// Flag to indicate if the VM Pool is experimental. 1 for true, 0 for false. Default is 0.
@@ -82,6 +84,8 @@ func NewVMPool(id int64, siteId int64, datacenterName string, managementHost str
 	this.Name = name
 	this.Type = type_
 	this.Status = status
+	var healthMonitoringEnabled bool = true
+	this.HealthMonitoringEnabled = &healthMonitoringEnabled
 	this.NetworkFabricId = networkFabricId
 	this.CreatedTimestamp = createdTimestamp
 	this.UpdatedTimestamp = updatedTimestamp
@@ -93,6 +97,8 @@ func NewVMPool(id int64, siteId int64, datacenterName string, managementHost str
 // but it doesn't guarantee that properties required by API are set
 func NewVMPoolWithDefaults() *VMPool {
 	this := VMPool{}
+	var healthMonitoringEnabled bool = true
+	this.HealthMonitoringEnabled = &healthMonitoringEnabled
 	return &this
 }
 
@@ -382,6 +388,38 @@ func (o *VMPool) HasExternalIdentifier() bool {
 // SetExternalIdentifier gets a reference to the given string and assigns it to the ExternalIdentifier field.
 func (o *VMPool) SetExternalIdentifier(v string) {
 	o.ExternalIdentifier = &v
+}
+
+// GetHealthMonitoringEnabled returns the HealthMonitoringEnabled field value if set, zero value otherwise.
+func (o *VMPool) GetHealthMonitoringEnabled() bool {
+	if o == nil || IsNil(o.HealthMonitoringEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.HealthMonitoringEnabled
+}
+
+// GetHealthMonitoringEnabledOk returns a tuple with the HealthMonitoringEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VMPool) GetHealthMonitoringEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.HealthMonitoringEnabled) {
+		return nil, false
+	}
+	return o.HealthMonitoringEnabled, true
+}
+
+// HasHealthMonitoringEnabled returns a boolean if a field has been set.
+func (o *VMPool) HasHealthMonitoringEnabled() bool {
+	if o != nil && !IsNil(o.HealthMonitoringEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetHealthMonitoringEnabled gets a reference to the given bool and assigns it to the HealthMonitoringEnabled field.
+func (o *VMPool) SetHealthMonitoringEnabled(v bool) {
+	o.HealthMonitoringEnabled = &v
 }
 
 // GetInMaintenance returns the InMaintenance field value if set, zero value otherwise.
@@ -707,6 +745,9 @@ func (o VMPool) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ExternalIdentifier) {
 		toSerialize["externalIdentifier"] = o.ExternalIdentifier
 	}
+	if !IsNil(o.HealthMonitoringEnabled) {
+		toSerialize["healthMonitoringEnabled"] = o.HealthMonitoringEnabled
+	}
 	if !IsNil(o.InMaintenance) {
 		toSerialize["inMaintenance"] = o.InMaintenance
 	}
@@ -795,6 +836,7 @@ func (o *VMPool) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "username")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "externalIdentifier")
+		delete(additionalProperties, "healthMonitoringEnabled")
 		delete(additionalProperties, "inMaintenance")
 		delete(additionalProperties, "isExperimental")
 		delete(additionalProperties, "networkFabricId")

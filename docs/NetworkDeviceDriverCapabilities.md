@@ -6,12 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Driver** | **string** | The network device driver. | 
 **ActivationActions** | [**[]NetworkDeviceActivationAction**](NetworkDeviceActivationAction.md) | Onboarding actions that are valid for this driver. | 
+**ConfiguresRoutedInterfaces** | **bool** | Whether MetalSoft can put a port of this driver in routed mode and configure its IP addresses, as point-to-point links and port IP addresses need. | 
 
 ## Methods
 
 ### NewNetworkDeviceDriverCapabilities
 
-`func NewNetworkDeviceDriverCapabilities(driver string, activationActions []NetworkDeviceActivationAction, ) *NetworkDeviceDriverCapabilities`
+`func NewNetworkDeviceDriverCapabilities(driver string, activationActions []NetworkDeviceActivationAction, configuresRoutedInterfaces bool, ) *NetworkDeviceDriverCapabilities`
 
 NewNetworkDeviceDriverCapabilities instantiates a new NetworkDeviceDriverCapabilities object
 This constructor will assign default values to properties that have it defined,
@@ -64,6 +65,26 @@ and a boolean to check if the value has been set.
 `func (o *NetworkDeviceDriverCapabilities) SetActivationActions(v []NetworkDeviceActivationAction)`
 
 SetActivationActions sets ActivationActions field to given value.
+
+
+### GetConfiguresRoutedInterfaces
+
+`func (o *NetworkDeviceDriverCapabilities) GetConfiguresRoutedInterfaces() bool`
+
+GetConfiguresRoutedInterfaces returns the ConfiguresRoutedInterfaces field if non-nil, zero value otherwise.
+
+### GetConfiguresRoutedInterfacesOk
+
+`func (o *NetworkDeviceDriverCapabilities) GetConfiguresRoutedInterfacesOk() (*bool, bool)`
+
+GetConfiguresRoutedInterfacesOk returns a tuple with the ConfiguresRoutedInterfaces field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConfiguresRoutedInterfaces
+
+`func (o *NetworkDeviceDriverCapabilities) SetConfiguresRoutedInterfaces(v bool)`
+
+SetConfiguresRoutedInterfaces sets ConfiguresRoutedInterfaces field to given value.
 
 
 

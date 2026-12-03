@@ -64,6 +64,8 @@ type ServerInstanceConfiguration struct {
 	DeployType string `json:"deployType"`
 	// Product Instance deploy status
 	DeployStatus string `json:"deployStatus"`
+	// Set while a deployment leaves this Server Instance untouched because its Server is defective or unhealthy. Cleared once the Server Instance deploys for real.
+	DeploySkip *ServerInstanceDeploySkip `json:"deploySkip,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -784,6 +786,38 @@ func (o *ServerInstanceConfiguration) SetDeployStatus(v string) {
 	o.DeployStatus = v
 }
 
+// GetDeploySkip returns the DeploySkip field value if set, zero value otherwise.
+func (o *ServerInstanceConfiguration) GetDeploySkip() ServerInstanceDeploySkip {
+	if o == nil || IsNil(o.DeploySkip) {
+		var ret ServerInstanceDeploySkip
+		return ret
+	}
+	return *o.DeploySkip
+}
+
+// GetDeploySkipOk returns a tuple with the DeploySkip field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerInstanceConfiguration) GetDeploySkipOk() (*ServerInstanceDeploySkip, bool) {
+	if o == nil || IsNil(o.DeploySkip) {
+		return nil, false
+	}
+	return o.DeploySkip, true
+}
+
+// HasDeploySkip returns a boolean if a field has been set.
+func (o *ServerInstanceConfiguration) HasDeploySkip() bool {
+	if o != nil && !IsNil(o.DeploySkip) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeploySkip gets a reference to the given ServerInstanceDeploySkip and assigns it to the DeploySkip field.
+func (o *ServerInstanceConfiguration) SetDeploySkip(v ServerInstanceDeploySkip) {
+	o.DeploySkip = &v
+}
+
 func (o ServerInstanceConfiguration) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -851,6 +885,9 @@ func (o ServerInstanceConfiguration) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["deployType"] = o.DeployType
 	toSerialize["deployStatus"] = o.DeployStatus
+	if !IsNil(o.DeploySkip) {
+		toSerialize["deploySkip"] = o.DeploySkip
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -922,6 +959,7 @@ func (o *ServerInstanceConfiguration) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "emptyEdit")
 		delete(additionalProperties, "deployType")
 		delete(additionalProperties, "deployStatus")
+		delete(additionalProperties, "deploySkip")
 		o.AdditionalProperties = additionalProperties
 	}
 

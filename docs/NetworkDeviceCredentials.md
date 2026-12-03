@@ -7,11 +7,6 @@ Name | Type | Description | Notes
 **Username** | **string** |  | 
 **Password** | **string** |  | 
 **SnmpPassword** | Pointer to **string** | The SNMP password of the network device. | [optional] 
-**Host** | **string** |  | 
-**Port** | **int32** |  | 
-**Datacenter** | **string** |  | 
-**Driver** | **string** |  | 
-**Hostname** | **string** |  | 
 **ApiUsername** | Pointer to **string** | The username to access the network device API, if different from the management username. | [optional] 
 **ApiPassword** | Pointer to **string** | The password to access the network device API, if different from the management password. | [optional] 
 
@@ -19,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewNetworkDeviceCredentials
 
-`func NewNetworkDeviceCredentials(username string, password string, host string, port int32, datacenter string, driver string, hostname string, ) *NetworkDeviceCredentials`
+`func NewNetworkDeviceCredentials(username string, password string, ) *NetworkDeviceCredentials`
 
 NewNetworkDeviceCredentials instantiates a new NetworkDeviceCredentials object
 This constructor will assign default values to properties that have it defined,
@@ -98,106 +93,6 @@ SetSnmpPassword sets SnmpPassword field to given value.
 `func (o *NetworkDeviceCredentials) HasSnmpPassword() bool`
 
 HasSnmpPassword returns a boolean if a field has been set.
-
-### GetHost
-
-`func (o *NetworkDeviceCredentials) GetHost() string`
-
-GetHost returns the Host field if non-nil, zero value otherwise.
-
-### GetHostOk
-
-`func (o *NetworkDeviceCredentials) GetHostOk() (*string, bool)`
-
-GetHostOk returns a tuple with the Host field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetHost
-
-`func (o *NetworkDeviceCredentials) SetHost(v string)`
-
-SetHost sets Host field to given value.
-
-
-### GetPort
-
-`func (o *NetworkDeviceCredentials) GetPort() int32`
-
-GetPort returns the Port field if non-nil, zero value otherwise.
-
-### GetPortOk
-
-`func (o *NetworkDeviceCredentials) GetPortOk() (*int32, bool)`
-
-GetPortOk returns a tuple with the Port field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPort
-
-`func (o *NetworkDeviceCredentials) SetPort(v int32)`
-
-SetPort sets Port field to given value.
-
-
-### GetDatacenter
-
-`func (o *NetworkDeviceCredentials) GetDatacenter() string`
-
-GetDatacenter returns the Datacenter field if non-nil, zero value otherwise.
-
-### GetDatacenterOk
-
-`func (o *NetworkDeviceCredentials) GetDatacenterOk() (*string, bool)`
-
-GetDatacenterOk returns a tuple with the Datacenter field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDatacenter
-
-`func (o *NetworkDeviceCredentials) SetDatacenter(v string)`
-
-SetDatacenter sets Datacenter field to given value.
-
-
-### GetDriver
-
-`func (o *NetworkDeviceCredentials) GetDriver() string`
-
-GetDriver returns the Driver field if non-nil, zero value otherwise.
-
-### GetDriverOk
-
-`func (o *NetworkDeviceCredentials) GetDriverOk() (*string, bool)`
-
-GetDriverOk returns a tuple with the Driver field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDriver
-
-`func (o *NetworkDeviceCredentials) SetDriver(v string)`
-
-SetDriver sets Driver field to given value.
-
-
-### GetHostname
-
-`func (o *NetworkDeviceCredentials) GetHostname() string`
-
-GetHostname returns the Hostname field if non-nil, zero value otherwise.
-
-### GetHostnameOk
-
-`func (o *NetworkDeviceCredentials) GetHostnameOk() (*string, bool)`
-
-GetHostnameOk returns a tuple with the Hostname field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetHostname
-
-`func (o *NetworkDeviceCredentials) SetHostname(v string)`
-
-SetHostname sets Hostname field to given value.
-
 
 ### GetApiUsername
 

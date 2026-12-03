@@ -22,7 +22,7 @@ var _ MappedNullable = &UsersProvider{}
 // UsersProvider struct for UsersProvider
 type UsersProvider struct {
 	// Whether built-in user authentication is enabled
-	BuiltIn map[string]interface{} `json:"built-in"`
+	BuiltIn bool `json:"built-in"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _UsersProvider UsersProvider
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUsersProvider(builtIn map[string]interface{}) *UsersProvider {
+func NewUsersProvider(builtIn bool) *UsersProvider {
 	this := UsersProvider{}
 	this.BuiltIn = builtIn
 	return &this
@@ -47,9 +47,9 @@ func NewUsersProviderWithDefaults() *UsersProvider {
 }
 
 // GetBuiltIn returns the BuiltIn field value
-func (o *UsersProvider) GetBuiltIn() map[string]interface{} {
+func (o *UsersProvider) GetBuiltIn() bool {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret bool
 		return ret
 	}
 
@@ -58,15 +58,15 @@ func (o *UsersProvider) GetBuiltIn() map[string]interface{} {
 
 // GetBuiltInOk returns a tuple with the BuiltIn field value
 // and a boolean to check if the value has been set.
-func (o *UsersProvider) GetBuiltInOk() (map[string]interface{}, bool) {
+func (o *UsersProvider) GetBuiltInOk() (*bool, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.BuiltIn, true
+	return &o.BuiltIn, true
 }
 
 // SetBuiltIn sets field value
-func (o *UsersProvider) SetBuiltIn(v map[string]interface{}) {
+func (o *UsersProvider) SetBuiltIn(v bool) {
 	o.BuiltIn = v
 }
 

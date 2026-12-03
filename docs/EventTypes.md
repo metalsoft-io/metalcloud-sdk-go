@@ -285,6 +285,14 @@
 
 * `SERVER_FIRMWARE_COMPONENT_UPGRADE_FAILED` (value: `"server_firmware_component_upgrade_failed"`)
 
+* `SERVER_FIRMWARE_UPGRADE_REFUSED` (value: `"server_firmware_upgrade_refused"`)
+
+* `SERVER_FIRMWARE_BUNDLE_STARTED` (value: `"server_firmware_bundle_started"`)
+
+* `SERVER_FIRMWARE_BUNDLE_FINISHED` (value: `"server_firmware_bundle_finished"`)
+
+* `SERVER_FIRMWARE_TARGET_CLEARED` (value: `"server_firmware_target_cleared"`)
+
 * `SERVER_FIRMWARE_COMPONENT_UPGRADE_FINISHED` (value: `"server_firmware_component_upgrade_finished"`)
 
 * `SERVER_FIRMWARE_COMPONENT_UPGRADE_SCHEDULED` (value: `"server_firmware_component_upgrade_scheduled"`)
@@ -300,6 +308,8 @@
 * `SERVER_CONFIGURATION_DRIFT_DETECTED` (value: `"server_configuration_drift_detected"`)
 
 * `SERVER_FIRMWARE_BASELINE_DRIFT_DETECTED` (value: `"server_firmware_baseline_drift_detected"`)
+
+* `SYSTEM_MONITOR_ALERT` (value: `"system_monitor_alert"`)
 
 * `SERVER_FIRMWARE_DRIFT_TARGET_SYNCED` (value: `"server_firmware_drift_target_synced"`)
 
@@ -428,6 +438,12 @@
 * `USER_ACCESS_LEVEL_SET` (value: `"user_access_level_set"`)
 
 * `USER_API_KEY_REGENERATED` (value: `"user_api_key_regenerated"`)
+
+* `USER_API_TOKEN_CREATED` (value: `"user_api_token_created"`)
+
+* `USER_API_TOKEN_REGENERATED` (value: `"user_api_token_regenerated"`)
+
+* `USER_API_TOKEN_DELETED` (value: `"user_api_token_deleted"`)
 
 * `USER_ARCHIVED` (value: `"user_archived"`)
 
@@ -591,9 +607,21 @@
 
 * `USER_API_KEY_EXPIRED` (value: `"user_api_key_expired"`)
 
+* `USER_API_TOKEN_EXPIRED` (value: `"user_api_token_expired"`)
+
+* `USER_API_TOKEN_PAUSED` (value: `"user_api_token_paused"`)
+
 * `USER_SESSIONS_TERMINATED` (value: `"user_sessions_terminated"`)
 
+* `USER_CLI_LOGIN_APPROVED` (value: `"user_cli_login_approved"`)
+
+* `USER_CLI_LOGIN_DENIED` (value: `"user_cli_login_denied"`)
+
+* `USER_SERVICE_ACCOUNT_SIGNED_IN` (value: `"user_service_account_signed_in"`)
+
 * `SERVER_HEALTH_STATE_DEGRADED` (value: `"server_health_state_degraded"`)
+
+* `SERVER_SKIPPED_DURING_DEPLOY` (value: `"server_skipped_during_deploy"`)
 
 * `SERVER_HEALTH_STATE_IMPROVED` (value: `"server_health_state_improved"`)
 
@@ -614,6 +642,10 @@
 * `NETWORK_DEVICE_HEALTH_STATE_DEGRADED` (value: `"network_device_health_state_degraded"`)
 
 * `NETWORK_DEVICE_HEALTH_STATE_IMPROVED` (value: `"network_device_health_state_improved"`)
+
+* `NETWORK_DEVICE_CONNECTIVITY_ERROR` (value: `"network_device_connectivity_error"`)
+
+* `NETWORK_DEVICE_CONNECTIVITY_RESTORED` (value: `"network_device_connectivity_restored"`)
 
 * `VM_POOL_HOST_HEALTH_STATE_DEGRADED` (value: `"vm_pool_host_health_state_degraded"`)
 

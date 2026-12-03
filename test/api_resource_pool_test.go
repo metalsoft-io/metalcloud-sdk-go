@@ -93,7 +93,7 @@ func Test_sdk_ResourcePoolAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var resourcePoolId float32
+		var resourcePoolId int64
 
 		resp, httpRes, err := apiClient.ResourcePoolAPI.GetResourcePool(context.Background(), resourcePoolId).Execute()
 

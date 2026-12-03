@@ -457,7 +457,7 @@ func (a *BucketAPIService) GetBucketConfigInfoExecute(r BucketAPIGetBucketConfig
 type BucketAPIGetBucketCredentialsRequest struct {
 	ctx context.Context
 	ApiService *BucketAPIService
-	infrastructureId float32
+	infrastructureId int64
 	bucketId int64
 }
 
@@ -475,7 +475,7 @@ Returns Bucket credentials
  @param bucketId
  @return BucketAPIGetBucketCredentialsRequest
 */
-func (a *BucketAPIService) GetBucketCredentials(ctx context.Context, infrastructureId float32, bucketId int64) BucketAPIGetBucketCredentialsRequest {
+func (a *BucketAPIService) GetBucketCredentials(ctx context.Context, infrastructureId int64, bucketId int64) BucketAPIGetBucketCredentialsRequest {
 	return BucketAPIGetBucketCredentialsRequest{
 		ApiService: a,
 		ctx: ctx,

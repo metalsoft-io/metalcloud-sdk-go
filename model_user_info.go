@@ -35,6 +35,8 @@ type UserInfo struct {
 	IsArchived bool `json:"isArchived"`
 	// The account ID of the user
 	AccountId *int64 `json:"accountId,omitempty"`
+	// The provider of the user
+	Provider string `json:"provider"`
 	// User ID
 	Id int64 `json:"id"`
 	// Revision of the user
@@ -54,7 +56,7 @@ type _UserInfo UserInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUserInfo(displayName string, emailStatus string, language string, lastLoginTimestamp string, accessLevel string, isArchived bool, id int64, revision int64, email string, createdTimestamp string) *UserInfo {
+func NewUserInfo(displayName string, emailStatus string, language string, lastLoginTimestamp string, accessLevel string, isArchived bool, provider string, id int64, revision int64, email string, createdTimestamp string) *UserInfo {
 	this := UserInfo{}
 	this.DisplayName = displayName
 	this.EmailStatus = emailStatus
@@ -62,6 +64,7 @@ func NewUserInfo(displayName string, emailStatus string, language string, lastLo
 	this.LastLoginTimestamp = lastLoginTimestamp
 	this.AccessLevel = accessLevel
 	this.IsArchived = isArchived
+	this.Provider = provider
 	this.Id = id
 	this.Revision = revision
 	this.Email = email
@@ -74,6 +77,8 @@ func NewUserInfo(displayName string, emailStatus string, language string, lastLo
 // but it doesn't guarantee that properties required by API are set
 func NewUserInfoWithDefaults() *UserInfo {
 	this := UserInfo{}
+	var provider string = "built-in"
+	this.Provider = provider
 	return &this
 }
 
@@ -253,6 +258,30 @@ func (o *UserInfo) SetAccountId(v int64) {
 	o.AccountId = &v
 }
 
+// GetProvider returns the Provider field value
+func (o *UserInfo) GetProvider() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value
+// and a boolean to check if the value has been set.
+func (o *UserInfo) GetProviderOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Provider, true
+}
+
+// SetProvider sets field value
+func (o *UserInfo) SetProvider(v string) {
+	o.Provider = v
+}
+
 // GetId returns the Id field value
 func (o *UserInfo) GetId() int64 {
 	if o == nil {
@@ -400,6 +429,7 @@ func (o UserInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AccountId) {
 		toSerialize["accountId"] = o.AccountId
 	}
+	toSerialize["provider"] = o.Provider
 	toSerialize["id"] = o.Id
 	toSerialize["revision"] = o.Revision
 	toSerialize["email"] = o.Email
@@ -426,6 +456,7 @@ func (o *UserInfo) UnmarshalJSON(data []byte) (err error) {
 		"lastLoginTimestamp",
 		"accessLevel",
 		"isArchived",
+		"provider",
 		"id",
 		"revision",
 		"email",
@@ -466,6 +497,7 @@ func (o *UserInfo) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "accessLevel")
 		delete(additionalProperties, "isArchived")
 		delete(additionalProperties, "accountId")
+		delete(additionalProperties, "provider")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "revision")
 		delete(additionalProperties, "email")

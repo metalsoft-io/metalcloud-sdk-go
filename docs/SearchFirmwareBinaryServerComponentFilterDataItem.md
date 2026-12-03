@@ -4,21 +4,27 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Vendor** | **string** | Discriminator field set to supermicro | 
-**Id** | **int64** | ID of the Supermicro component filter | 
+**ComponentClass** | [**ServerComponentClass**](ServerComponentClass.md) | Class of the server component, as assigned by the firmware component classifier | 
+**ComponentModel** | Pointer to **string** | Model of the server component | [optional] 
+**Pci** | Pointer to [**PciIds**](PciIds.md) | PCI ids of the server component | [optional] 
+**Vendor** | **string** | Discriminator field set to nvidia | 
+**Id** | **int64** | ID of the server component | 
 **ComponentId** | **string** | Component ID for Supermicro | 
 **ServerModel** | **string** | Server model for Supermicro | 
 **Submodel** | **string** | Submodel for Lenovo | 
 **SerialNumber** | **string** | Serial number for Lenovo | 
-**ComponentName** | **string** | Component name for Lenovo | 
+**ComponentName** | **string** | Component name for Lenovo; gpu takes the binaries declared for GPUs (componentClass gpu) | 
 **DeviceClass** | **string** | Device class for HP | 
 **Targets** | **[]string** | Targets for HP | 
+**RedfishMemberId** | **string** | Redfish member id of the component in the firmware inventory, matched against the bundle step target patterns | 
+**BaseboardId** | Pointer to **string** | GPU baseboard (HGX tray) the component belongs to | [optional] 
+**Platform** | **string** | Server platform: server vendor and model, e.g. \&quot;NVIDIA DGXH100\&quot;. Matched against the bundle supported systems ignoring case and whitespace (\&quot;NVIDIA DGX H100\&quot; is the same platform). | 
 
 ## Methods
 
 ### NewSearchFirmwareBinaryServerComponentFilterDataItem
 
-`func NewSearchFirmwareBinaryServerComponentFilterDataItem(vendor string, id int64, componentId string, serverModel string, submodel string, serialNumber string, componentName string, deviceClass string, targets []string, ) *SearchFirmwareBinaryServerComponentFilterDataItem`
+`func NewSearchFirmwareBinaryServerComponentFilterDataItem(componentClass ServerComponentClass, vendor string, id int64, componentId string, serverModel string, submodel string, serialNumber string, componentName string, deviceClass string, targets []string, redfishMemberId string, platform string, ) *SearchFirmwareBinaryServerComponentFilterDataItem`
 
 NewSearchFirmwareBinaryServerComponentFilterDataItem instantiates a new SearchFirmwareBinaryServerComponentFilterDataItem object
 This constructor will assign default values to properties that have it defined,
@@ -32,6 +38,76 @@ will change when the set of required properties is changed
 NewSearchFirmwareBinaryServerComponentFilterDataItemWithDefaults instantiates a new SearchFirmwareBinaryServerComponentFilterDataItem object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetComponentClass
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) GetComponentClass() ServerComponentClass`
+
+GetComponentClass returns the ComponentClass field if non-nil, zero value otherwise.
+
+### GetComponentClassOk
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) GetComponentClassOk() (*ServerComponentClass, bool)`
+
+GetComponentClassOk returns a tuple with the ComponentClass field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentClass
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) SetComponentClass(v ServerComponentClass)`
+
+SetComponentClass sets ComponentClass field to given value.
+
+
+### GetComponentModel
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) GetComponentModel() string`
+
+GetComponentModel returns the ComponentModel field if non-nil, zero value otherwise.
+
+### GetComponentModelOk
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) GetComponentModelOk() (*string, bool)`
+
+GetComponentModelOk returns a tuple with the ComponentModel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentModel
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) SetComponentModel(v string)`
+
+SetComponentModel sets ComponentModel field to given value.
+
+### HasComponentModel
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) HasComponentModel() bool`
+
+HasComponentModel returns a boolean if a field has been set.
+
+### GetPci
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) GetPci() PciIds`
+
+GetPci returns the Pci field if non-nil, zero value otherwise.
+
+### GetPciOk
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) GetPciOk() (*PciIds, bool)`
+
+GetPciOk returns a tuple with the Pci field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPci
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) SetPci(v PciIds)`
+
+SetPci sets Pci field to given value.
+
+### HasPci
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) HasPci() bool`
+
+HasPci returns a boolean if a field has been set.
 
 ### GetVendor
 
@@ -211,6 +287,71 @@ and a boolean to check if the value has been set.
 `func (o *SearchFirmwareBinaryServerComponentFilterDataItem) SetTargets(v []string)`
 
 SetTargets sets Targets field to given value.
+
+
+### GetRedfishMemberId
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) GetRedfishMemberId() string`
+
+GetRedfishMemberId returns the RedfishMemberId field if non-nil, zero value otherwise.
+
+### GetRedfishMemberIdOk
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) GetRedfishMemberIdOk() (*string, bool)`
+
+GetRedfishMemberIdOk returns a tuple with the RedfishMemberId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRedfishMemberId
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) SetRedfishMemberId(v string)`
+
+SetRedfishMemberId sets RedfishMemberId field to given value.
+
+
+### GetBaseboardId
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) GetBaseboardId() string`
+
+GetBaseboardId returns the BaseboardId field if non-nil, zero value otherwise.
+
+### GetBaseboardIdOk
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) GetBaseboardIdOk() (*string, bool)`
+
+GetBaseboardIdOk returns a tuple with the BaseboardId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBaseboardId
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) SetBaseboardId(v string)`
+
+SetBaseboardId sets BaseboardId field to given value.
+
+### HasBaseboardId
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) HasBaseboardId() bool`
+
+HasBaseboardId returns a boolean if a field has been set.
+
+### GetPlatform
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) GetPlatform() string`
+
+GetPlatform returns the Platform field if non-nil, zero value otherwise.
+
+### GetPlatformOk
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) GetPlatformOk() (*string, bool)`
+
+GetPlatformOk returns a tuple with the Platform field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPlatform
+
+`func (o *SearchFirmwareBinaryServerComponentFilterDataItem) SetPlatform(v string)`
+
+SetPlatform sets Platform field to given value.
 
 
 

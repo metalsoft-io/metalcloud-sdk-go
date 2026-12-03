@@ -27,6 +27,10 @@ type ServerFirmwareAudit struct {
 	Baseline *ServerFirmwareAuditBaseline `json:"baseline,omitempty"`
 	// The audit of every updateable component. Absent when the server could not be audited.
 	Components []ServerFirmwareAuditComponent `json:"components,omitempty"`
+	// The GPU baseboards (HGX trays) of the server, with their updateable components.
+	Baseboards []ServerFirmwareAuditBaseboard `json:"baseboards,omitempty"`
+	// With includePreflight: the safety checks and the jobs of an upgrade of the components with a target version, started now. Nothing is changed.
+	Preflight *ServerFirmwareAuditPreflight `json:"preflight,omitempty"`
 	// Set when this server could not be audited; the other servers are unaffected.
 	Error *ServerFirmwareAuditError `json:"error,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -140,6 +144,70 @@ func (o *ServerFirmwareAudit) SetComponents(v []ServerFirmwareAuditComponent) {
 	o.Components = v
 }
 
+// GetBaseboards returns the Baseboards field value if set, zero value otherwise.
+func (o *ServerFirmwareAudit) GetBaseboards() []ServerFirmwareAuditBaseboard {
+	if o == nil || IsNil(o.Baseboards) {
+		var ret []ServerFirmwareAuditBaseboard
+		return ret
+	}
+	return o.Baseboards
+}
+
+// GetBaseboardsOk returns a tuple with the Baseboards field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerFirmwareAudit) GetBaseboardsOk() ([]ServerFirmwareAuditBaseboard, bool) {
+	if o == nil || IsNil(o.Baseboards) {
+		return nil, false
+	}
+	return o.Baseboards, true
+}
+
+// HasBaseboards returns a boolean if a field has been set.
+func (o *ServerFirmwareAudit) HasBaseboards() bool {
+	if o != nil && !IsNil(o.Baseboards) {
+		return true
+	}
+
+	return false
+}
+
+// SetBaseboards gets a reference to the given []ServerFirmwareAuditBaseboard and assigns it to the Baseboards field.
+func (o *ServerFirmwareAudit) SetBaseboards(v []ServerFirmwareAuditBaseboard) {
+	o.Baseboards = v
+}
+
+// GetPreflight returns the Preflight field value if set, zero value otherwise.
+func (o *ServerFirmwareAudit) GetPreflight() ServerFirmwareAuditPreflight {
+	if o == nil || IsNil(o.Preflight) {
+		var ret ServerFirmwareAuditPreflight
+		return ret
+	}
+	return *o.Preflight
+}
+
+// GetPreflightOk returns a tuple with the Preflight field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerFirmwareAudit) GetPreflightOk() (*ServerFirmwareAuditPreflight, bool) {
+	if o == nil || IsNil(o.Preflight) {
+		return nil, false
+	}
+	return o.Preflight, true
+}
+
+// HasPreflight returns a boolean if a field has been set.
+func (o *ServerFirmwareAudit) HasPreflight() bool {
+	if o != nil && !IsNil(o.Preflight) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreflight gets a reference to the given ServerFirmwareAuditPreflight and assigns it to the Preflight field.
+func (o *ServerFirmwareAudit) SetPreflight(v ServerFirmwareAuditPreflight) {
+	o.Preflight = &v
+}
+
 // GetError returns the Error field value if set, zero value otherwise.
 func (o *ServerFirmwareAudit) GetError() ServerFirmwareAuditError {
 	if o == nil || IsNil(o.Error) {
@@ -188,6 +256,12 @@ func (o ServerFirmwareAudit) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Components) {
 		toSerialize["components"] = o.Components
+	}
+	if !IsNil(o.Baseboards) {
+		toSerialize["baseboards"] = o.Baseboards
+	}
+	if !IsNil(o.Preflight) {
+		toSerialize["preflight"] = o.Preflight
 	}
 	if !IsNil(o.Error) {
 		toSerialize["error"] = o.Error
@@ -238,6 +312,8 @@ func (o *ServerFirmwareAudit) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "serverId")
 		delete(additionalProperties, "baseline")
 		delete(additionalProperties, "components")
+		delete(additionalProperties, "baseboards")
+		delete(additionalProperties, "preflight")
 		delete(additionalProperties, "error")
 		o.AdditionalProperties = additionalProperties
 	}

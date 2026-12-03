@@ -23,6 +23,10 @@ var _ MappedNullable = &SearchFirmwareBinary{}
 type SearchFirmwareBinary struct {
 	Vendor string `json:"vendor"`
 	BaselineIds []string `json:"baselineIds,omitempty"`
+	// Used to validate a catalog that no baseline references yet. baselineIds is ignored when catalogIds is set, and the response has no baseline.
+	CatalogIds []float32 `json:"catalogIds,omitempty"`
+	// Adds matchReport to the response: per component, the binaries that matched and the rules used, and the binaries that were rejected and why
+	Explain *bool `json:"explain,omitempty"`
 	// Array of server component filters. Each item is a vendor specific filter. An empty array or omitting the field resolves the whole baseline.
 	ServerComponentFilter []SearchFirmwareBinaryServerComponentFilterDataItem `json:"serverComponentFilter,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -37,6 +41,8 @@ type _SearchFirmwareBinary SearchFirmwareBinary
 func NewSearchFirmwareBinary(vendor string) *SearchFirmwareBinary {
 	this := SearchFirmwareBinary{}
 	this.Vendor = vendor
+	var explain bool = false
+	this.Explain = &explain
 	return &this
 }
 
@@ -45,6 +51,8 @@ func NewSearchFirmwareBinary(vendor string) *SearchFirmwareBinary {
 // but it doesn't guarantee that properties required by API are set
 func NewSearchFirmwareBinaryWithDefaults() *SearchFirmwareBinary {
 	this := SearchFirmwareBinary{}
+	var explain bool = false
+	this.Explain = &explain
 	return &this
 }
 
@@ -104,6 +112,70 @@ func (o *SearchFirmwareBinary) SetBaselineIds(v []string) {
 	o.BaselineIds = v
 }
 
+// GetCatalogIds returns the CatalogIds field value if set, zero value otherwise.
+func (o *SearchFirmwareBinary) GetCatalogIds() []float32 {
+	if o == nil || IsNil(o.CatalogIds) {
+		var ret []float32
+		return ret
+	}
+	return o.CatalogIds
+}
+
+// GetCatalogIdsOk returns a tuple with the CatalogIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SearchFirmwareBinary) GetCatalogIdsOk() ([]float32, bool) {
+	if o == nil || IsNil(o.CatalogIds) {
+		return nil, false
+	}
+	return o.CatalogIds, true
+}
+
+// HasCatalogIds returns a boolean if a field has been set.
+func (o *SearchFirmwareBinary) HasCatalogIds() bool {
+	if o != nil && !IsNil(o.CatalogIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetCatalogIds gets a reference to the given []float32 and assigns it to the CatalogIds field.
+func (o *SearchFirmwareBinary) SetCatalogIds(v []float32) {
+	o.CatalogIds = v
+}
+
+// GetExplain returns the Explain field value if set, zero value otherwise.
+func (o *SearchFirmwareBinary) GetExplain() bool {
+	if o == nil || IsNil(o.Explain) {
+		var ret bool
+		return ret
+	}
+	return *o.Explain
+}
+
+// GetExplainOk returns a tuple with the Explain field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SearchFirmwareBinary) GetExplainOk() (*bool, bool) {
+	if o == nil || IsNil(o.Explain) {
+		return nil, false
+	}
+	return o.Explain, true
+}
+
+// HasExplain returns a boolean if a field has been set.
+func (o *SearchFirmwareBinary) HasExplain() bool {
+	if o != nil && !IsNil(o.Explain) {
+		return true
+	}
+
+	return false
+}
+
+// SetExplain gets a reference to the given bool and assigns it to the Explain field.
+func (o *SearchFirmwareBinary) SetExplain(v bool) {
+	o.Explain = &v
+}
+
 // GetServerComponentFilter returns the ServerComponentFilter field value if set, zero value otherwise.
 func (o *SearchFirmwareBinary) GetServerComponentFilter() []SearchFirmwareBinaryServerComponentFilterDataItem {
 	if o == nil || IsNil(o.ServerComponentFilter) {
@@ -149,6 +221,12 @@ func (o SearchFirmwareBinary) ToMap() (map[string]interface{}, error) {
 	toSerialize["vendor"] = o.Vendor
 	if !IsNil(o.BaselineIds) {
 		toSerialize["baselineIds"] = o.BaselineIds
+	}
+	if !IsNil(o.CatalogIds) {
+		toSerialize["catalogIds"] = o.CatalogIds
+	}
+	if !IsNil(o.Explain) {
+		toSerialize["explain"] = o.Explain
 	}
 	if !IsNil(o.ServerComponentFilter) {
 		toSerialize["serverComponentFilter"] = o.ServerComponentFilter
@@ -198,6 +276,8 @@ func (o *SearchFirmwareBinary) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "vendor")
 		delete(additionalProperties, "baselineIds")
+		delete(additionalProperties, "catalogIds")
+		delete(additionalProperties, "explain")
 		delete(additionalProperties, "serverComponentFilter")
 		o.AdditionalProperties = additionalProperties
 	}

@@ -128,6 +128,20 @@ func Test_sdk_InfrastructureAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test InfrastructureAPIService GetInfrastructureNetworkConfigurationConnections", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var infrastructureId int64
+
+		resp, httpRes, err := apiClient.InfrastructureAPI.GetInfrastructureNetworkConfigurationConnections(context.Background(), infrastructureId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test InfrastructureAPIService GetInfrastructureResourceUtilizationDetailed", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

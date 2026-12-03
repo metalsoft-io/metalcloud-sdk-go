@@ -26,6 +26,8 @@ type GenerateFirmwareUpgradeAudit struct {
 	VendorPattern *string `json:"vendorPattern,omitempty"`
 	// Model name pattern with wildcards to match servers (e.g., \"DL360*\", \"*Gen10\", \"PowerEdge.*\"). Used with vendorPattern. Cannot be used with serverIds.
 	ModelPattern *string `json:"modelPattern,omitempty"`
+	// Also run, without changing anything, the safety checks an upgrade of the components with a target version would run now (including the live BMC checks), and list the jobs it would create. Slower: it reads every server's BMC.
+	IncludePreflight *bool `json:"includePreflight,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,6 +39,8 @@ type _GenerateFirmwareUpgradeAudit GenerateFirmwareUpgradeAudit
 // will change when the set of required properties is changed
 func NewGenerateFirmwareUpgradeAudit() *GenerateFirmwareUpgradeAudit {
 	this := GenerateFirmwareUpgradeAudit{}
+	var includePreflight bool = false
+	this.IncludePreflight = &includePreflight
 	return &this
 }
 
@@ -45,6 +49,8 @@ func NewGenerateFirmwareUpgradeAudit() *GenerateFirmwareUpgradeAudit {
 // but it doesn't guarantee that properties required by API are set
 func NewGenerateFirmwareUpgradeAuditWithDefaults() *GenerateFirmwareUpgradeAudit {
 	this := GenerateFirmwareUpgradeAudit{}
+	var includePreflight bool = false
+	this.IncludePreflight = &includePreflight
 	return &this
 }
 
@@ -144,6 +150,38 @@ func (o *GenerateFirmwareUpgradeAudit) SetModelPattern(v string) {
 	o.ModelPattern = &v
 }
 
+// GetIncludePreflight returns the IncludePreflight field value if set, zero value otherwise.
+func (o *GenerateFirmwareUpgradeAudit) GetIncludePreflight() bool {
+	if o == nil || IsNil(o.IncludePreflight) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludePreflight
+}
+
+// GetIncludePreflightOk returns a tuple with the IncludePreflight field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateFirmwareUpgradeAudit) GetIncludePreflightOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludePreflight) {
+		return nil, false
+	}
+	return o.IncludePreflight, true
+}
+
+// HasIncludePreflight returns a boolean if a field has been set.
+func (o *GenerateFirmwareUpgradeAudit) HasIncludePreflight() bool {
+	if o != nil && !IsNil(o.IncludePreflight) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludePreflight gets a reference to the given bool and assigns it to the IncludePreflight field.
+func (o *GenerateFirmwareUpgradeAudit) SetIncludePreflight(v bool) {
+	o.IncludePreflight = &v
+}
+
 func (o GenerateFirmwareUpgradeAudit) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -162,6 +200,9 @@ func (o GenerateFirmwareUpgradeAudit) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ModelPattern) {
 		toSerialize["modelPattern"] = o.ModelPattern
+	}
+	if !IsNil(o.IncludePreflight) {
+		toSerialize["includePreflight"] = o.IncludePreflight
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -188,6 +229,7 @@ func (o *GenerateFirmwareUpgradeAudit) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "serverIds")
 		delete(additionalProperties, "vendorPattern")
 		delete(additionalProperties, "modelPattern")
+		delete(additionalProperties, "includePreflight")
 		o.AdditionalProperties = additionalProperties
 	}
 

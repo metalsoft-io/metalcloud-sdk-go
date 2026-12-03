@@ -25,6 +25,7 @@ const (
 	USERPROVIDERNAME_LDAP UserProviderName = "ldap"
 	USERPROVIDERNAME_SAML UserProviderName = "saml"
 	USERPROVIDERNAME_OIDC UserProviderName = "oidc"
+	USERPROVIDERNAME_SERVICE_ACCOUNT UserProviderName = "service-account"
 	USERPROVIDERNAME_UNKNOWN_DEFAULT_OPEN_API UserProviderName = "unknown_default_open_api"
 )
 
@@ -34,6 +35,7 @@ var AllowedUserProviderNameEnumValues = []UserProviderName{
 	"ldap",
 	"saml",
 	"oidc",
+	"service-account",
 	"unknown_default_open_api",
 }
 

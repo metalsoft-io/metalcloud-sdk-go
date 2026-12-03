@@ -37,8 +37,8 @@ type GenerateSiteControllerOneliner struct {
 	SslHostname string `json:"sslHostname"`
 	// Docker images tag version ( The version of tunnel microservice )
 	ImagesTag string `json:"imagesTag"`
-	// MS Tunnel Secret for secure connections
-	MsTunnelSecret string `json:"msTunnelSecret"`
+	// MS Tunnel Secret for secure connections; when omitted, the configured tunnel shared secret is used for callers allowed to read the configuration
+	MsTunnelSecret *string `json:"msTunnelSecret,omitempty"`
 	// Enable OOB HTTP proxy capability
 	OobHttpProxy bool `json:"oobHttpProxy"`
 	// Enable inband HTTP proxy capability
@@ -71,12 +71,14 @@ type GenerateSiteControllerOneliner struct {
 	BuildImage bool `json:"buildImage"`
 	// Enable switch SNMP health monitoring capability
 	SwitchSnmpHealth bool `json:"switchSnmpHealth"`
+	// Expose Prometheus metrics on the agent (port 9464). Off unless requested.
+	Metrics *bool `json:"metrics,omitempty"`
 	// Enable inband WebMKS capability
 	InbandWebmks bool `json:"inbandWebmks"`
 	// Deploy NFS server
 	DeployNfs bool `json:"deployNfs"`
-	// Second IP address
-	SecondIp *string `json:"secondIp,omitempty"`
+	// Site controller tags
+	Tags []string `json:"tags,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -86,7 +88,7 @@ type _GenerateSiteControllerOneliner GenerateSiteControllerOneliner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGenerateSiteControllerOneliner(usePodman bool, inbandMode bool, dockerEnv bool, registry string, gitHubTag string, localScript bool, sslHostname string, imagesTag string, msTunnelSecret string, oobHttpProxy bool, inbandHttpProxy bool, fileTransfer bool, inbandFileTransfer bool, switchSubscription bool, commandExecution bool, netconf bool, vnc bool, spice bool, syslog bool, dhcpOob bool, ansibleRunner bool, httpRequest bool, sshCommand bool, buildImage bool, switchSnmpHealth bool, inbandWebmks bool, deployNfs bool) *GenerateSiteControllerOneliner {
+func NewGenerateSiteControllerOneliner(usePodman bool, inbandMode bool, dockerEnv bool, registry string, gitHubTag string, localScript bool, sslHostname string, imagesTag string, oobHttpProxy bool, inbandHttpProxy bool, fileTransfer bool, inbandFileTransfer bool, switchSubscription bool, commandExecution bool, netconf bool, vnc bool, spice bool, syslog bool, dhcpOob bool, ansibleRunner bool, httpRequest bool, sshCommand bool, buildImage bool, switchSnmpHealth bool, inbandWebmks bool, deployNfs bool) *GenerateSiteControllerOneliner {
 	this := GenerateSiteControllerOneliner{}
 	this.UsePodman = usePodman
 	this.InbandMode = inbandMode
@@ -96,7 +98,6 @@ func NewGenerateSiteControllerOneliner(usePodman bool, inbandMode bool, dockerEn
 	this.LocalScript = localScript
 	this.SslHostname = sslHostname
 	this.ImagesTag = imagesTag
-	this.MsTunnelSecret = msTunnelSecret
 	this.OobHttpProxy = oobHttpProxy
 	this.InbandHttpProxy = inbandHttpProxy
 	this.FileTransfer = fileTransfer
@@ -113,6 +114,8 @@ func NewGenerateSiteControllerOneliner(usePodman bool, inbandMode bool, dockerEn
 	this.SshCommand = sshCommand
 	this.BuildImage = buildImage
 	this.SwitchSnmpHealth = switchSnmpHealth
+	var metrics bool = false
+	this.Metrics = &metrics
 	this.InbandWebmks = inbandWebmks
 	this.DeployNfs = deployNfs
 	return &this
@@ -167,6 +170,8 @@ func NewGenerateSiteControllerOnelinerWithDefaults() *GenerateSiteControllerOnel
 	this.BuildImage = buildImage
 	var switchSnmpHealth bool = false
 	this.SwitchSnmpHealth = switchSnmpHealth
+	var metrics bool = false
+	this.Metrics = &metrics
 	var inbandWebmks bool = false
 	this.InbandWebmks = inbandWebmks
 	var deployNfs bool = true
@@ -366,28 +371,36 @@ func (o *GenerateSiteControllerOneliner) SetImagesTag(v string) {
 	o.ImagesTag = v
 }
 
-// GetMsTunnelSecret returns the MsTunnelSecret field value
+// GetMsTunnelSecret returns the MsTunnelSecret field value if set, zero value otherwise.
 func (o *GenerateSiteControllerOneliner) GetMsTunnelSecret() string {
-	if o == nil {
+	if o == nil || IsNil(o.MsTunnelSecret) {
 		var ret string
 		return ret
 	}
-
-	return o.MsTunnelSecret
+	return *o.MsTunnelSecret
 }
 
-// GetMsTunnelSecretOk returns a tuple with the MsTunnelSecret field value
+// GetMsTunnelSecretOk returns a tuple with the MsTunnelSecret field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *GenerateSiteControllerOneliner) GetMsTunnelSecretOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.MsTunnelSecret) {
 		return nil, false
 	}
-	return &o.MsTunnelSecret, true
+	return o.MsTunnelSecret, true
 }
 
-// SetMsTunnelSecret sets field value
+// HasMsTunnelSecret returns a boolean if a field has been set.
+func (o *GenerateSiteControllerOneliner) HasMsTunnelSecret() bool {
+	if o != nil && !IsNil(o.MsTunnelSecret) {
+		return true
+	}
+
+	return false
+}
+
+// SetMsTunnelSecret gets a reference to the given string and assigns it to the MsTunnelSecret field.
 func (o *GenerateSiteControllerOneliner) SetMsTunnelSecret(v string) {
-	o.MsTunnelSecret = v
+	o.MsTunnelSecret = &v
 }
 
 // GetOobHttpProxy returns the OobHttpProxy field value
@@ -774,6 +787,38 @@ func (o *GenerateSiteControllerOneliner) SetSwitchSnmpHealth(v bool) {
 	o.SwitchSnmpHealth = v
 }
 
+// GetMetrics returns the Metrics field value if set, zero value otherwise.
+func (o *GenerateSiteControllerOneliner) GetMetrics() bool {
+	if o == nil || IsNil(o.Metrics) {
+		var ret bool
+		return ret
+	}
+	return *o.Metrics
+}
+
+// GetMetricsOk returns a tuple with the Metrics field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateSiteControllerOneliner) GetMetricsOk() (*bool, bool) {
+	if o == nil || IsNil(o.Metrics) {
+		return nil, false
+	}
+	return o.Metrics, true
+}
+
+// HasMetrics returns a boolean if a field has been set.
+func (o *GenerateSiteControllerOneliner) HasMetrics() bool {
+	if o != nil && !IsNil(o.Metrics) {
+		return true
+	}
+
+	return false
+}
+
+// SetMetrics gets a reference to the given bool and assigns it to the Metrics field.
+func (o *GenerateSiteControllerOneliner) SetMetrics(v bool) {
+	o.Metrics = &v
+}
+
 // GetInbandWebmks returns the InbandWebmks field value
 func (o *GenerateSiteControllerOneliner) GetInbandWebmks() bool {
 	if o == nil {
@@ -822,36 +867,36 @@ func (o *GenerateSiteControllerOneliner) SetDeployNfs(v bool) {
 	o.DeployNfs = v
 }
 
-// GetSecondIp returns the SecondIp field value if set, zero value otherwise.
-func (o *GenerateSiteControllerOneliner) GetSecondIp() string {
-	if o == nil || IsNil(o.SecondIp) {
-		var ret string
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *GenerateSiteControllerOneliner) GetTags() []string {
+	if o == nil || IsNil(o.Tags) {
+		var ret []string
 		return ret
 	}
-	return *o.SecondIp
+	return o.Tags
 }
 
-// GetSecondIpOk returns a tuple with the SecondIp field value if set, nil otherwise
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GenerateSiteControllerOneliner) GetSecondIpOk() (*string, bool) {
-	if o == nil || IsNil(o.SecondIp) {
+func (o *GenerateSiteControllerOneliner) GetTagsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Tags) {
 		return nil, false
 	}
-	return o.SecondIp, true
+	return o.Tags, true
 }
 
-// HasSecondIp returns a boolean if a field has been set.
-func (o *GenerateSiteControllerOneliner) HasSecondIp() bool {
-	if o != nil && !IsNil(o.SecondIp) {
+// HasTags returns a boolean if a field has been set.
+func (o *GenerateSiteControllerOneliner) HasTags() bool {
+	if o != nil && !IsNil(o.Tags) {
 		return true
 	}
 
 	return false
 }
 
-// SetSecondIp gets a reference to the given string and assigns it to the SecondIp field.
-func (o *GenerateSiteControllerOneliner) SetSecondIp(v string) {
-	o.SecondIp = &v
+// SetTags gets a reference to the given []string and assigns it to the Tags field.
+func (o *GenerateSiteControllerOneliner) SetTags(v []string) {
+	o.Tags = v
 }
 
 func (o GenerateSiteControllerOneliner) MarshalJSON() ([]byte, error) {
@@ -872,7 +917,9 @@ func (o GenerateSiteControllerOneliner) ToMap() (map[string]interface{}, error) 
 	toSerialize["localScript"] = o.LocalScript
 	toSerialize["sslHostname"] = o.SslHostname
 	toSerialize["imagesTag"] = o.ImagesTag
-	toSerialize["msTunnelSecret"] = o.MsTunnelSecret
+	if !IsNil(o.MsTunnelSecret) {
+		toSerialize["msTunnelSecret"] = o.MsTunnelSecret
+	}
 	toSerialize["oobHttpProxy"] = o.OobHttpProxy
 	toSerialize["inbandHttpProxy"] = o.InbandHttpProxy
 	toSerialize["fileTransfer"] = o.FileTransfer
@@ -889,10 +936,13 @@ func (o GenerateSiteControllerOneliner) ToMap() (map[string]interface{}, error) 
 	toSerialize["sshCommand"] = o.SshCommand
 	toSerialize["buildImage"] = o.BuildImage
 	toSerialize["switchSnmpHealth"] = o.SwitchSnmpHealth
+	if !IsNil(o.Metrics) {
+		toSerialize["metrics"] = o.Metrics
+	}
 	toSerialize["inbandWebmks"] = o.InbandWebmks
 	toSerialize["deployNfs"] = o.DeployNfs
-	if !IsNil(o.SecondIp) {
-		toSerialize["secondIp"] = o.SecondIp
+	if !IsNil(o.Tags) {
+		toSerialize["tags"] = o.Tags
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -915,7 +965,6 @@ func (o *GenerateSiteControllerOneliner) UnmarshalJSON(data []byte) (err error) 
 		"localScript",
 		"sslHostname",
 		"imagesTag",
-		"msTunnelSecret",
 		"oobHttpProxy",
 		"inbandHttpProxy",
 		"fileTransfer",
@@ -988,9 +1037,10 @@ func (o *GenerateSiteControllerOneliner) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "sshCommand")
 		delete(additionalProperties, "buildImage")
 		delete(additionalProperties, "switchSnmpHealth")
+		delete(additionalProperties, "metrics")
 		delete(additionalProperties, "inbandWebmks")
 		delete(additionalProperties, "deployNfs")
-		delete(additionalProperties, "secondIp")
+		delete(additionalProperties, "tags")
 		o.AdditionalProperties = additionalProperties
 	}
 

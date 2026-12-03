@@ -25,12 +25,7 @@ const (
 	SWITCHDRIVER_CISCO_NDFC SwitchDriver = "cisco_ndfc"
 	SWITCHDRIVER_NVIDIA_UFM SwitchDriver = "nvidia_ufm"
 	SWITCHDRIVER_NEXUS9000 SwitchDriver = "nexus9000"
-	SWITCHDRIVER_CUMULUS42 SwitchDriver = "cumulus42"
 	SWITCHDRIVER_ARISTA_EOS SwitchDriver = "arista_eos"
-	SWITCHDRIVER_DELL_S4048 SwitchDriver = "dell_s4048"
-	SWITCHDRIVER_HP5800 SwitchDriver = "hp5800"
-	SWITCHDRIVER_HP5900 SwitchDriver = "hp5900"
-	SWITCHDRIVER_HP5950 SwitchDriver = "hp5950"
 	SWITCHDRIVER_DUMMY SwitchDriver = "dummy"
 	SWITCHDRIVER_JUNOS SwitchDriver = "junos"
 	SWITCHDRIVER_OS_10 SwitchDriver = "os_10"
@@ -39,9 +34,6 @@ const (
 	SWITCHDRIVER_CUMULUS_LINUX SwitchDriver = "cumulus_linux"
 	SWITCHDRIVER_BROCADE SwitchDriver = "brocade"
 	SWITCHDRIVER_NVIDIA_DPU SwitchDriver = "nvidia_dpu"
-	SWITCHDRIVER_DELL_S4000 SwitchDriver = "dell_s4000"
-	SWITCHDRIVER_DELL_S6010 SwitchDriver = "dell_s6010"
-	SWITCHDRIVER_JUNOS18 SwitchDriver = "junos18"
 	SWITCHDRIVER_UNKNOWN_DEFAULT_OPEN_API SwitchDriver = "unknown_default_open_api"
 )
 
@@ -51,12 +43,7 @@ var AllowedSwitchDriverEnumValues = []SwitchDriver{
 	"cisco_ndfc",
 	"nvidia_ufm",
 	"nexus9000",
-	"cumulus42",
 	"arista_eos",
-	"dell_s4048",
-	"hp5800",
-	"hp5900",
-	"hp5950",
 	"dummy",
 	"junos",
 	"os_10",
@@ -65,9 +52,6 @@ var AllowedSwitchDriverEnumValues = []SwitchDriver{
 	"cumulus_linux",
 	"brocade",
 	"nvidia_dpu",
-	"dell_s4000",
-	"dell_s6010",
-	"junos18",
 	"unknown_default_open_api",
 }
 

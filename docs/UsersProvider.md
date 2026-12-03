@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BuiltIn** | **map[string]interface{}** | Whether built-in user authentication is enabled | 
+**BuiltIn** | **bool** | Whether built-in user authentication is enabled | 
 
 ## Methods
 
 ### NewUsersProvider
 
-`func NewUsersProvider(builtIn map[string]interface{}, ) *UsersProvider`
+`func NewUsersProvider(builtIn bool, ) *UsersProvider`
 
 NewUsersProvider instantiates a new UsersProvider object
 This constructor will assign default values to properties that have it defined,
@@ -27,20 +27,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetBuiltIn
 
-`func (o *UsersProvider) GetBuiltIn() map[string]interface{}`
+`func (o *UsersProvider) GetBuiltIn() bool`
 
 GetBuiltIn returns the BuiltIn field if non-nil, zero value otherwise.
 
 ### GetBuiltInOk
 
-`func (o *UsersProvider) GetBuiltInOk() (*map[string]interface{}, bool)`
+`func (o *UsersProvider) GetBuiltInOk() (*bool, bool)`
 
 GetBuiltInOk returns a tuple with the BuiltIn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBuiltIn
 
-`func (o *UsersProvider) SetBuiltIn(v map[string]interface{})`
+`func (o *UsersProvider) SetBuiltIn(v bool)`
 
 SetBuiltIn sets BuiltIn field to given value.
 

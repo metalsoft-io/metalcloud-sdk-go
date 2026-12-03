@@ -51,10 +51,6 @@ type CreateNetworkDevice struct {
 	SnmpMonitoringEnabled NullableBool `json:"snmpMonitoringEnabled,omitempty"`
 	// Indicates if this network device is dedicated to storage traffic
 	IsStorageSwitch *bool `json:"isStorageSwitch,omitempty"`
-	// Indicates if this network device functions as a border device connecting to external networks
-	IsBorderDevice *bool `json:"isBorderDevice,omitempty"`
-	// The VLAN ID for the quarantine network
-	QuarantineVlan *int32 `json:"quarantineVlan,omitempty"`
 	// The IP address used to manage the network device
 	ManagementAddress NullableString `json:"managementAddress,omitempty"`
 	// The port number used for management connections
@@ -669,70 +665,6 @@ func (o *CreateNetworkDevice) HasIsStorageSwitch() bool {
 // SetIsStorageSwitch gets a reference to the given bool and assigns it to the IsStorageSwitch field.
 func (o *CreateNetworkDevice) SetIsStorageSwitch(v bool) {
 	o.IsStorageSwitch = &v
-}
-
-// GetIsBorderDevice returns the IsBorderDevice field value if set, zero value otherwise.
-func (o *CreateNetworkDevice) GetIsBorderDevice() bool {
-	if o == nil || IsNil(o.IsBorderDevice) {
-		var ret bool
-		return ret
-	}
-	return *o.IsBorderDevice
-}
-
-// GetIsBorderDeviceOk returns a tuple with the IsBorderDevice field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateNetworkDevice) GetIsBorderDeviceOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsBorderDevice) {
-		return nil, false
-	}
-	return o.IsBorderDevice, true
-}
-
-// HasIsBorderDevice returns a boolean if a field has been set.
-func (o *CreateNetworkDevice) HasIsBorderDevice() bool {
-	if o != nil && !IsNil(o.IsBorderDevice) {
-		return true
-	}
-
-	return false
-}
-
-// SetIsBorderDevice gets a reference to the given bool and assigns it to the IsBorderDevice field.
-func (o *CreateNetworkDevice) SetIsBorderDevice(v bool) {
-	o.IsBorderDevice = &v
-}
-
-// GetQuarantineVlan returns the QuarantineVlan field value if set, zero value otherwise.
-func (o *CreateNetworkDevice) GetQuarantineVlan() int32 {
-	if o == nil || IsNil(o.QuarantineVlan) {
-		var ret int32
-		return ret
-	}
-	return *o.QuarantineVlan
-}
-
-// GetQuarantineVlanOk returns a tuple with the QuarantineVlan field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateNetworkDevice) GetQuarantineVlanOk() (*int32, bool) {
-	if o == nil || IsNil(o.QuarantineVlan) {
-		return nil, false
-	}
-	return o.QuarantineVlan, true
-}
-
-// HasQuarantineVlan returns a boolean if a field has been set.
-func (o *CreateNetworkDevice) HasQuarantineVlan() bool {
-	if o != nil && !IsNil(o.QuarantineVlan) {
-		return true
-	}
-
-	return false
-}
-
-// SetQuarantineVlan gets a reference to the given int32 and assigns it to the QuarantineVlan field.
-func (o *CreateNetworkDevice) SetQuarantineVlan(v int32) {
-	o.QuarantineVlan = &v
 }
 
 // GetManagementAddress returns the ManagementAddress field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2259,12 +2191,6 @@ func (o CreateNetworkDevice) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsStorageSwitch) {
 		toSerialize["isStorageSwitch"] = o.IsStorageSwitch
 	}
-	if !IsNil(o.IsBorderDevice) {
-		toSerialize["isBorderDevice"] = o.IsBorderDevice
-	}
-	if !IsNil(o.QuarantineVlan) {
-		toSerialize["quarantineVlan"] = o.QuarantineVlan
-	}
 	if o.ManagementAddress.IsSet() {
 		toSerialize["managementAddress"] = o.ManagementAddress.Get()
 	}
@@ -2442,8 +2368,6 @@ func (o *CreateNetworkDevice) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "snmpServiceEnabled")
 		delete(additionalProperties, "snmpMonitoringEnabled")
 		delete(additionalProperties, "isStorageSwitch")
-		delete(additionalProperties, "isBorderDevice")
-		delete(additionalProperties, "quarantineVlan")
 		delete(additionalProperties, "managementAddress")
 		delete(additionalProperties, "managementPort")
 		delete(additionalProperties, "username")

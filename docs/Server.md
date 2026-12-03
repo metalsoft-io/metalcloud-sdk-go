@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **ServerUUID** | Pointer to **string** | The UUID of the server. | [optional] 
 **SerialNumber** | Pointer to **string** | The Serial Number of the server. | [optional] 
 **ManagementAddress** | Pointer to **string** | The Management Address of the server. | [optional] 
+**RedfishPort** | Pointer to **NullableFloat32** | The port of the Redfish API on the server BMC. When not set, the default HTTPS port is used. | [optional] 
 **Username** | Pointer to **string** | The username to use. | [optional] 
 **IpmiVersion** | Pointer to **string** | The ipmi version of the server. | [optional] 
 **RamGbytes** | Pointer to **float32** | The RAM GB of the server. | [optional] 
@@ -72,6 +73,7 @@ Name | Type | Description | Notes
 **PowerStatusLastUpdateTimestamp** | **string** | The last power update timestamp of the server. | 
 **ServerAllocationTimestamp** | Pointer to **string** | The timestamp when the server was allocated. | [optional] 
 **JobInfo** | Pointer to [**JobInfo**](JobInfo.md) |  | [optional] 
+**ManagementAddressClaim** | Pointer to [**NullableManagementAddressClaimState**](ManagementAddressClaimState.md) | State of the claim that books the management address; null when the address is not claim-backed. Filled by the list and get endpoints; read only. | [optional] 
 **ChassisRackId** | Pointer to **int64** | The chassis rack id of the server. | [optional] 
 **RackName** | Pointer to **string** | The chassis rack name of the server. | [optional] 
 **RackPositionUpperUnit** | Pointer to **string** | The chassis rack upper unit position of the server. | [optional] 
@@ -89,6 +91,8 @@ Name | Type | Description | Notes
 **HealthState** | Pointer to **string** | The health state of the server. | [optional] 
 **HealthDetails** | Pointer to **[]string** | The health details of the server. | [optional] 
 **HealthLastCheckedTimestamp** | Pointer to **string** | The timestamp of the last successful health check. | [optional] 
+**HealthMonitoringEnabled** | Pointer to **bool** | Whether health monitoring is enabled for this server. Combined with the site policy: the server is polled only when both allow it. Defaults to true. | [optional] [default to true]
+**FirmwareScheduledUpgradesEnabled** | Pointer to **bool** | Whether scheduled firmware upgrades are enabled for this server. Combined with the site policy: the server is upgraded automatically only when both allow it. Defaults to true. | [optional] [default to true]
 
 ## Methods
 
@@ -289,6 +293,41 @@ SetManagementAddress sets ManagementAddress field to given value.
 
 HasManagementAddress returns a boolean if a field has been set.
 
+### GetRedfishPort
+
+`func (o *Server) GetRedfishPort() float32`
+
+GetRedfishPort returns the RedfishPort field if non-nil, zero value otherwise.
+
+### GetRedfishPortOk
+
+`func (o *Server) GetRedfishPortOk() (*float32, bool)`
+
+GetRedfishPortOk returns a tuple with the RedfishPort field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRedfishPort
+
+`func (o *Server) SetRedfishPort(v float32)`
+
+SetRedfishPort sets RedfishPort field to given value.
+
+### HasRedfishPort
+
+`func (o *Server) HasRedfishPort() bool`
+
+HasRedfishPort returns a boolean if a field has been set.
+
+### SetRedfishPortNil
+
+`func (o *Server) SetRedfishPortNil(b bool)`
+
+ SetRedfishPortNil sets the value for RedfishPort to be an explicit nil
+
+### UnsetRedfishPort
+`func (o *Server) UnsetRedfishPort()`
+
+UnsetRedfishPort ensures that no value is present for RedfishPort, not even an explicit nil
 ### GetUsername
 
 `func (o *Server) GetUsername() string`
@@ -1779,6 +1818,41 @@ SetJobInfo sets JobInfo field to given value.
 
 HasJobInfo returns a boolean if a field has been set.
 
+### GetManagementAddressClaim
+
+`func (o *Server) GetManagementAddressClaim() ManagementAddressClaimState`
+
+GetManagementAddressClaim returns the ManagementAddressClaim field if non-nil, zero value otherwise.
+
+### GetManagementAddressClaimOk
+
+`func (o *Server) GetManagementAddressClaimOk() (*ManagementAddressClaimState, bool)`
+
+GetManagementAddressClaimOk returns a tuple with the ManagementAddressClaim field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManagementAddressClaim
+
+`func (o *Server) SetManagementAddressClaim(v ManagementAddressClaimState)`
+
+SetManagementAddressClaim sets ManagementAddressClaim field to given value.
+
+### HasManagementAddressClaim
+
+`func (o *Server) HasManagementAddressClaim() bool`
+
+HasManagementAddressClaim returns a boolean if a field has been set.
+
+### SetManagementAddressClaimNil
+
+`func (o *Server) SetManagementAddressClaimNil(b bool)`
+
+ SetManagementAddressClaimNil sets the value for ManagementAddressClaim to be an explicit nil
+
+### UnsetManagementAddressClaim
+`func (o *Server) UnsetManagementAddressClaim()`
+
+UnsetManagementAddressClaim ensures that no value is present for ManagementAddressClaim, not even an explicit nil
 ### GetChassisRackId
 
 `func (o *Server) GetChassisRackId() int64`
@@ -2213,6 +2287,56 @@ SetHealthLastCheckedTimestamp sets HealthLastCheckedTimestamp field to given val
 `func (o *Server) HasHealthLastCheckedTimestamp() bool`
 
 HasHealthLastCheckedTimestamp returns a boolean if a field has been set.
+
+### GetHealthMonitoringEnabled
+
+`func (o *Server) GetHealthMonitoringEnabled() bool`
+
+GetHealthMonitoringEnabled returns the HealthMonitoringEnabled field if non-nil, zero value otherwise.
+
+### GetHealthMonitoringEnabledOk
+
+`func (o *Server) GetHealthMonitoringEnabledOk() (*bool, bool)`
+
+GetHealthMonitoringEnabledOk returns a tuple with the HealthMonitoringEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHealthMonitoringEnabled
+
+`func (o *Server) SetHealthMonitoringEnabled(v bool)`
+
+SetHealthMonitoringEnabled sets HealthMonitoringEnabled field to given value.
+
+### HasHealthMonitoringEnabled
+
+`func (o *Server) HasHealthMonitoringEnabled() bool`
+
+HasHealthMonitoringEnabled returns a boolean if a field has been set.
+
+### GetFirmwareScheduledUpgradesEnabled
+
+`func (o *Server) GetFirmwareScheduledUpgradesEnabled() bool`
+
+GetFirmwareScheduledUpgradesEnabled returns the FirmwareScheduledUpgradesEnabled field if non-nil, zero value otherwise.
+
+### GetFirmwareScheduledUpgradesEnabledOk
+
+`func (o *Server) GetFirmwareScheduledUpgradesEnabledOk() (*bool, bool)`
+
+GetFirmwareScheduledUpgradesEnabledOk returns a tuple with the FirmwareScheduledUpgradesEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFirmwareScheduledUpgradesEnabled
+
+`func (o *Server) SetFirmwareScheduledUpgradesEnabled(v bool)`
+
+SetFirmwareScheduledUpgradesEnabled sets FirmwareScheduledUpgradesEnabled field to given value.
+
+### HasFirmwareScheduledUpgradesEnabled
+
+`func (o *Server) HasFirmwareScheduledUpgradesEnabled() bool`
+
+HasFirmwareScheduledUpgradesEnabled returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

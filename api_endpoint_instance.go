@@ -477,7 +477,7 @@ func (r EndpointInstanceAPIGetEndpointInstancesRequest) Limit(limit float32) End
 	return r
 }
 
-// Filter by infrastructureId query param.  **Format:** filter.infrastructureId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.infrastructureId&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+// Filter by infrastructureId query param.  **Format:** filter.infrastructureId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.infrastructureId&#x3D;$eq:John Doe&amp;filter.infrastructureId&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r EndpointInstanceAPIGetEndpointInstancesRequest) FilterInfrastructureId(filterInfrastructureId []string) EndpointInstanceAPIGetEndpointInstancesRequest {
 	r.filterInfrastructureId = &filterInfrastructureId
 	return r
@@ -769,7 +769,7 @@ func (r EndpointInstanceAPIGetInfrastructureEndpointInstancesRequest) Limit(limi
 	return r
 }
 
-// Filter by infrastructureId query param.  **Format:** filter.infrastructureId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.infrastructureId&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+// Filter by infrastructureId query param.  **Format:** filter.infrastructureId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.infrastructureId&#x3D;$eq:John Doe&amp;filter.infrastructureId&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r EndpointInstanceAPIGetInfrastructureEndpointInstancesRequest) FilterInfrastructureId(filterInfrastructureId []string) EndpointInstanceAPIGetInfrastructureEndpointInstancesRequest {
 	r.filterInfrastructureId = &filterInfrastructureId
 	return r

@@ -776,18 +776,11 @@ type OSTemplateAPIUpdateOSTemplateRequest struct {
 	ApiService *OSTemplateAPIService
 	osTemplateId int64
 	oSTemplateUpdate *OSTemplateUpdate
-	ifMatch *string
 }
 
 // The OS template details
 func (r OSTemplateAPIUpdateOSTemplateRequest) OSTemplateUpdate(oSTemplateUpdate OSTemplateUpdate) OSTemplateAPIUpdateOSTemplateRequest {
 	r.oSTemplateUpdate = &oSTemplateUpdate
-	return r
-}
-
-// Entity tag
-func (r OSTemplateAPIUpdateOSTemplateRequest) IfMatch(ifMatch string) OSTemplateAPIUpdateOSTemplateRequest {
-	r.ifMatch = &ifMatch
 	return r
 }
 
@@ -853,9 +846,6 @@ func (a *OSTemplateAPIService) UpdateOSTemplateExecute(r OSTemplateAPIUpdateOSTe
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ifMatch != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "If-Match", r.ifMatch, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.oSTemplateUpdate

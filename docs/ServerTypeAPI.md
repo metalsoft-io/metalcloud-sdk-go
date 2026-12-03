@@ -68,7 +68,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -136,7 +136,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -206,7 +206,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -241,8 +241,8 @@ import (
 func main() {
 	page := float32(8.14) // float32 | Page number to retrieve. If you provide invalid value the default page number will applied  **Example:** 1   **Default Value:** 1   (optional)
 	limit := float32(8.14) // float32 | Number of records per page.   **Example:** 20    **Default Value:** 20    **Max Value:** 100   If provided value is greater than max value, max value will be applied.  (optional)
-	filterName := []string{"Inner_example"} // []string | Filter by name query param.  **Format:** filter.name={$not}:OPERATION:VALUE    **Example:** filter.name=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
-	filterLabel := []string{"Inner_example"} // []string | Filter by label query param.  **Format:** filter.label={$not}:OPERATION:VALUE    **Example:** filter.label=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
+	filterName := []string{"Inner_example"} // []string | Filter by name query param.  **Format:** filter.name={$not}:OPERATION:VALUE    **Example:** filter.name=$eq:John Doe&filter.name=$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or (optional)
+	filterLabel := []string{"Inner_example"} // []string | Filter by label query param.  **Format:** filter.label={$not}:OPERATION:VALUE    **Example:** filter.label=$eq:John Doe&filter.label=$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or (optional)
 	filterRamGbytes := []string{"Inner_example"} // []string | Filter by ramGbytes query param.  **Format:** filter.ramGbytes={$not}:OPERATION:VALUE    **Example:** filter.ramGbytes=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
 	filterProcessorCount := []string{"Inner_example"} // []string | Filter by processorCount query param.  **Format:** filter.processorCount={$not}:OPERATION:VALUE    **Example:** filter.processorCount=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
 	filterProcessorCoreCount := []string{"Inner_example"} // []string | Filter by processorCoreCount query param.  **Format:** filter.processorCoreCount={$not}:OPERATION:VALUE    **Example:** filter.processorCoreCount=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
@@ -282,8 +282,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **float32** | Page number to retrieve. If you provide invalid value the default page number will applied  **Example:** 1   **Default Value:** 1   | 
  **limit** | **float32** | Number of records per page.   **Example:** 20    **Default Value:** 20    **Max Value:** 100   If provided value is greater than max value, max value will be applied.  | 
- **filterName** | **[]string** | Filter by name query param.  **Format:** filter.name&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.name&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
- **filterLabel** | **[]string** | Filter by label query param.  **Format:** filter.label&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.label&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
+ **filterName** | **[]string** | Filter by name query param.  **Format:** filter.name&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.name&#x3D;$eq:John Doe&amp;filter.name&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or | 
+ **filterLabel** | **[]string** | Filter by label query param.  **Format:** filter.label&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.label&#x3D;$eq:John Doe&amp;filter.label&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or | 
  **filterRamGbytes** | **[]string** | Filter by ramGbytes query param.  **Format:** filter.ramGbytes&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.ramGbytes&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
  **filterProcessorCount** | **[]string** | Filter by processorCount query param.  **Format:** filter.processorCount&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.processorCount&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
  **filterProcessorCoreCount** | **[]string** | Filter by processorCoreCount query param.  **Format:** filter.processorCoreCount&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.processorCoreCount&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
@@ -304,7 +304,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -370,7 +370,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -429,7 +429,7 @@ Other parameters are passed through a pointer to a apiRemoveUnusedServerTypesReq
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -501,7 +501,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 

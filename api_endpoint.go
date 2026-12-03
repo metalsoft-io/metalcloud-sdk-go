@@ -1286,7 +1286,7 @@ func (a *EndpointAPIService) GetEndpointsExecute(r EndpointAPIGetEndpointsReques
 type EndpointAPIGetNetworkDeviceInterfacesAndEndpointsRequest struct {
 	ctx context.Context
 	ApiService *EndpointAPIService
-	networkDeviceId float32
+	networkDeviceId int64
 }
 
 func (r EndpointAPIGetNetworkDeviceInterfacesAndEndpointsRequest) Execute() (*NetworkDeviceEndpointInterfaces, *http.Response, error) {
@@ -1300,7 +1300,7 @@ GetNetworkDeviceInterfacesAndEndpoints List network device interfaces associated
  @param networkDeviceId
  @return EndpointAPIGetNetworkDeviceInterfacesAndEndpointsRequest
 */
-func (a *EndpointAPIService) GetNetworkDeviceInterfacesAndEndpoints(ctx context.Context, networkDeviceId float32) EndpointAPIGetNetworkDeviceInterfacesAndEndpointsRequest {
+func (a *EndpointAPIService) GetNetworkDeviceInterfacesAndEndpoints(ctx context.Context, networkDeviceId int64) EndpointAPIGetNetworkDeviceInterfacesAndEndpointsRequest {
 	return EndpointAPIGetNetworkDeviceInterfacesAndEndpointsRequest{
 		ApiService: a,
 		ctx: ctx,

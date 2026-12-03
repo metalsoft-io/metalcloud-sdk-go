@@ -13,7 +13,6 @@ package sdk
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the UpdateServerIpmiCredentials type satisfies the MappedNullable interface at compile time
@@ -28,7 +27,9 @@ type UpdateServerIpmiCredentials struct {
 	// The host of the server.
 	Host *string `json:"host,omitempty"`
 	// Flag to indicate if the credentials should be updated on the server as well.
-	UpdateOnServer bool `json:"updateOnServer"`
+	UpdateOnServer *bool `json:"updateOnServer,omitempty"`
+	// Flag to indicate if the credentials should be tested before saved in MetalSoft.
+	TestCredentials *bool `json:"testCredentials,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -38,9 +39,8 @@ type _UpdateServerIpmiCredentials UpdateServerIpmiCredentials
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateServerIpmiCredentials(updateOnServer bool) *UpdateServerIpmiCredentials {
+func NewUpdateServerIpmiCredentials() *UpdateServerIpmiCredentials {
 	this := UpdateServerIpmiCredentials{}
-	this.UpdateOnServer = updateOnServer
 	return &this
 }
 
@@ -148,28 +148,68 @@ func (o *UpdateServerIpmiCredentials) SetHost(v string) {
 	o.Host = &v
 }
 
-// GetUpdateOnServer returns the UpdateOnServer field value
+// GetUpdateOnServer returns the UpdateOnServer field value if set, zero value otherwise.
 func (o *UpdateServerIpmiCredentials) GetUpdateOnServer() bool {
-	if o == nil {
+	if o == nil || IsNil(o.UpdateOnServer) {
 		var ret bool
 		return ret
 	}
-
-	return o.UpdateOnServer
+	return *o.UpdateOnServer
 }
 
-// GetUpdateOnServerOk returns a tuple with the UpdateOnServer field value
+// GetUpdateOnServerOk returns a tuple with the UpdateOnServer field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UpdateServerIpmiCredentials) GetUpdateOnServerOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.UpdateOnServer) {
 		return nil, false
 	}
-	return &o.UpdateOnServer, true
+	return o.UpdateOnServer, true
 }
 
-// SetUpdateOnServer sets field value
+// HasUpdateOnServer returns a boolean if a field has been set.
+func (o *UpdateServerIpmiCredentials) HasUpdateOnServer() bool {
+	if o != nil && !IsNil(o.UpdateOnServer) {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdateOnServer gets a reference to the given bool and assigns it to the UpdateOnServer field.
 func (o *UpdateServerIpmiCredentials) SetUpdateOnServer(v bool) {
-	o.UpdateOnServer = v
+	o.UpdateOnServer = &v
+}
+
+// GetTestCredentials returns the TestCredentials field value if set, zero value otherwise.
+func (o *UpdateServerIpmiCredentials) GetTestCredentials() bool {
+	if o == nil || IsNil(o.TestCredentials) {
+		var ret bool
+		return ret
+	}
+	return *o.TestCredentials
+}
+
+// GetTestCredentialsOk returns a tuple with the TestCredentials field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateServerIpmiCredentials) GetTestCredentialsOk() (*bool, bool) {
+	if o == nil || IsNil(o.TestCredentials) {
+		return nil, false
+	}
+	return o.TestCredentials, true
+}
+
+// HasTestCredentials returns a boolean if a field has been set.
+func (o *UpdateServerIpmiCredentials) HasTestCredentials() bool {
+	if o != nil && !IsNil(o.TestCredentials) {
+		return true
+	}
+
+	return false
+}
+
+// SetTestCredentials gets a reference to the given bool and assigns it to the TestCredentials field.
+func (o *UpdateServerIpmiCredentials) SetTestCredentials(v bool) {
+	o.TestCredentials = &v
 }
 
 func (o UpdateServerIpmiCredentials) MarshalJSON() ([]byte, error) {
@@ -191,7 +231,12 @@ func (o UpdateServerIpmiCredentials) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Host) {
 		toSerialize["host"] = o.Host
 	}
-	toSerialize["updateOnServer"] = o.UpdateOnServer
+	if !IsNil(o.UpdateOnServer) {
+		toSerialize["updateOnServer"] = o.UpdateOnServer
+	}
+	if !IsNil(o.TestCredentials) {
+		toSerialize["testCredentials"] = o.TestCredentials
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -201,27 +246,6 @@ func (o UpdateServerIpmiCredentials) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *UpdateServerIpmiCredentials) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"updateOnServer",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
 	varUpdateServerIpmiCredentials := _UpdateServerIpmiCredentials{}
 
 	err = json.Unmarshal(data, &varUpdateServerIpmiCredentials)
@@ -239,6 +263,7 @@ func (o *UpdateServerIpmiCredentials) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "password")
 		delete(additionalProperties, "host")
 		delete(additionalProperties, "updateOnServer")
+		delete(additionalProperties, "testCredentials")
 		o.AdditionalProperties = additionalProperties
 	}
 

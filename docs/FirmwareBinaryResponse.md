@@ -17,6 +17,12 @@ Name | Type | Description | Notes
 **UpdateSeverity** | **string** | Severity of the firmware update | 
 **VendorSupportedDevices** | **map[string]interface{}** | Vendor specific record for supported devices | 
 **VendorSupportedSystems** | **[]map[string]interface{}** | Vendor specific records for supported systems | 
+**ComponentClass** | Pointer to [**NullableServerComponentClass**](ServerComponentClass.md) | Component class the binary is for, null for binaries that match regardless of class | [optional] 
+**ComponentModel** | Pointer to **NullableString** | Model of the device the binary is for | [optional] 
+**Prerequisites** | Pointer to [**[]FirmwarePrerequisite**](FirmwarePrerequisite.md) | Versions other components of the server must already have before this binary can be installed | [optional] 
+**IsBundle** | **bool** | True when the binary is a multi-component bundle applied through bundleSteps | 
+**BundleSteps** | Pointer to [**[]FirmwareBundleStep**](FirmwareBundleStep.md) | Ordered steps of a bundle, null for regular binaries | [optional] 
+**Sha256** | Pointer to **NullableString** | SHA-256 checksum of the binary | [optional] 
 **VendorReleaseTimestamp** | Pointer to **time.Time** | Vendor release timestamp for the firmware binary | [optional] 
 **CreatedTimestamp** | **time.Time** | Timestamp when the firmware binary was created | 
 **Catalog** | Pointer to [**FirmwareCatalog**](FirmwareCatalog.md) | Associated firmware catalog | [optional] 
@@ -25,7 +31,7 @@ Name | Type | Description | Notes
 
 ### NewFirmwareBinaryResponse
 
-`func NewFirmwareBinaryResponse(id int64, catalogId int64, vendorDownloadUrl string, name string, packageVersion string, rebootRequired bool, updateSeverity string, vendorSupportedDevices map[string]interface{}, vendorSupportedSystems []map[string]interface{}, createdTimestamp time.Time, ) *FirmwareBinaryResponse`
+`func NewFirmwareBinaryResponse(id int64, catalogId int64, vendorDownloadUrl string, name string, packageVersion string, rebootRequired bool, updateSeverity string, vendorSupportedDevices map[string]interface{}, vendorSupportedSystems []map[string]interface{}, isBundle bool, createdTimestamp time.Time, ) *FirmwareBinaryResponse`
 
 NewFirmwareBinaryResponse instantiates a new FirmwareBinaryResponse object
 This constructor will assign default values to properties that have it defined,
@@ -320,6 +326,201 @@ and a boolean to check if the value has been set.
 SetVendorSupportedSystems sets VendorSupportedSystems field to given value.
 
 
+### GetComponentClass
+
+`func (o *FirmwareBinaryResponse) GetComponentClass() ServerComponentClass`
+
+GetComponentClass returns the ComponentClass field if non-nil, zero value otherwise.
+
+### GetComponentClassOk
+
+`func (o *FirmwareBinaryResponse) GetComponentClassOk() (*ServerComponentClass, bool)`
+
+GetComponentClassOk returns a tuple with the ComponentClass field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentClass
+
+`func (o *FirmwareBinaryResponse) SetComponentClass(v ServerComponentClass)`
+
+SetComponentClass sets ComponentClass field to given value.
+
+### HasComponentClass
+
+`func (o *FirmwareBinaryResponse) HasComponentClass() bool`
+
+HasComponentClass returns a boolean if a field has been set.
+
+### SetComponentClassNil
+
+`func (o *FirmwareBinaryResponse) SetComponentClassNil(b bool)`
+
+ SetComponentClassNil sets the value for ComponentClass to be an explicit nil
+
+### UnsetComponentClass
+`func (o *FirmwareBinaryResponse) UnsetComponentClass()`
+
+UnsetComponentClass ensures that no value is present for ComponentClass, not even an explicit nil
+### GetComponentModel
+
+`func (o *FirmwareBinaryResponse) GetComponentModel() string`
+
+GetComponentModel returns the ComponentModel field if non-nil, zero value otherwise.
+
+### GetComponentModelOk
+
+`func (o *FirmwareBinaryResponse) GetComponentModelOk() (*string, bool)`
+
+GetComponentModelOk returns a tuple with the ComponentModel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentModel
+
+`func (o *FirmwareBinaryResponse) SetComponentModel(v string)`
+
+SetComponentModel sets ComponentModel field to given value.
+
+### HasComponentModel
+
+`func (o *FirmwareBinaryResponse) HasComponentModel() bool`
+
+HasComponentModel returns a boolean if a field has been set.
+
+### SetComponentModelNil
+
+`func (o *FirmwareBinaryResponse) SetComponentModelNil(b bool)`
+
+ SetComponentModelNil sets the value for ComponentModel to be an explicit nil
+
+### UnsetComponentModel
+`func (o *FirmwareBinaryResponse) UnsetComponentModel()`
+
+UnsetComponentModel ensures that no value is present for ComponentModel, not even an explicit nil
+### GetPrerequisites
+
+`func (o *FirmwareBinaryResponse) GetPrerequisites() []FirmwarePrerequisite`
+
+GetPrerequisites returns the Prerequisites field if non-nil, zero value otherwise.
+
+### GetPrerequisitesOk
+
+`func (o *FirmwareBinaryResponse) GetPrerequisitesOk() (*[]FirmwarePrerequisite, bool)`
+
+GetPrerequisitesOk returns a tuple with the Prerequisites field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrerequisites
+
+`func (o *FirmwareBinaryResponse) SetPrerequisites(v []FirmwarePrerequisite)`
+
+SetPrerequisites sets Prerequisites field to given value.
+
+### HasPrerequisites
+
+`func (o *FirmwareBinaryResponse) HasPrerequisites() bool`
+
+HasPrerequisites returns a boolean if a field has been set.
+
+### SetPrerequisitesNil
+
+`func (o *FirmwareBinaryResponse) SetPrerequisitesNil(b bool)`
+
+ SetPrerequisitesNil sets the value for Prerequisites to be an explicit nil
+
+### UnsetPrerequisites
+`func (o *FirmwareBinaryResponse) UnsetPrerequisites()`
+
+UnsetPrerequisites ensures that no value is present for Prerequisites, not even an explicit nil
+### GetIsBundle
+
+`func (o *FirmwareBinaryResponse) GetIsBundle() bool`
+
+GetIsBundle returns the IsBundle field if non-nil, zero value otherwise.
+
+### GetIsBundleOk
+
+`func (o *FirmwareBinaryResponse) GetIsBundleOk() (*bool, bool)`
+
+GetIsBundleOk returns a tuple with the IsBundle field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsBundle
+
+`func (o *FirmwareBinaryResponse) SetIsBundle(v bool)`
+
+SetIsBundle sets IsBundle field to given value.
+
+
+### GetBundleSteps
+
+`func (o *FirmwareBinaryResponse) GetBundleSteps() []FirmwareBundleStep`
+
+GetBundleSteps returns the BundleSteps field if non-nil, zero value otherwise.
+
+### GetBundleStepsOk
+
+`func (o *FirmwareBinaryResponse) GetBundleStepsOk() (*[]FirmwareBundleStep, bool)`
+
+GetBundleStepsOk returns a tuple with the BundleSteps field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBundleSteps
+
+`func (o *FirmwareBinaryResponse) SetBundleSteps(v []FirmwareBundleStep)`
+
+SetBundleSteps sets BundleSteps field to given value.
+
+### HasBundleSteps
+
+`func (o *FirmwareBinaryResponse) HasBundleSteps() bool`
+
+HasBundleSteps returns a boolean if a field has been set.
+
+### SetBundleStepsNil
+
+`func (o *FirmwareBinaryResponse) SetBundleStepsNil(b bool)`
+
+ SetBundleStepsNil sets the value for BundleSteps to be an explicit nil
+
+### UnsetBundleSteps
+`func (o *FirmwareBinaryResponse) UnsetBundleSteps()`
+
+UnsetBundleSteps ensures that no value is present for BundleSteps, not even an explicit nil
+### GetSha256
+
+`func (o *FirmwareBinaryResponse) GetSha256() string`
+
+GetSha256 returns the Sha256 field if non-nil, zero value otherwise.
+
+### GetSha256Ok
+
+`func (o *FirmwareBinaryResponse) GetSha256Ok() (*string, bool)`
+
+GetSha256Ok returns a tuple with the Sha256 field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSha256
+
+`func (o *FirmwareBinaryResponse) SetSha256(v string)`
+
+SetSha256 sets Sha256 field to given value.
+
+### HasSha256
+
+`func (o *FirmwareBinaryResponse) HasSha256() bool`
+
+HasSha256 returns a boolean if a field has been set.
+
+### SetSha256Nil
+
+`func (o *FirmwareBinaryResponse) SetSha256Nil(b bool)`
+
+ SetSha256Nil sets the value for Sha256 to be an explicit nil
+
+### UnsetSha256
+`func (o *FirmwareBinaryResponse) UnsetSha256()`
+
+UnsetSha256 ensures that no value is present for Sha256, not even an explicit nil
 ### GetVendorReleaseTimestamp
 
 `func (o *FirmwareBinaryResponse) GetVendorReleaseTimestamp() time.Time`

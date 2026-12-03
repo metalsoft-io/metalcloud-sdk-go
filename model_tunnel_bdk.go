@@ -23,7 +23,7 @@ var _ MappedNullable = &TunnelBdk{}
 type TunnelBdk struct {
 	// BDK service username
 	Username string `json:"username"`
-	// BDK service password
+	// BDK service password (write-only; never returned by the API)
 	Password string `json:"password"`
 	AdditionalProperties map[string]interface{}
 }

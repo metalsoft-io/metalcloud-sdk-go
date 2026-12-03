@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **RegisterCredentials** | Pointer to **string** | Server registration password settings. If using \&quot;user\&quot; then the password remains unchanged at the end of the registration process. If using \&quot;random\&quot; then a random password will be generated and set on the server during registration. | [optional] [default to "user"]
+**ShutdownSwitchInterfaces** | Pointer to **bool** | Whether to shutdown the switch interfaces connected to the server when the server is not used | [optional] [default to true]
 **MinimumNumberOfConnectedInterfaces** | Pointer to **float32** | Minimum number of switch-connected interfaces required | [optional] [default to 1]
 **AlwaysDiscoverInterfacesWithBDK** | Pointer to **bool** | Whether to always attempt to discover interfaces with BDK | [optional] [default to true]
 **ClearTpm** | Pointer to **bool** | Whether to clear TPM | [optional] [default to false]
@@ -69,6 +70,31 @@ SetRegisterCredentials sets RegisterCredentials field to given value.
 `func (o *ServerRegistrationProfileSettings) HasRegisterCredentials() bool`
 
 HasRegisterCredentials returns a boolean if a field has been set.
+
+### GetShutdownSwitchInterfaces
+
+`func (o *ServerRegistrationProfileSettings) GetShutdownSwitchInterfaces() bool`
+
+GetShutdownSwitchInterfaces returns the ShutdownSwitchInterfaces field if non-nil, zero value otherwise.
+
+### GetShutdownSwitchInterfacesOk
+
+`func (o *ServerRegistrationProfileSettings) GetShutdownSwitchInterfacesOk() (*bool, bool)`
+
+GetShutdownSwitchInterfacesOk returns a tuple with the ShutdownSwitchInterfaces field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShutdownSwitchInterfaces
+
+`func (o *ServerRegistrationProfileSettings) SetShutdownSwitchInterfaces(v bool)`
+
+SetShutdownSwitchInterfaces sets ShutdownSwitchInterfaces field to given value.
+
+### HasShutdownSwitchInterfaces
+
+`func (o *ServerRegistrationProfileSettings) HasShutdownSwitchInterfaces() bool`
+
+HasShutdownSwitchInterfaces returns a boolean if a field has been set.
 
 ### GetMinimumNumberOfConnectedInterfaces
 

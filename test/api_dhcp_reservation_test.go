@@ -42,10 +42,10 @@ func Test_sdk_DHCPReservationAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		var siteId int64
-		var ipVersion string
 		var id int64
+		var ipVersion string
 
-		httpRes, err := apiClient.DHCPReservationAPI.DeleteDhcpReservation(context.Background(), siteId, ipVersion, id).Execute()
+		httpRes, err := apiClient.DHCPReservationAPI.DeleteDhcpReservation(context.Background(), siteId, id, ipVersion).Execute()
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
@@ -57,10 +57,10 @@ func Test_sdk_DHCPReservationAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		var siteId int64
-		var ipVersion string
 		var id int64
+		var ipVersion string
 
-		resp, httpRes, err := apiClient.DHCPReservationAPI.GetDhcpReservation(context.Background(), siteId, ipVersion, id).Execute()
+		resp, httpRes, err := apiClient.DHCPReservationAPI.GetDhcpReservation(context.Background(), siteId, id, ipVersion).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -88,10 +88,10 @@ func Test_sdk_DHCPReservationAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		var siteId int64
-		var ipVersion string
 		var id int64
+		var ipVersion string
 
-		resp, httpRes, err := apiClient.DHCPReservationAPI.UpdateDhcpReservation(context.Background(), siteId, ipVersion, id).Execute()
+		resp, httpRes, err := apiClient.DHCPReservationAPI.UpdateDhcpReservation(context.Background(), siteId, id, ipVersion).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

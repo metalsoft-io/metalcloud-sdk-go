@@ -29,7 +29,13 @@ type UsersAPIAddUserDelegateRequest struct {
 	ctx context.Context
 	ApiService *UsersAPIService
 	userId int64
-	delegateId int64
+	addUserDelegate *AddUserDelegate
+}
+
+// The delegate to add, by userId or userEmail
+func (r UsersAPIAddUserDelegateRequest) AddUserDelegate(addUserDelegate AddUserDelegate) UsersAPIAddUserDelegateRequest {
+	r.addUserDelegate = &addUserDelegate
+	return r
 }
 
 func (r UsersAPIAddUserDelegateRequest) Execute() (*User, *http.Response, error) {
@@ -39,17 +45,17 @@ func (r UsersAPIAddUserDelegateRequest) Execute() (*User, *http.Response, error)
 /*
 AddUserDelegate Add a delegate to a user
 
+Adds a delegate to a user, identified either by userId or by userEmail
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param userId ID of the user
- @param delegateId ID of the delegate to add
  @return UsersAPIAddUserDelegateRequest
 */
-func (a *UsersAPIService) AddUserDelegate(ctx context.Context, userId int64, delegateId int64) UsersAPIAddUserDelegateRequest {
+func (a *UsersAPIService) AddUserDelegate(ctx context.Context, userId int64) UsersAPIAddUserDelegateRequest {
 	return UsersAPIAddUserDelegateRequest{
 		ApiService: a,
 		ctx: ctx,
 		userId: userId,
-		delegateId: delegateId,
 	}
 }
 
@@ -68,16 +74,18 @@ func (a *UsersAPIService) AddUserDelegateExecute(r UsersAPIAddUserDelegateReques
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/api/v2/users/{userId}/actions/add-delegate/{delegateId}"
+	localVarPath := localBasePath + "/api/v2/users/{userId}/actions/add-delegate"
 	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"delegateId"+"}", url.PathEscape(parameterValueToString(r.delegateId, "delegateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.addUserDelegate == nil {
+		return localVarReturnValue, nil, reportError("addUserDelegate is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -93,6 +101,8 @@ func (a *UsersAPIService) AddUserDelegateExecute(r UsersAPIAddUserDelegateReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.addUserDelegate
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

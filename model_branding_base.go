@@ -23,9 +23,9 @@ type BrandingBase struct {
 	// Favicon images in multiple formats
 	Favicon *Favicon `json:"favicon,omitempty"`
 	// Company name displayed in the UI
-	CompanyName map[string]interface{} `json:"companyName,omitempty"`
+	CompanyName *string `json:"companyName,omitempty"`
 	// UI theme template identifier
-	UseUITemplate map[string]interface{} `json:"useUITemplate,omitempty"`
+	UseUITemplate *string `json:"useUITemplate,omitempty"`
 	// Logo images for different backgrounds
 	Logo *Logo `json:"logo,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -83,19 +83,19 @@ func (o *BrandingBase) SetFavicon(v Favicon) {
 }
 
 // GetCompanyName returns the CompanyName field value if set, zero value otherwise.
-func (o *BrandingBase) GetCompanyName() map[string]interface{} {
+func (o *BrandingBase) GetCompanyName() string {
 	if o == nil || IsNil(o.CompanyName) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.CompanyName
+	return *o.CompanyName
 }
 
 // GetCompanyNameOk returns a tuple with the CompanyName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BrandingBase) GetCompanyNameOk() (map[string]interface{}, bool) {
+func (o *BrandingBase) GetCompanyNameOk() (*string, bool) {
 	if o == nil || IsNil(o.CompanyName) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.CompanyName, true
 }
@@ -109,25 +109,25 @@ func (o *BrandingBase) HasCompanyName() bool {
 	return false
 }
 
-// SetCompanyName gets a reference to the given map[string]interface{} and assigns it to the CompanyName field.
-func (o *BrandingBase) SetCompanyName(v map[string]interface{}) {
-	o.CompanyName = v
+// SetCompanyName gets a reference to the given string and assigns it to the CompanyName field.
+func (o *BrandingBase) SetCompanyName(v string) {
+	o.CompanyName = &v
 }
 
 // GetUseUITemplate returns the UseUITemplate field value if set, zero value otherwise.
-func (o *BrandingBase) GetUseUITemplate() map[string]interface{} {
+func (o *BrandingBase) GetUseUITemplate() string {
 	if o == nil || IsNil(o.UseUITemplate) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.UseUITemplate
+	return *o.UseUITemplate
 }
 
 // GetUseUITemplateOk returns a tuple with the UseUITemplate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BrandingBase) GetUseUITemplateOk() (map[string]interface{}, bool) {
+func (o *BrandingBase) GetUseUITemplateOk() (*string, bool) {
 	if o == nil || IsNil(o.UseUITemplate) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.UseUITemplate, true
 }
@@ -141,9 +141,9 @@ func (o *BrandingBase) HasUseUITemplate() bool {
 	return false
 }
 
-// SetUseUITemplate gets a reference to the given map[string]interface{} and assigns it to the UseUITemplate field.
-func (o *BrandingBase) SetUseUITemplate(v map[string]interface{}) {
-	o.UseUITemplate = v
+// SetUseUITemplate gets a reference to the given string and assigns it to the UseUITemplate field.
+func (o *BrandingBase) SetUseUITemplate(v string) {
+	o.UseUITemplate = &v
 }
 
 // GetLogo returns the Logo field value if set, zero value otherwise.

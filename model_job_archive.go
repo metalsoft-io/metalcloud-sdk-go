@@ -43,8 +43,6 @@ type JobArchive struct {
 	JobIdBlockedBy *int32 `json:"jobIdBlockedBy,omitempty"`
 	// The id of the group that this job belongs to
 	JobGroupId *int64 `json:"jobGroupId,omitempty"`
-	// The type of the job
-	Type string `json:"type"`
 	// The status of the job
 	Status string `json:"status"`
 	// The name of the function that should be executed
@@ -59,10 +57,6 @@ type JobArchive struct {
 	RetryCount int32 `json:"retryCount"`
 	// The minimum number of seconds that should pass before the job is retried
 	RetryMinSeconds int32 `json:"retryMinSeconds"`
-	// The exception that was thrown by the function
-	Exception map[string]interface{} `json:"exception,omitempty"`
-	// Extra information about the job
-	ExtraInfo map[string]interface{} `json:"extraInfo,omitempty"`
 	// The time in milliseconds that the job took to execute
 	DurationMilliseconds *int32 `json:"durationMilliseconds,omitempty"`
 	// Whether the job requires confirmation before execution
@@ -88,10 +82,9 @@ type _JobArchive JobArchive
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewJobArchive(jobId int64, type_ string, status string, functionName string, callCount int32, retryMax int32, retryCount int32, retryMinSeconds int32, requiresConfirmation bool, options JobOptionsDto, createdTimestamp string, updatedTimestamp string, links []Link) *JobArchive {
+func NewJobArchive(jobId int64, status string, functionName string, callCount int32, retryMax int32, retryCount int32, retryMinSeconds int32, requiresConfirmation bool, options JobOptionsDto, createdTimestamp string, updatedTimestamp string, links []Link) *JobArchive {
 	this := JobArchive{}
 	this.JobId = jobId
-	this.Type = type_
 	this.Status = status
 	this.FunctionName = functionName
 	this.CallCount = callCount
@@ -460,30 +453,6 @@ func (o *JobArchive) SetJobGroupId(v int64) {
 	o.JobGroupId = &v
 }
 
-// GetType returns the Type field value
-func (o *JobArchive) GetType() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Type
-}
-
-// GetTypeOk returns a tuple with the Type field value
-// and a boolean to check if the value has been set.
-func (o *JobArchive) GetTypeOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Type, true
-}
-
-// SetType sets field value
-func (o *JobArchive) SetType(v string) {
-	o.Type = v
-}
-
 // GetStatus returns the Status field value
 func (o *JobArchive) GetStatus() string {
 	if o == nil {
@@ -658,70 +627,6 @@ func (o *JobArchive) GetRetryMinSecondsOk() (*int32, bool) {
 // SetRetryMinSeconds sets field value
 func (o *JobArchive) SetRetryMinSeconds(v int32) {
 	o.RetryMinSeconds = v
-}
-
-// GetException returns the Exception field value if set, zero value otherwise.
-func (o *JobArchive) GetException() map[string]interface{} {
-	if o == nil || IsNil(o.Exception) {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.Exception
-}
-
-// GetExceptionOk returns a tuple with the Exception field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JobArchive) GetExceptionOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.Exception) {
-		return map[string]interface{}{}, false
-	}
-	return o.Exception, true
-}
-
-// HasException returns a boolean if a field has been set.
-func (o *JobArchive) HasException() bool {
-	if o != nil && !IsNil(o.Exception) {
-		return true
-	}
-
-	return false
-}
-
-// SetException gets a reference to the given map[string]interface{} and assigns it to the Exception field.
-func (o *JobArchive) SetException(v map[string]interface{}) {
-	o.Exception = v
-}
-
-// GetExtraInfo returns the ExtraInfo field value if set, zero value otherwise.
-func (o *JobArchive) GetExtraInfo() map[string]interface{} {
-	if o == nil || IsNil(o.ExtraInfo) {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.ExtraInfo
-}
-
-// GetExtraInfoOk returns a tuple with the ExtraInfo field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JobArchive) GetExtraInfoOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.ExtraInfo) {
-		return map[string]interface{}{}, false
-	}
-	return o.ExtraInfo, true
-}
-
-// HasExtraInfo returns a boolean if a field has been set.
-func (o *JobArchive) HasExtraInfo() bool {
-	if o != nil && !IsNil(o.ExtraInfo) {
-		return true
-	}
-
-	return false
-}
-
-// SetExtraInfo gets a reference to the given map[string]interface{} and assigns it to the ExtraInfo field.
-func (o *JobArchive) SetExtraInfo(v map[string]interface{}) {
-	o.ExtraInfo = v
 }
 
 // GetDurationMilliseconds returns the DurationMilliseconds field value if set, zero value otherwise.
@@ -981,7 +886,6 @@ func (o JobArchive) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.JobGroupId) {
 		toSerialize["jobGroupId"] = o.JobGroupId
 	}
-	toSerialize["type"] = o.Type
 	toSerialize["status"] = o.Status
 	toSerialize["functionName"] = o.FunctionName
 	if !IsNil(o.Response) {
@@ -991,12 +895,6 @@ func (o JobArchive) ToMap() (map[string]interface{}, error) {
 	toSerialize["retryMax"] = o.RetryMax
 	toSerialize["retryCount"] = o.RetryCount
 	toSerialize["retryMinSeconds"] = o.RetryMinSeconds
-	if !IsNil(o.Exception) {
-		toSerialize["exception"] = o.Exception
-	}
-	if !IsNil(o.ExtraInfo) {
-		toSerialize["extraInfo"] = o.ExtraInfo
-	}
 	if !IsNil(o.DurationMilliseconds) {
 		toSerialize["durationMilliseconds"] = o.DurationMilliseconds
 	}
@@ -1025,7 +923,6 @@ func (o *JobArchive) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"jobId",
-		"type",
 		"status",
 		"functionName",
 		"callCount",
@@ -1077,7 +974,6 @@ func (o *JobArchive) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "jobIdBlocked")
 		delete(additionalProperties, "jobIdBlockedBy")
 		delete(additionalProperties, "jobGroupId")
-		delete(additionalProperties, "type")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "functionName")
 		delete(additionalProperties, "response")
@@ -1085,8 +981,6 @@ func (o *JobArchive) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "retryMax")
 		delete(additionalProperties, "retryCount")
 		delete(additionalProperties, "retryMinSeconds")
-		delete(additionalProperties, "exception")
-		delete(additionalProperties, "extraInfo")
 		delete(additionalProperties, "durationMilliseconds")
 		delete(additionalProperties, "requiresConfirmation")
 		delete(additionalProperties, "options")

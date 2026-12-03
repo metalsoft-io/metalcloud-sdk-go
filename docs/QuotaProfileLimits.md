@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **ServerGroupInstancesMinCount** | **float32** | Minimum number of instances per server group | 
 **VmInstanceGroupVmInstancesMaxCount** | **float32** | Maximum number of VM instances per VM instance group | 
 **ContainerInstanceGroupContainerInstancesMaxCount** | **float32** | Maximum number of Container instances per Container instance group | 
+**EndpointInstanceGroupEndpointInstancesMaxCount** | **float32** | Maximum number of endpoint instances per endpoint instance group | 
 **VmInstanceMaxDiskSizeMbytes** | **float32** | Maximum disk size for a VM instance in megabytes | 
 **ContainerInstanceMaxDiskSizeMbytes** | **float32** | Maximum disk size for a Container instance in megabytes | 
 **DriveMaxSizeMbytes** | **float32** | Maximum shared drive size in megabytes | 
@@ -42,7 +43,7 @@ Name | Type | Description | Notes
 
 ### NewQuotaProfileLimits
 
-`func NewQuotaProfileLimits(infrastructureServerGroupMaxCount float32, infrastructureDriveMaxCount float32, infrastructureFileShareMaxCount float32, infrastructureBucketMaxCount float32, infrastructureVmInstanceGroupMaxCount float32, infrastructureContainerInstanceGroupMaxCount float32, serverGroupInstancesMaxCount float32, serverGroupInstancesMinCount float32, vmInstanceGroupVmInstancesMaxCount float32, containerInstanceGroupContainerInstancesMaxCount float32, vmInstanceMaxDiskSizeMbytes float32, containerInstanceMaxDiskSizeMbytes float32, driveMaxSizeMbytes float32, driveMinSizeMbytes float32, fileShareMinSizeGb float32, fileShareMaxSizeGb float32, bucketMinSizeGb float32, bucketMaxSizeGb float32, showOperatingSystemImagesTab bool, showTemplateAssetsView bool, userResourceServerTypeNameToMaxCount map[string]interface{}, userSshKeysCountMax float32, showLegacyPages bool, showEliChatBot bool, enableCustomRaidConfiguration bool, enableInfrastructureVmInstance bool, enableInfrastructureContainerInstance bool, enableInfrastructureExtensions bool, allowedInfrastructureExtensions []string, allowedServerTypes []string, allowedSites []string, allowedLogicalNetworkProfiles []string, allowedPreCreatedLogicalNetworks []string, ) *QuotaProfileLimits`
+`func NewQuotaProfileLimits(infrastructureServerGroupMaxCount float32, infrastructureDriveMaxCount float32, infrastructureFileShareMaxCount float32, infrastructureBucketMaxCount float32, infrastructureVmInstanceGroupMaxCount float32, infrastructureContainerInstanceGroupMaxCount float32, serverGroupInstancesMaxCount float32, serverGroupInstancesMinCount float32, vmInstanceGroupVmInstancesMaxCount float32, containerInstanceGroupContainerInstancesMaxCount float32, endpointInstanceGroupEndpointInstancesMaxCount float32, vmInstanceMaxDiskSizeMbytes float32, containerInstanceMaxDiskSizeMbytes float32, driveMaxSizeMbytes float32, driveMinSizeMbytes float32, fileShareMinSizeGb float32, fileShareMaxSizeGb float32, bucketMinSizeGb float32, bucketMaxSizeGb float32, showOperatingSystemImagesTab bool, showTemplateAssetsView bool, userResourceServerTypeNameToMaxCount map[string]interface{}, userSshKeysCountMax float32, showLegacyPages bool, showEliChatBot bool, enableCustomRaidConfiguration bool, enableInfrastructureVmInstance bool, enableInfrastructureContainerInstance bool, enableInfrastructureExtensions bool, allowedInfrastructureExtensions []string, allowedServerTypes []string, allowedSites []string, allowedLogicalNetworkProfiles []string, allowedPreCreatedLogicalNetworks []string, ) *QuotaProfileLimits`
 
 NewQuotaProfileLimits instantiates a new QuotaProfileLimits object
 This constructor will assign default values to properties that have it defined,
@@ -255,6 +256,26 @@ and a boolean to check if the value has been set.
 `func (o *QuotaProfileLimits) SetContainerInstanceGroupContainerInstancesMaxCount(v float32)`
 
 SetContainerInstanceGroupContainerInstancesMaxCount sets ContainerInstanceGroupContainerInstancesMaxCount field to given value.
+
+
+### GetEndpointInstanceGroupEndpointInstancesMaxCount
+
+`func (o *QuotaProfileLimits) GetEndpointInstanceGroupEndpointInstancesMaxCount() float32`
+
+GetEndpointInstanceGroupEndpointInstancesMaxCount returns the EndpointInstanceGroupEndpointInstancesMaxCount field if non-nil, zero value otherwise.
+
+### GetEndpointInstanceGroupEndpointInstancesMaxCountOk
+
+`func (o *QuotaProfileLimits) GetEndpointInstanceGroupEndpointInstancesMaxCountOk() (*float32, bool)`
+
+GetEndpointInstanceGroupEndpointInstancesMaxCountOk returns a tuple with the EndpointInstanceGroupEndpointInstancesMaxCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEndpointInstanceGroupEndpointInstancesMaxCount
+
+`func (o *QuotaProfileLimits) SetEndpointInstanceGroupEndpointInstancesMaxCount(v float32)`
+
+SetEndpointInstanceGroupEndpointInstancesMaxCount sets EndpointInstanceGroupEndpointInstancesMaxCount field to given value.
 
 
 ### GetVmInstanceMaxDiskSizeMbytes

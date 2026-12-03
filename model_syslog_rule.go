@@ -28,9 +28,9 @@ type SyslogRule struct {
 	// Email addresses to notify when the rule is triggered
 	EmailsList []string `json:"emails_list"`
 	// Whether to emit a platform event when the rule is triggered
-	SendEvent map[string]interface{} `json:"send_event,omitempty"`
+	SendEvent *bool `json:"send_event,omitempty"`
 	// Whether to forward the notification to the monitoring agent
-	SendToMonitoringAgent map[string]interface{} `json:"send_to_monitoring_agent,omitempty"`
+	SendToMonitoringAgent *bool `json:"send_to_monitoring_agent,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -129,19 +129,19 @@ func (o *SyslogRule) SetEmailsList(v []string) {
 }
 
 // GetSendEvent returns the SendEvent field value if set, zero value otherwise.
-func (o *SyslogRule) GetSendEvent() map[string]interface{} {
+func (o *SyslogRule) GetSendEvent() bool {
 	if o == nil || IsNil(o.SendEvent) {
-		var ret map[string]interface{}
+		var ret bool
 		return ret
 	}
-	return o.SendEvent
+	return *o.SendEvent
 }
 
 // GetSendEventOk returns a tuple with the SendEvent field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SyslogRule) GetSendEventOk() (map[string]interface{}, bool) {
+func (o *SyslogRule) GetSendEventOk() (*bool, bool) {
 	if o == nil || IsNil(o.SendEvent) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.SendEvent, true
 }
@@ -155,25 +155,25 @@ func (o *SyslogRule) HasSendEvent() bool {
 	return false
 }
 
-// SetSendEvent gets a reference to the given map[string]interface{} and assigns it to the SendEvent field.
-func (o *SyslogRule) SetSendEvent(v map[string]interface{}) {
-	o.SendEvent = v
+// SetSendEvent gets a reference to the given bool and assigns it to the SendEvent field.
+func (o *SyslogRule) SetSendEvent(v bool) {
+	o.SendEvent = &v
 }
 
 // GetSendToMonitoringAgent returns the SendToMonitoringAgent field value if set, zero value otherwise.
-func (o *SyslogRule) GetSendToMonitoringAgent() map[string]interface{} {
+func (o *SyslogRule) GetSendToMonitoringAgent() bool {
 	if o == nil || IsNil(o.SendToMonitoringAgent) {
-		var ret map[string]interface{}
+		var ret bool
 		return ret
 	}
-	return o.SendToMonitoringAgent
+	return *o.SendToMonitoringAgent
 }
 
 // GetSendToMonitoringAgentOk returns a tuple with the SendToMonitoringAgent field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SyslogRule) GetSendToMonitoringAgentOk() (map[string]interface{}, bool) {
+func (o *SyslogRule) GetSendToMonitoringAgentOk() (*bool, bool) {
 	if o == nil || IsNil(o.SendToMonitoringAgent) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.SendToMonitoringAgent, true
 }
@@ -187,9 +187,9 @@ func (o *SyslogRule) HasSendToMonitoringAgent() bool {
 	return false
 }
 
-// SetSendToMonitoringAgent gets a reference to the given map[string]interface{} and assigns it to the SendToMonitoringAgent field.
-func (o *SyslogRule) SetSendToMonitoringAgent(v map[string]interface{}) {
-	o.SendToMonitoringAgent = v
+// SetSendToMonitoringAgent gets a reference to the given bool and assigns it to the SendToMonitoringAgent field.
+func (o *SyslogRule) SetSendToMonitoringAgent(v bool) {
+	o.SendToMonitoringAgent = &v
 }
 
 func (o SyslogRule) MarshalJSON() ([]byte, error) {

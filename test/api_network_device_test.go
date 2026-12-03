@@ -349,11 +349,25 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test NetworkDeviceAPIService GetNetworkDeviceDriftDetectionStatus", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var networkDeviceId int64
+
+		resp, httpRes, err := apiClient.NetworkDeviceAPI.GetNetworkDeviceDriftDetectionStatus(context.Background(), networkDeviceId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test NetworkDeviceAPIService GetNetworkDeviceDriftHistory", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var networkDeviceId float32
+		var networkDeviceId int64
 
 		resp, httpRes, err := apiClient.NetworkDeviceAPI.GetNetworkDeviceDriftHistory(context.Background(), networkDeviceId).Execute()
 
@@ -367,8 +381,8 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var networkDeviceId float32
-		var driftId float32
+		var networkDeviceId int64
+		var driftId int64
 
 		resp, httpRes, err := apiClient.NetworkDeviceAPI.GetNetworkDeviceDriftHistoryById(context.Background(), networkDeviceId, driftId).Execute()
 
@@ -440,10 +454,10 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 		var networkDeviceId int64
 		var portId int64
-		var family string
 		var ipId int64
+		var family string
 
-		resp, httpRes, err := apiClient.NetworkDeviceAPI.GetNetworkDevicePortIp(context.Background(), networkDeviceId, portId, family, ipId).Execute()
+		resp, httpRes, err := apiClient.NetworkDeviceAPI.GetNetworkDevicePortIp(context.Background(), networkDeviceId, portId, ipId, family).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -455,9 +469,9 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var networkDeviceId float32
-		var portId float32
-		var virtualFunctionId float32
+		var networkDeviceId int64
+		var portId int64
+		var virtualFunctionId int64
 
 		resp, httpRes, err := apiClient.NetworkDeviceAPI.GetNetworkDevicePortVirtualFunction(context.Background(), networkDeviceId, portId, virtualFunctionId).Execute()
 
@@ -471,8 +485,8 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var networkDeviceId float32
-		var portId float32
+		var networkDeviceId int64
+		var portId int64
 
 		resp, httpRes, err := apiClient.NetworkDeviceAPI.GetNetworkDevicePortVirtualFunctions(context.Background(), networkDeviceId, portId).Execute()
 
@@ -486,7 +500,7 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var networkDeviceId float32
+		var networkDeviceId int64
 
 		resp, httpRes, err := apiClient.NetworkDeviceAPI.GetNetworkDevicePorts(context.Background(), networkDeviceId).Execute()
 
@@ -593,8 +607,8 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var networkDeviceId float32
-		var virtualFunctionId float32
+		var networkDeviceId int64
+		var virtualFunctionId int64
 
 		resp, httpRes, err := apiClient.NetworkDeviceAPI.GetNetworkDeviceVirtualFunction(context.Background(), networkDeviceId, virtualFunctionId).Execute()
 
@@ -608,7 +622,7 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var networkDeviceId float32
+		var networkDeviceId int64
 
 		resp, httpRes, err := apiClient.NetworkDeviceAPI.GetNetworkDeviceVirtualFunctions(context.Background(), networkDeviceId).Execute()
 
@@ -634,7 +648,7 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var networkDeviceId float32
+		var networkDeviceId int64
 
 		resp, httpRes, err := apiClient.NetworkDeviceAPI.GetPorts(context.Background(), networkDeviceId).Execute()
 
@@ -692,7 +706,7 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var networkDeviceId float32
+		var networkDeviceId int64
 
 		httpRes, err := apiClient.NetworkDeviceAPI.NetworkDeviceSyncTargetSnapshotWithLatestSnapshot(context.Background(), networkDeviceId).Execute()
 
@@ -721,10 +735,10 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 		var networkDeviceId int64
 		var portId int64
-		var family string
 		var ipId int64
+		var family string
 
-		httpRes, err := apiClient.NetworkDeviceAPI.RemoveNetworkDevicePortIp(context.Background(), networkDeviceId, portId, family, ipId).Execute()
+		httpRes, err := apiClient.NetworkDeviceAPI.RemoveNetworkDevicePortIp(context.Background(), networkDeviceId, portId, ipId, family).Execute()
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
@@ -737,10 +751,9 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 		var networkDeviceId int64
 
-		resp, httpRes, err := apiClient.NetworkDeviceAPI.ReplaceNetworkDevice(context.Background(), networkDeviceId).Execute()
+		httpRes, err := apiClient.NetworkDeviceAPI.ReplaceNetworkDevice(context.Background(), networkDeviceId).Execute()
 
 		require.Nil(t, err)
-		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -826,17 +839,6 @@ func Test_sdk_NetworkDeviceAPIService(t *testing.T) {
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test NetworkDeviceAPIService SetNetworkDeviceHealthMonitoringFilter", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		httpRes, err := apiClient.NetworkDeviceAPI.SetNetworkDeviceHealthMonitoringFilter(context.Background()).Execute()
-
-		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})

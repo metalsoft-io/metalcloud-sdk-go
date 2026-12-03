@@ -4,14 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ComponentName** | **string** | Name of the firmware component (e.g., BMC, RAID Controller, BIOS) | 
+**ComponentName** | Pointer to **string** | Name of the firmware component (e.g., BMC, RAID Controller, BIOS). Matched loosely against component names. Required unless componentClass is set; with componentClass, it narrows the requirement further. | [optional] 
+**ComponentClass** | Pointer to [**ServerComponentClass**](ServerComponentClass.md) | Only components of this class meet the requirement (no name matching needed) | [optional] 
+**ComponentModel** | Pointer to **string** | Only components of this model meet the requirement. For gpu the GPU family and variant are compared (H100 PCIe never matches H100 SXM); otherwise the component model must contain it. | [optional] 
 **MinimumVersion** | **string** | Minimum required version for this component | 
 
 ## Methods
 
 ### NewFirmwareMinimumVersion
 
-`func NewFirmwareMinimumVersion(componentName string, minimumVersion string, ) *FirmwareMinimumVersion`
+`func NewFirmwareMinimumVersion(minimumVersion string, ) *FirmwareMinimumVersion`
 
 NewFirmwareMinimumVersion instantiates a new FirmwareMinimumVersion object
 This constructor will assign default values to properties that have it defined,
@@ -45,6 +47,61 @@ and a boolean to check if the value has been set.
 
 SetComponentName sets ComponentName field to given value.
 
+### HasComponentName
+
+`func (o *FirmwareMinimumVersion) HasComponentName() bool`
+
+HasComponentName returns a boolean if a field has been set.
+
+### GetComponentClass
+
+`func (o *FirmwareMinimumVersion) GetComponentClass() ServerComponentClass`
+
+GetComponentClass returns the ComponentClass field if non-nil, zero value otherwise.
+
+### GetComponentClassOk
+
+`func (o *FirmwareMinimumVersion) GetComponentClassOk() (*ServerComponentClass, bool)`
+
+GetComponentClassOk returns a tuple with the ComponentClass field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentClass
+
+`func (o *FirmwareMinimumVersion) SetComponentClass(v ServerComponentClass)`
+
+SetComponentClass sets ComponentClass field to given value.
+
+### HasComponentClass
+
+`func (o *FirmwareMinimumVersion) HasComponentClass() bool`
+
+HasComponentClass returns a boolean if a field has been set.
+
+### GetComponentModel
+
+`func (o *FirmwareMinimumVersion) GetComponentModel() string`
+
+GetComponentModel returns the ComponentModel field if non-nil, zero value otherwise.
+
+### GetComponentModelOk
+
+`func (o *FirmwareMinimumVersion) GetComponentModelOk() (*string, bool)`
+
+GetComponentModelOk returns a tuple with the ComponentModel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentModel
+
+`func (o *FirmwareMinimumVersion) SetComponentModel(v string)`
+
+SetComponentModel sets ComponentModel field to given value.
+
+### HasComponentModel
+
+`func (o *FirmwareMinimumVersion) HasComponentModel() bool`
+
+HasComponentModel returns a boolean if a field has been set.
 
 ### GetMinimumVersion
 

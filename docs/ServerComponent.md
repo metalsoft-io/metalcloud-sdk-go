@@ -19,6 +19,11 @@ Name | Type | Description | Notes
 **FirmwareScheduledTimestamp** | Pointer to **time.Time** | The timestamp of the scheduled firmware upgrade of the server component. | [optional] 
 **FirmwareStatus** | **string** | The status of the firmware upgrade of the server component. | 
 **Type** | Pointer to **string** | The type of the server component. | [optional] 
+**ComponentClass** | Pointer to **string** | The class of the server component, assigned by the firmware component classifier. Components the classifier does not recognize are reported as &#x60;other&#x60;. | [optional] 
+**ComponentVendor** | Pointer to **string** | The manufacturer of the hardware the firmware belongs to, when it can be determined. | [optional] 
+**ComponentModel** | Pointer to **string** | The model of the hardware the firmware belongs to, when it can be determined. | [optional] 
+**RedfishTarget** | Pointer to **string** | The Redfish @odata.id the BMC expects in the update Targets for this component, for example the FirmwareInventory member or the HGX baseboard (FirmwareInventory/HGX_0). | [optional] 
+**BaseboardId** | Pointer to **string** | Identifier of the GPU baseboard (HGX tray) the component belongs to. All components of one physical tray share it, so the tray can be addressed as a unit. | [optional] 
 **Links** | Pointer to [**[]Link**](Link.md) | Reference links | [optional] 
 
 ## Methods
@@ -394,6 +399,131 @@ SetType sets Type field to given value.
 `func (o *ServerComponent) HasType() bool`
 
 HasType returns a boolean if a field has been set.
+
+### GetComponentClass
+
+`func (o *ServerComponent) GetComponentClass() string`
+
+GetComponentClass returns the ComponentClass field if non-nil, zero value otherwise.
+
+### GetComponentClassOk
+
+`func (o *ServerComponent) GetComponentClassOk() (*string, bool)`
+
+GetComponentClassOk returns a tuple with the ComponentClass field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentClass
+
+`func (o *ServerComponent) SetComponentClass(v string)`
+
+SetComponentClass sets ComponentClass field to given value.
+
+### HasComponentClass
+
+`func (o *ServerComponent) HasComponentClass() bool`
+
+HasComponentClass returns a boolean if a field has been set.
+
+### GetComponentVendor
+
+`func (o *ServerComponent) GetComponentVendor() string`
+
+GetComponentVendor returns the ComponentVendor field if non-nil, zero value otherwise.
+
+### GetComponentVendorOk
+
+`func (o *ServerComponent) GetComponentVendorOk() (*string, bool)`
+
+GetComponentVendorOk returns a tuple with the ComponentVendor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentVendor
+
+`func (o *ServerComponent) SetComponentVendor(v string)`
+
+SetComponentVendor sets ComponentVendor field to given value.
+
+### HasComponentVendor
+
+`func (o *ServerComponent) HasComponentVendor() bool`
+
+HasComponentVendor returns a boolean if a field has been set.
+
+### GetComponentModel
+
+`func (o *ServerComponent) GetComponentModel() string`
+
+GetComponentModel returns the ComponentModel field if non-nil, zero value otherwise.
+
+### GetComponentModelOk
+
+`func (o *ServerComponent) GetComponentModelOk() (*string, bool)`
+
+GetComponentModelOk returns a tuple with the ComponentModel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentModel
+
+`func (o *ServerComponent) SetComponentModel(v string)`
+
+SetComponentModel sets ComponentModel field to given value.
+
+### HasComponentModel
+
+`func (o *ServerComponent) HasComponentModel() bool`
+
+HasComponentModel returns a boolean if a field has been set.
+
+### GetRedfishTarget
+
+`func (o *ServerComponent) GetRedfishTarget() string`
+
+GetRedfishTarget returns the RedfishTarget field if non-nil, zero value otherwise.
+
+### GetRedfishTargetOk
+
+`func (o *ServerComponent) GetRedfishTargetOk() (*string, bool)`
+
+GetRedfishTargetOk returns a tuple with the RedfishTarget field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRedfishTarget
+
+`func (o *ServerComponent) SetRedfishTarget(v string)`
+
+SetRedfishTarget sets RedfishTarget field to given value.
+
+### HasRedfishTarget
+
+`func (o *ServerComponent) HasRedfishTarget() bool`
+
+HasRedfishTarget returns a boolean if a field has been set.
+
+### GetBaseboardId
+
+`func (o *ServerComponent) GetBaseboardId() string`
+
+GetBaseboardId returns the BaseboardId field if non-nil, zero value otherwise.
+
+### GetBaseboardIdOk
+
+`func (o *ServerComponent) GetBaseboardIdOk() (*string, bool)`
+
+GetBaseboardIdOk returns a tuple with the BaseboardId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBaseboardId
+
+`func (o *ServerComponent) SetBaseboardId(v string)`
+
+SetBaseboardId sets BaseboardId field to given value.
+
+### HasBaseboardId
+
+`func (o *ServerComponent) HasBaseboardId() bool`
+
+HasBaseboardId returns a boolean if a field has been set.
 
 ### GetLinks
 

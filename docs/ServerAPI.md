@@ -6,7 +6,9 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AcknowledgeServerDrift**](ServerAPI.md#AcknowledgeServerDrift) | **Post** /api/v2/servers/{serverId}/drift-history/{driftId}/actions/acknowledge | Acknowledge a server drift
 [**ArchiveServer**](ServerAPI.md#ArchiveServer) | **Post** /api/v2/servers/{serverId}/actions/archive | Archives a Server
+[**CleanupReplacedServer**](ServerAPI.md#CleanupReplacedServer) | **Post** /api/v2/servers/{serverId}/actions/cleanup | Cleans a server that was replaced in its instance
 [**ConnectServerInterface**](ServerAPI.md#ConnectServerInterface) | **Post** /api/v2/servers/{serverId}/actions/connect-interface | Connects a server interface to a switch
+[**CreateServer**](ServerAPI.md#CreateServer) | **Post** /api/v2/servers | Create a new server
 [**DeleteServer**](ServerAPI.md#DeleteServer) | **Delete** /api/v2/servers/{serverId} | Deletes a Server
 [**EnableServerSyslog**](ServerAPI.md#EnableServerSyslog) | **Post** /api/v2/servers/{serverId}/actions/syslog-subscribe | Enables remote syslog for a server
 [**GetServerCapabilities**](ServerAPI.md#GetServerCapabilities) | **Get** /api/v2/servers/{serverId}/capabilities | Get Server capabilities
@@ -16,6 +18,7 @@ Method | HTTP request | Description
 [**GetServerInfo**](ServerAPI.md#GetServerInfo) | **Get** /api/v2/servers/{serverId} | Get Server information
 [**GetServerPowerStatus**](ServerAPI.md#GetServerPowerStatus) | **Post** /api/v2/servers/{serverId}/actions/get-power | Gets the power state of a server
 [**GetServerRemoteConsoleInfo**](ServerAPI.md#GetServerRemoteConsoleInfo) | **Get** /api/v2/servers/{serverId}/remote-console-info | Get Remote Console information
+[**GetServerReplacementCandidates**](ServerAPI.md#GetServerReplacementCandidates) | **Get** /api/v2/servers/{serverId}/replacement-candidates | Lists the servers that can replace this server in its instance
 [**GetServerSnapshots**](ServerAPI.md#GetServerSnapshots) | **Get** /api/v2/servers/{serverId}/snapshots | Get server backup snapshots
 [**GetServerVNCInfo**](ServerAPI.md#GetServerVNCInfo) | **Get** /api/v2/servers/{serverId}/vnc-info | Get VNC information
 [**GetServers**](ServerAPI.md#GetServers) | **Get** /api/v2/servers | Get a list of Servers
@@ -23,10 +26,12 @@ Method | HTTP request | Description
 [**IdentifyServer**](ServerAPI.md#IdentifyServer) | **Post** /api/v2/servers/{serverId}/actions/identify-server | identify the server chassis by blinking the LED
 [**ReRegisterServer**](ServerAPI.md#ReRegisterServer) | **Post** /api/v2/servers/{serverId}/actions/re-register | Re-register a server
 [**RegisterProductionServer**](ServerAPI.md#RegisterProductionServer) | **Post** /api/v2/servers/actions/register-production | Initialize a production (live) server
-[**RegisterServer**](ServerAPI.md#RegisterServer) | **Post** /api/v2/servers | Initialize server registration
+[**RegisterServer**](ServerAPI.md#RegisterServer) | **Post** /api/v2/servers/{serverId}/actions/register | Register a server
+[**ReplaceServer**](ServerAPI.md#ReplaceServer) | **Post** /api/v2/servers/{serverId}/actions/replace | Replaces this server in its instance
 [**ResetServerToFactoryDefaults**](ServerAPI.md#ResetServerToFactoryDefaults) | **Post** /api/v2/servers/{serverId}/actions/factory-reset | Resets a server to factory defaults
 [**ServerHardwareRescan**](ServerAPI.md#ServerHardwareRescan) | **Post** /api/v2/servers/{serverId}/actions/hardware-rescan | Hardware rescan a server
 [**ServerSyncTargetSnapshotWithLatestSnapshot**](ServerAPI.md#ServerSyncTargetSnapshotWithLatestSnapshot) | **Post** /api/v2/servers/{serverId}/actions/sync-target-snapshot-with-latest-snapshot | Accept the current server configuration as the drift-detection target
+[**SetRegistrationReadyServer**](ServerAPI.md#SetRegistrationReadyServer) | **Post** /api/v2/servers/{serverId}/actions/set-registration-ready | Set server status to registration ready
 [**SetServerInterfacesDefaultFabric**](ServerAPI.md#SetServerInterfacesDefaultFabric) | **Post** /api/v2/servers/{serverId}/actions/set-interfaces-default-fabric | Sets the default fabric for the specified server interfaces
 [**SetServerInterfacesRedundancyGroup**](ServerAPI.md#SetServerInterfacesRedundancyGroup) | **Post** /api/v2/servers/{serverId}/actions/set-interfaces-redundancy-group | Sets the redundancy group index for the specified server interfaces
 [**SetServerPowerState**](ServerAPI.md#SetServerPowerState) | **Post** /api/v2/servers/{serverId}/actions/set-power | Sets the power state of a server
@@ -95,7 +100,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -165,12 +170,82 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CleanupReplacedServer
+
+> JobInfo CleanupReplacedServer(ctx, serverId).Execute()
+
+Cleans a server that was replaced in its instance
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	serverId := int64(789) // int64 | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ServerAPI.CleanupReplacedServer(context.Background(), serverId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ServerAPI.CleanupReplacedServer``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CleanupReplacedServer`: JobInfo
+	fmt.Fprintf(os.Stdout, "Response from `ServerAPI.CleanupReplacedServer`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**serverId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCleanupReplacedServerRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**JobInfo**](JobInfo.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -235,12 +310,78 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
 - **Content-Type**: application/json
 - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateServer
+
+> CreateServerResponse CreateServer(ctx).CreateServer(createServer).Execute()
+
+Create a new server
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	createServer := *openapiclient.NewCreateServer(int64(123)) // CreateServer | The server registration information
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ServerAPI.CreateServer(context.Background()).CreateServer(createServer).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ServerAPI.CreateServer``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateServer`: CreateServerResponse
+	fmt.Fprintf(os.Stdout, "Response from `ServerAPI.CreateServer`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateServerRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createServer** | [**CreateServer**](CreateServer.md) | The server registration information | 
+
+### Return type
+
+[**CreateServerResponse**](CreateServerResponse.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -305,7 +446,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -319,7 +460,7 @@ Name | Type | Description  | Notes
 
 ## EnableServerSyslog
 
-> EnableServerSyslog(ctx, serverId).IfMatch(ifMatch).Execute()
+> JobInfo EnableServerSyslog(ctx, serverId).IfMatch(ifMatch).Execute()
 
 Enables remote syslog for a server
 
@@ -343,11 +484,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.ServerAPI.EnableServerSyslog(context.Background(), serverId).IfMatch(ifMatch).Execute()
+	resp, r, err := apiClient.ServerAPI.EnableServerSyslog(context.Background(), serverId).IfMatch(ifMatch).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ServerAPI.EnableServerSyslog``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
+	// response from `EnableServerSyslog`: JobInfo
+	fmt.Fprintf(os.Stdout, "Response from `ServerAPI.EnableServerSyslog`: %v\n", resp)
 }
 ```
 
@@ -371,16 +514,16 @@ Name | Type | Description  | Notes
 
 ### Return type
 
- (empty response body)
+[**JobInfo**](JobInfo.md)
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -445,7 +588,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -515,7 +658,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -546,7 +689,7 @@ import (
 )
 
 func main() {
-	serverId := float32(8.14) // float32 | 
+	serverId := int64(789) // int64 | 
 	page := float32(8.14) // float32 | Page number to retrieve. If you provide invalid value the default page number will applied  **Example:** 1   **Default Value:** 1   (optional)
 	limit := float32(8.14) // float32 | Number of records per page.   **Example:** 20    **Default Value:** 20    **Max Value:** 100   If provided value is greater than max value, max value will be applied.  (optional)
 	filterId := []string{"Inner_example"} // []string | Filter by id query param.  **Format:** filter.id={$not}:OPERATION:VALUE    **Example:** filter.id=$btw:John Doe&filter.id=$contains:John Doe  **Available Operations** - $eq  - $gt  - $gte  - $in  - $null  - $lt  - $lte  - $btw  - $ilike  - $sw  - $contains  - $not  - $and  - $or (optional)
@@ -574,7 +717,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**serverId** | **float32** |  | 
+**serverId** | **int64** |  | 
 
 ### Other Parameters
 
@@ -599,7 +742,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -630,8 +773,8 @@ import (
 )
 
 func main() {
-	serverId := float32(8.14) // float32 | 
-	driftId := float32(8.14) // float32 | 
+	serverId := int64(789) // int64 | 
+	driftId := int64(789) // int64 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -651,8 +794,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**serverId** | **float32** |  | 
-**driftId** | **float32** |  | 
+**serverId** | **int64** |  | 
+**driftId** | **int64** |  | 
 
 ### Other Parameters
 
@@ -670,7 +813,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -740,7 +883,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -810,7 +953,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -880,7 +1023,77 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetServerReplacementCandidates
+
+> ServerReplacementCandidates GetServerReplacementCandidates(ctx, serverId).Execute()
+
+Lists the servers that can replace this server in its instance
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	serverId := int64(789) // int64 | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ServerAPI.GetServerReplacementCandidates(context.Background(), serverId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ServerAPI.GetServerReplacementCandidates``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetServerReplacementCandidates`: ServerReplacementCandidates
+	fmt.Fprintf(os.Stdout, "Response from `ServerAPI.GetServerReplacementCandidates`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**serverId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetServerReplacementCandidatesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**ServerReplacementCandidates**](ServerReplacementCandidates.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -958,7 +1171,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1028,7 +1241,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1042,7 +1255,7 @@ Name | Type | Description  | Notes
 
 ## GetServers
 
-> ServerPaginatedList GetServers(ctx).Page(page).Limit(limit).FilterServerTypeId(filterServerTypeId).FilterServerId(filterServerId).FilterSiteId(filterSiteId).FilterVendor(filterVendor).FilterSerialNumber(filterSerialNumber).FilterManagementAddress(filterManagementAddress).FilterModel(filterModel).FilterAdministrationState(filterAdministrationState).FilterServerDiskWipe(filterServerDiskWipe).FilterPowerStatus(filterPowerStatus).FilterServerDhcpStatus(filterServerDhcpStatus).FilterServerClass(filterServerClass).FilterServerStatus(filterServerStatus).FilterRequiresManualCleaning(filterRequiresManualCleaning).FilterHealthState(filterHealthState).FilterDriftDetectionSyncStatus(filterDriftDetectionSyncStatus).FilterFirmwareBaselineComplianceStatus(filterFirmwareBaselineComplianceStatus).FilterFirmwareBackupEnabled(filterFirmwareBackupEnabled).FilterFirmwareDriftDetectionEnabled(filterFirmwareDriftDetectionEnabled).FilterTags(filterTags).FilterInstanceInfrastructureInfrastructureId(filterInstanceInfrastructureInfrastructureId).FilterInstanceInfrastructureUserIdOwner(filterInstanceInfrastructureUserIdOwner).SortBy(sortBy).Search(search).SearchBy(searchBy).Execute()
+> ServerPaginatedList GetServers(ctx).Page(page).Limit(limit).FilterServerTypeId(filterServerTypeId).FilterServerId(filterServerId).FilterSiteId(filterSiteId).FilterVendor(filterVendor).FilterSerialNumber(filterSerialNumber).FilterManagementAddress(filterManagementAddress).FilterModel(filterModel).FilterAdministrationState(filterAdministrationState).FilterServerDiskWipe(filterServerDiskWipe).FilterPowerStatus(filterPowerStatus).FilterServerDhcpStatus(filterServerDhcpStatus).FilterServerClass(filterServerClass).FilterServerStatus(filterServerStatus).FilterRequiresManualCleaning(filterRequiresManualCleaning).FilterHealthState(filterHealthState).FilterDriftDetectionSyncStatus(filterDriftDetectionSyncStatus).FilterFirmwareBaselineComplianceStatus(filterFirmwareBaselineComplianceStatus).FilterFirmwareBackupEnabled(filterFirmwareBackupEnabled).FilterFirmwareDriftDetectionEnabled(filterFirmwareDriftDetectionEnabled).FilterHealthMonitoringEnabled(filterHealthMonitoringEnabled).FilterFirmwareScheduledUpgradesEnabled(filterFirmwareScheduledUpgradesEnabled).FilterTags(filterTags).FilterInstanceInfrastructureInfrastructureId(filterInstanceInfrastructureInfrastructureId).FilterInstanceInfrastructureUserIdOwner(filterInstanceInfrastructureUserIdOwner).SortBy(sortBy).Search(search).SearchBy(searchBy).Execute()
 
 Get a list of Servers
 
@@ -1082,16 +1295,18 @@ func main() {
 	filterFirmwareBaselineComplianceStatus := []string{"Inner_example"} // []string | Filter by firmwareBaselineComplianceStatus query param.  **Format:** filter.firmwareBaselineComplianceStatus={$not}:OPERATION:VALUE    **Example:** filter.firmwareBaselineComplianceStatus=$eq:John Doe&filter.firmwareBaselineComplianceStatus=$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or (optional)
 	filterFirmwareBackupEnabled := []string{"Inner_example"} // []string | Filter by firmwareBackupEnabled query param.  **Format:** filter.firmwareBackupEnabled={$not}:OPERATION:VALUE    **Example:** filter.firmwareBackupEnabled=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
 	filterFirmwareDriftDetectionEnabled := []string{"Inner_example"} // []string | Filter by firmwareDriftDetectionEnabled query param.  **Format:** filter.firmwareDriftDetectionEnabled={$not}:OPERATION:VALUE    **Example:** filter.firmwareDriftDetectionEnabled=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
+	filterHealthMonitoringEnabled := []string{"Inner_example"} // []string | Filter by healthMonitoringEnabled query param.  **Format:** filter.healthMonitoringEnabled={$not}:OPERATION:VALUE    **Example:** filter.healthMonitoringEnabled=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
+	filterFirmwareScheduledUpgradesEnabled := []string{"Inner_example"} // []string | Filter by firmwareScheduledUpgradesEnabled query param.  **Format:** filter.firmwareScheduledUpgradesEnabled={$not}:OPERATION:VALUE    **Example:** filter.firmwareScheduledUpgradesEnabled=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
 	filterTags := []string{"Inner_example"} // []string | Filter by tags query param.  **Format:** filter.tags={$not}:OPERATION:VALUE    **Example:** filter.tags=$eq:John Doe&filter.tags=$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or (optional)
 	filterInstanceInfrastructureInfrastructureId := []string{"Inner_example"} // []string | Filter by instance.infrastructure.infrastructureId query param.  **Format:** filter.instance.infrastructure.infrastructureId={$not}:OPERATION:VALUE    **Example:** filter.instance.infrastructure.infrastructureId=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
 	filterInstanceInfrastructureUserIdOwner := []string{"Inner_example"} // []string | Filter by instance.infrastructure.userIdOwner query param.  **Format:** filter.instance.infrastructure.userIdOwner={$not}:OPERATION:VALUE    **Example:** filter.instance.infrastructure.userIdOwner=$eq:John Doe  **Available Operations** - $eq  - $and  - $or (optional)
-	sortBy := []string{"SortBy_example"} // []string | Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy=serverId:DESC&sortBy=serverTypeId:DESC   **Default Value:** serverId:DESC  **Available Fields** - serverId  - serverTypeId  (optional)
+	sortBy := []string{"SortBy_example"} // []string | Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy=serverId:DESC&sortBy=serverTypeId:DESC   **Default Value:** serverId:DESC  **Available Fields** - serverId  - serverTypeId  - healthState  - firmwareBaselineComplianceStatus  (optional)
 	search := "search_example" // string | Search term to filter result values  **Example:** John   **Default Value:** No default value   (optional)
 	searchBy := []string{"Inner_example"} // []string | List of fields to search by term to filter result values  **Example:** vendor,model   **Default Value:** By default all fields mentioned below will be used to search by term  **Available Fields** - vendor  - model  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ServerAPI.GetServers(context.Background()).Page(page).Limit(limit).FilterServerTypeId(filterServerTypeId).FilterServerId(filterServerId).FilterSiteId(filterSiteId).FilterVendor(filterVendor).FilterSerialNumber(filterSerialNumber).FilterManagementAddress(filterManagementAddress).FilterModel(filterModel).FilterAdministrationState(filterAdministrationState).FilterServerDiskWipe(filterServerDiskWipe).FilterPowerStatus(filterPowerStatus).FilterServerDhcpStatus(filterServerDhcpStatus).FilterServerClass(filterServerClass).FilterServerStatus(filterServerStatus).FilterRequiresManualCleaning(filterRequiresManualCleaning).FilterHealthState(filterHealthState).FilterDriftDetectionSyncStatus(filterDriftDetectionSyncStatus).FilterFirmwareBaselineComplianceStatus(filterFirmwareBaselineComplianceStatus).FilterFirmwareBackupEnabled(filterFirmwareBackupEnabled).FilterFirmwareDriftDetectionEnabled(filterFirmwareDriftDetectionEnabled).FilterTags(filterTags).FilterInstanceInfrastructureInfrastructureId(filterInstanceInfrastructureInfrastructureId).FilterInstanceInfrastructureUserIdOwner(filterInstanceInfrastructureUserIdOwner).SortBy(sortBy).Search(search).SearchBy(searchBy).Execute()
+	resp, r, err := apiClient.ServerAPI.GetServers(context.Background()).Page(page).Limit(limit).FilterServerTypeId(filterServerTypeId).FilterServerId(filterServerId).FilterSiteId(filterSiteId).FilterVendor(filterVendor).FilterSerialNumber(filterSerialNumber).FilterManagementAddress(filterManagementAddress).FilterModel(filterModel).FilterAdministrationState(filterAdministrationState).FilterServerDiskWipe(filterServerDiskWipe).FilterPowerStatus(filterPowerStatus).FilterServerDhcpStatus(filterServerDhcpStatus).FilterServerClass(filterServerClass).FilterServerStatus(filterServerStatus).FilterRequiresManualCleaning(filterRequiresManualCleaning).FilterHealthState(filterHealthState).FilterDriftDetectionSyncStatus(filterDriftDetectionSyncStatus).FilterFirmwareBaselineComplianceStatus(filterFirmwareBaselineComplianceStatus).FilterFirmwareBackupEnabled(filterFirmwareBackupEnabled).FilterFirmwareDriftDetectionEnabled(filterFirmwareDriftDetectionEnabled).FilterHealthMonitoringEnabled(filterHealthMonitoringEnabled).FilterFirmwareScheduledUpgradesEnabled(filterFirmwareScheduledUpgradesEnabled).FilterTags(filterTags).FilterInstanceInfrastructureInfrastructureId(filterInstanceInfrastructureInfrastructureId).FilterInstanceInfrastructureUserIdOwner(filterInstanceInfrastructureUserIdOwner).SortBy(sortBy).Search(search).SearchBy(searchBy).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ServerAPI.GetServers``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1133,10 +1348,12 @@ Name | Type | Description  | Notes
  **filterFirmwareBaselineComplianceStatus** | **[]string** | Filter by firmwareBaselineComplianceStatus query param.  **Format:** filter.firmwareBaselineComplianceStatus&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.firmwareBaselineComplianceStatus&#x3D;$eq:John Doe&amp;filter.firmwareBaselineComplianceStatus&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or | 
  **filterFirmwareBackupEnabled** | **[]string** | Filter by firmwareBackupEnabled query param.  **Format:** filter.firmwareBackupEnabled&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.firmwareBackupEnabled&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
  **filterFirmwareDriftDetectionEnabled** | **[]string** | Filter by firmwareDriftDetectionEnabled query param.  **Format:** filter.firmwareDriftDetectionEnabled&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.firmwareDriftDetectionEnabled&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
+ **filterHealthMonitoringEnabled** | **[]string** | Filter by healthMonitoringEnabled query param.  **Format:** filter.healthMonitoringEnabled&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.healthMonitoringEnabled&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
+ **filterFirmwareScheduledUpgradesEnabled** | **[]string** | Filter by firmwareScheduledUpgradesEnabled query param.  **Format:** filter.firmwareScheduledUpgradesEnabled&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.firmwareScheduledUpgradesEnabled&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
  **filterTags** | **[]string** | Filter by tags query param.  **Format:** filter.tags&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.tags&#x3D;$eq:John Doe&amp;filter.tags&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or | 
  **filterInstanceInfrastructureInfrastructureId** | **[]string** | Filter by instance.infrastructure.infrastructureId query param.  **Format:** filter.instance.infrastructure.infrastructureId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.instance.infrastructure.infrastructureId&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
  **filterInstanceInfrastructureUserIdOwner** | **[]string** | Filter by instance.infrastructure.userIdOwner query param.  **Format:** filter.instance.infrastructure.userIdOwner&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.instance.infrastructure.userIdOwner&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or | 
- **sortBy** | **[]string** | Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;serverId:DESC&amp;sortBy&#x3D;serverTypeId:DESC   **Default Value:** serverId:DESC  **Available Fields** - serverId  - serverTypeId  | 
+ **sortBy** | **[]string** | Parameter to sort by. To sort by multiple fields, just provide query param multiple types. The order in url defines an order of sorting  **Format:** {fieldName}:{DIRECTION}   **Example:** sortBy&#x3D;serverId:DESC&amp;sortBy&#x3D;serverTypeId:DESC   **Default Value:** serverId:DESC  **Available Fields** - serverId  - serverTypeId  - healthState  - firmwareBaselineComplianceStatus  | 
  **search** | **string** | Search term to filter result values  **Example:** John   **Default Value:** No default value   | 
  **searchBy** | **[]string** | List of fields to search by term to filter result values  **Example:** vendor,model   **Default Value:** By default all fields mentioned below will be used to search by term  **Available Fields** - vendor  - model  | 
 
@@ -1146,7 +1363,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1207,7 +1424,7 @@ Other parameters are passed through a pointer to a apiGetServersStatisticsReques
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1275,7 +1492,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1347,7 +1564,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1413,7 +1630,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1427,9 +1644,9 @@ Name | Type | Description  | Notes
 
 ## RegisterServer
 
-> RegisterServerResponse RegisterServer(ctx).RegisterServer(registerServer).Execute()
+> RegisterServerResponse RegisterServer(ctx, serverId).IfMatch(ifMatch).Execute()
 
-Initialize server registration
+Register a server
 
 
 
@@ -1446,11 +1663,12 @@ import (
 )
 
 func main() {
-	registerServer := *openapiclient.NewRegisterServer(int64(123)) // RegisterServer | The server registration information
+	serverId := int64(789) // int64 | 
+	ifMatch := "ifMatch_example" // string | Entity tag (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ServerAPI.RegisterServer(context.Background()).RegisterServer(registerServer).Execute()
+	resp, r, err := apiClient.ServerAPI.RegisterServer(context.Background(), serverId).IfMatch(ifMatch).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ServerAPI.RegisterServer``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1463,6 +1681,10 @@ func main() {
 ### Path Parameters
 
 
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**serverId** | **int64** |  | 
 
 ### Other Parameters
 
@@ -1471,7 +1693,8 @@ Other parameters are passed through a pointer to a apiRegisterServerRequest stru
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **registerServer** | [**RegisterServer**](RegisterServer.md) | The server registration information | 
+
+ **ifMatch** | **string** | Entity tag | 
 
 ### Return type
 
@@ -1479,7 +1702,79 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ReplaceServer
+
+> ServerReplacement ReplaceServer(ctx, serverId).ReplaceServer(replaceServer).Execute()
+
+Replaces this server in its instance
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	serverId := int64(789) // int64 | 
+	replaceServer := *openapiclient.NewReplaceServer(int64(123)) // ReplaceServer | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ServerAPI.ReplaceServer(context.Background(), serverId).ReplaceServer(replaceServer).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ServerAPI.ReplaceServer``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ReplaceServer`: ServerReplacement
+	fmt.Fprintf(os.Stdout, "Response from `ServerAPI.ReplaceServer`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**serverId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiReplaceServerRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **replaceServer** | [**ReplaceServer**](ReplaceServer.md) |  | 
+
+### Return type
+
+[**ServerReplacement**](ServerReplacement.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1549,7 +1844,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1623,7 +1918,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1691,7 +1986,77 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## SetRegistrationReadyServer
+
+> SetRegistrationReadyServer(ctx, serverId).IfMatch(ifMatch).Execute()
+
+Set server status to registration ready
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/metalsoft-io/metalcloud-sdk-go"
+)
+
+func main() {
+	serverId := int64(789) // int64 | 
+	ifMatch := "ifMatch_example" // string | Entity tag (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	r, err := apiClient.ServerAPI.SetRegistrationReadyServer(context.Background(), serverId).IfMatch(ifMatch).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ServerAPI.SetRegistrationReadyServer``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**serverId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSetRegistrationReadyServerRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **ifMatch** | **string** | Entity tag | 
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1761,7 +2126,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1831,7 +2196,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1903,7 +2268,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -1977,7 +2342,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -2049,7 +2414,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 
@@ -2083,7 +2448,7 @@ import (
 
 func main() {
 	serverId := int64(789) // int64 | 
-	updateServerIpmiCredentials := *openapiclient.NewUpdateServerIpmiCredentials(false) // UpdateServerIpmiCredentials | The Server Ipmi credentials object
+	updateServerIpmiCredentials := *openapiclient.NewUpdateServerIpmiCredentials() // UpdateServerIpmiCredentials | The Server Ipmi credentials object
 	ifMatch := "ifMatch_example" // string | Entity tag (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -2123,7 +2488,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[apiKey](../README.md#apiKey), [JWT](../README.md#JWT)
+[apiToken](../README.md#apiToken), [JWT](../README.md#JWT)
 
 ### HTTP request headers
 

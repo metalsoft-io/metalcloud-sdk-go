@@ -21,9 +21,6 @@ type MetalsoftPermissions string
 
 // List of MetalsoftPermissions
 const (
-	METALSOFTPERMISSIONS_ADMIN_MAINTENANCE_WRITE MetalsoftPermissions = "admin_maintenance_write"
-	METALSOFTPERMISSIONS_AFC_READ MetalsoftPermissions = "afc_read"
-	METALSOFTPERMISSIONS_AFC_WRITE MetalsoftPermissions = "afc_write"
 	METALSOFTPERMISSIONS_AI_READ MetalsoftPermissions = "ai_read"
 	METALSOFTPERMISSIONS_API_KEY_USE MetalsoftPermissions = "api_key_use"
 	METALSOFTPERMISSIONS_BUCKETS_READ MetalsoftPermissions = "buckets_read"
@@ -66,11 +63,14 @@ const (
 	METALSOFTPERMISSIONS_EVENTS_WRITE MetalsoftPermissions = "events_write"
 	METALSOFTPERMISSIONS_EXTENSIONS_READ MetalsoftPermissions = "extensions_read"
 	METALSOFTPERMISSIONS_EXTENSIONS_WRITE MetalsoftPermissions = "extensions_write"
+	METALSOFTPERMISSIONS_EXTENSION_CREDENTIALS_READ MetalsoftPermissions = "extension_credentials_read"
 	METALSOFTPERMISSIONS_EXTENSION_INSTANCES_READ MetalsoftPermissions = "extension_instances_read"
 	METALSOFTPERMISSIONS_EXTENSION_INSTANCES_WRITE MetalsoftPermissions = "extension_instances_write"
 	METALSOFTPERMISSIONS_EXTENSION_INSTANCE_CREDENTIALS_READ MetalsoftPermissions = "extension_instance_credentials_read"
 	METALSOFTPERMISSIONS_EXTERNAL_CONNECTION_READ MetalsoftPermissions = "external_connection_read"
 	METALSOFTPERMISSIONS_EXTERNAL_CONNECTION_WRITE MetalsoftPermissions = "external_connection_write"
+	METALSOFTPERMISSIONS_EXTERNAL_IPAM_READ MetalsoftPermissions = "external_ipam_read"
+	METALSOFTPERMISSIONS_EXTERNAL_IPAM_WRITE MetalsoftPermissions = "external_ipam_write"
 	METALSOFTPERMISSIONS_EXTERNAL_SYSTEM_READ MetalsoftPermissions = "external_system_read"
 	METALSOFTPERMISSIONS_EXTERNAL_SYSTEM_WRITE MetalsoftPermissions = "external_system_write"
 	METALSOFTPERMISSIONS_FILE_SHARES_READ MetalsoftPermissions = "file_shares_read"
@@ -81,6 +81,7 @@ const (
 	METALSOFTPERMISSIONS_FIRMWARE_UPGRADE_WRITE MetalsoftPermissions = "firmware_upgrade_write"
 	METALSOFTPERMISSIONS_GLOBAL_CONFIGURATIONS_READ MetalsoftPermissions = "global_configurations_read"
 	METALSOFTPERMISSIONS_GLOBAL_CONFIGURATIONS_WRITE MetalsoftPermissions = "global_configurations_write"
+	METALSOFTPERMISSIONS_GLOBAL_TOKEN_WRITE MetalsoftPermissions = "global_token_write"
 	METALSOFTPERMISSIONS_IMPERSONATE MetalsoftPermissions = "impersonate"
 	METALSOFTPERMISSIONS_INFRASTRUCTURES_READ MetalsoftPermissions = "infrastructures_read"
 	METALSOFTPERMISSIONS_INFRASTRUCTURES_WRITE MetalsoftPermissions = "infrastructures_write"
@@ -93,9 +94,9 @@ const (
 	METALSOFTPERMISSIONS_LOGICAL_NETWORKS_WRITE MetalsoftPermissions = "logical_networks_write"
 	METALSOFTPERMISSIONS_LOGICAL_NETWORK_INTERCONNECT_READ MetalsoftPermissions = "logical_network_interconnect_read"
 	METALSOFTPERMISSIONS_LOGICAL_NETWORK_INTERCONNECT_WRITE MetalsoftPermissions = "logical_network_interconnect_write"
-	METALSOFTPERMISSIONS_MAINTENANCE_WRITE MetalsoftPermissions = "maintenance_write"
 	METALSOFTPERMISSIONS_NETWORK_DEVICE_CONFIGURATION_TEMPLATES_READ MetalsoftPermissions = "network_device_configuration_templates_read"
 	METALSOFTPERMISSIONS_NETWORK_DEVICE_CONFIGURATION_TEMPLATES_WRITE MetalsoftPermissions = "network_device_configuration_templates_write"
+	METALSOFTPERMISSIONS_NETWORK_DEVICE_CONTROLLER_CREDENTIALS_READ MetalsoftPermissions = "network_device_controller_credentials_read"
 	METALSOFTPERMISSIONS_NETWORK_DEVICE_CREDENTIALS_READ MetalsoftPermissions = "network_device_credentials_read"
 	METALSOFTPERMISSIONS_NETWORK_DEVICE_DEFAULT_SECRETS_READ MetalsoftPermissions = "network_device_default_secrets_read"
 	METALSOFTPERMISSIONS_NETWORK_DEVICE_DEFAULT_SECRETS_WRITE MetalsoftPermissions = "network_device_default_secrets_write"
@@ -109,6 +110,10 @@ const (
 	METALSOFTPERMISSIONS_NETWORK_FABRIC_INTERCONNECTS_WRITE MetalsoftPermissions = "network_fabric_interconnects_write"
 	METALSOFTPERMISSIONS_NETWORK_PROFILES_READ MetalsoftPermissions = "network_profiles_read"
 	METALSOFTPERMISSIONS_NETWORK_PROFILES_WRITE MetalsoftPermissions = "network_profiles_write"
+	METALSOFTPERMISSIONS_NETWORK_PROFILE_ALLOWED_FOR_USER_READ MetalsoftPermissions = "network_profile_allowed_for_user_read"
+	METALSOFTPERMISSIONS_NETWORK_PROFILE_ALLOWED_FOR_USER_WRITE MetalsoftPermissions = "network_profile_allowed_for_user_write"
+	METALSOFTPERMISSIONS_NETWORK_PROFILE_ALLOW_SPECIFIC_VLAN_IDS MetalsoftPermissions = "network_profile_allow_specific_vlan_ids"
+	METALSOFTPERMISSIONS_NETWORK_PROFILE_MARK_AS_PUBLIC MetalsoftPermissions = "network_profile_mark_as_public"
 	METALSOFTPERMISSIONS_OS_TEMPLATE_CREDENTIALS_READ MetalsoftPermissions = "os_template_credentials_read"
 	METALSOFTPERMISSIONS_RESOURCE_POOLS_READ MetalsoftPermissions = "resource_pools_read"
 	METALSOFTPERMISSIONS_RESOURCE_POOLS_WRITE MetalsoftPermissions = "resource_pools_write"
@@ -137,10 +142,10 @@ const (
 	METALSOFTPERMISSIONS_SERVER_TYPES_READ MetalsoftPermissions = "server_types_read"
 	METALSOFTPERMISSIONS_SERVER_TYPES_WRITE MetalsoftPermissions = "server_types_write"
 	METALSOFTPERMISSIONS_SERVER_TYPE_UTILIZATION_REPORT_READ MetalsoftPermissions = "server_type_utilization_report_read"
-	METALSOFTPERMISSIONS_SITES_READ MetalsoftPermissions = "sites_read"
-	METALSOFTPERMISSIONS_SITES_WRITE MetalsoftPermissions = "sites_write"
 	METALSOFTPERMISSIONS_SITE_READ MetalsoftPermissions = "site_read"
 	METALSOFTPERMISSIONS_SITE_WRITE MetalsoftPermissions = "site_write"
+	METALSOFTPERMISSIONS_SPECIAL_PURPOSE_TAGS_READ MetalsoftPermissions = "special_purpose_tags_read"
+	METALSOFTPERMISSIONS_SPECIAL_PURPOSE_TAGS_WRITE MetalsoftPermissions = "special_purpose_tags_write"
 	METALSOFTPERMISSIONS_STORAGE_CREDENTIALS_READ MetalsoftPermissions = "storage_credentials_read"
 	METALSOFTPERMISSIONS_STORAGE_READ MetalsoftPermissions = "storage_read"
 	METALSOFTPERMISSIONS_STORAGE_WRITE MetalsoftPermissions = "storage_write"
@@ -148,14 +153,13 @@ const (
 	METALSOFTPERMISSIONS_STORAGE_SCOPED_ACCESS_USER_READ MetalsoftPermissions = "storage_scoped_access_user_read"
 	METALSOFTPERMISSIONS_SUBNETS_READ MetalsoftPermissions = "subnets_read"
 	METALSOFTPERMISSIONS_SUBNETS_WRITE MetalsoftPermissions = "subnets_write"
-	METALSOFTPERMISSIONS_SUBSCRIPTIONS_READ MetalsoftPermissions = "subscriptions_read"
-	METALSOFTPERMISSIONS_SUBSCRIPTIONS_WRITE MetalsoftPermissions = "subscriptions_write"
 	METALSOFTPERMISSIONS_SWITCHES_READ MetalsoftPermissions = "switches_read"
 	METALSOFTPERMISSIONS_SWITCHES_WRITE MetalsoftPermissions = "switches_write"
 	METALSOFTPERMISSIONS_TEMPLATES_ADMIN MetalsoftPermissions = "templates_admin"
 	METALSOFTPERMISSIONS_TEMPLATES_READ MetalsoftPermissions = "templates_read"
 	METALSOFTPERMISSIONS_TEMPLATES_WRITE MetalsoftPermissions = "templates_write"
 	METALSOFTPERMISSIONS_USERS_2FA_DISABLE MetalsoftPermissions = "users_2fa_disable"
+	METALSOFTPERMISSIONS_USERS_AND_PERMISSIONS_READ MetalsoftPermissions = "users_and_permissions_read"
 	METALSOFTPERMISSIONS_USERS_AND_PERMISSIONS_WRITE MetalsoftPermissions = "users_and_permissions_write"
 	METALSOFTPERMISSIONS_USERS_READ MetalsoftPermissions = "users_read"
 	METALSOFTPERMISSIONS_USERS_WRITE MetalsoftPermissions = "users_write"
@@ -184,9 +188,6 @@ const (
 
 // All allowed values of MetalsoftPermissions enum
 var AllowedMetalsoftPermissionsEnumValues = []MetalsoftPermissions{
-	"admin_maintenance_write",
-	"afc_read",
-	"afc_write",
 	"ai_read",
 	"api_key_use",
 	"buckets_read",
@@ -229,11 +230,14 @@ var AllowedMetalsoftPermissionsEnumValues = []MetalsoftPermissions{
 	"events_write",
 	"extensions_read",
 	"extensions_write",
+	"extension_credentials_read",
 	"extension_instances_read",
 	"extension_instances_write",
 	"extension_instance_credentials_read",
 	"external_connection_read",
 	"external_connection_write",
+	"external_ipam_read",
+	"external_ipam_write",
 	"external_system_read",
 	"external_system_write",
 	"file_shares_read",
@@ -244,6 +248,7 @@ var AllowedMetalsoftPermissionsEnumValues = []MetalsoftPermissions{
 	"firmware_upgrade_write",
 	"global_configurations_read",
 	"global_configurations_write",
+	"global_token_write",
 	"impersonate",
 	"infrastructures_read",
 	"infrastructures_write",
@@ -256,9 +261,9 @@ var AllowedMetalsoftPermissionsEnumValues = []MetalsoftPermissions{
 	"logical_networks_write",
 	"logical_network_interconnect_read",
 	"logical_network_interconnect_write",
-	"maintenance_write",
 	"network_device_configuration_templates_read",
 	"network_device_configuration_templates_write",
+	"network_device_controller_credentials_read",
 	"network_device_credentials_read",
 	"network_device_default_secrets_read",
 	"network_device_default_secrets_write",
@@ -272,6 +277,10 @@ var AllowedMetalsoftPermissionsEnumValues = []MetalsoftPermissions{
 	"network_fabric_interconnects_write",
 	"network_profiles_read",
 	"network_profiles_write",
+	"network_profile_allowed_for_user_read",
+	"network_profile_allowed_for_user_write",
+	"network_profile_allow_specific_vlan_ids",
+	"network_profile_mark_as_public",
 	"os_template_credentials_read",
 	"resource_pools_read",
 	"resource_pools_write",
@@ -300,10 +309,10 @@ var AllowedMetalsoftPermissionsEnumValues = []MetalsoftPermissions{
 	"server_types_read",
 	"server_types_write",
 	"server_type_utilization_report_read",
-	"sites_read",
-	"sites_write",
 	"site_read",
 	"site_write",
+	"special_purpose_tags_read",
+	"special_purpose_tags_write",
 	"storage_credentials_read",
 	"storage_read",
 	"storage_write",
@@ -311,14 +320,13 @@ var AllowedMetalsoftPermissionsEnumValues = []MetalsoftPermissions{
 	"storage_scoped_access_user_read",
 	"subnets_read",
 	"subnets_write",
-	"subscriptions_read",
-	"subscriptions_write",
 	"switches_read",
 	"switches_write",
 	"templates_admin",
 	"templates_read",
 	"templates_write",
 	"users_2fa_disable",
+	"users_and_permissions_read",
 	"users_and_permissions_write",
 	"users_read",
 	"users_write",

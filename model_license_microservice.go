@@ -21,7 +21,7 @@ var _ MappedNullable = &LicenseMicroservice{}
 // LicenseMicroservice struct for LicenseMicroservice
 type LicenseMicroservice struct {
 	// License microservice base URL
-	Url map[string]interface{} `json:"url,omitempty"`
+	Url *string `json:"url,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -45,19 +45,19 @@ func NewLicenseMicroserviceWithDefaults() *LicenseMicroservice {
 }
 
 // GetUrl returns the Url field value if set, zero value otherwise.
-func (o *LicenseMicroservice) GetUrl() map[string]interface{} {
+func (o *LicenseMicroservice) GetUrl() string {
 	if o == nil || IsNil(o.Url) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.Url
+	return *o.Url
 }
 
 // GetUrlOk returns a tuple with the Url field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LicenseMicroservice) GetUrlOk() (map[string]interface{}, bool) {
+func (o *LicenseMicroservice) GetUrlOk() (*string, bool) {
 	if o == nil || IsNil(o.Url) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Url, true
 }
@@ -71,9 +71,9 @@ func (o *LicenseMicroservice) HasUrl() bool {
 	return false
 }
 
-// SetUrl gets a reference to the given map[string]interface{} and assigns it to the Url field.
-func (o *LicenseMicroservice) SetUrl(v map[string]interface{}) {
-	o.Url = v
+// SetUrl gets a reference to the given string and assigns it to the Url field.
+func (o *LicenseMicroservice) SetUrl(v string) {
+	o.Url = &v
 }
 
 func (o LicenseMicroservice) MarshalJSON() ([]byte, error) {

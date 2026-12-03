@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Light** | Pointer to **map[string]interface{}** | Logo for light backgrounds (base64 SVG) | [optional] 
-**Dark** | Pointer to **map[string]interface{}** | Logo for dark backgrounds (base64 SVG) | [optional] 
-**Email** | Pointer to **map[string]interface{}** | Logo for email templates (base64 SVG) | [optional] 
+**Light** | Pointer to **string** | Logo for light backgrounds (base64 SVG) | [optional] 
+**Dark** | Pointer to **string** | Logo for dark backgrounds (base64 SVG) | [optional] 
+**Email** | Pointer to **string** | Logo for email templates (base64 SVG) | [optional] 
 
 ## Methods
 
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetLight
 
-`func (o *Logo) GetLight() map[string]interface{}`
+`func (o *Logo) GetLight() string`
 
 GetLight returns the Light field if non-nil, zero value otherwise.
 
 ### GetLightOk
 
-`func (o *Logo) GetLightOk() (*map[string]interface{}, bool)`
+`func (o *Logo) GetLightOk() (*string, bool)`
 
 GetLightOk returns a tuple with the Light field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLight
 
-`func (o *Logo) SetLight(v map[string]interface{})`
+`func (o *Logo) SetLight(v string)`
 
 SetLight sets Light field to given value.
 
@@ -54,20 +54,20 @@ HasLight returns a boolean if a field has been set.
 
 ### GetDark
 
-`func (o *Logo) GetDark() map[string]interface{}`
+`func (o *Logo) GetDark() string`
 
 GetDark returns the Dark field if non-nil, zero value otherwise.
 
 ### GetDarkOk
 
-`func (o *Logo) GetDarkOk() (*map[string]interface{}, bool)`
+`func (o *Logo) GetDarkOk() (*string, bool)`
 
 GetDarkOk returns a tuple with the Dark field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDark
 
-`func (o *Logo) SetDark(v map[string]interface{})`
+`func (o *Logo) SetDark(v string)`
 
 SetDark sets Dark field to given value.
 
@@ -79,20 +79,20 @@ HasDark returns a boolean if a field has been set.
 
 ### GetEmail
 
-`func (o *Logo) GetEmail() map[string]interface{}`
+`func (o *Logo) GetEmail() string`
 
 GetEmail returns the Email field if non-nil, zero value otherwise.
 
 ### GetEmailOk
 
-`func (o *Logo) GetEmailOk() (*map[string]interface{}, bool)`
+`func (o *Logo) GetEmailOk() (*string, bool)`
 
 GetEmailOk returns a tuple with the Email field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEmail
 
-`func (o *Logo) SetEmail(v map[string]interface{})`
+`func (o *Logo) SetEmail(v string)`
 
 SetEmail sets Email field to given value.
 

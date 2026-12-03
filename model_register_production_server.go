@@ -29,6 +29,8 @@ type RegisterProductionServer struct {
 	SerialNumber *string `json:"serialNumber,omitempty"`
 	// The Management Address of the server.
 	ManagementAddress *string `json:"managementAddress,omitempty"`
+	// The port of the Redfish API on the server BMC. When not set, the default HTTPS port is used.
+	RedfishPort NullableFloat32 `json:"redfishPort,omitempty"`
 	// The username to use.
 	Username *string `json:"username,omitempty"`
 	// The MAC address of the server.
@@ -187,6 +189,48 @@ func (o *RegisterProductionServer) HasManagementAddress() bool {
 // SetManagementAddress gets a reference to the given string and assigns it to the ManagementAddress field.
 func (o *RegisterProductionServer) SetManagementAddress(v string) {
 	o.ManagementAddress = &v
+}
+
+// GetRedfishPort returns the RedfishPort field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RegisterProductionServer) GetRedfishPort() float32 {
+	if o == nil || IsNil(o.RedfishPort.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.RedfishPort.Get()
+}
+
+// GetRedfishPortOk returns a tuple with the RedfishPort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RegisterProductionServer) GetRedfishPortOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RedfishPort.Get(), o.RedfishPort.IsSet()
+}
+
+// HasRedfishPort returns a boolean if a field has been set.
+func (o *RegisterProductionServer) HasRedfishPort() bool {
+	if o != nil && o.RedfishPort.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRedfishPort gets a reference to the given NullableFloat32 and assigns it to the RedfishPort field.
+func (o *RegisterProductionServer) SetRedfishPort(v float32) {
+	o.RedfishPort.Set(&v)
+}
+// SetRedfishPortNil sets the value for RedfishPort to be an explicit nil
+func (o *RegisterProductionServer) SetRedfishPortNil() {
+	o.RedfishPort.Set(nil)
+}
+
+// UnsetRedfishPort ensures that no value is present for RedfishPort, not even an explicit nil
+func (o *RegisterProductionServer) UnsetRedfishPort() {
+	o.RedfishPort.Unset()
 }
 
 // GetUsername returns the Username field value if set, zero value otherwise.
@@ -457,6 +501,9 @@ func (o RegisterProductionServer) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ManagementAddress) {
 		toSerialize["managementAddress"] = o.ManagementAddress
 	}
+	if o.RedfishPort.IsSet() {
+		toSerialize["redfishPort"] = o.RedfishPort.Get()
+	}
 	if !IsNil(o.Username) {
 		toSerialize["username"] = o.Username
 	}
@@ -527,6 +574,7 @@ func (o *RegisterProductionServer) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "serverUUID")
 		delete(additionalProperties, "serialNumber")
 		delete(additionalProperties, "managementAddress")
+		delete(additionalProperties, "redfishPort")
 		delete(additionalProperties, "username")
 		delete(additionalProperties, "bmcMacAddress")
 		delete(additionalProperties, "vendor")

@@ -23,17 +23,6 @@ var _ MappedNullable = &NetworkDeviceControllerCredentials{}
 type NetworkDeviceControllerCredentials struct {
 	Username string `json:"username"`
 	Password string `json:"password"`
-	// The SNMP password of the network device.
-	SnmpPassword *string `json:"snmpPassword,omitempty"`
-	Host string `json:"host"`
-	Port int32 `json:"port"`
-	Datacenter string `json:"datacenter"`
-	Driver string `json:"driver"`
-	Hostname string `json:"hostname"`
-	// The username to access the network device API, if different from the management username.
-	ApiUsername *string `json:"apiUsername,omitempty"`
-	// The password to access the network device API, if different from the management password.
-	ApiPassword *string `json:"apiPassword,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -43,15 +32,10 @@ type _NetworkDeviceControllerCredentials NetworkDeviceControllerCredentials
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNetworkDeviceControllerCredentials(username string, password string, host string, port int32, datacenter string, driver string, hostname string) *NetworkDeviceControllerCredentials {
+func NewNetworkDeviceControllerCredentials(username string, password string) *NetworkDeviceControllerCredentials {
 	this := NetworkDeviceControllerCredentials{}
 	this.Username = username
 	this.Password = password
-	this.Host = host
-	this.Port = port
-	this.Datacenter = datacenter
-	this.Driver = driver
-	this.Hostname = hostname
 	return &this
 }
 
@@ -111,222 +95,6 @@ func (o *NetworkDeviceControllerCredentials) SetPassword(v string) {
 	o.Password = v
 }
 
-// GetSnmpPassword returns the SnmpPassword field value if set, zero value otherwise.
-func (o *NetworkDeviceControllerCredentials) GetSnmpPassword() string {
-	if o == nil || IsNil(o.SnmpPassword) {
-		var ret string
-		return ret
-	}
-	return *o.SnmpPassword
-}
-
-// GetSnmpPasswordOk returns a tuple with the SnmpPassword field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *NetworkDeviceControllerCredentials) GetSnmpPasswordOk() (*string, bool) {
-	if o == nil || IsNil(o.SnmpPassword) {
-		return nil, false
-	}
-	return o.SnmpPassword, true
-}
-
-// HasSnmpPassword returns a boolean if a field has been set.
-func (o *NetworkDeviceControllerCredentials) HasSnmpPassword() bool {
-	if o != nil && !IsNil(o.SnmpPassword) {
-		return true
-	}
-
-	return false
-}
-
-// SetSnmpPassword gets a reference to the given string and assigns it to the SnmpPassword field.
-func (o *NetworkDeviceControllerCredentials) SetSnmpPassword(v string) {
-	o.SnmpPassword = &v
-}
-
-// GetHost returns the Host field value
-func (o *NetworkDeviceControllerCredentials) GetHost() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Host
-}
-
-// GetHostOk returns a tuple with the Host field value
-// and a boolean to check if the value has been set.
-func (o *NetworkDeviceControllerCredentials) GetHostOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Host, true
-}
-
-// SetHost sets field value
-func (o *NetworkDeviceControllerCredentials) SetHost(v string) {
-	o.Host = v
-}
-
-// GetPort returns the Port field value
-func (o *NetworkDeviceControllerCredentials) GetPort() int32 {
-	if o == nil {
-		var ret int32
-		return ret
-	}
-
-	return o.Port
-}
-
-// GetPortOk returns a tuple with the Port field value
-// and a boolean to check if the value has been set.
-func (o *NetworkDeviceControllerCredentials) GetPortOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Port, true
-}
-
-// SetPort sets field value
-func (o *NetworkDeviceControllerCredentials) SetPort(v int32) {
-	o.Port = v
-}
-
-// GetDatacenter returns the Datacenter field value
-func (o *NetworkDeviceControllerCredentials) GetDatacenter() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Datacenter
-}
-
-// GetDatacenterOk returns a tuple with the Datacenter field value
-// and a boolean to check if the value has been set.
-func (o *NetworkDeviceControllerCredentials) GetDatacenterOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Datacenter, true
-}
-
-// SetDatacenter sets field value
-func (o *NetworkDeviceControllerCredentials) SetDatacenter(v string) {
-	o.Datacenter = v
-}
-
-// GetDriver returns the Driver field value
-func (o *NetworkDeviceControllerCredentials) GetDriver() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Driver
-}
-
-// GetDriverOk returns a tuple with the Driver field value
-// and a boolean to check if the value has been set.
-func (o *NetworkDeviceControllerCredentials) GetDriverOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Driver, true
-}
-
-// SetDriver sets field value
-func (o *NetworkDeviceControllerCredentials) SetDriver(v string) {
-	o.Driver = v
-}
-
-// GetHostname returns the Hostname field value
-func (o *NetworkDeviceControllerCredentials) GetHostname() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Hostname
-}
-
-// GetHostnameOk returns a tuple with the Hostname field value
-// and a boolean to check if the value has been set.
-func (o *NetworkDeviceControllerCredentials) GetHostnameOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Hostname, true
-}
-
-// SetHostname sets field value
-func (o *NetworkDeviceControllerCredentials) SetHostname(v string) {
-	o.Hostname = v
-}
-
-// GetApiUsername returns the ApiUsername field value if set, zero value otherwise.
-func (o *NetworkDeviceControllerCredentials) GetApiUsername() string {
-	if o == nil || IsNil(o.ApiUsername) {
-		var ret string
-		return ret
-	}
-	return *o.ApiUsername
-}
-
-// GetApiUsernameOk returns a tuple with the ApiUsername field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *NetworkDeviceControllerCredentials) GetApiUsernameOk() (*string, bool) {
-	if o == nil || IsNil(o.ApiUsername) {
-		return nil, false
-	}
-	return o.ApiUsername, true
-}
-
-// HasApiUsername returns a boolean if a field has been set.
-func (o *NetworkDeviceControllerCredentials) HasApiUsername() bool {
-	if o != nil && !IsNil(o.ApiUsername) {
-		return true
-	}
-
-	return false
-}
-
-// SetApiUsername gets a reference to the given string and assigns it to the ApiUsername field.
-func (o *NetworkDeviceControllerCredentials) SetApiUsername(v string) {
-	o.ApiUsername = &v
-}
-
-// GetApiPassword returns the ApiPassword field value if set, zero value otherwise.
-func (o *NetworkDeviceControllerCredentials) GetApiPassword() string {
-	if o == nil || IsNil(o.ApiPassword) {
-		var ret string
-		return ret
-	}
-	return *o.ApiPassword
-}
-
-// GetApiPasswordOk returns a tuple with the ApiPassword field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *NetworkDeviceControllerCredentials) GetApiPasswordOk() (*string, bool) {
-	if o == nil || IsNil(o.ApiPassword) {
-		return nil, false
-	}
-	return o.ApiPassword, true
-}
-
-// HasApiPassword returns a boolean if a field has been set.
-func (o *NetworkDeviceControllerCredentials) HasApiPassword() bool {
-	if o != nil && !IsNil(o.ApiPassword) {
-		return true
-	}
-
-	return false
-}
-
-// SetApiPassword gets a reference to the given string and assigns it to the ApiPassword field.
-func (o *NetworkDeviceControllerCredentials) SetApiPassword(v string) {
-	o.ApiPassword = &v
-}
-
 func (o NetworkDeviceControllerCredentials) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -339,20 +107,6 @@ func (o NetworkDeviceControllerCredentials) ToMap() (map[string]interface{}, err
 	toSerialize := map[string]interface{}{}
 	toSerialize["username"] = o.Username
 	toSerialize["password"] = o.Password
-	if !IsNil(o.SnmpPassword) {
-		toSerialize["snmpPassword"] = o.SnmpPassword
-	}
-	toSerialize["host"] = o.Host
-	toSerialize["port"] = o.Port
-	toSerialize["datacenter"] = o.Datacenter
-	toSerialize["driver"] = o.Driver
-	toSerialize["hostname"] = o.Hostname
-	if !IsNil(o.ApiUsername) {
-		toSerialize["apiUsername"] = o.ApiUsername
-	}
-	if !IsNil(o.ApiPassword) {
-		toSerialize["apiPassword"] = o.ApiPassword
-	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -368,11 +122,6 @@ func (o *NetworkDeviceControllerCredentials) UnmarshalJSON(data []byte) (err err
 	requiredProperties := []string{
 		"username",
 		"password",
-		"host",
-		"port",
-		"datacenter",
-		"driver",
-		"hostname",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -404,14 +153,6 @@ func (o *NetworkDeviceControllerCredentials) UnmarshalJSON(data []byte) (err err
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "username")
 		delete(additionalProperties, "password")
-		delete(additionalProperties, "snmpPassword")
-		delete(additionalProperties, "host")
-		delete(additionalProperties, "port")
-		delete(additionalProperties, "datacenter")
-		delete(additionalProperties, "driver")
-		delete(additionalProperties, "hostname")
-		delete(additionalProperties, "apiUsername")
-		delete(additionalProperties, "apiPassword")
 		o.AdditionalProperties = additionalProperties
 	}
 

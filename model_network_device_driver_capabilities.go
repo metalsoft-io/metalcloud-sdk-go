@@ -25,6 +25,8 @@ type NetworkDeviceDriverCapabilities struct {
 	Driver string `json:"driver"`
 	// Onboarding actions that are valid for this driver.
 	ActivationActions []NetworkDeviceActivationAction `json:"activationActions"`
+	// Whether MetalSoft can put a port of this driver in routed mode and configure its IP addresses, as point-to-point links and port IP addresses need.
+	ConfiguresRoutedInterfaces bool `json:"configuresRoutedInterfaces"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -34,10 +36,11 @@ type _NetworkDeviceDriverCapabilities NetworkDeviceDriverCapabilities
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNetworkDeviceDriverCapabilities(driver string, activationActions []NetworkDeviceActivationAction) *NetworkDeviceDriverCapabilities {
+func NewNetworkDeviceDriverCapabilities(driver string, activationActions []NetworkDeviceActivationAction, configuresRoutedInterfaces bool) *NetworkDeviceDriverCapabilities {
 	this := NetworkDeviceDriverCapabilities{}
 	this.Driver = driver
 	this.ActivationActions = activationActions
+	this.ConfiguresRoutedInterfaces = configuresRoutedInterfaces
 	return &this
 }
 
@@ -97,6 +100,30 @@ func (o *NetworkDeviceDriverCapabilities) SetActivationActions(v []NetworkDevice
 	o.ActivationActions = v
 }
 
+// GetConfiguresRoutedInterfaces returns the ConfiguresRoutedInterfaces field value
+func (o *NetworkDeviceDriverCapabilities) GetConfiguresRoutedInterfaces() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ConfiguresRoutedInterfaces
+}
+
+// GetConfiguresRoutedInterfacesOk returns a tuple with the ConfiguresRoutedInterfaces field value
+// and a boolean to check if the value has been set.
+func (o *NetworkDeviceDriverCapabilities) GetConfiguresRoutedInterfacesOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ConfiguresRoutedInterfaces, true
+}
+
+// SetConfiguresRoutedInterfaces sets field value
+func (o *NetworkDeviceDriverCapabilities) SetConfiguresRoutedInterfaces(v bool) {
+	o.ConfiguresRoutedInterfaces = v
+}
+
 func (o NetworkDeviceDriverCapabilities) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -109,6 +136,7 @@ func (o NetworkDeviceDriverCapabilities) ToMap() (map[string]interface{}, error)
 	toSerialize := map[string]interface{}{}
 	toSerialize["driver"] = o.Driver
 	toSerialize["activationActions"] = o.ActivationActions
+	toSerialize["configuresRoutedInterfaces"] = o.ConfiguresRoutedInterfaces
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -124,6 +152,7 @@ func (o *NetworkDeviceDriverCapabilities) UnmarshalJSON(data []byte) (err error)
 	requiredProperties := []string{
 		"driver",
 		"activationActions",
+		"configuresRoutedInterfaces",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -155,6 +184,7 @@ func (o *NetworkDeviceDriverCapabilities) UnmarshalJSON(data []byte) (err error)
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "driver")
 		delete(additionalProperties, "activationActions")
+		delete(additionalProperties, "configuresRoutedInterfaces")
 		o.AdditionalProperties = additionalProperties
 	}
 

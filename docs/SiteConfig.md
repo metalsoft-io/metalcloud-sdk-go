@@ -8,9 +8,10 @@ Name | Type | Description | Notes
 **Repo** | Pointer to [**Repo**](Repo.md) | Repository details | [optional] 
 **DnsZoneId** | Pointer to **int64** | ID of the DNS zone associated with the site | [optional] 
 **DNSServers** | Pointer to **[]string** | List of DNS Servers | [optional] 
-**NTPServers** | Pointer to **[]string** | List of NTP Servers | [optional] 
+**NTPServers** | Pointer to **[]string** | List of NTP Servers (IPv4/IPv6 addresses or hostnames) | [optional] 
 **NetworkDevicePolicy** | Pointer to [**NetworkDevicePolicy**](NetworkDevicePolicy.md) | Network device policies | [optional] 
 **ServerPolicy** | Pointer to [**ServerPolicy**](ServerPolicy.md) | Server policies | [optional] 
+**VmPoolPolicy** | Pointer to [**VMPoolPolicy**](VMPoolPolicy.md) | VM Pool policies | [optional] 
 **ControllerPolicy** | Pointer to [**ControllerPolicy**](ControllerPolicy.md) | Controller policies | [optional] 
 
 ## Methods
@@ -206,6 +207,31 @@ SetServerPolicy sets ServerPolicy field to given value.
 `func (o *SiteConfig) HasServerPolicy() bool`
 
 HasServerPolicy returns a boolean if a field has been set.
+
+### GetVmPoolPolicy
+
+`func (o *SiteConfig) GetVmPoolPolicy() VMPoolPolicy`
+
+GetVmPoolPolicy returns the VmPoolPolicy field if non-nil, zero value otherwise.
+
+### GetVmPoolPolicyOk
+
+`func (o *SiteConfig) GetVmPoolPolicyOk() (*VMPoolPolicy, bool)`
+
+GetVmPoolPolicyOk returns a tuple with the VmPoolPolicy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVmPoolPolicy
+
+`func (o *SiteConfig) SetVmPoolPolicy(v VMPoolPolicy)`
+
+SetVmPoolPolicy sets VmPoolPolicy field to given value.
+
+### HasVmPoolPolicy
+
+`func (o *SiteConfig) HasVmPoolPolicy() bool`
+
+HasVmPoolPolicy returns a boolean if a field has been set.
 
 ### GetControllerPolicy
 

@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Baseline** | Pointer to [**FirmwareBaselineSummary**](FirmwareBaselineSummary.md) | Baseline information (may omit links and createdTimestamp fields) | [optional] 
 **ComponentBinaries** | Pointer to [**map[string][]FirmwareBinaryResponse**](array.md) | Mapping of component IDs (as strings) to arrays of firmware binaries | [optional] 
+**MatchReport** | Pointer to [**map[string]FirmwareComponentMatchReport**](FirmwareComponentMatchReport.md) | Only with explain: per component id, which binaries matched and why, and which were rejected | [optional] 
 
 ## Methods
 
@@ -75,6 +76,31 @@ SetComponentBinaries sets ComponentBinaries field to given value.
 `func (o *IServerFirmwareBinaryResponse) HasComponentBinaries() bool`
 
 HasComponentBinaries returns a boolean if a field has been set.
+
+### GetMatchReport
+
+`func (o *IServerFirmwareBinaryResponse) GetMatchReport() map[string]FirmwareComponentMatchReport`
+
+GetMatchReport returns the MatchReport field if non-nil, zero value otherwise.
+
+### GetMatchReportOk
+
+`func (o *IServerFirmwareBinaryResponse) GetMatchReportOk() (*map[string]FirmwareComponentMatchReport, bool)`
+
+GetMatchReportOk returns a tuple with the MatchReport field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMatchReport
+
+`func (o *IServerFirmwareBinaryResponse) SetMatchReport(v map[string]FirmwareComponentMatchReport)`
+
+SetMatchReport sets MatchReport field to given value.
+
+### HasMatchReport
+
+`func (o *IServerFirmwareBinaryResponse) HasMatchReport() bool`
+
+HasMatchReport returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -10,7 +10,8 @@ Name | Type | Description | Notes
 **NeighborTemplateActivate** | **[]string** | Preview of BGP neighbor configuration activation template | 
 **GlobalTemplateDeactivate** | **[]string** | Preview of global deactivation template | 
 **NeighborTemplateDeactivate** | **[]string** | Preview of BGP neighbor configuration deactivation template | 
-**Changes** | **[]string** | Apply-ready command list. Concatenation of the mode-appropriate generated templates (activate or deactivate side) with the sonic-cli / configure terminal prefix prepended once. Sent to switch.ssh_exec verbatim by the apply step. | 
+**Changes** | **[]string** | Apply-ready command list. Concatenation of the mode-appropriate generated templates (activate or deactivate side), wrapped once in the sonic-cli / configure terminal prefix and the end / write memory suffix that saves the running configuration to startup. The session commands a template starts or ends with are dropped. Sent to switch.ssh_exec verbatim by the apply step. | 
+**FullConfiguration** | Pointer to **bool** | True when changes holds the full DCI configuration of a network device joining or leaving the interconnect, whose links become ACTIVE or DRAFT once it is applied. False when changes only adds or removes neighbors of a network device that stays on the interconnect. | [optional] 
 
 ## Methods
 
@@ -170,6 +171,31 @@ and a boolean to check if the value has been set.
 
 SetChanges sets Changes field to given value.
 
+
+### GetFullConfiguration
+
+`func (o *NetworkFabricInterconnectDeployPreview) GetFullConfiguration() bool`
+
+GetFullConfiguration returns the FullConfiguration field if non-nil, zero value otherwise.
+
+### GetFullConfigurationOk
+
+`func (o *NetworkFabricInterconnectDeployPreview) GetFullConfigurationOk() (*bool, bool)`
+
+GetFullConfigurationOk returns a tuple with the FullConfiguration field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFullConfiguration
+
+`func (o *NetworkFabricInterconnectDeployPreview) SetFullConfiguration(v bool)`
+
+SetFullConfiguration sets FullConfiguration field to given value.
+
+### HasFullConfiguration
+
+`func (o *NetworkFabricInterconnectDeployPreview) HasFullConfiguration() bool`
+
+HasFullConfiguration returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

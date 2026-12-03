@@ -22,19 +22,21 @@ var _ MappedNullable = &Oidc{}
 // Oidc struct for Oidc
 type Oidc struct {
 	// OIDC issuer URL — the discovery document is fetched from <issuerUrl>/.well-known/openid-configuration
-	IssuerUrl map[string]interface{} `json:"issuerUrl"`
+	IssuerUrl string `json:"issuerUrl"`
 	// OAuth2/OIDC client identifier registered at the identity provider
-	ClientId map[string]interface{} `json:"clientId"`
+	ClientId string `json:"clientId"`
 	// OAuth2/OIDC client secret (write-only; never returned by the API)
 	ClientSecret string `json:"clientSecret"`
 	// Space-separated OAuth2 scopes requested at login
-	Scopes map[string]interface{} `json:"scopes"`
+	Scopes string `json:"scopes"`
 	// Redirect URI registered at the identity provider (the gateway OIDC callback URL)
-	RedirectUrl map[string]interface{} `json:"redirectUrl"`
+	RedirectUrl string `json:"redirectUrl"`
 	// URL the identity provider redirects to after RP-initiated logout
 	PostLogoutRedirectUrl *string `json:"postLogoutRedirectUrl,omitempty"`
 	// OIDC prompt parameter sent on login requests ('login' forces re-authentication at the IdP)
-	Prompt map[string]interface{} `json:"prompt,omitempty"`
+	Prompt *string `json:"prompt,omitempty"`
+	// Audience that tokens for service accounts must carry; service-account sign-in is off while unset
+	ServiceAccountAudience *string `json:"serviceAccountAudience,omitempty"`
 	// Mapping of ID token claims to user profile fields
 	ProfileMapping OidcProfileMapping `json:"profileMapping"`
 	// Mapping of groups claim values to application roles
@@ -48,7 +50,7 @@ type _Oidc Oidc
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOidc(issuerUrl map[string]interface{}, clientId map[string]interface{}, clientSecret string, scopes map[string]interface{}, redirectUrl map[string]interface{}, profileMapping OidcProfileMapping, groupsMapping []GroupMapping) *Oidc {
+func NewOidc(issuerUrl string, clientId string, clientSecret string, scopes string, redirectUrl string, profileMapping OidcProfileMapping, groupsMapping []GroupMapping) *Oidc {
 	this := Oidc{}
 	this.IssuerUrl = issuerUrl
 	this.ClientId = clientId
@@ -69,9 +71,9 @@ func NewOidcWithDefaults() *Oidc {
 }
 
 // GetIssuerUrl returns the IssuerUrl field value
-func (o *Oidc) GetIssuerUrl() map[string]interface{} {
+func (o *Oidc) GetIssuerUrl() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -80,22 +82,22 @@ func (o *Oidc) GetIssuerUrl() map[string]interface{} {
 
 // GetIssuerUrlOk returns a tuple with the IssuerUrl field value
 // and a boolean to check if the value has been set.
-func (o *Oidc) GetIssuerUrlOk() (map[string]interface{}, bool) {
+func (o *Oidc) GetIssuerUrlOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.IssuerUrl, true
+	return &o.IssuerUrl, true
 }
 
 // SetIssuerUrl sets field value
-func (o *Oidc) SetIssuerUrl(v map[string]interface{}) {
+func (o *Oidc) SetIssuerUrl(v string) {
 	o.IssuerUrl = v
 }
 
 // GetClientId returns the ClientId field value
-func (o *Oidc) GetClientId() map[string]interface{} {
+func (o *Oidc) GetClientId() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -104,15 +106,15 @@ func (o *Oidc) GetClientId() map[string]interface{} {
 
 // GetClientIdOk returns a tuple with the ClientId field value
 // and a boolean to check if the value has been set.
-func (o *Oidc) GetClientIdOk() (map[string]interface{}, bool) {
+func (o *Oidc) GetClientIdOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.ClientId, true
+	return &o.ClientId, true
 }
 
 // SetClientId sets field value
-func (o *Oidc) SetClientId(v map[string]interface{}) {
+func (o *Oidc) SetClientId(v string) {
 	o.ClientId = v
 }
 
@@ -141,9 +143,9 @@ func (o *Oidc) SetClientSecret(v string) {
 }
 
 // GetScopes returns the Scopes field value
-func (o *Oidc) GetScopes() map[string]interface{} {
+func (o *Oidc) GetScopes() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -152,22 +154,22 @@ func (o *Oidc) GetScopes() map[string]interface{} {
 
 // GetScopesOk returns a tuple with the Scopes field value
 // and a boolean to check if the value has been set.
-func (o *Oidc) GetScopesOk() (map[string]interface{}, bool) {
+func (o *Oidc) GetScopesOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Scopes, true
+	return &o.Scopes, true
 }
 
 // SetScopes sets field value
-func (o *Oidc) SetScopes(v map[string]interface{}) {
+func (o *Oidc) SetScopes(v string) {
 	o.Scopes = v
 }
 
 // GetRedirectUrl returns the RedirectUrl field value
-func (o *Oidc) GetRedirectUrl() map[string]interface{} {
+func (o *Oidc) GetRedirectUrl() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -176,15 +178,15 @@ func (o *Oidc) GetRedirectUrl() map[string]interface{} {
 
 // GetRedirectUrlOk returns a tuple with the RedirectUrl field value
 // and a boolean to check if the value has been set.
-func (o *Oidc) GetRedirectUrlOk() (map[string]interface{}, bool) {
+func (o *Oidc) GetRedirectUrlOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.RedirectUrl, true
+	return &o.RedirectUrl, true
 }
 
 // SetRedirectUrl sets field value
-func (o *Oidc) SetRedirectUrl(v map[string]interface{}) {
+func (o *Oidc) SetRedirectUrl(v string) {
 	o.RedirectUrl = v
 }
 
@@ -221,19 +223,19 @@ func (o *Oidc) SetPostLogoutRedirectUrl(v string) {
 }
 
 // GetPrompt returns the Prompt field value if set, zero value otherwise.
-func (o *Oidc) GetPrompt() map[string]interface{} {
+func (o *Oidc) GetPrompt() string {
 	if o == nil || IsNil(o.Prompt) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.Prompt
+	return *o.Prompt
 }
 
 // GetPromptOk returns a tuple with the Prompt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Oidc) GetPromptOk() (map[string]interface{}, bool) {
+func (o *Oidc) GetPromptOk() (*string, bool) {
 	if o == nil || IsNil(o.Prompt) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Prompt, true
 }
@@ -247,9 +249,41 @@ func (o *Oidc) HasPrompt() bool {
 	return false
 }
 
-// SetPrompt gets a reference to the given map[string]interface{} and assigns it to the Prompt field.
-func (o *Oidc) SetPrompt(v map[string]interface{}) {
-	o.Prompt = v
+// SetPrompt gets a reference to the given string and assigns it to the Prompt field.
+func (o *Oidc) SetPrompt(v string) {
+	o.Prompt = &v
+}
+
+// GetServiceAccountAudience returns the ServiceAccountAudience field value if set, zero value otherwise.
+func (o *Oidc) GetServiceAccountAudience() string {
+	if o == nil || IsNil(o.ServiceAccountAudience) {
+		var ret string
+		return ret
+	}
+	return *o.ServiceAccountAudience
+}
+
+// GetServiceAccountAudienceOk returns a tuple with the ServiceAccountAudience field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Oidc) GetServiceAccountAudienceOk() (*string, bool) {
+	if o == nil || IsNil(o.ServiceAccountAudience) {
+		return nil, false
+	}
+	return o.ServiceAccountAudience, true
+}
+
+// HasServiceAccountAudience returns a boolean if a field has been set.
+func (o *Oidc) HasServiceAccountAudience() bool {
+	if o != nil && !IsNil(o.ServiceAccountAudience) {
+		return true
+	}
+
+	return false
+}
+
+// SetServiceAccountAudience gets a reference to the given string and assigns it to the ServiceAccountAudience field.
+func (o *Oidc) SetServiceAccountAudience(v string) {
+	o.ServiceAccountAudience = &v
 }
 
 // GetProfileMapping returns the ProfileMapping field value
@@ -321,6 +355,9 @@ func (o Oidc) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Prompt) {
 		toSerialize["prompt"] = o.Prompt
 	}
+	if !IsNil(o.ServiceAccountAudience) {
+		toSerialize["serviceAccountAudience"] = o.ServiceAccountAudience
+	}
 	toSerialize["profileMapping"] = o.ProfileMapping
 	toSerialize["groupsMapping"] = o.GroupsMapping
 
@@ -379,6 +416,7 @@ func (o *Oidc) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "redirectUrl")
 		delete(additionalProperties, "postLogoutRedirectUrl")
 		delete(additionalProperties, "prompt")
+		delete(additionalProperties, "serviceAccountAudience")
 		delete(additionalProperties, "profileMapping")
 		delete(additionalProperties, "groupsMapping")
 		o.AdditionalProperties = additionalProperties

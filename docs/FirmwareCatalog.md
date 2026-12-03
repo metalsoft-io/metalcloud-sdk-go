@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | **int64** | Unique identifier for the firmware catalog | 
 **Name** | **string** | Name of the catalog, must be unique | 
 **Description** | Pointer to **string** | User description of the catalog | [optional] 
-**Vendor** | **string** | Firmware catalog vendor: dell, lenovo, hp, supermicro | 
+**Vendor** | **string** | Firmware catalog vendor: dell, lenovo, hp, supermicro, nvidia | 
 **VendorId** | Pointer to **string** | Vendor identifier for the catalog | [optional] 
 **VendorUrl** | Pointer to **string** | Vendor URL for the firmware catalog | [optional] 
 **VendorReleaseTimestamp** | Pointer to **time.Time** | Vendor release timestamp for the catalog | [optional] 

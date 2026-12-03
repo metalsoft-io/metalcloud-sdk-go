@@ -24,6 +24,8 @@ type CaptchaSiteKeysDto struct {
 	PasswordReset *string `json:"passwordReset,omitempty"`
 	// Site key for the sign-up widget
 	SignUp *string `json:"signUp,omitempty"`
+	// Site key for the login widget
+	Login *string `json:"login,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -110,6 +112,38 @@ func (o *CaptchaSiteKeysDto) SetSignUp(v string) {
 	o.SignUp = &v
 }
 
+// GetLogin returns the Login field value if set, zero value otherwise.
+func (o *CaptchaSiteKeysDto) GetLogin() string {
+	if o == nil || IsNil(o.Login) {
+		var ret string
+		return ret
+	}
+	return *o.Login
+}
+
+// GetLoginOk returns a tuple with the Login field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaptchaSiteKeysDto) GetLoginOk() (*string, bool) {
+	if o == nil || IsNil(o.Login) {
+		return nil, false
+	}
+	return o.Login, true
+}
+
+// HasLogin returns a boolean if a field has been set.
+func (o *CaptchaSiteKeysDto) HasLogin() bool {
+	if o != nil && !IsNil(o.Login) {
+		return true
+	}
+
+	return false
+}
+
+// SetLogin gets a reference to the given string and assigns it to the Login field.
+func (o *CaptchaSiteKeysDto) SetLogin(v string) {
+	o.Login = &v
+}
+
 func (o CaptchaSiteKeysDto) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -125,6 +159,9 @@ func (o CaptchaSiteKeysDto) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SignUp) {
 		toSerialize["signUp"] = o.SignUp
+	}
+	if !IsNil(o.Login) {
+		toSerialize["login"] = o.Login
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -150,6 +187,7 @@ func (o *CaptchaSiteKeysDto) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "passwordReset")
 		delete(additionalProperties, "signUp")
+		delete(additionalProperties, "login")
 		o.AdditionalProperties = additionalProperties
 	}
 

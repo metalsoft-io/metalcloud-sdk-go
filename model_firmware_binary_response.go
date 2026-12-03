@@ -48,6 +48,18 @@ type FirmwareBinaryResponse struct {
 	VendorSupportedDevices map[string]interface{} `json:"vendorSupportedDevices"`
 	// Vendor specific records for supported systems
 	VendorSupportedSystems []map[string]interface{} `json:"vendorSupportedSystems"`
+	// Component class the binary is for, null for binaries that match regardless of class
+	ComponentClass NullableServerComponentClass `json:"componentClass,omitempty"`
+	// Model of the device the binary is for
+	ComponentModel NullableString `json:"componentModel,omitempty"`
+	// Versions other components of the server must already have before this binary can be installed
+	Prerequisites []FirmwarePrerequisite `json:"prerequisites,omitempty"`
+	// True when the binary is a multi-component bundle applied through bundleSteps
+	IsBundle bool `json:"isBundle"`
+	// Ordered steps of a bundle, null for regular binaries
+	BundleSteps []FirmwareBundleStep `json:"bundleSteps,omitempty"`
+	// SHA-256 checksum of the binary
+	Sha256 NullableString `json:"sha256,omitempty"`
 	// Vendor release timestamp for the firmware binary
 	VendorReleaseTimestamp *time.Time `json:"vendorReleaseTimestamp,omitempty"`
 	// Timestamp when the firmware binary was created
@@ -63,7 +75,7 @@ type _FirmwareBinaryResponse FirmwareBinaryResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFirmwareBinaryResponse(id int64, catalogId int64, vendorDownloadUrl string, name string, packageVersion string, rebootRequired bool, updateSeverity string, vendorSupportedDevices map[string]interface{}, vendorSupportedSystems []map[string]interface{}, createdTimestamp time.Time) *FirmwareBinaryResponse {
+func NewFirmwareBinaryResponse(id int64, catalogId int64, vendorDownloadUrl string, name string, packageVersion string, rebootRequired bool, updateSeverity string, vendorSupportedDevices map[string]interface{}, vendorSupportedSystems []map[string]interface{}, isBundle bool, createdTimestamp time.Time) *FirmwareBinaryResponse {
 	this := FirmwareBinaryResponse{}
 	this.Id = id
 	this.CatalogId = catalogId
@@ -74,6 +86,7 @@ func NewFirmwareBinaryResponse(id int64, catalogId int64, vendorDownloadUrl stri
 	this.UpdateSeverity = updateSeverity
 	this.VendorSupportedDevices = vendorSupportedDevices
 	this.VendorSupportedSystems = vendorSupportedSystems
+	this.IsBundle = isBundle
 	this.CreatedTimestamp = createdTimestamp
 	return &this
 }
@@ -430,6 +443,222 @@ func (o *FirmwareBinaryResponse) SetVendorSupportedSystems(v []map[string]interf
 	o.VendorSupportedSystems = v
 }
 
+// GetComponentClass returns the ComponentClass field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FirmwareBinaryResponse) GetComponentClass() ServerComponentClass {
+	if o == nil || IsNil(o.ComponentClass.Get()) {
+		var ret ServerComponentClass
+		return ret
+	}
+	return *o.ComponentClass.Get()
+}
+
+// GetComponentClassOk returns a tuple with the ComponentClass field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FirmwareBinaryResponse) GetComponentClassOk() (*ServerComponentClass, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ComponentClass.Get(), o.ComponentClass.IsSet()
+}
+
+// HasComponentClass returns a boolean if a field has been set.
+func (o *FirmwareBinaryResponse) HasComponentClass() bool {
+	if o != nil && o.ComponentClass.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentClass gets a reference to the given NullableServerComponentClass and assigns it to the ComponentClass field.
+func (o *FirmwareBinaryResponse) SetComponentClass(v ServerComponentClass) {
+	o.ComponentClass.Set(&v)
+}
+// SetComponentClassNil sets the value for ComponentClass to be an explicit nil
+func (o *FirmwareBinaryResponse) SetComponentClassNil() {
+	o.ComponentClass.Set(nil)
+}
+
+// UnsetComponentClass ensures that no value is present for ComponentClass, not even an explicit nil
+func (o *FirmwareBinaryResponse) UnsetComponentClass() {
+	o.ComponentClass.Unset()
+}
+
+// GetComponentModel returns the ComponentModel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FirmwareBinaryResponse) GetComponentModel() string {
+	if o == nil || IsNil(o.ComponentModel.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ComponentModel.Get()
+}
+
+// GetComponentModelOk returns a tuple with the ComponentModel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FirmwareBinaryResponse) GetComponentModelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ComponentModel.Get(), o.ComponentModel.IsSet()
+}
+
+// HasComponentModel returns a boolean if a field has been set.
+func (o *FirmwareBinaryResponse) HasComponentModel() bool {
+	if o != nil && o.ComponentModel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetComponentModel gets a reference to the given NullableString and assigns it to the ComponentModel field.
+func (o *FirmwareBinaryResponse) SetComponentModel(v string) {
+	o.ComponentModel.Set(&v)
+}
+// SetComponentModelNil sets the value for ComponentModel to be an explicit nil
+func (o *FirmwareBinaryResponse) SetComponentModelNil() {
+	o.ComponentModel.Set(nil)
+}
+
+// UnsetComponentModel ensures that no value is present for ComponentModel, not even an explicit nil
+func (o *FirmwareBinaryResponse) UnsetComponentModel() {
+	o.ComponentModel.Unset()
+}
+
+// GetPrerequisites returns the Prerequisites field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FirmwareBinaryResponse) GetPrerequisites() []FirmwarePrerequisite {
+	if o == nil {
+		var ret []FirmwarePrerequisite
+		return ret
+	}
+	return o.Prerequisites
+}
+
+// GetPrerequisitesOk returns a tuple with the Prerequisites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FirmwareBinaryResponse) GetPrerequisitesOk() ([]FirmwarePrerequisite, bool) {
+	if o == nil || IsNil(o.Prerequisites) {
+		return nil, false
+	}
+	return o.Prerequisites, true
+}
+
+// HasPrerequisites returns a boolean if a field has been set.
+func (o *FirmwareBinaryResponse) HasPrerequisites() bool {
+	if o != nil && !IsNil(o.Prerequisites) {
+		return true
+	}
+
+	return false
+}
+
+// SetPrerequisites gets a reference to the given []FirmwarePrerequisite and assigns it to the Prerequisites field.
+func (o *FirmwareBinaryResponse) SetPrerequisites(v []FirmwarePrerequisite) {
+	o.Prerequisites = v
+}
+
+// GetIsBundle returns the IsBundle field value
+func (o *FirmwareBinaryResponse) GetIsBundle() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsBundle
+}
+
+// GetIsBundleOk returns a tuple with the IsBundle field value
+// and a boolean to check if the value has been set.
+func (o *FirmwareBinaryResponse) GetIsBundleOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IsBundle, true
+}
+
+// SetIsBundle sets field value
+func (o *FirmwareBinaryResponse) SetIsBundle(v bool) {
+	o.IsBundle = v
+}
+
+// GetBundleSteps returns the BundleSteps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FirmwareBinaryResponse) GetBundleSteps() []FirmwareBundleStep {
+	if o == nil {
+		var ret []FirmwareBundleStep
+		return ret
+	}
+	return o.BundleSteps
+}
+
+// GetBundleStepsOk returns a tuple with the BundleSteps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FirmwareBinaryResponse) GetBundleStepsOk() ([]FirmwareBundleStep, bool) {
+	if o == nil || IsNil(o.BundleSteps) {
+		return nil, false
+	}
+	return o.BundleSteps, true
+}
+
+// HasBundleSteps returns a boolean if a field has been set.
+func (o *FirmwareBinaryResponse) HasBundleSteps() bool {
+	if o != nil && !IsNil(o.BundleSteps) {
+		return true
+	}
+
+	return false
+}
+
+// SetBundleSteps gets a reference to the given []FirmwareBundleStep and assigns it to the BundleSteps field.
+func (o *FirmwareBinaryResponse) SetBundleSteps(v []FirmwareBundleStep) {
+	o.BundleSteps = v
+}
+
+// GetSha256 returns the Sha256 field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FirmwareBinaryResponse) GetSha256() string {
+	if o == nil || IsNil(o.Sha256.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Sha256.Get()
+}
+
+// GetSha256Ok returns a tuple with the Sha256 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FirmwareBinaryResponse) GetSha256Ok() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Sha256.Get(), o.Sha256.IsSet()
+}
+
+// HasSha256 returns a boolean if a field has been set.
+func (o *FirmwareBinaryResponse) HasSha256() bool {
+	if o != nil && o.Sha256.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSha256 gets a reference to the given NullableString and assigns it to the Sha256 field.
+func (o *FirmwareBinaryResponse) SetSha256(v string) {
+	o.Sha256.Set(&v)
+}
+// SetSha256Nil sets the value for Sha256 to be an explicit nil
+func (o *FirmwareBinaryResponse) SetSha256Nil() {
+	o.Sha256.Set(nil)
+}
+
+// UnsetSha256 ensures that no value is present for Sha256, not even an explicit nil
+func (o *FirmwareBinaryResponse) UnsetSha256() {
+	o.Sha256.Unset()
+}
+
 // GetVendorReleaseTimestamp returns the VendorReleaseTimestamp field value if set, zero value otherwise.
 func (o *FirmwareBinaryResponse) GetVendorReleaseTimestamp() time.Time {
 	if o == nil || IsNil(o.VendorReleaseTimestamp) {
@@ -549,6 +778,22 @@ func (o FirmwareBinaryResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["updateSeverity"] = o.UpdateSeverity
 	toSerialize["vendorSupportedDevices"] = o.VendorSupportedDevices
 	toSerialize["vendorSupportedSystems"] = o.VendorSupportedSystems
+	if o.ComponentClass.IsSet() {
+		toSerialize["componentClass"] = o.ComponentClass.Get()
+	}
+	if o.ComponentModel.IsSet() {
+		toSerialize["componentModel"] = o.ComponentModel.Get()
+	}
+	if o.Prerequisites != nil {
+		toSerialize["prerequisites"] = o.Prerequisites
+	}
+	toSerialize["isBundle"] = o.IsBundle
+	if o.BundleSteps != nil {
+		toSerialize["bundleSteps"] = o.BundleSteps
+	}
+	if o.Sha256.IsSet() {
+		toSerialize["sha256"] = o.Sha256.Get()
+	}
 	if !IsNil(o.VendorReleaseTimestamp) {
 		toSerialize["vendorReleaseTimestamp"] = o.VendorReleaseTimestamp
 	}
@@ -578,6 +823,7 @@ func (o *FirmwareBinaryResponse) UnmarshalJSON(data []byte) (err error) {
 		"updateSeverity",
 		"vendorSupportedDevices",
 		"vendorSupportedSystems",
+		"isBundle",
 		"createdTimestamp",
 	}
 
@@ -621,6 +867,12 @@ func (o *FirmwareBinaryResponse) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "updateSeverity")
 		delete(additionalProperties, "vendorSupportedDevices")
 		delete(additionalProperties, "vendorSupportedSystems")
+		delete(additionalProperties, "componentClass")
+		delete(additionalProperties, "componentModel")
+		delete(additionalProperties, "prerequisites")
+		delete(additionalProperties, "isBundle")
+		delete(additionalProperties, "bundleSteps")
+		delete(additionalProperties, "sha256")
 		delete(additionalProperties, "vendorReleaseTimestamp")
 		delete(additionalProperties, "createdTimestamp")
 		delete(additionalProperties, "catalog")

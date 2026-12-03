@@ -22,19 +22,31 @@ var _ MappedNullable = &Saml{}
 // Saml struct for Saml
 type Saml struct {
 	// SAML Identity Provider SSO endpoint URL
-	EntryPoint map[string]interface{} `json:"entryPoint"`
+	EntryPoint string `json:"entryPoint"`
 	// Service provider entity ID / issuer sent in SAML requests
-	Issuer map[string]interface{} `json:"issuer"`
+	Issuer string `json:"issuer"`
 	// Assertion Consumer Service (ACS) URL where the IdP posts the SAML response
-	CallbackUrl map[string]interface{} `json:"callbackUrl"`
-	// Identity provider X.509 certificate in PEM format
-	IdpCert map[string]interface{} `json:"idpCert"`
+	CallbackUrl string `json:"callbackUrl"`
+	// Identity provider X.509 signing certificate in PEM format. Several, one after the other, while the identity provider rolls its signing key over.
+	IdpCert string `json:"idpCert"`
+	// Identity provider entity ID. When set, the Issuer of every SAML response and assertion must equal it; when empty, the Issuer is not checked.
+	IdpIssuer *string `json:"idpIssuer,omitempty"`
 	// Service provider X.509 certificate in PEM format (auto-generated if not set)
 	SpCert *string `json:"spCert,omitempty"`
 	// Service provider private key in PEM format (auto-generated if not set)
 	SpPrivateKey *string `json:"spPrivateKey,omitempty"`
+	// NameID format requested in the AuthnRequest NameIDPolicy. Empty: the request names no format. MetalSoft does not identify users by NameID.
+	NameIdFormat *string `json:"nameIdFormat,omitempty"`
+	// AuthnContextClassRef values requested in the AuthnRequest. Empty: no RequestedAuthnContext is sent, for identity providers that answer a requested context they do not use with NoAuthnContext.
+	AuthnContext []string `json:"authnContext,omitempty"`
+	// Comparison the identity provider applies to the requested authentication contexts.
+	AuthnContextComparison *string `json:"authnContextComparison,omitempty"`
+	// Seconds by which the identity provider's clock may differ from ours when an assertion's NotBefore and NotOnOrAfter are checked.
+	AcceptedClockSkewSeconds *int32 `json:"acceptedClockSkewSeconds,omitempty"`
+	// Refuse any SAML response whose assertion is not encrypted to the service provider certificate.
+	RequireEncryptedAssertions *bool `json:"requireEncryptedAssertions,omitempty"`
 	// Single Logout Service (SLS) URL
-	LogoutURL map[string]interface{} `json:"logoutURL"`
+	LogoutURL string `json:"logoutURL"`
 	// Mapping of SAML assertion attributes to user profile fields
 	ProfileMapping SamlProfileMapping `json:"profileMapping"`
 	// Mapping of SAML group attribute values to application roles
@@ -48,12 +60,20 @@ type _Saml Saml
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSaml(entryPoint map[string]interface{}, issuer map[string]interface{}, callbackUrl map[string]interface{}, idpCert map[string]interface{}, logoutURL map[string]interface{}, profileMapping SamlProfileMapping, groupsMapping []GroupMapping) *Saml {
+func NewSaml(entryPoint string, issuer string, callbackUrl string, idpCert string, logoutURL string, profileMapping SamlProfileMapping, groupsMapping []GroupMapping) *Saml {
 	this := Saml{}
 	this.EntryPoint = entryPoint
 	this.Issuer = issuer
 	this.CallbackUrl = callbackUrl
 	this.IdpCert = idpCert
+	var nameIdFormat string = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
+	this.NameIdFormat = &nameIdFormat
+	var authnContextComparison string = "exact"
+	this.AuthnContextComparison = &authnContextComparison
+	var acceptedClockSkewSeconds int32 = 60
+	this.AcceptedClockSkewSeconds = &acceptedClockSkewSeconds
+	var requireEncryptedAssertions bool = false
+	this.RequireEncryptedAssertions = &requireEncryptedAssertions
 	this.LogoutURL = logoutURL
 	this.ProfileMapping = profileMapping
 	this.GroupsMapping = groupsMapping
@@ -65,13 +85,21 @@ func NewSaml(entryPoint map[string]interface{}, issuer map[string]interface{}, c
 // but it doesn't guarantee that properties required by API are set
 func NewSamlWithDefaults() *Saml {
 	this := Saml{}
+	var nameIdFormat string = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
+	this.NameIdFormat = &nameIdFormat
+	var authnContextComparison string = "exact"
+	this.AuthnContextComparison = &authnContextComparison
+	var acceptedClockSkewSeconds int32 = 60
+	this.AcceptedClockSkewSeconds = &acceptedClockSkewSeconds
+	var requireEncryptedAssertions bool = false
+	this.RequireEncryptedAssertions = &requireEncryptedAssertions
 	return &this
 }
 
 // GetEntryPoint returns the EntryPoint field value
-func (o *Saml) GetEntryPoint() map[string]interface{} {
+func (o *Saml) GetEntryPoint() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -80,22 +108,22 @@ func (o *Saml) GetEntryPoint() map[string]interface{} {
 
 // GetEntryPointOk returns a tuple with the EntryPoint field value
 // and a boolean to check if the value has been set.
-func (o *Saml) GetEntryPointOk() (map[string]interface{}, bool) {
+func (o *Saml) GetEntryPointOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.EntryPoint, true
+	return &o.EntryPoint, true
 }
 
 // SetEntryPoint sets field value
-func (o *Saml) SetEntryPoint(v map[string]interface{}) {
+func (o *Saml) SetEntryPoint(v string) {
 	o.EntryPoint = v
 }
 
 // GetIssuer returns the Issuer field value
-func (o *Saml) GetIssuer() map[string]interface{} {
+func (o *Saml) GetIssuer() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -104,22 +132,22 @@ func (o *Saml) GetIssuer() map[string]interface{} {
 
 // GetIssuerOk returns a tuple with the Issuer field value
 // and a boolean to check if the value has been set.
-func (o *Saml) GetIssuerOk() (map[string]interface{}, bool) {
+func (o *Saml) GetIssuerOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Issuer, true
+	return &o.Issuer, true
 }
 
 // SetIssuer sets field value
-func (o *Saml) SetIssuer(v map[string]interface{}) {
+func (o *Saml) SetIssuer(v string) {
 	o.Issuer = v
 }
 
 // GetCallbackUrl returns the CallbackUrl field value
-func (o *Saml) GetCallbackUrl() map[string]interface{} {
+func (o *Saml) GetCallbackUrl() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -128,22 +156,22 @@ func (o *Saml) GetCallbackUrl() map[string]interface{} {
 
 // GetCallbackUrlOk returns a tuple with the CallbackUrl field value
 // and a boolean to check if the value has been set.
-func (o *Saml) GetCallbackUrlOk() (map[string]interface{}, bool) {
+func (o *Saml) GetCallbackUrlOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.CallbackUrl, true
+	return &o.CallbackUrl, true
 }
 
 // SetCallbackUrl sets field value
-func (o *Saml) SetCallbackUrl(v map[string]interface{}) {
+func (o *Saml) SetCallbackUrl(v string) {
 	o.CallbackUrl = v
 }
 
 // GetIdpCert returns the IdpCert field value
-func (o *Saml) GetIdpCert() map[string]interface{} {
+func (o *Saml) GetIdpCert() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -152,16 +180,48 @@ func (o *Saml) GetIdpCert() map[string]interface{} {
 
 // GetIdpCertOk returns a tuple with the IdpCert field value
 // and a boolean to check if the value has been set.
-func (o *Saml) GetIdpCertOk() (map[string]interface{}, bool) {
+func (o *Saml) GetIdpCertOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.IdpCert, true
+	return &o.IdpCert, true
 }
 
 // SetIdpCert sets field value
-func (o *Saml) SetIdpCert(v map[string]interface{}) {
+func (o *Saml) SetIdpCert(v string) {
 	o.IdpCert = v
+}
+
+// GetIdpIssuer returns the IdpIssuer field value if set, zero value otherwise.
+func (o *Saml) GetIdpIssuer() string {
+	if o == nil || IsNil(o.IdpIssuer) {
+		var ret string
+		return ret
+	}
+	return *o.IdpIssuer
+}
+
+// GetIdpIssuerOk returns a tuple with the IdpIssuer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Saml) GetIdpIssuerOk() (*string, bool) {
+	if o == nil || IsNil(o.IdpIssuer) {
+		return nil, false
+	}
+	return o.IdpIssuer, true
+}
+
+// HasIdpIssuer returns a boolean if a field has been set.
+func (o *Saml) HasIdpIssuer() bool {
+	if o != nil && !IsNil(o.IdpIssuer) {
+		return true
+	}
+
+	return false
+}
+
+// SetIdpIssuer gets a reference to the given string and assigns it to the IdpIssuer field.
+func (o *Saml) SetIdpIssuer(v string) {
+	o.IdpIssuer = &v
 }
 
 // GetSpCert returns the SpCert field value if set, zero value otherwise.
@@ -228,10 +288,170 @@ func (o *Saml) SetSpPrivateKey(v string) {
 	o.SpPrivateKey = &v
 }
 
+// GetNameIdFormat returns the NameIdFormat field value if set, zero value otherwise.
+func (o *Saml) GetNameIdFormat() string {
+	if o == nil || IsNil(o.NameIdFormat) {
+		var ret string
+		return ret
+	}
+	return *o.NameIdFormat
+}
+
+// GetNameIdFormatOk returns a tuple with the NameIdFormat field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Saml) GetNameIdFormatOk() (*string, bool) {
+	if o == nil || IsNil(o.NameIdFormat) {
+		return nil, false
+	}
+	return o.NameIdFormat, true
+}
+
+// HasNameIdFormat returns a boolean if a field has been set.
+func (o *Saml) HasNameIdFormat() bool {
+	if o != nil && !IsNil(o.NameIdFormat) {
+		return true
+	}
+
+	return false
+}
+
+// SetNameIdFormat gets a reference to the given string and assigns it to the NameIdFormat field.
+func (o *Saml) SetNameIdFormat(v string) {
+	o.NameIdFormat = &v
+}
+
+// GetAuthnContext returns the AuthnContext field value if set, zero value otherwise.
+func (o *Saml) GetAuthnContext() []string {
+	if o == nil || IsNil(o.AuthnContext) {
+		var ret []string
+		return ret
+	}
+	return o.AuthnContext
+}
+
+// GetAuthnContextOk returns a tuple with the AuthnContext field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Saml) GetAuthnContextOk() ([]string, bool) {
+	if o == nil || IsNil(o.AuthnContext) {
+		return nil, false
+	}
+	return o.AuthnContext, true
+}
+
+// HasAuthnContext returns a boolean if a field has been set.
+func (o *Saml) HasAuthnContext() bool {
+	if o != nil && !IsNil(o.AuthnContext) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthnContext gets a reference to the given []string and assigns it to the AuthnContext field.
+func (o *Saml) SetAuthnContext(v []string) {
+	o.AuthnContext = v
+}
+
+// GetAuthnContextComparison returns the AuthnContextComparison field value if set, zero value otherwise.
+func (o *Saml) GetAuthnContextComparison() string {
+	if o == nil || IsNil(o.AuthnContextComparison) {
+		var ret string
+		return ret
+	}
+	return *o.AuthnContextComparison
+}
+
+// GetAuthnContextComparisonOk returns a tuple with the AuthnContextComparison field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Saml) GetAuthnContextComparisonOk() (*string, bool) {
+	if o == nil || IsNil(o.AuthnContextComparison) {
+		return nil, false
+	}
+	return o.AuthnContextComparison, true
+}
+
+// HasAuthnContextComparison returns a boolean if a field has been set.
+func (o *Saml) HasAuthnContextComparison() bool {
+	if o != nil && !IsNil(o.AuthnContextComparison) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthnContextComparison gets a reference to the given string and assigns it to the AuthnContextComparison field.
+func (o *Saml) SetAuthnContextComparison(v string) {
+	o.AuthnContextComparison = &v
+}
+
+// GetAcceptedClockSkewSeconds returns the AcceptedClockSkewSeconds field value if set, zero value otherwise.
+func (o *Saml) GetAcceptedClockSkewSeconds() int32 {
+	if o == nil || IsNil(o.AcceptedClockSkewSeconds) {
+		var ret int32
+		return ret
+	}
+	return *o.AcceptedClockSkewSeconds
+}
+
+// GetAcceptedClockSkewSecondsOk returns a tuple with the AcceptedClockSkewSeconds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Saml) GetAcceptedClockSkewSecondsOk() (*int32, bool) {
+	if o == nil || IsNil(o.AcceptedClockSkewSeconds) {
+		return nil, false
+	}
+	return o.AcceptedClockSkewSeconds, true
+}
+
+// HasAcceptedClockSkewSeconds returns a boolean if a field has been set.
+func (o *Saml) HasAcceptedClockSkewSeconds() bool {
+	if o != nil && !IsNil(o.AcceptedClockSkewSeconds) {
+		return true
+	}
+
+	return false
+}
+
+// SetAcceptedClockSkewSeconds gets a reference to the given int32 and assigns it to the AcceptedClockSkewSeconds field.
+func (o *Saml) SetAcceptedClockSkewSeconds(v int32) {
+	o.AcceptedClockSkewSeconds = &v
+}
+
+// GetRequireEncryptedAssertions returns the RequireEncryptedAssertions field value if set, zero value otherwise.
+func (o *Saml) GetRequireEncryptedAssertions() bool {
+	if o == nil || IsNil(o.RequireEncryptedAssertions) {
+		var ret bool
+		return ret
+	}
+	return *o.RequireEncryptedAssertions
+}
+
+// GetRequireEncryptedAssertionsOk returns a tuple with the RequireEncryptedAssertions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Saml) GetRequireEncryptedAssertionsOk() (*bool, bool) {
+	if o == nil || IsNil(o.RequireEncryptedAssertions) {
+		return nil, false
+	}
+	return o.RequireEncryptedAssertions, true
+}
+
+// HasRequireEncryptedAssertions returns a boolean if a field has been set.
+func (o *Saml) HasRequireEncryptedAssertions() bool {
+	if o != nil && !IsNil(o.RequireEncryptedAssertions) {
+		return true
+	}
+
+	return false
+}
+
+// SetRequireEncryptedAssertions gets a reference to the given bool and assigns it to the RequireEncryptedAssertions field.
+func (o *Saml) SetRequireEncryptedAssertions(v bool) {
+	o.RequireEncryptedAssertions = &v
+}
+
 // GetLogoutURL returns the LogoutURL field value
-func (o *Saml) GetLogoutURL() map[string]interface{} {
+func (o *Saml) GetLogoutURL() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -240,15 +460,15 @@ func (o *Saml) GetLogoutURL() map[string]interface{} {
 
 // GetLogoutURLOk returns a tuple with the LogoutURL field value
 // and a boolean to check if the value has been set.
-func (o *Saml) GetLogoutURLOk() (map[string]interface{}, bool) {
+func (o *Saml) GetLogoutURLOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.LogoutURL, true
+	return &o.LogoutURL, true
 }
 
 // SetLogoutURL sets field value
-func (o *Saml) SetLogoutURL(v map[string]interface{}) {
+func (o *Saml) SetLogoutURL(v string) {
 	o.LogoutURL = v
 }
 
@@ -314,11 +534,29 @@ func (o Saml) ToMap() (map[string]interface{}, error) {
 	toSerialize["issuer"] = o.Issuer
 	toSerialize["callbackUrl"] = o.CallbackUrl
 	toSerialize["idpCert"] = o.IdpCert
+	if !IsNil(o.IdpIssuer) {
+		toSerialize["idpIssuer"] = o.IdpIssuer
+	}
 	if !IsNil(o.SpCert) {
 		toSerialize["spCert"] = o.SpCert
 	}
 	if !IsNil(o.SpPrivateKey) {
 		toSerialize["spPrivateKey"] = o.SpPrivateKey
+	}
+	if !IsNil(o.NameIdFormat) {
+		toSerialize["nameIdFormat"] = o.NameIdFormat
+	}
+	if !IsNil(o.AuthnContext) {
+		toSerialize["authnContext"] = o.AuthnContext
+	}
+	if !IsNil(o.AuthnContextComparison) {
+		toSerialize["authnContextComparison"] = o.AuthnContextComparison
+	}
+	if !IsNil(o.AcceptedClockSkewSeconds) {
+		toSerialize["acceptedClockSkewSeconds"] = o.AcceptedClockSkewSeconds
+	}
+	if !IsNil(o.RequireEncryptedAssertions) {
+		toSerialize["requireEncryptedAssertions"] = o.RequireEncryptedAssertions
 	}
 	toSerialize["logoutURL"] = o.LogoutURL
 	toSerialize["profileMapping"] = o.ProfileMapping
@@ -376,8 +614,14 @@ func (o *Saml) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "issuer")
 		delete(additionalProperties, "callbackUrl")
 		delete(additionalProperties, "idpCert")
+		delete(additionalProperties, "idpIssuer")
 		delete(additionalProperties, "spCert")
 		delete(additionalProperties, "spPrivateKey")
+		delete(additionalProperties, "nameIdFormat")
+		delete(additionalProperties, "authnContext")
+		delete(additionalProperties, "authnContextComparison")
+		delete(additionalProperties, "acceptedClockSkewSeconds")
+		delete(additionalProperties, "requireEncryptedAssertions")
 		delete(additionalProperties, "logoutURL")
 		delete(additionalProperties, "profileMapping")
 		delete(additionalProperties, "groupsMapping")

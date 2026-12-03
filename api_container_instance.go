@@ -584,19 +584,19 @@ type ContainerInstanceAPIGetContainerInstanceOSInstallationDataRequest struct {
 	ApiService *ContainerInstanceAPIService
 	infrastructureId int64
 	containerInstanceId int64
-	usage *VariableUsageType
 	removeEmpty *int32
-}
-
-// Filter by variable usage
-func (r ContainerInstanceAPIGetContainerInstanceOSInstallationDataRequest) Usage(usage VariableUsageType) ContainerInstanceAPIGetContainerInstanceOSInstallationDataRequest {
-	r.usage = &usage
-	return r
+	usage *VariableUsageType
 }
 
 // Remove empty fields from the response
 func (r ContainerInstanceAPIGetContainerInstanceOSInstallationDataRequest) RemoveEmpty(removeEmpty int32) ContainerInstanceAPIGetContainerInstanceOSInstallationDataRequest {
 	r.removeEmpty = &removeEmpty
+	return r
+}
+
+// Filter by variable usage
+func (r ContainerInstanceAPIGetContainerInstanceOSInstallationDataRequest) Usage(usage VariableUsageType) ContainerInstanceAPIGetContainerInstanceOSInstallationDataRequest {
+	r.usage = &usage
 	return r
 }
 
@@ -644,11 +644,11 @@ func (a *ContainerInstanceAPIService) GetContainerInstanceOSInstallationDataExec
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
-	if r.usage != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "usage", r.usage, "form", "")
-	}
 	if r.removeEmpty != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "removeEmpty", r.removeEmpty, "form", "")
+	}
+	if r.usage != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "usage", r.usage, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

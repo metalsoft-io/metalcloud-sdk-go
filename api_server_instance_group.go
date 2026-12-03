@@ -2113,9 +2113,12 @@ type ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest struct {
 	filterGroupId *[]string
 	filterServerId *[]string
 	filterServiceStatus *[]string
+	filterOsTemplateId *[]string
 	filterConfigServerId *[]string
+	filterConfigOsTemplateId *[]string
 	filterConfigDeployStatus *[]string
 	filterConfigDeployType *[]string
+	filterConfigDeploySkip *[]string
 	sortBy *[]string
 	search *string
 	searchBy *[]string
@@ -2133,45 +2136,63 @@ func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) Limi
 	return r
 }
 
-// Filter by infrastructureId query param.  **Format:** filter.infrastructureId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.infrastructureId&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+// Filter by infrastructureId query param.  **Format:** filter.infrastructureId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.infrastructureId&#x3D;$eq:John Doe&amp;filter.infrastructureId&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) FilterInfrastructureId(filterInfrastructureId []string) ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest {
 	r.filterInfrastructureId = &filterInfrastructureId
 	return r
 }
 
-// Filter by groupId query param.  **Format:** filter.groupId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.groupId&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+// Filter by groupId query param.  **Format:** filter.groupId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.groupId&#x3D;$eq:John Doe&amp;filter.groupId&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) FilterGroupId(filterGroupId []string) ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest {
 	r.filterGroupId = &filterGroupId
 	return r
 }
 
-// Filter by serverId query param.  **Format:** filter.serverId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.serverId&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+// Filter by serverId query param.  **Format:** filter.serverId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.serverId&#x3D;$eq:John Doe&amp;filter.serverId&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $null  - $not  - $and  - $or
 func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) FilterServerId(filterServerId []string) ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest {
 	r.filterServerId = &filterServerId
 	return r
 }
 
-// Filter by serviceStatus query param.  **Format:** filter.serviceStatus&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.serviceStatus&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+// Filter by serviceStatus query param.  **Format:** filter.serviceStatus&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.serviceStatus&#x3D;$eq:John Doe&amp;filter.serviceStatus&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $not  - $and  - $or
 func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) FilterServiceStatus(filterServiceStatus []string) ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest {
 	r.filterServiceStatus = &filterServiceStatus
 	return r
 }
 
-// Filter by config.serverId query param.  **Format:** filter.config.serverId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.serverId&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+// Filter by osTemplateId query param.  **Format:** filter.osTemplateId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.osTemplateId&#x3D;$eq:John Doe&amp;filter.osTemplateId&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $null  - $not  - $and  - $or
+func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) FilterOsTemplateId(filterOsTemplateId []string) ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest {
+	r.filterOsTemplateId = &filterOsTemplateId
+	return r
+}
+
+// Filter by config.serverId query param.  **Format:** filter.config.serverId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.serverId&#x3D;$eq:John Doe&amp;filter.config.serverId&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $null  - $not  - $and  - $or
 func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) FilterConfigServerId(filterConfigServerId []string) ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest {
 	r.filterConfigServerId = &filterConfigServerId
 	return r
 }
 
-// Filter by config.deployStatus query param.  **Format:** filter.config.deployStatus&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deployStatus&#x3D;$eq:John Doe&amp;filter.config.deployStatus&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
+// Filter by config.osTemplateId query param.  **Format:** filter.config.osTemplateId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.osTemplateId&#x3D;$eq:John Doe&amp;filter.config.osTemplateId&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $null  - $not  - $and  - $or
+func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) FilterConfigOsTemplateId(filterConfigOsTemplateId []string) ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest {
+	r.filterConfigOsTemplateId = &filterConfigOsTemplateId
+	return r
+}
+
+// Filter by config.deployStatus query param.  **Format:** filter.config.deployStatus&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deployStatus&#x3D;$eq:John Doe&amp;filter.config.deployStatus&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $not  - $and  - $or
 func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) FilterConfigDeployStatus(filterConfigDeployStatus []string) ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest {
 	r.filterConfigDeployStatus = &filterConfigDeployStatus
 	return r
 }
 
-// Filter by config.deployType query param.  **Format:** filter.config.deployType&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deployType&#x3D;$eq:John Doe&amp;filter.config.deployType&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
+// Filter by config.deployType query param.  **Format:** filter.config.deployType&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deployType&#x3D;$eq:John Doe&amp;filter.config.deployType&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $not  - $and  - $or
 func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) FilterConfigDeployType(filterConfigDeployType []string) ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest {
 	r.filterConfigDeployType = &filterConfigDeployType
+	return r
+}
+
+// Filter by config.deploySkip query param.  **Format:** filter.config.deploySkip&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deploySkip&#x3D;$null:John Doe  **Available Operations** - $null  - $not  - $and  - $or
+func (r ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest) FilterConfigDeploySkip(filterConfigDeploySkip []string) ServerInstanceGroupAPIGetServerInstanceGroupServerInstancesRequest {
+	r.filterConfigDeploySkip = &filterConfigDeploySkip
 	return r
 }
 
@@ -2286,6 +2307,17 @@ func (a *ServerInstanceGroupAPIService) GetServerInstanceGroupServerInstancesExe
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.serviceStatus", t, "form", "multi")
 		}
 	}
+	if r.filterOsTemplateId != nil {
+		t := *r.filterOsTemplateId
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.osTemplateId", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.osTemplateId", t, "form", "multi")
+		}
+	}
 	if r.filterConfigServerId != nil {
 		t := *r.filterConfigServerId
 		if reflect.TypeOf(t).Kind() == reflect.Slice {
@@ -2295,6 +2327,17 @@ func (a *ServerInstanceGroupAPIService) GetServerInstanceGroupServerInstancesExe
 			}
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.serverId", t, "form", "multi")
+		}
+	}
+	if r.filterConfigOsTemplateId != nil {
+		t := *r.filterConfigOsTemplateId
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.osTemplateId", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.osTemplateId", t, "form", "multi")
 		}
 	}
 	if r.filterConfigDeployStatus != nil {
@@ -2317,6 +2360,17 @@ func (a *ServerInstanceGroupAPIService) GetServerInstanceGroupServerInstancesExe
 			}
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deployType", t, "form", "multi")
+		}
+	}
+	if r.filterConfigDeploySkip != nil {
+		t := *r.filterConfigDeploySkip
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deploySkip", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deploySkip", t, "form", "multi")
 		}
 	}
 	if r.sortBy != nil {
@@ -2853,7 +2907,7 @@ type ServerInstanceGroupAPIUpdateServerInstanceGroupNetworkConfigurationConnecti
 	ctx context.Context
 	ApiService *ServerInstanceGroupAPIService
 	serverInstanceGroupId int64
-	connectionId float32
+	connectionId int64
 	updateNetworkEndpointGroupLogicalNetwork *UpdateNetworkEndpointGroupLogicalNetwork
 }
 
@@ -2875,7 +2929,7 @@ UpdateServerInstanceGroupNetworkConfigurationConnection Update a network connect
  @param connectionId
  @return ServerInstanceGroupAPIUpdateServerInstanceGroupNetworkConfigurationConnectionRequest
 */
-func (a *ServerInstanceGroupAPIService) UpdateServerInstanceGroupNetworkConfigurationConnection(ctx context.Context, serverInstanceGroupId int64, connectionId float32) ServerInstanceGroupAPIUpdateServerInstanceGroupNetworkConfigurationConnectionRequest {
+func (a *ServerInstanceGroupAPIService) UpdateServerInstanceGroupNetworkConfigurationConnection(ctx context.Context, serverInstanceGroupId int64, connectionId int64) ServerInstanceGroupAPIUpdateServerInstanceGroupNetworkConfigurationConnectionRequest {
 	return ServerInstanceGroupAPIUpdateServerInstanceGroupNetworkConfigurationConnectionRequest{
 		ApiService: a,
 		ctx: ctx,

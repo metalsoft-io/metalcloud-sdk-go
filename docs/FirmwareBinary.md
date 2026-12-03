@@ -15,8 +15,14 @@ Name | Type | Description | Notes
 **PackageVersion** | Pointer to **string** |  | [optional] 
 **RebootRequired** | **bool** |  | 
 **UpdateSeverity** | **string** |  | 
-**VendorSupportedDevices** | **[]map[string]interface{}** |  | 
-**VendorSupportedSystems** | **[]map[string]interface{}** |  | 
+**VendorSupportedDevices** | [**[]VendorSupportedDevice**](VendorSupportedDevice.md) |  | 
+**VendorSupportedSystems** | [**[]ServerFirmwareBinaryVendorSupportedSystems**](ServerFirmwareBinaryVendorSupportedSystems.md) |  | 
+**ComponentClass** | Pointer to [**ServerComponentClass**](ServerComponentClass.md) | When set, the binary only matches server components of this class; GPU binaries also need matching PCI ids or a compatible model. Binaries without a class match as before. | [optional] 
+**ComponentModel** | Pointer to **string** |  | [optional] 
+**Prerequisites** | Pointer to [**[]FirmwarePrerequisite**](FirmwarePrerequisite.md) | Versions other components of the server must already have, e.g. a minimum host BIOS for an HGX bundle. The binary is not scheduled while any prerequisite of its platform is unmet. | [optional] 
+**IsBundle** | Pointer to **bool** | True when the binary is a multi-component bundle (e.g. an NVIDIA HGX .fwpkg) applied through the ordered bundleSteps | [optional] [default to false]
+**BundleSteps** | Pointer to [**[]FirmwareBundleStep**](FirmwareBundleStep.md) | Ordered steps of a bundle. Required when isBundle is true, not allowed otherwise. A bundle upgrade runs one job per package delivery: steps whose components share a packageFile and Redfish target are delivered once, and their activations run once, in the order bmc_reset, hgx_reset, host_reset, chassis_power_cycle (host_reset is skipped when a power cycle follows). Jobs follow dependsOnStep when the steps declare it, otherwise the default HGX order by component class: gpu_erot, hgx_hmc, hgx_fpga, pcie_switch, pcie_retimer, nvswitch, gpu. A failed job stops the bundle; retrying it continues, skipping it abandons the remaining steps. | [optional] 
+**Sha256** | Pointer to **string** |  | [optional] 
 **VendorReleaseTimestamp** | Pointer to **time.Time** |  | [optional] 
 **Links** | [**[]Link**](Link.md) | Links to other resources | 
 
@@ -24,7 +30,7 @@ Name | Type | Description | Notes
 
 ### NewFirmwareBinary
 
-`func NewFirmwareBinary(id int64, catalogId int64, vendorDownloadUrl string, name string, rebootRequired bool, updateSeverity string, vendorSupportedDevices []map[string]interface{}, vendorSupportedSystems []map[string]interface{}, links []Link, ) *FirmwareBinary`
+`func NewFirmwareBinary(id int64, catalogId int64, vendorDownloadUrl string, name string, rebootRequired bool, updateSeverity string, vendorSupportedDevices []VendorSupportedDevice, vendorSupportedSystems []ServerFirmwareBinaryVendorSupportedSystems, links []Link, ) *FirmwareBinary`
 
 NewFirmwareBinary instantiates a new FirmwareBinary object
 This constructor will assign default values to properties that have it defined,
@@ -286,43 +292,193 @@ SetUpdateSeverity sets UpdateSeverity field to given value.
 
 ### GetVendorSupportedDevices
 
-`func (o *FirmwareBinary) GetVendorSupportedDevices() []map[string]interface{}`
+`func (o *FirmwareBinary) GetVendorSupportedDevices() []VendorSupportedDevice`
 
 GetVendorSupportedDevices returns the VendorSupportedDevices field if non-nil, zero value otherwise.
 
 ### GetVendorSupportedDevicesOk
 
-`func (o *FirmwareBinary) GetVendorSupportedDevicesOk() (*[]map[string]interface{}, bool)`
+`func (o *FirmwareBinary) GetVendorSupportedDevicesOk() (*[]VendorSupportedDevice, bool)`
 
 GetVendorSupportedDevicesOk returns a tuple with the VendorSupportedDevices field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVendorSupportedDevices
 
-`func (o *FirmwareBinary) SetVendorSupportedDevices(v []map[string]interface{})`
+`func (o *FirmwareBinary) SetVendorSupportedDevices(v []VendorSupportedDevice)`
 
 SetVendorSupportedDevices sets VendorSupportedDevices field to given value.
 
 
 ### GetVendorSupportedSystems
 
-`func (o *FirmwareBinary) GetVendorSupportedSystems() []map[string]interface{}`
+`func (o *FirmwareBinary) GetVendorSupportedSystems() []ServerFirmwareBinaryVendorSupportedSystems`
 
 GetVendorSupportedSystems returns the VendorSupportedSystems field if non-nil, zero value otherwise.
 
 ### GetVendorSupportedSystemsOk
 
-`func (o *FirmwareBinary) GetVendorSupportedSystemsOk() (*[]map[string]interface{}, bool)`
+`func (o *FirmwareBinary) GetVendorSupportedSystemsOk() (*[]ServerFirmwareBinaryVendorSupportedSystems, bool)`
 
 GetVendorSupportedSystemsOk returns a tuple with the VendorSupportedSystems field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVendorSupportedSystems
 
-`func (o *FirmwareBinary) SetVendorSupportedSystems(v []map[string]interface{})`
+`func (o *FirmwareBinary) SetVendorSupportedSystems(v []ServerFirmwareBinaryVendorSupportedSystems)`
 
 SetVendorSupportedSystems sets VendorSupportedSystems field to given value.
 
+
+### GetComponentClass
+
+`func (o *FirmwareBinary) GetComponentClass() ServerComponentClass`
+
+GetComponentClass returns the ComponentClass field if non-nil, zero value otherwise.
+
+### GetComponentClassOk
+
+`func (o *FirmwareBinary) GetComponentClassOk() (*ServerComponentClass, bool)`
+
+GetComponentClassOk returns a tuple with the ComponentClass field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentClass
+
+`func (o *FirmwareBinary) SetComponentClass(v ServerComponentClass)`
+
+SetComponentClass sets ComponentClass field to given value.
+
+### HasComponentClass
+
+`func (o *FirmwareBinary) HasComponentClass() bool`
+
+HasComponentClass returns a boolean if a field has been set.
+
+### GetComponentModel
+
+`func (o *FirmwareBinary) GetComponentModel() string`
+
+GetComponentModel returns the ComponentModel field if non-nil, zero value otherwise.
+
+### GetComponentModelOk
+
+`func (o *FirmwareBinary) GetComponentModelOk() (*string, bool)`
+
+GetComponentModelOk returns a tuple with the ComponentModel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentModel
+
+`func (o *FirmwareBinary) SetComponentModel(v string)`
+
+SetComponentModel sets ComponentModel field to given value.
+
+### HasComponentModel
+
+`func (o *FirmwareBinary) HasComponentModel() bool`
+
+HasComponentModel returns a boolean if a field has been set.
+
+### GetPrerequisites
+
+`func (o *FirmwareBinary) GetPrerequisites() []FirmwarePrerequisite`
+
+GetPrerequisites returns the Prerequisites field if non-nil, zero value otherwise.
+
+### GetPrerequisitesOk
+
+`func (o *FirmwareBinary) GetPrerequisitesOk() (*[]FirmwarePrerequisite, bool)`
+
+GetPrerequisitesOk returns a tuple with the Prerequisites field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrerequisites
+
+`func (o *FirmwareBinary) SetPrerequisites(v []FirmwarePrerequisite)`
+
+SetPrerequisites sets Prerequisites field to given value.
+
+### HasPrerequisites
+
+`func (o *FirmwareBinary) HasPrerequisites() bool`
+
+HasPrerequisites returns a boolean if a field has been set.
+
+### GetIsBundle
+
+`func (o *FirmwareBinary) GetIsBundle() bool`
+
+GetIsBundle returns the IsBundle field if non-nil, zero value otherwise.
+
+### GetIsBundleOk
+
+`func (o *FirmwareBinary) GetIsBundleOk() (*bool, bool)`
+
+GetIsBundleOk returns a tuple with the IsBundle field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsBundle
+
+`func (o *FirmwareBinary) SetIsBundle(v bool)`
+
+SetIsBundle sets IsBundle field to given value.
+
+### HasIsBundle
+
+`func (o *FirmwareBinary) HasIsBundle() bool`
+
+HasIsBundle returns a boolean if a field has been set.
+
+### GetBundleSteps
+
+`func (o *FirmwareBinary) GetBundleSteps() []FirmwareBundleStep`
+
+GetBundleSteps returns the BundleSteps field if non-nil, zero value otherwise.
+
+### GetBundleStepsOk
+
+`func (o *FirmwareBinary) GetBundleStepsOk() (*[]FirmwareBundleStep, bool)`
+
+GetBundleStepsOk returns a tuple with the BundleSteps field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBundleSteps
+
+`func (o *FirmwareBinary) SetBundleSteps(v []FirmwareBundleStep)`
+
+SetBundleSteps sets BundleSteps field to given value.
+
+### HasBundleSteps
+
+`func (o *FirmwareBinary) HasBundleSteps() bool`
+
+HasBundleSteps returns a boolean if a field has been set.
+
+### GetSha256
+
+`func (o *FirmwareBinary) GetSha256() string`
+
+GetSha256 returns the Sha256 field if non-nil, zero value otherwise.
+
+### GetSha256Ok
+
+`func (o *FirmwareBinary) GetSha256Ok() (*string, bool)`
+
+GetSha256Ok returns a tuple with the Sha256 field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSha256
+
+`func (o *FirmwareBinary) SetSha256(v string)`
+
+SetSha256 sets Sha256 field to given value.
+
+### HasSha256
+
+`func (o *FirmwareBinary) HasSha256() bool`
+
+HasSha256 returns a boolean if a field has been set.
 
 ### GetVendorReleaseTimestamp
 

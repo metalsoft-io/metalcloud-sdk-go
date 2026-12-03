@@ -21,8 +21,10 @@ var _ MappedNullable = &ServerFirmwareAuditVersionOption{}
 
 // ServerFirmwareAuditVersionOption struct for ServerFirmwareAuditVersionOption
 type ServerFirmwareAuditVersionOption struct {
-	// The firmware version.
+	// The firmware version this binary installs on the component: for an NVIDIA bundle, the version of the step that updates it.
 	Version string `json:"version"`
+	// For an NVIDIA bundle, its release (the version of the bundle as a whole).
+	BundleVersion *string `json:"bundleVersion,omitempty"`
 	// The id of the firmware binary providing this version.
 	BinaryId int64 `json:"binaryId"`
 	// The name of the firmware binary.
@@ -31,6 +33,8 @@ type ServerFirmwareAuditVersionOption struct {
 	ImageURI *string `json:"imageURI,omitempty"`
 	// Whether applying this version requires a reboot.
 	RebootRequired bool `json:"rebootRequired"`
+	// Prerequisites of this version the server does not meet yet; while set, the version is not scheduled. Each entry names the component to update first.
+	BlockedBy []string `json:"blockedBy,omitempty"`
 	// The vendor update severity of this version.
 	UpdateSeverity *string `json:"updateSeverity,omitempty"`
 	// The vendor release timestamp of this version.
@@ -85,6 +89,38 @@ func (o *ServerFirmwareAuditVersionOption) GetVersionOk() (*string, bool) {
 // SetVersion sets field value
 func (o *ServerFirmwareAuditVersionOption) SetVersion(v string) {
 	o.Version = v
+}
+
+// GetBundleVersion returns the BundleVersion field value if set, zero value otherwise.
+func (o *ServerFirmwareAuditVersionOption) GetBundleVersion() string {
+	if o == nil || IsNil(o.BundleVersion) {
+		var ret string
+		return ret
+	}
+	return *o.BundleVersion
+}
+
+// GetBundleVersionOk returns a tuple with the BundleVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerFirmwareAuditVersionOption) GetBundleVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.BundleVersion) {
+		return nil, false
+	}
+	return o.BundleVersion, true
+}
+
+// HasBundleVersion returns a boolean if a field has been set.
+func (o *ServerFirmwareAuditVersionOption) HasBundleVersion() bool {
+	if o != nil && !IsNil(o.BundleVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetBundleVersion gets a reference to the given string and assigns it to the BundleVersion field.
+func (o *ServerFirmwareAuditVersionOption) SetBundleVersion(v string) {
+	o.BundleVersion = &v
 }
 
 // GetBinaryId returns the BinaryId field value
@@ -189,6 +225,38 @@ func (o *ServerFirmwareAuditVersionOption) GetRebootRequiredOk() (*bool, bool) {
 // SetRebootRequired sets field value
 func (o *ServerFirmwareAuditVersionOption) SetRebootRequired(v bool) {
 	o.RebootRequired = v
+}
+
+// GetBlockedBy returns the BlockedBy field value if set, zero value otherwise.
+func (o *ServerFirmwareAuditVersionOption) GetBlockedBy() []string {
+	if o == nil || IsNil(o.BlockedBy) {
+		var ret []string
+		return ret
+	}
+	return o.BlockedBy
+}
+
+// GetBlockedByOk returns a tuple with the BlockedBy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerFirmwareAuditVersionOption) GetBlockedByOk() ([]string, bool) {
+	if o == nil || IsNil(o.BlockedBy) {
+		return nil, false
+	}
+	return o.BlockedBy, true
+}
+
+// HasBlockedBy returns a boolean if a field has been set.
+func (o *ServerFirmwareAuditVersionOption) HasBlockedBy() bool {
+	if o != nil && !IsNil(o.BlockedBy) {
+		return true
+	}
+
+	return false
+}
+
+// SetBlockedBy gets a reference to the given []string and assigns it to the BlockedBy field.
+func (o *ServerFirmwareAuditVersionOption) SetBlockedBy(v []string) {
+	o.BlockedBy = v
 }
 
 // GetUpdateSeverity returns the UpdateSeverity field value if set, zero value otherwise.
@@ -298,12 +366,18 @@ func (o ServerFirmwareAuditVersionOption) MarshalJSON() ([]byte, error) {
 func (o ServerFirmwareAuditVersionOption) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["version"] = o.Version
+	if !IsNil(o.BundleVersion) {
+		toSerialize["bundleVersion"] = o.BundleVersion
+	}
 	toSerialize["binaryId"] = o.BinaryId
 	toSerialize["name"] = o.Name
 	if !IsNil(o.ImageURI) {
 		toSerialize["imageURI"] = o.ImageURI
 	}
 	toSerialize["rebootRequired"] = o.RebootRequired
+	if !IsNil(o.BlockedBy) {
+		toSerialize["blockedBy"] = o.BlockedBy
+	}
 	if !IsNil(o.UpdateSeverity) {
 		toSerialize["updateSeverity"] = o.UpdateSeverity
 	}
@@ -360,10 +434,12 @@ func (o *ServerFirmwareAuditVersionOption) UnmarshalJSON(data []byte) (err error
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "version")
+		delete(additionalProperties, "bundleVersion")
 		delete(additionalProperties, "binaryId")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "imageURI")
 		delete(additionalProperties, "rebootRequired")
+		delete(additionalProperties, "blockedBy")
 		delete(additionalProperties, "updateSeverity")
 		delete(additionalProperties, "vendorReleaseTimestamp")
 		delete(additionalProperties, "vendorInfoUrl")

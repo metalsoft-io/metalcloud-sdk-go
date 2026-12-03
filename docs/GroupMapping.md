@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**GroupName** | **map[string]interface{}** | LDAP or SAML group name | 
-**RoleName** | **map[string]interface{}** | Application role assigned to members of this group | 
-**Priority** | **map[string]interface{}** | Mapping priority — lower value wins when a user matches multiple groups | 
+**GroupName** | **string** | LDAP or SAML group name | 
+**RoleName** | **string** | Application role assigned to members of this group | 
+**Priority** | **int64** | Mapping priority — lower value wins when a user matches multiple groups | 
 **QuotaProfileId** | **string** | Quota profile assigned to users matched by this group | 
 
 ## Methods
 
 ### NewGroupMapping
 
-`func NewGroupMapping(groupName map[string]interface{}, roleName map[string]interface{}, priority map[string]interface{}, quotaProfileId string, ) *GroupMapping`
+`func NewGroupMapping(groupName string, roleName string, priority int64, quotaProfileId string, ) *GroupMapping`
 
 NewGroupMapping instantiates a new GroupMapping object
 This constructor will assign default values to properties that have it defined,
@@ -30,60 +30,60 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetGroupName
 
-`func (o *GroupMapping) GetGroupName() map[string]interface{}`
+`func (o *GroupMapping) GetGroupName() string`
 
 GetGroupName returns the GroupName field if non-nil, zero value otherwise.
 
 ### GetGroupNameOk
 
-`func (o *GroupMapping) GetGroupNameOk() (*map[string]interface{}, bool)`
+`func (o *GroupMapping) GetGroupNameOk() (*string, bool)`
 
 GetGroupNameOk returns a tuple with the GroupName field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroupName
 
-`func (o *GroupMapping) SetGroupName(v map[string]interface{})`
+`func (o *GroupMapping) SetGroupName(v string)`
 
 SetGroupName sets GroupName field to given value.
 
 
 ### GetRoleName
 
-`func (o *GroupMapping) GetRoleName() map[string]interface{}`
+`func (o *GroupMapping) GetRoleName() string`
 
 GetRoleName returns the RoleName field if non-nil, zero value otherwise.
 
 ### GetRoleNameOk
 
-`func (o *GroupMapping) GetRoleNameOk() (*map[string]interface{}, bool)`
+`func (o *GroupMapping) GetRoleNameOk() (*string, bool)`
 
 GetRoleNameOk returns a tuple with the RoleName field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRoleName
 
-`func (o *GroupMapping) SetRoleName(v map[string]interface{})`
+`func (o *GroupMapping) SetRoleName(v string)`
 
 SetRoleName sets RoleName field to given value.
 
 
 ### GetPriority
 
-`func (o *GroupMapping) GetPriority() map[string]interface{}`
+`func (o *GroupMapping) GetPriority() int64`
 
 GetPriority returns the Priority field if non-nil, zero value otherwise.
 
 ### GetPriorityOk
 
-`func (o *GroupMapping) GetPriorityOk() (*map[string]interface{}, bool)`
+`func (o *GroupMapping) GetPriorityOk() (*int64, bool)`
 
 GetPriorityOk returns a tuple with the Priority field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPriority
 
-`func (o *GroupMapping) SetPriority(v map[string]interface{})`
+`func (o *GroupMapping) SetPriority(v int64)`
 
 SetPriority sets Priority field to given value.
 

@@ -545,6 +545,17 @@ func (a *InfrastructureAPIService) DeployInfrastructureExecute(r InfrastructureA
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v MetalsoftError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -803,6 +814,109 @@ func (a *InfrastructureAPIService) GetInfrastructureConfigInfoExecute(r Infrastr
 	}
 
 	localVarPath := localBasePath + "/api/v2/infrastructures/{infrastructureId}/config"
+	localVarPath = strings.Replace(localVarPath, "{"+"infrastructureId"+"}", url.PathEscape(parameterValueToString(r.infrastructureId, "infrastructureId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type InfrastructureAPIGetInfrastructureNetworkConfigurationConnectionsRequest struct {
+	ctx context.Context
+	ApiService *InfrastructureAPIService
+	infrastructureId int64
+}
+
+func (r InfrastructureAPIGetInfrastructureNetworkConfigurationConnectionsRequest) Execute() (*InfrastructureNetworkConnections, *http.Response, error) {
+	return r.ApiService.GetInfrastructureNetworkConfigurationConnectionsExecute(r)
+}
+
+/*
+GetInfrastructureNetworkConfigurationConnections Get the network connections of the infrastructure's instance groups
+
+Returns the network connections of every server, VM, container and endpoint instance group of the specified infrastructure, in one call instead of one per instance group
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param infrastructureId
+ @return InfrastructureAPIGetInfrastructureNetworkConfigurationConnectionsRequest
+*/
+func (a *InfrastructureAPIService) GetInfrastructureNetworkConfigurationConnections(ctx context.Context, infrastructureId int64) InfrastructureAPIGetInfrastructureNetworkConfigurationConnectionsRequest {
+	return InfrastructureAPIGetInfrastructureNetworkConfigurationConnectionsRequest{
+		ApiService: a,
+		ctx: ctx,
+		infrastructureId: infrastructureId,
+	}
+}
+
+// Execute executes the request
+//  @return InfrastructureNetworkConnections
+func (a *InfrastructureAPIService) GetInfrastructureNetworkConfigurationConnectionsExecute(r InfrastructureAPIGetInfrastructureNetworkConfigurationConnectionsRequest) (*InfrastructureNetworkConnections, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *InfrastructureNetworkConnections
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InfrastructureAPIService.GetInfrastructureNetworkConfigurationConnections")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/infrastructures/{infrastructureId}/config/networking/connections"
 	localVarPath = strings.Replace(localVarPath, "{"+"infrastructureId"+"}", url.PathEscape(parameterValueToString(r.infrastructureId, "infrastructureId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1303,6 +1417,7 @@ type InfrastructureAPIGetInfrastructuresRequest struct {
 	filterServiceStatus *[]string
 	filterConfigDeployStatus *[]string
 	filterConfigDeployType *[]string
+	filterOwnedOrShared *[]string
 	sortBy *[]string
 	search *string
 	searchBy *[]string
@@ -1372,6 +1487,12 @@ func (r InfrastructureAPIGetInfrastructuresRequest) FilterConfigDeployStatus(fil
 // Filter by config.deployType query param.  **Format:** filter.config.deployType&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.config.deployType&#x3D;$eq:John Doe&amp;filter.config.deployType&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r InfrastructureAPIGetInfrastructuresRequest) FilterConfigDeployType(filterConfigDeployType []string) InfrastructureAPIGetInfrastructuresRequest {
 	r.filterConfigDeployType = &filterConfigDeployType
+	return r
+}
+
+// Filter by ownedOrShared query param.  **Format:** filter.ownedOrShared&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.ownedOrShared&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+func (r InfrastructureAPIGetInfrastructuresRequest) FilterOwnedOrShared(filterOwnedOrShared []string) InfrastructureAPIGetInfrastructuresRequest {
+	r.filterOwnedOrShared = &filterOwnedOrShared
 	return r
 }
 
@@ -1542,6 +1663,17 @@ func (a *InfrastructureAPIService) GetInfrastructuresExecute(r InfrastructureAPI
 			}
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.config.deployType", t, "form", "multi")
+		}
+	}
+	if r.filterOwnedOrShared != nil {
+		t := *r.filterOwnedOrShared
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.ownedOrShared", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.ownedOrShared", t, "form", "multi")
 		}
 	}
 	if r.sortBy != nil {

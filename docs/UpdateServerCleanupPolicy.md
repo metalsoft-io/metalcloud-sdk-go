@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **RecreateRaid** | Pointer to **float32** | Recreate raid | [optional] 
 **ResetRaidControllers** | Pointer to **float32** | Reset raid controllers to default | [optional] 
 **DisableEmbeddedNics** | Pointer to **float32** | Disable embedded nics | [optional] 
+**ShutdownSwitchInterfaces** | Pointer to **float32** | Whether to shutdown the switch interfaces connected to the server when the server is not used | [optional] [default to 1]
 **RaidOneDrive** | Pointer to **string** | Raid one drive | [optional] 
 **RaidTwoDrives** | Pointer to **string** | Raid two drives | [optional] 
 **RaidEvenNumberMoreThanTwoDrives** | Pointer to **string** | Raid even number more than two drives | [optional] 
@@ -184,6 +185,31 @@ SetDisableEmbeddedNics sets DisableEmbeddedNics field to given value.
 `func (o *UpdateServerCleanupPolicy) HasDisableEmbeddedNics() bool`
 
 HasDisableEmbeddedNics returns a boolean if a field has been set.
+
+### GetShutdownSwitchInterfaces
+
+`func (o *UpdateServerCleanupPolicy) GetShutdownSwitchInterfaces() float32`
+
+GetShutdownSwitchInterfaces returns the ShutdownSwitchInterfaces field if non-nil, zero value otherwise.
+
+### GetShutdownSwitchInterfacesOk
+
+`func (o *UpdateServerCleanupPolicy) GetShutdownSwitchInterfacesOk() (*float32, bool)`
+
+GetShutdownSwitchInterfacesOk returns a tuple with the ShutdownSwitchInterfaces field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShutdownSwitchInterfaces
+
+`func (o *UpdateServerCleanupPolicy) SetShutdownSwitchInterfaces(v float32)`
+
+SetShutdownSwitchInterfaces sets ShutdownSwitchInterfaces field to given value.
+
+### HasShutdownSwitchInterfaces
+
+`func (o *UpdateServerCleanupPolicy) HasShutdownSwitchInterfaces() bool`
+
+HasShutdownSwitchInterfaces returns a boolean if a field has been set.
 
 ### GetRaidOneDrive
 

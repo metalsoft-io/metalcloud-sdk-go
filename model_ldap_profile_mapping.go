@@ -22,13 +22,13 @@ var _ MappedNullable = &LdapProfileMapping{}
 // LdapProfileMapping struct for LdapProfileMapping
 type LdapProfileMapping struct {
 	// LDAP attribute used as the unique user identifier
-	UserExternalIdentifier map[string]interface{} `json:"userExternalIdentifier"`
+	UserExternalIdentifier string `json:"userExternalIdentifier"`
 	// LDAP attribute mapped to the username
-	Username map[string]interface{} `json:"username"`
+	Username string `json:"username"`
 	// LDAP attribute mapped to the email address
-	Email map[string]interface{} `json:"email"`
+	Email string `json:"email"`
 	// LDAP attribute mapped to the user role
-	Role map[string]interface{} `json:"role"`
+	Role string `json:"role"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -38,7 +38,7 @@ type _LdapProfileMapping LdapProfileMapping
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLdapProfileMapping(userExternalIdentifier map[string]interface{}, username map[string]interface{}, email map[string]interface{}, role map[string]interface{}) *LdapProfileMapping {
+func NewLdapProfileMapping(userExternalIdentifier string, username string, email string, role string) *LdapProfileMapping {
 	this := LdapProfileMapping{}
 	this.UserExternalIdentifier = userExternalIdentifier
 	this.Username = username
@@ -56,9 +56,9 @@ func NewLdapProfileMappingWithDefaults() *LdapProfileMapping {
 }
 
 // GetUserExternalIdentifier returns the UserExternalIdentifier field value
-func (o *LdapProfileMapping) GetUserExternalIdentifier() map[string]interface{} {
+func (o *LdapProfileMapping) GetUserExternalIdentifier() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -67,22 +67,22 @@ func (o *LdapProfileMapping) GetUserExternalIdentifier() map[string]interface{} 
 
 // GetUserExternalIdentifierOk returns a tuple with the UserExternalIdentifier field value
 // and a boolean to check if the value has been set.
-func (o *LdapProfileMapping) GetUserExternalIdentifierOk() (map[string]interface{}, bool) {
+func (o *LdapProfileMapping) GetUserExternalIdentifierOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.UserExternalIdentifier, true
+	return &o.UserExternalIdentifier, true
 }
 
 // SetUserExternalIdentifier sets field value
-func (o *LdapProfileMapping) SetUserExternalIdentifier(v map[string]interface{}) {
+func (o *LdapProfileMapping) SetUserExternalIdentifier(v string) {
 	o.UserExternalIdentifier = v
 }
 
 // GetUsername returns the Username field value
-func (o *LdapProfileMapping) GetUsername() map[string]interface{} {
+func (o *LdapProfileMapping) GetUsername() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -91,22 +91,22 @@ func (o *LdapProfileMapping) GetUsername() map[string]interface{} {
 
 // GetUsernameOk returns a tuple with the Username field value
 // and a boolean to check if the value has been set.
-func (o *LdapProfileMapping) GetUsernameOk() (map[string]interface{}, bool) {
+func (o *LdapProfileMapping) GetUsernameOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Username, true
+	return &o.Username, true
 }
 
 // SetUsername sets field value
-func (o *LdapProfileMapping) SetUsername(v map[string]interface{}) {
+func (o *LdapProfileMapping) SetUsername(v string) {
 	o.Username = v
 }
 
 // GetEmail returns the Email field value
-func (o *LdapProfileMapping) GetEmail() map[string]interface{} {
+func (o *LdapProfileMapping) GetEmail() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -115,22 +115,22 @@ func (o *LdapProfileMapping) GetEmail() map[string]interface{} {
 
 // GetEmailOk returns a tuple with the Email field value
 // and a boolean to check if the value has been set.
-func (o *LdapProfileMapping) GetEmailOk() (map[string]interface{}, bool) {
+func (o *LdapProfileMapping) GetEmailOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Email, true
+	return &o.Email, true
 }
 
 // SetEmail sets field value
-func (o *LdapProfileMapping) SetEmail(v map[string]interface{}) {
+func (o *LdapProfileMapping) SetEmail(v string) {
 	o.Email = v
 }
 
 // GetRole returns the Role field value
-func (o *LdapProfileMapping) GetRole() map[string]interface{} {
+func (o *LdapProfileMapping) GetRole() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -139,15 +139,15 @@ func (o *LdapProfileMapping) GetRole() map[string]interface{} {
 
 // GetRoleOk returns a tuple with the Role field value
 // and a boolean to check if the value has been set.
-func (o *LdapProfileMapping) GetRoleOk() (map[string]interface{}, bool) {
+func (o *LdapProfileMapping) GetRoleOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Role, true
+	return &o.Role, true
 }
 
 // SetRole sets field value
-func (o *LdapProfileMapping) SetRole(v map[string]interface{}) {
+func (o *LdapProfileMapping) SetRole(v string) {
 	o.Role = v
 }
 

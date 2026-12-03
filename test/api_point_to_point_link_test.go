@@ -38,7 +38,7 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		resp, httpRes, err := apiClient.PointToPointLinkAPI.CreatePointToPointLinkConfigIpv4SubnetAllocationStrategy(context.Background(), id).Execute()
 
@@ -52,7 +52,7 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		resp, httpRes, err := apiClient.PointToPointLinkAPI.CreatePointToPointLinkConfigIpv6SubnetAllocationStrategy(context.Background(), id).Execute()
 
@@ -66,7 +66,7 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 		var family string
 
 		resp, httpRes, err := apiClient.PointToPointLinkAPI.CreatePointToPointLinkConfigStaticRoute(context.Background(), id, family).Execute()
@@ -81,7 +81,7 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		httpRes, err := apiClient.PointToPointLinkAPI.DeletePointToPointLink(context.Background(), id).Execute()
 
@@ -94,8 +94,8 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
-		var strategyId float32
+		var id int64
+		var strategyId int64
 
 		httpRes, err := apiClient.PointToPointLinkAPI.DeletePointToPointLinkConfigIpv4SubnetAllocationStrategy(context.Background(), id, strategyId).Execute()
 
@@ -108,8 +108,8 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
-		var strategyId float32
+		var id int64
+		var strategyId int64
 
 		httpRes, err := apiClient.PointToPointLinkAPI.DeletePointToPointLinkConfigIpv6SubnetAllocationStrategy(context.Background(), id, strategyId).Execute()
 
@@ -122,11 +122,11 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
+		var routeId int64
 		var family string
-		var routeId float32
 
-		httpRes, err := apiClient.PointToPointLinkAPI.DeletePointToPointLinkConfigStaticRoute(context.Background(), id, family, routeId).Execute()
+		httpRes, err := apiClient.PointToPointLinkAPI.DeletePointToPointLinkConfigStaticRoute(context.Background(), id, routeId, family).Execute()
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
@@ -137,7 +137,7 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		resp, httpRes, err := apiClient.PointToPointLinkAPI.GetPointToPointLink(context.Background(), id).Execute()
 
@@ -151,7 +151,7 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		resp, httpRes, err := apiClient.PointToPointLinkAPI.GetPointToPointLinkConfig(context.Background(), id).Execute()
 
@@ -165,7 +165,7 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		httpRes, err := apiClient.PointToPointLinkAPI.GetPointToPointLinkConfigIpv4SubnetAllocationStrategies(context.Background(), id).Execute()
 
@@ -178,8 +178,8 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
-		var strategyId float32
+		var id int64
+		var strategyId int64
 
 		httpRes, err := apiClient.PointToPointLinkAPI.GetPointToPointLinkConfigIpv4SubnetAllocationStrategy(context.Background(), id, strategyId).Execute()
 
@@ -192,7 +192,7 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		httpRes, err := apiClient.PointToPointLinkAPI.GetPointToPointLinkConfigIpv6SubnetAllocationStrategies(context.Background(), id).Execute()
 
@@ -205,8 +205,8 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
-		var strategyId float32
+		var id int64
+		var strategyId int64
 
 		httpRes, err := apiClient.PointToPointLinkAPI.GetPointToPointLinkConfigIpv6SubnetAllocationStrategy(context.Background(), id, strategyId).Execute()
 
@@ -219,11 +219,11 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
+		var routeId int64
 		var family string
-		var routeId float32
 
-		resp, httpRes, err := apiClient.PointToPointLinkAPI.GetPointToPointLinkConfigStaticRoute(context.Background(), id, family, routeId).Execute()
+		resp, httpRes, err := apiClient.PointToPointLinkAPI.GetPointToPointLinkConfigStaticRoute(context.Background(), id, routeId, family).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -235,7 +235,7 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 		var family string
 
 		resp, httpRes, err := apiClient.PointToPointLinkAPI.GetPointToPointLinkConfigStaticRoutes(context.Background(), id, family).Execute()
@@ -262,7 +262,7 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		resp, httpRes, err := apiClient.PointToPointLinkAPI.UpdatePointToPointLink(context.Background(), id).Execute()
 
@@ -276,7 +276,7 @@ func Test_sdk_PointToPointLinkAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		resp, httpRes, err := apiClient.PointToPointLinkAPI.UpdatePointToPointLinkConfig(context.Background(), id).Execute()
 

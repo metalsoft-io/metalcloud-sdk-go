@@ -246,7 +246,7 @@ func Test_sdk_JobAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var scheduledJobId float32
+		var scheduledJobId int64
 
 		resp, httpRes, err := apiClient.JobAPI.UpdateScheduledJob(context.Background(), scheduledJobId).Execute()
 

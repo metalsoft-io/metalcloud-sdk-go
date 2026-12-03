@@ -24,6 +24,8 @@ type IServerFirmwareBinaryResponse struct {
 	Baseline *FirmwareBaselineSummary `json:"baseline,omitempty"`
 	// Mapping of component IDs (as strings) to arrays of firmware binaries
 	ComponentBinaries *map[string][]FirmwareBinaryResponse `json:"componentBinaries,omitempty"`
+	// Only with explain: per component id, which binaries matched and why, and which were rejected
+	MatchReport *map[string]FirmwareComponentMatchReport `json:"matchReport,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -110,6 +112,38 @@ func (o *IServerFirmwareBinaryResponse) SetComponentBinaries(v map[string][]Firm
 	o.ComponentBinaries = &v
 }
 
+// GetMatchReport returns the MatchReport field value if set, zero value otherwise.
+func (o *IServerFirmwareBinaryResponse) GetMatchReport() map[string]FirmwareComponentMatchReport {
+	if o == nil || IsNil(o.MatchReport) {
+		var ret map[string]FirmwareComponentMatchReport
+		return ret
+	}
+	return *o.MatchReport
+}
+
+// GetMatchReportOk returns a tuple with the MatchReport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IServerFirmwareBinaryResponse) GetMatchReportOk() (*map[string]FirmwareComponentMatchReport, bool) {
+	if o == nil || IsNil(o.MatchReport) {
+		return nil, false
+	}
+	return o.MatchReport, true
+}
+
+// HasMatchReport returns a boolean if a field has been set.
+func (o *IServerFirmwareBinaryResponse) HasMatchReport() bool {
+	if o != nil && !IsNil(o.MatchReport) {
+		return true
+	}
+
+	return false
+}
+
+// SetMatchReport gets a reference to the given map[string]FirmwareComponentMatchReport and assigns it to the MatchReport field.
+func (o *IServerFirmwareBinaryResponse) SetMatchReport(v map[string]FirmwareComponentMatchReport) {
+	o.MatchReport = &v
+}
+
 func (o IServerFirmwareBinaryResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -125,6 +159,9 @@ func (o IServerFirmwareBinaryResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ComponentBinaries) {
 		toSerialize["componentBinaries"] = o.ComponentBinaries
+	}
+	if !IsNil(o.MatchReport) {
+		toSerialize["matchReport"] = o.MatchReport
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -150,6 +187,7 @@ func (o *IServerFirmwareBinaryResponse) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "baseline")
 		delete(additionalProperties, "componentBinaries")
+		delete(additionalProperties, "matchReport")
 		o.AdditionalProperties = additionalProperties
 	}
 

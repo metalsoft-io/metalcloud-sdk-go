@@ -7,6 +7,10 @@ Name | Type | Description | Notes
 **ComponentId** | **int64** | The id of the server component. | 
 **Name** | **string** | The name of the server component. | 
 **Type** | Pointer to **string** | The type of the server component. | [optional] 
+**ComponentClass** | Pointer to **string** | The class of the server component, &#x60;other&#x60; when the classifier does not recognize it. | [optional] 
+**ComponentVendor** | Pointer to **string** | The hardware vendor of the component. | [optional] 
+**ComponentModel** | Pointer to **string** | The hardware model of the component. | [optional] 
+**BaseboardId** | Pointer to **string** | The GPU baseboard (HGX tray) the component belongs to. | [optional] 
 **CurrentVersion** | Pointer to **string** | The firmware version currently installed. | [optional] 
 **TargetVersion** | Pointer to **string** | The firmware version the component is currently set to be upgraded to, if any. | [optional] 
 **LatestVersion** | Pointer to **string** | The highest version available in the baseline for this component. | [optional] 
@@ -15,6 +19,7 @@ Name | Type | Description | Notes
 **BelowMinimumVersion** | Pointer to **bool** | True when the installed version is below the baseline minimum. Absent when the baseline defines no minimum for this component. | [optional] 
 **Upgrades** | [**[]ServerFirmwareAuditVersionOption**](ServerFirmwareAuditVersionOption.md) | Versions newer than the installed one, newest first. | 
 **Downgrades** | [**[]ServerFirmwareAuditVersionOption**](ServerFirmwareAuditVersionOption.md) | Versions older than the installed one, newest first. | 
+**Checks** | Pointer to [**[]FirmwareCheckResult**](FirmwareCheckResult.md) | With includePreflight, for a component with a target version: the outcome of every safety check a firmware job would run on it now, in order. | [optional] 
 
 ## Methods
 
@@ -99,6 +104,106 @@ SetType sets Type field to given value.
 `func (o *ServerFirmwareAuditComponent) HasType() bool`
 
 HasType returns a boolean if a field has been set.
+
+### GetComponentClass
+
+`func (o *ServerFirmwareAuditComponent) GetComponentClass() string`
+
+GetComponentClass returns the ComponentClass field if non-nil, zero value otherwise.
+
+### GetComponentClassOk
+
+`func (o *ServerFirmwareAuditComponent) GetComponentClassOk() (*string, bool)`
+
+GetComponentClassOk returns a tuple with the ComponentClass field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentClass
+
+`func (o *ServerFirmwareAuditComponent) SetComponentClass(v string)`
+
+SetComponentClass sets ComponentClass field to given value.
+
+### HasComponentClass
+
+`func (o *ServerFirmwareAuditComponent) HasComponentClass() bool`
+
+HasComponentClass returns a boolean if a field has been set.
+
+### GetComponentVendor
+
+`func (o *ServerFirmwareAuditComponent) GetComponentVendor() string`
+
+GetComponentVendor returns the ComponentVendor field if non-nil, zero value otherwise.
+
+### GetComponentVendorOk
+
+`func (o *ServerFirmwareAuditComponent) GetComponentVendorOk() (*string, bool)`
+
+GetComponentVendorOk returns a tuple with the ComponentVendor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentVendor
+
+`func (o *ServerFirmwareAuditComponent) SetComponentVendor(v string)`
+
+SetComponentVendor sets ComponentVendor field to given value.
+
+### HasComponentVendor
+
+`func (o *ServerFirmwareAuditComponent) HasComponentVendor() bool`
+
+HasComponentVendor returns a boolean if a field has been set.
+
+### GetComponentModel
+
+`func (o *ServerFirmwareAuditComponent) GetComponentModel() string`
+
+GetComponentModel returns the ComponentModel field if non-nil, zero value otherwise.
+
+### GetComponentModelOk
+
+`func (o *ServerFirmwareAuditComponent) GetComponentModelOk() (*string, bool)`
+
+GetComponentModelOk returns a tuple with the ComponentModel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComponentModel
+
+`func (o *ServerFirmwareAuditComponent) SetComponentModel(v string)`
+
+SetComponentModel sets ComponentModel field to given value.
+
+### HasComponentModel
+
+`func (o *ServerFirmwareAuditComponent) HasComponentModel() bool`
+
+HasComponentModel returns a boolean if a field has been set.
+
+### GetBaseboardId
+
+`func (o *ServerFirmwareAuditComponent) GetBaseboardId() string`
+
+GetBaseboardId returns the BaseboardId field if non-nil, zero value otherwise.
+
+### GetBaseboardIdOk
+
+`func (o *ServerFirmwareAuditComponent) GetBaseboardIdOk() (*string, bool)`
+
+GetBaseboardIdOk returns a tuple with the BaseboardId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBaseboardId
+
+`func (o *ServerFirmwareAuditComponent) SetBaseboardId(v string)`
+
+SetBaseboardId sets BaseboardId field to given value.
+
+### HasBaseboardId
+
+`func (o *ServerFirmwareAuditComponent) HasBaseboardId() bool`
+
+HasBaseboardId returns a boolean if a field has been set.
 
 ### GetCurrentVersion
 
@@ -284,6 +389,31 @@ and a boolean to check if the value has been set.
 
 SetDowngrades sets Downgrades field to given value.
 
+
+### GetChecks
+
+`func (o *ServerFirmwareAuditComponent) GetChecks() []FirmwareCheckResult`
+
+GetChecks returns the Checks field if non-nil, zero value otherwise.
+
+### GetChecksOk
+
+`func (o *ServerFirmwareAuditComponent) GetChecksOk() (*[]FirmwareCheckResult, bool)`
+
+GetChecksOk returns a tuple with the Checks field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChecks
+
+`func (o *ServerFirmwareAuditComponent) SetChecks(v []FirmwareCheckResult)`
+
+SetChecks sets Checks field to given value.
+
+### HasChecks
+
+`func (o *ServerFirmwareAuditComponent) HasChecks() bool`
+
+HasChecks returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

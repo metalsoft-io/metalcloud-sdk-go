@@ -22,15 +22,15 @@ var _ MappedNullable = &SamlProfileMapping{}
 // SamlProfileMapping struct for SamlProfileMapping
 type SamlProfileMapping struct {
 	// SAML assertion attribute used as the unique user identifier
-	UserExternalIdentifier map[string]interface{} `json:"userExternalIdentifier"`
+	UserExternalIdentifier string `json:"userExternalIdentifier"`
 	// SAML assertion attribute mapped to the username
-	Username map[string]interface{} `json:"username"`
+	Username string `json:"username"`
 	// SAML assertion attribute mapped to the email address
-	Email map[string]interface{} `json:"email"`
+	Email string `json:"email"`
 	// SAML assertion attribute mapped to the user role
-	Role map[string]interface{} `json:"role"`
+	Role string `json:"role"`
 	// SAML assertion attribute containing group memberships
-	Group map[string]interface{} `json:"group"`
+	Group string `json:"group"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -40,7 +40,7 @@ type _SamlProfileMapping SamlProfileMapping
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSamlProfileMapping(userExternalIdentifier map[string]interface{}, username map[string]interface{}, email map[string]interface{}, role map[string]interface{}, group map[string]interface{}) *SamlProfileMapping {
+func NewSamlProfileMapping(userExternalIdentifier string, username string, email string, role string, group string) *SamlProfileMapping {
 	this := SamlProfileMapping{}
 	this.UserExternalIdentifier = userExternalIdentifier
 	this.Username = username
@@ -59,9 +59,9 @@ func NewSamlProfileMappingWithDefaults() *SamlProfileMapping {
 }
 
 // GetUserExternalIdentifier returns the UserExternalIdentifier field value
-func (o *SamlProfileMapping) GetUserExternalIdentifier() map[string]interface{} {
+func (o *SamlProfileMapping) GetUserExternalIdentifier() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -70,22 +70,22 @@ func (o *SamlProfileMapping) GetUserExternalIdentifier() map[string]interface{} 
 
 // GetUserExternalIdentifierOk returns a tuple with the UserExternalIdentifier field value
 // and a boolean to check if the value has been set.
-func (o *SamlProfileMapping) GetUserExternalIdentifierOk() (map[string]interface{}, bool) {
+func (o *SamlProfileMapping) GetUserExternalIdentifierOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.UserExternalIdentifier, true
+	return &o.UserExternalIdentifier, true
 }
 
 // SetUserExternalIdentifier sets field value
-func (o *SamlProfileMapping) SetUserExternalIdentifier(v map[string]interface{}) {
+func (o *SamlProfileMapping) SetUserExternalIdentifier(v string) {
 	o.UserExternalIdentifier = v
 }
 
 // GetUsername returns the Username field value
-func (o *SamlProfileMapping) GetUsername() map[string]interface{} {
+func (o *SamlProfileMapping) GetUsername() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -94,22 +94,22 @@ func (o *SamlProfileMapping) GetUsername() map[string]interface{} {
 
 // GetUsernameOk returns a tuple with the Username field value
 // and a boolean to check if the value has been set.
-func (o *SamlProfileMapping) GetUsernameOk() (map[string]interface{}, bool) {
+func (o *SamlProfileMapping) GetUsernameOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Username, true
+	return &o.Username, true
 }
 
 // SetUsername sets field value
-func (o *SamlProfileMapping) SetUsername(v map[string]interface{}) {
+func (o *SamlProfileMapping) SetUsername(v string) {
 	o.Username = v
 }
 
 // GetEmail returns the Email field value
-func (o *SamlProfileMapping) GetEmail() map[string]interface{} {
+func (o *SamlProfileMapping) GetEmail() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -118,22 +118,22 @@ func (o *SamlProfileMapping) GetEmail() map[string]interface{} {
 
 // GetEmailOk returns a tuple with the Email field value
 // and a boolean to check if the value has been set.
-func (o *SamlProfileMapping) GetEmailOk() (map[string]interface{}, bool) {
+func (o *SamlProfileMapping) GetEmailOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Email, true
+	return &o.Email, true
 }
 
 // SetEmail sets field value
-func (o *SamlProfileMapping) SetEmail(v map[string]interface{}) {
+func (o *SamlProfileMapping) SetEmail(v string) {
 	o.Email = v
 }
 
 // GetRole returns the Role field value
-func (o *SamlProfileMapping) GetRole() map[string]interface{} {
+func (o *SamlProfileMapping) GetRole() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -142,22 +142,22 @@ func (o *SamlProfileMapping) GetRole() map[string]interface{} {
 
 // GetRoleOk returns a tuple with the Role field value
 // and a boolean to check if the value has been set.
-func (o *SamlProfileMapping) GetRoleOk() (map[string]interface{}, bool) {
+func (o *SamlProfileMapping) GetRoleOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Role, true
+	return &o.Role, true
 }
 
 // SetRole sets field value
-func (o *SamlProfileMapping) SetRole(v map[string]interface{}) {
+func (o *SamlProfileMapping) SetRole(v string) {
 	o.Role = v
 }
 
 // GetGroup returns the Group field value
-func (o *SamlProfileMapping) GetGroup() map[string]interface{} {
+func (o *SamlProfileMapping) GetGroup() string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
 
@@ -166,15 +166,15 @@ func (o *SamlProfileMapping) GetGroup() map[string]interface{} {
 
 // GetGroupOk returns a tuple with the Group field value
 // and a boolean to check if the value has been set.
-func (o *SamlProfileMapping) GetGroupOk() (map[string]interface{}, bool) {
+func (o *SamlProfileMapping) GetGroupOk() (*string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Group, true
+	return &o.Group, true
 }
 
 // SetGroup sets field value
-func (o *SamlProfileMapping) SetGroup(v map[string]interface{}) {
+func (o *SamlProfileMapping) SetGroup(v string) {
 	o.Group = v
 }
 

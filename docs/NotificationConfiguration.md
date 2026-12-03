@@ -9,8 +9,10 @@ Name | Type | Description | Notes
 **NetworkDeviceHealthNotificationEmails** | Pointer to **[]string** | Email addresses to notify about network device health events | [optional] 
 **NetworkDeviceConfigurationDriftNotificationEmails** | Pointer to **[]string** | Email addresses to notify about network device configuration drift | [optional] 
 **ServerFirmwareBaselineDriftNotificationEmails** | Pointer to **[]string** | Email addresses to notify when a server falls below the minimum versions of its firmware baseline | [optional] 
+**ServerFirmwareUpgradeNotificationEmails** | Pointer to **[]string** | Email addresses to notify when a firmware bundle completes, is abandoned, or one of its steps fails | [optional] 
 **ServerConfigurationDriftNotificationEmails** | Pointer to **[]string** | Email addresses to notify when a server’s configuration changes outside of a planned change. | [optional] 
 **VmPoolHealthNotificationEmails** | Pointer to **[]string** | Email addresses to notify about VM pool health events | [optional] 
+**SystemMonitorNotificationEmails** | Pointer to **[]string** | Email addresses to notify about system monitor status changes | [optional] 
 **EventRetention** | Pointer to **map[string]interface{}** | Event retention policy configuration | [optional] 
 **SyslogBufferTtlMs** | Pointer to **float32** | Time-to-live for buffered syslog messages in milliseconds | [optional] 
 **SyslogBufferMaxUnique** | Pointer to **float32** | Maximum number of unique syslog messages to buffer before flushing | [optional] 
@@ -162,6 +164,31 @@ SetServerFirmwareBaselineDriftNotificationEmails sets ServerFirmwareBaselineDrif
 
 HasServerFirmwareBaselineDriftNotificationEmails returns a boolean if a field has been set.
 
+### GetServerFirmwareUpgradeNotificationEmails
+
+`func (o *NotificationConfiguration) GetServerFirmwareUpgradeNotificationEmails() []string`
+
+GetServerFirmwareUpgradeNotificationEmails returns the ServerFirmwareUpgradeNotificationEmails field if non-nil, zero value otherwise.
+
+### GetServerFirmwareUpgradeNotificationEmailsOk
+
+`func (o *NotificationConfiguration) GetServerFirmwareUpgradeNotificationEmailsOk() (*[]string, bool)`
+
+GetServerFirmwareUpgradeNotificationEmailsOk returns a tuple with the ServerFirmwareUpgradeNotificationEmails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServerFirmwareUpgradeNotificationEmails
+
+`func (o *NotificationConfiguration) SetServerFirmwareUpgradeNotificationEmails(v []string)`
+
+SetServerFirmwareUpgradeNotificationEmails sets ServerFirmwareUpgradeNotificationEmails field to given value.
+
+### HasServerFirmwareUpgradeNotificationEmails
+
+`func (o *NotificationConfiguration) HasServerFirmwareUpgradeNotificationEmails() bool`
+
+HasServerFirmwareUpgradeNotificationEmails returns a boolean if a field has been set.
+
 ### GetServerConfigurationDriftNotificationEmails
 
 `func (o *NotificationConfiguration) GetServerConfigurationDriftNotificationEmails() []string`
@@ -211,6 +238,31 @@ SetVmPoolHealthNotificationEmails sets VmPoolHealthNotificationEmails field to g
 `func (o *NotificationConfiguration) HasVmPoolHealthNotificationEmails() bool`
 
 HasVmPoolHealthNotificationEmails returns a boolean if a field has been set.
+
+### GetSystemMonitorNotificationEmails
+
+`func (o *NotificationConfiguration) GetSystemMonitorNotificationEmails() []string`
+
+GetSystemMonitorNotificationEmails returns the SystemMonitorNotificationEmails field if non-nil, zero value otherwise.
+
+### GetSystemMonitorNotificationEmailsOk
+
+`func (o *NotificationConfiguration) GetSystemMonitorNotificationEmailsOk() (*[]string, bool)`
+
+GetSystemMonitorNotificationEmailsOk returns a tuple with the SystemMonitorNotificationEmails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSystemMonitorNotificationEmails
+
+`func (o *NotificationConfiguration) SetSystemMonitorNotificationEmails(v []string)`
+
+SetSystemMonitorNotificationEmails sets SystemMonitorNotificationEmails field to given value.
+
+### HasSystemMonitorNotificationEmails
+
+`func (o *NotificationConfiguration) HasSystemMonitorNotificationEmails() bool`
+
+HasSystemMonitorNotificationEmails returns a boolean if a field has been set.
 
 ### GetEventRetention
 

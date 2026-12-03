@@ -78,6 +78,8 @@ type StorageOptions struct {
 	Servers []StoragePort `json:"servers,omitempty"`
 	// Array of storage nodes
 	Nodes []StorageNodes `json:"nodes,omitempty"`
+	// MDM Virtual IPs (for certain storages like Dell PowerFlex)
+	MdmVirtualIps []string `json:"mdmVirtualIps,omitempty"`
 	// Error message when gathering storage info
 	InfoGatherError *string `json:"infoGatherError,omitempty"`
 	// Error message when configuring storage
@@ -1032,6 +1034,38 @@ func (o *StorageOptions) SetNodes(v []StorageNodes) {
 	o.Nodes = v
 }
 
+// GetMdmVirtualIps returns the MdmVirtualIps field value if set, zero value otherwise.
+func (o *StorageOptions) GetMdmVirtualIps() []string {
+	if o == nil || IsNil(o.MdmVirtualIps) {
+		var ret []string
+		return ret
+	}
+	return o.MdmVirtualIps
+}
+
+// GetMdmVirtualIpsOk returns a tuple with the MdmVirtualIps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StorageOptions) GetMdmVirtualIpsOk() ([]string, bool) {
+	if o == nil || IsNil(o.MdmVirtualIps) {
+		return nil, false
+	}
+	return o.MdmVirtualIps, true
+}
+
+// HasMdmVirtualIps returns a boolean if a field has been set.
+func (o *StorageOptions) HasMdmVirtualIps() bool {
+	if o != nil && !IsNil(o.MdmVirtualIps) {
+		return true
+	}
+
+	return false
+}
+
+// SetMdmVirtualIps gets a reference to the given []string and assigns it to the MdmVirtualIps field.
+func (o *StorageOptions) SetMdmVirtualIps(v []string) {
+	o.MdmVirtualIps = v
+}
+
 // GetInfoGatherError returns the InfoGatherError field value if set, zero value otherwise.
 func (o *StorageOptions) GetInfoGatherError() string {
 	if o == nil || IsNil(o.InfoGatherError) {
@@ -1193,6 +1227,9 @@ func (o StorageOptions) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Nodes) {
 		toSerialize["nodes"] = o.Nodes
 	}
+	if !IsNil(o.MdmVirtualIps) {
+		toSerialize["mdmVirtualIps"] = o.MdmVirtualIps
+	}
 	if !IsNil(o.InfoGatherError) {
 		toSerialize["infoGatherError"] = o.InfoGatherError
 	}
@@ -1250,6 +1287,7 @@ func (o *StorageOptions) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "portsData")
 		delete(additionalProperties, "servers")
 		delete(additionalProperties, "nodes")
+		delete(additionalProperties, "mdmVirtualIps")
 		delete(additionalProperties, "infoGatherError")
 		delete(additionalProperties, "configureError")
 		o.AdditionalProperties = additionalProperties

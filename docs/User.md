@@ -29,8 +29,8 @@ Name | Type | Description | Notes
 **AccountId** | Pointer to **int64** | The account ID of the user | [optional] 
 **Provider** | **string** | The provider of the user | [default to "built-in"]
 **PasswordLastChangedTimestamp** | **string** | The timestamp when the user last changed their password | 
+**ServiceAccountSubject** | Pointer to **NullableString** | The subject (the provider token&#39;s sub claim) a service account signs in with. Null for users who are not service accounts. | [optional] 
 **ApiKeyLastChangedTimestamp** | Pointer to **string** | The timestamp when the user API key was last regenerated | [optional] 
-**ApiKeyValidityDuration** | Pointer to **int32** | Per-user override for the API key validity duration in seconds; 0 means the API key never expires; unset means the account or global setting applies (MS-10501). Accepted range: 0 - 4294967295. | [optional] 
 **Id** | **int64** | User ID | 
 **Revision** | **int64** | Revision of the user | 
 **Email** | **string** | The email address of the user | 
@@ -41,8 +41,6 @@ Name | Type | Description | Notes
 **ChildDelegates** | Pointer to **[]string** | The email addresses of the child delegate users | [optional] 
 **IsSuspended** | **bool** | Whether the user is suspended | 
 **AuthenticatorEnabled** | **bool** | Whether the user has an authenticator | 
-**AccessibleResources** | Pointer to **map[string][]string** | The resources accessible by the user | [optional] 
-**RoleAccessibleResources** | Pointer to **map[string][]string** | The resources granted by the user&#39;s role/permissions, excluding the baseline policies granted to every user | [optional] 
 **Config** | [**UserConfiguration**](UserConfiguration.md) | The new configuration of the user. | 
 **Meta** | [**UserMeta**](UserMeta.md) | Meta information of the user. | 
 **Links** | Pointer to [**[]Link**](Link.md) | Reference links | [optional] 
@@ -591,6 +589,41 @@ and a boolean to check if the value has been set.
 SetPasswordLastChangedTimestamp sets PasswordLastChangedTimestamp field to given value.
 
 
+### GetServiceAccountSubject
+
+`func (o *User) GetServiceAccountSubject() string`
+
+GetServiceAccountSubject returns the ServiceAccountSubject field if non-nil, zero value otherwise.
+
+### GetServiceAccountSubjectOk
+
+`func (o *User) GetServiceAccountSubjectOk() (*string, bool)`
+
+GetServiceAccountSubjectOk returns a tuple with the ServiceAccountSubject field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServiceAccountSubject
+
+`func (o *User) SetServiceAccountSubject(v string)`
+
+SetServiceAccountSubject sets ServiceAccountSubject field to given value.
+
+### HasServiceAccountSubject
+
+`func (o *User) HasServiceAccountSubject() bool`
+
+HasServiceAccountSubject returns a boolean if a field has been set.
+
+### SetServiceAccountSubjectNil
+
+`func (o *User) SetServiceAccountSubjectNil(b bool)`
+
+ SetServiceAccountSubjectNil sets the value for ServiceAccountSubject to be an explicit nil
+
+### UnsetServiceAccountSubject
+`func (o *User) UnsetServiceAccountSubject()`
+
+UnsetServiceAccountSubject ensures that no value is present for ServiceAccountSubject, not even an explicit nil
 ### GetApiKeyLastChangedTimestamp
 
 `func (o *User) GetApiKeyLastChangedTimestamp() string`
@@ -615,31 +648,6 @@ SetApiKeyLastChangedTimestamp sets ApiKeyLastChangedTimestamp field to given val
 `func (o *User) HasApiKeyLastChangedTimestamp() bool`
 
 HasApiKeyLastChangedTimestamp returns a boolean if a field has been set.
-
-### GetApiKeyValidityDuration
-
-`func (o *User) GetApiKeyValidityDuration() int32`
-
-GetApiKeyValidityDuration returns the ApiKeyValidityDuration field if non-nil, zero value otherwise.
-
-### GetApiKeyValidityDurationOk
-
-`func (o *User) GetApiKeyValidityDurationOk() (*int32, bool)`
-
-GetApiKeyValidityDurationOk returns a tuple with the ApiKeyValidityDuration field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetApiKeyValidityDuration
-
-`func (o *User) SetApiKeyValidityDuration(v int32)`
-
-SetApiKeyValidityDuration sets ApiKeyValidityDuration field to given value.
-
-### HasApiKeyValidityDuration
-
-`func (o *User) HasApiKeyValidityDuration() bool`
-
-HasApiKeyValidityDuration returns a boolean if a field has been set.
 
 ### GetId
 
@@ -850,56 +858,6 @@ and a boolean to check if the value has been set.
 
 SetAuthenticatorEnabled sets AuthenticatorEnabled field to given value.
 
-
-### GetAccessibleResources
-
-`func (o *User) GetAccessibleResources() map[string][]string`
-
-GetAccessibleResources returns the AccessibleResources field if non-nil, zero value otherwise.
-
-### GetAccessibleResourcesOk
-
-`func (o *User) GetAccessibleResourcesOk() (*map[string][]string, bool)`
-
-GetAccessibleResourcesOk returns a tuple with the AccessibleResources field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAccessibleResources
-
-`func (o *User) SetAccessibleResources(v map[string][]string)`
-
-SetAccessibleResources sets AccessibleResources field to given value.
-
-### HasAccessibleResources
-
-`func (o *User) HasAccessibleResources() bool`
-
-HasAccessibleResources returns a boolean if a field has been set.
-
-### GetRoleAccessibleResources
-
-`func (o *User) GetRoleAccessibleResources() map[string][]string`
-
-GetRoleAccessibleResources returns the RoleAccessibleResources field if non-nil, zero value otherwise.
-
-### GetRoleAccessibleResourcesOk
-
-`func (o *User) GetRoleAccessibleResourcesOk() (*map[string][]string, bool)`
-
-GetRoleAccessibleResourcesOk returns a tuple with the RoleAccessibleResources field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRoleAccessibleResources
-
-`func (o *User) SetRoleAccessibleResources(v map[string][]string)`
-
-SetRoleAccessibleResources sets RoleAccessibleResources field to given value.
-
-### HasRoleAccessibleResources
-
-`func (o *User) HasRoleAccessibleResources() bool`
-
-HasRoleAccessibleResources returns a boolean if a field has been set.
 
 ### GetConfig
 

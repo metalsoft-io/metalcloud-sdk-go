@@ -26,6 +26,7 @@ type Configurations struct {
 	Tunnel *TunnelConfiguration `json:"tunnel,omitempty"`
 	GatewayApi *GatewayConfiguration `json:"gateway-api,omitempty"`
 	ImageBuilder *ImageBuilderConfiguration `json:"image-builder,omitempty"`
+	Inventory *InventoryConfiguration `json:"inventory,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -240,6 +241,38 @@ func (o *Configurations) SetImageBuilder(v ImageBuilderConfiguration) {
 	o.ImageBuilder = &v
 }
 
+// GetInventory returns the Inventory field value if set, zero value otherwise.
+func (o *Configurations) GetInventory() InventoryConfiguration {
+	if o == nil || IsNil(o.Inventory) {
+		var ret InventoryConfiguration
+		return ret
+	}
+	return *o.Inventory
+}
+
+// GetInventoryOk returns a tuple with the Inventory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Configurations) GetInventoryOk() (*InventoryConfiguration, bool) {
+	if o == nil || IsNil(o.Inventory) {
+		return nil, false
+	}
+	return o.Inventory, true
+}
+
+// HasInventory returns a boolean if a field has been set.
+func (o *Configurations) HasInventory() bool {
+	if o != nil && !IsNil(o.Inventory) {
+		return true
+	}
+
+	return false
+}
+
+// SetInventory gets a reference to the given InventoryConfiguration and assigns it to the Inventory field.
+func (o *Configurations) SetInventory(v InventoryConfiguration) {
+	o.Inventory = &v
+}
+
 func (o Configurations) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -267,6 +300,9 @@ func (o Configurations) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ImageBuilder) {
 		toSerialize["image-builder"] = o.ImageBuilder
+	}
+	if !IsNil(o.Inventory) {
+		toSerialize["inventory"] = o.Inventory
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -296,6 +332,7 @@ func (o *Configurations) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "tunnel")
 		delete(additionalProperties, "gateway-api")
 		delete(additionalProperties, "image-builder")
+		delete(additionalProperties, "inventory")
 		o.AdditionalProperties = additionalProperties
 	}
 

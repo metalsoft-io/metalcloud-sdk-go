@@ -38,7 +38,7 @@ func Test_sdk_VariablesAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		httpRes, err := apiClient.VariablesAPI.DeleteVariable(context.Background(), id).Execute()
 
@@ -51,7 +51,7 @@ func Test_sdk_VariablesAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		resp, httpRes, err := apiClient.VariablesAPI.GetVariable(context.Background(), id).Execute()
 
@@ -77,7 +77,7 @@ func Test_sdk_VariablesAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id float32
+		var id int64
 
 		resp, httpRes, err := apiClient.VariablesAPI.UpdateVariable(context.Background(), id).Execute()
 

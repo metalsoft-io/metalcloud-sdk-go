@@ -11,17 +11,7 @@
 
 * `NEXUS9000` (value: `"nexus9000"`)
 
-* `CUMULUS42` (value: `"cumulus42"`)
-
 * `ARISTA_EOS` (value: `"arista_eos"`)
-
-* `DELL_S4048` (value: `"dell_s4048"`)
-
-* `HP5800` (value: `"hp5800"`)
-
-* `HP5900` (value: `"hp5900"`)
-
-* `HP5950` (value: `"hp5950"`)
 
 * `DUMMY` (value: `"dummy"`)
 
@@ -38,12 +28,6 @@
 * `BROCADE` (value: `"brocade"`)
 
 * `NVIDIA_DPU` (value: `"nvidia_dpu"`)
-
-* `DELL_S4000` (value: `"dell_s4000"`)
-
-* `DELL_S6010` (value: `"dell_s6010"`)
-
-* `JUNOS18` (value: `"junos18"`)
 
 * `UNKNOWN_DEFAULT_OPEN_API` (value: `"unknown_default_open_api"`)
 

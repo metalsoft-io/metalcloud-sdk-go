@@ -4,13 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**IssuerUrl** | **map[string]interface{}** | OIDC issuer URL — the discovery document is fetched from &lt;issuerUrl&gt;/.well-known/openid-configuration | 
-**ClientId** | **map[string]interface{}** | OAuth2/OIDC client identifier registered at the identity provider | 
+**IssuerUrl** | **string** | OIDC issuer URL — the discovery document is fetched from &lt;issuerUrl&gt;/.well-known/openid-configuration | 
+**ClientId** | **string** | OAuth2/OIDC client identifier registered at the identity provider | 
 **ClientSecret** | **string** | OAuth2/OIDC client secret (write-only; never returned by the API) | 
-**Scopes** | **map[string]interface{}** | Space-separated OAuth2 scopes requested at login | 
-**RedirectUrl** | **map[string]interface{}** | Redirect URI registered at the identity provider (the gateway OIDC callback URL) | 
+**Scopes** | **string** | Space-separated OAuth2 scopes requested at login | 
+**RedirectUrl** | **string** | Redirect URI registered at the identity provider (the gateway OIDC callback URL) | 
 **PostLogoutRedirectUrl** | Pointer to **string** | URL the identity provider redirects to after RP-initiated logout | [optional] 
-**Prompt** | Pointer to **map[string]interface{}** | OIDC prompt parameter sent on login requests (&#39;login&#39; forces re-authentication at the IdP) | [optional] 
+**Prompt** | Pointer to **string** | OIDC prompt parameter sent on login requests (&#39;login&#39; forces re-authentication at the IdP) | [optional] 
+**ServiceAccountAudience** | Pointer to **string** | Audience that tokens for service accounts must carry; service-account sign-in is off while unset | [optional] 
 **ProfileMapping** | [**OidcProfileMapping**](OidcProfileMapping.md) | Mapping of ID token claims to user profile fields | 
 **GroupsMapping** | [**[]GroupMapping**](GroupMapping.md) | Mapping of groups claim values to application roles | 
 
@@ -18,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewOidc
 
-`func NewOidc(issuerUrl map[string]interface{}, clientId map[string]interface{}, clientSecret string, scopes map[string]interface{}, redirectUrl map[string]interface{}, profileMapping OidcProfileMapping, groupsMapping []GroupMapping, ) *Oidc`
+`func NewOidc(issuerUrl string, clientId string, clientSecret string, scopes string, redirectUrl string, profileMapping OidcProfileMapping, groupsMapping []GroupMapping, ) *Oidc`
 
 NewOidc instantiates a new Oidc object
 This constructor will assign default values to properties that have it defined,
@@ -35,40 +36,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetIssuerUrl
 
-`func (o *Oidc) GetIssuerUrl() map[string]interface{}`
+`func (o *Oidc) GetIssuerUrl() string`
 
 GetIssuerUrl returns the IssuerUrl field if non-nil, zero value otherwise.
 
 ### GetIssuerUrlOk
 
-`func (o *Oidc) GetIssuerUrlOk() (*map[string]interface{}, bool)`
+`func (o *Oidc) GetIssuerUrlOk() (*string, bool)`
 
 GetIssuerUrlOk returns a tuple with the IssuerUrl field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIssuerUrl
 
-`func (o *Oidc) SetIssuerUrl(v map[string]interface{})`
+`func (o *Oidc) SetIssuerUrl(v string)`
 
 SetIssuerUrl sets IssuerUrl field to given value.
 
 
 ### GetClientId
 
-`func (o *Oidc) GetClientId() map[string]interface{}`
+`func (o *Oidc) GetClientId() string`
 
 GetClientId returns the ClientId field if non-nil, zero value otherwise.
 
 ### GetClientIdOk
 
-`func (o *Oidc) GetClientIdOk() (*map[string]interface{}, bool)`
+`func (o *Oidc) GetClientIdOk() (*string, bool)`
 
 GetClientIdOk returns a tuple with the ClientId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetClientId
 
-`func (o *Oidc) SetClientId(v map[string]interface{})`
+`func (o *Oidc) SetClientId(v string)`
 
 SetClientId sets ClientId field to given value.
 
@@ -95,40 +96,40 @@ SetClientSecret sets ClientSecret field to given value.
 
 ### GetScopes
 
-`func (o *Oidc) GetScopes() map[string]interface{}`
+`func (o *Oidc) GetScopes() string`
 
 GetScopes returns the Scopes field if non-nil, zero value otherwise.
 
 ### GetScopesOk
 
-`func (o *Oidc) GetScopesOk() (*map[string]interface{}, bool)`
+`func (o *Oidc) GetScopesOk() (*string, bool)`
 
 GetScopesOk returns a tuple with the Scopes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetScopes
 
-`func (o *Oidc) SetScopes(v map[string]interface{})`
+`func (o *Oidc) SetScopes(v string)`
 
 SetScopes sets Scopes field to given value.
 
 
 ### GetRedirectUrl
 
-`func (o *Oidc) GetRedirectUrl() map[string]interface{}`
+`func (o *Oidc) GetRedirectUrl() string`
 
 GetRedirectUrl returns the RedirectUrl field if non-nil, zero value otherwise.
 
 ### GetRedirectUrlOk
 
-`func (o *Oidc) GetRedirectUrlOk() (*map[string]interface{}, bool)`
+`func (o *Oidc) GetRedirectUrlOk() (*string, bool)`
 
 GetRedirectUrlOk returns a tuple with the RedirectUrl field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRedirectUrl
 
-`func (o *Oidc) SetRedirectUrl(v map[string]interface{})`
+`func (o *Oidc) SetRedirectUrl(v string)`
 
 SetRedirectUrl sets RedirectUrl field to given value.
 
@@ -160,20 +161,20 @@ HasPostLogoutRedirectUrl returns a boolean if a field has been set.
 
 ### GetPrompt
 
-`func (o *Oidc) GetPrompt() map[string]interface{}`
+`func (o *Oidc) GetPrompt() string`
 
 GetPrompt returns the Prompt field if non-nil, zero value otherwise.
 
 ### GetPromptOk
 
-`func (o *Oidc) GetPromptOk() (*map[string]interface{}, bool)`
+`func (o *Oidc) GetPromptOk() (*string, bool)`
 
 GetPromptOk returns a tuple with the Prompt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrompt
 
-`func (o *Oidc) SetPrompt(v map[string]interface{})`
+`func (o *Oidc) SetPrompt(v string)`
 
 SetPrompt sets Prompt field to given value.
 
@@ -182,6 +183,31 @@ SetPrompt sets Prompt field to given value.
 `func (o *Oidc) HasPrompt() bool`
 
 HasPrompt returns a boolean if a field has been set.
+
+### GetServiceAccountAudience
+
+`func (o *Oidc) GetServiceAccountAudience() string`
+
+GetServiceAccountAudience returns the ServiceAccountAudience field if non-nil, zero value otherwise.
+
+### GetServiceAccountAudienceOk
+
+`func (o *Oidc) GetServiceAccountAudienceOk() (*string, bool)`
+
+GetServiceAccountAudienceOk returns a tuple with the ServiceAccountAudience field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServiceAccountAudience
+
+`func (o *Oidc) SetServiceAccountAudience(v string)`
+
+SetServiceAccountAudience sets ServiceAccountAudience field to given value.
+
+### HasServiceAccountAudience
+
+`func (o *Oidc) HasServiceAccountAudience() bool`
+
+HasServiceAccountAudience returns a boolean if a field has been set.
 
 ### GetProfileMapping
 

@@ -22,16 +22,6 @@ var _ MappedNullable = &PlatformConfiguration{}
 type PlatformConfiguration struct {
 	// Outbound email (SMTP) settings
 	MailClient *PlatformMailClient `json:"mailClient,omitempty"`
-	// PowerDNS integration settings
-	PowerDNS *PlatformPowerDNS `json:"powerDNS,omitempty"`
-	// Base URL for the platform admin interface
-	BSIAdminURLRoot *string `json:"BSIAdminURLRoot,omitempty"`
-	// Base URL for the asset repository
-	RepoURLRootMaster *string `json:"repoURLRootMaster,omitempty"`
-	// File upload storage path settings
-	Uploads *PlatformUploads `json:"uploads,omitempty"`
-	// Storage overprovisioning settings
-	StorageConfig *PlatformStorageConfig `json:"storageConfig,omitempty"`
 	// Allowed IP prefix sizes for WAN allocation
 	AllowedPrefixSizesOnWAN *PlatformAllowedPrefixSizesOnWAN `json:"allowedPrefixSizesOnWAN,omitempty"`
 	// Domain scope for session cookies
@@ -98,166 +88,6 @@ func (o *PlatformConfiguration) HasMailClient() bool {
 // SetMailClient gets a reference to the given PlatformMailClient and assigns it to the MailClient field.
 func (o *PlatformConfiguration) SetMailClient(v PlatformMailClient) {
 	o.MailClient = &v
-}
-
-// GetPowerDNS returns the PowerDNS field value if set, zero value otherwise.
-func (o *PlatformConfiguration) GetPowerDNS() PlatformPowerDNS {
-	if o == nil || IsNil(o.PowerDNS) {
-		var ret PlatformPowerDNS
-		return ret
-	}
-	return *o.PowerDNS
-}
-
-// GetPowerDNSOk returns a tuple with the PowerDNS field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *PlatformConfiguration) GetPowerDNSOk() (*PlatformPowerDNS, bool) {
-	if o == nil || IsNil(o.PowerDNS) {
-		return nil, false
-	}
-	return o.PowerDNS, true
-}
-
-// HasPowerDNS returns a boolean if a field has been set.
-func (o *PlatformConfiguration) HasPowerDNS() bool {
-	if o != nil && !IsNil(o.PowerDNS) {
-		return true
-	}
-
-	return false
-}
-
-// SetPowerDNS gets a reference to the given PlatformPowerDNS and assigns it to the PowerDNS field.
-func (o *PlatformConfiguration) SetPowerDNS(v PlatformPowerDNS) {
-	o.PowerDNS = &v
-}
-
-// GetBSIAdminURLRoot returns the BSIAdminURLRoot field value if set, zero value otherwise.
-func (o *PlatformConfiguration) GetBSIAdminURLRoot() string {
-	if o == nil || IsNil(o.BSIAdminURLRoot) {
-		var ret string
-		return ret
-	}
-	return *o.BSIAdminURLRoot
-}
-
-// GetBSIAdminURLRootOk returns a tuple with the BSIAdminURLRoot field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *PlatformConfiguration) GetBSIAdminURLRootOk() (*string, bool) {
-	if o == nil || IsNil(o.BSIAdminURLRoot) {
-		return nil, false
-	}
-	return o.BSIAdminURLRoot, true
-}
-
-// HasBSIAdminURLRoot returns a boolean if a field has been set.
-func (o *PlatformConfiguration) HasBSIAdminURLRoot() bool {
-	if o != nil && !IsNil(o.BSIAdminURLRoot) {
-		return true
-	}
-
-	return false
-}
-
-// SetBSIAdminURLRoot gets a reference to the given string and assigns it to the BSIAdminURLRoot field.
-func (o *PlatformConfiguration) SetBSIAdminURLRoot(v string) {
-	o.BSIAdminURLRoot = &v
-}
-
-// GetRepoURLRootMaster returns the RepoURLRootMaster field value if set, zero value otherwise.
-func (o *PlatformConfiguration) GetRepoURLRootMaster() string {
-	if o == nil || IsNil(o.RepoURLRootMaster) {
-		var ret string
-		return ret
-	}
-	return *o.RepoURLRootMaster
-}
-
-// GetRepoURLRootMasterOk returns a tuple with the RepoURLRootMaster field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *PlatformConfiguration) GetRepoURLRootMasterOk() (*string, bool) {
-	if o == nil || IsNil(o.RepoURLRootMaster) {
-		return nil, false
-	}
-	return o.RepoURLRootMaster, true
-}
-
-// HasRepoURLRootMaster returns a boolean if a field has been set.
-func (o *PlatformConfiguration) HasRepoURLRootMaster() bool {
-	if o != nil && !IsNil(o.RepoURLRootMaster) {
-		return true
-	}
-
-	return false
-}
-
-// SetRepoURLRootMaster gets a reference to the given string and assigns it to the RepoURLRootMaster field.
-func (o *PlatformConfiguration) SetRepoURLRootMaster(v string) {
-	o.RepoURLRootMaster = &v
-}
-
-// GetUploads returns the Uploads field value if set, zero value otherwise.
-func (o *PlatformConfiguration) GetUploads() PlatformUploads {
-	if o == nil || IsNil(o.Uploads) {
-		var ret PlatformUploads
-		return ret
-	}
-	return *o.Uploads
-}
-
-// GetUploadsOk returns a tuple with the Uploads field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *PlatformConfiguration) GetUploadsOk() (*PlatformUploads, bool) {
-	if o == nil || IsNil(o.Uploads) {
-		return nil, false
-	}
-	return o.Uploads, true
-}
-
-// HasUploads returns a boolean if a field has been set.
-func (o *PlatformConfiguration) HasUploads() bool {
-	if o != nil && !IsNil(o.Uploads) {
-		return true
-	}
-
-	return false
-}
-
-// SetUploads gets a reference to the given PlatformUploads and assigns it to the Uploads field.
-func (o *PlatformConfiguration) SetUploads(v PlatformUploads) {
-	o.Uploads = &v
-}
-
-// GetStorageConfig returns the StorageConfig field value if set, zero value otherwise.
-func (o *PlatformConfiguration) GetStorageConfig() PlatformStorageConfig {
-	if o == nil || IsNil(o.StorageConfig) {
-		var ret PlatformStorageConfig
-		return ret
-	}
-	return *o.StorageConfig
-}
-
-// GetStorageConfigOk returns a tuple with the StorageConfig field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *PlatformConfiguration) GetStorageConfigOk() (*PlatformStorageConfig, bool) {
-	if o == nil || IsNil(o.StorageConfig) {
-		return nil, false
-	}
-	return o.StorageConfig, true
-}
-
-// HasStorageConfig returns a boolean if a field has been set.
-func (o *PlatformConfiguration) HasStorageConfig() bool {
-	if o != nil && !IsNil(o.StorageConfig) {
-		return true
-	}
-
-	return false
-}
-
-// SetStorageConfig gets a reference to the given PlatformStorageConfig and assigns it to the StorageConfig field.
-func (o *PlatformConfiguration) SetStorageConfig(v PlatformStorageConfig) {
-	o.StorageConfig = &v
 }
 
 // GetAllowedPrefixSizesOnWAN returns the AllowedPrefixSizesOnWAN field value if set, zero value otherwise.
@@ -497,21 +327,6 @@ func (o PlatformConfiguration) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MailClient) {
 		toSerialize["mailClient"] = o.MailClient
 	}
-	if !IsNil(o.PowerDNS) {
-		toSerialize["powerDNS"] = o.PowerDNS
-	}
-	if !IsNil(o.BSIAdminURLRoot) {
-		toSerialize["BSIAdminURLRoot"] = o.BSIAdminURLRoot
-	}
-	if !IsNil(o.RepoURLRootMaster) {
-		toSerialize["repoURLRootMaster"] = o.RepoURLRootMaster
-	}
-	if !IsNil(o.Uploads) {
-		toSerialize["uploads"] = o.Uploads
-	}
-	if !IsNil(o.StorageConfig) {
-		toSerialize["storageConfig"] = o.StorageConfig
-	}
 	if !IsNil(o.AllowedPrefixSizesOnWAN) {
 		toSerialize["allowedPrefixSizesOnWAN"] = o.AllowedPrefixSizesOnWAN
 	}
@@ -556,11 +371,6 @@ func (o *PlatformConfiguration) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "mailClient")
-		delete(additionalProperties, "powerDNS")
-		delete(additionalProperties, "BSIAdminURLRoot")
-		delete(additionalProperties, "repoURLRootMaster")
-		delete(additionalProperties, "uploads")
-		delete(additionalProperties, "storageConfig")
 		delete(additionalProperties, "allowedPrefixSizesOnWAN")
 		delete(additionalProperties, "cookieDomain")
 		delete(additionalProperties, "allowTFTPBootThroughWAN")

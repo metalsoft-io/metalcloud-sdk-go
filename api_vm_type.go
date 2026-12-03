@@ -231,7 +231,7 @@ func (a *VMTypeAPIService) DeleteVMTypeExecute(r VMTypeAPIDeleteVMTypeRequest) (
 type VMTypeAPIGetVMTypeRequest struct {
 	ctx context.Context
 	ApiService *VMTypeAPIService
-	vmTypeId float32
+	vmTypeId int64
 }
 
 func (r VMTypeAPIGetVMTypeRequest) Execute() (*VMType, *http.Response, error) {
@@ -247,7 +247,7 @@ Returns VM Type information
  @param vmTypeId
  @return VMTypeAPIGetVMTypeRequest
 */
-func (a *VMTypeAPIService) GetVMType(ctx context.Context, vmTypeId float32) VMTypeAPIGetVMTypeRequest {
+func (a *VMTypeAPIService) GetVMType(ctx context.Context, vmTypeId int64) VMTypeAPIGetVMTypeRequest {
 	return VMTypeAPIGetVMTypeRequest{
 		ApiService: a,
 		ctx: ctx,

@@ -4,11 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Version** | **string** | The firmware version. | 
+**Version** | **string** | The firmware version this binary installs on the component: for an NVIDIA bundle, the version of the step that updates it. | 
+**BundleVersion** | Pointer to **string** | For an NVIDIA bundle, its release (the version of the bundle as a whole). | [optional] 
 **BinaryId** | **int64** | The id of the firmware binary providing this version. | 
 **Name** | **string** | The name of the firmware binary. | 
 **ImageURI** | Pointer to **string** | Where the binary is downloaded from. The cache URL is preferred over the vendor one. | [optional] 
 **RebootRequired** | **bool** | Whether applying this version requires a reboot. | 
+**BlockedBy** | Pointer to **[]string** | Prerequisites of this version the server does not meet yet; while set, the version is not scheduled. Each entry names the component to update first. | [optional] 
 **UpdateSeverity** | Pointer to **string** | The vendor update severity of this version. | [optional] 
 **VendorReleaseTimestamp** | Pointer to **string** | The vendor release timestamp of this version. | [optional] 
 **VendorInfoUrl** | Pointer to **string** | The vendor information URL for this version. | [optional] 
@@ -51,6 +53,31 @@ and a boolean to check if the value has been set.
 
 SetVersion sets Version field to given value.
 
+
+### GetBundleVersion
+
+`func (o *ServerFirmwareAuditVersionOption) GetBundleVersion() string`
+
+GetBundleVersion returns the BundleVersion field if non-nil, zero value otherwise.
+
+### GetBundleVersionOk
+
+`func (o *ServerFirmwareAuditVersionOption) GetBundleVersionOk() (*string, bool)`
+
+GetBundleVersionOk returns a tuple with the BundleVersion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBundleVersion
+
+`func (o *ServerFirmwareAuditVersionOption) SetBundleVersion(v string)`
+
+SetBundleVersion sets BundleVersion field to given value.
+
+### HasBundleVersion
+
+`func (o *ServerFirmwareAuditVersionOption) HasBundleVersion() bool`
+
+HasBundleVersion returns a boolean if a field has been set.
 
 ### GetBinaryId
 
@@ -136,6 +163,31 @@ and a boolean to check if the value has been set.
 
 SetRebootRequired sets RebootRequired field to given value.
 
+
+### GetBlockedBy
+
+`func (o *ServerFirmwareAuditVersionOption) GetBlockedBy() []string`
+
+GetBlockedBy returns the BlockedBy field if non-nil, zero value otherwise.
+
+### GetBlockedByOk
+
+`func (o *ServerFirmwareAuditVersionOption) GetBlockedByOk() (*[]string, bool)`
+
+GetBlockedByOk returns a tuple with the BlockedBy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBlockedBy
+
+`func (o *ServerFirmwareAuditVersionOption) SetBlockedBy(v []string)`
+
+SetBlockedBy sets BlockedBy field to given value.
+
+### HasBlockedBy
+
+`func (o *ServerFirmwareAuditVersionOption) HasBlockedBy() bool`
+
+HasBlockedBy returns a boolean if a field has been set.
 
 ### GetUpdateSeverity
 

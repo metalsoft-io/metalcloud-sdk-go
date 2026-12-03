@@ -1,9 +1,10 @@
 {
     "packageName": "sdk",
-    "packageVersion": "7.1.0",
+    "packageVersion": "8.0.0",
     "disallowAdditionalPropertiesIfNotPresent": false,
     "useOneOfDiscriminatorLookup": true,
     "structPrefix": true,
     "enumClassPrefix": true,
+    "enumUnknownDefaultCase": true,
     "withGoMod": false
 }
