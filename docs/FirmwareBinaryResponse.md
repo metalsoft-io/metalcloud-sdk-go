@@ -15,8 +15,8 @@ Name | Type | Description | Notes
 **PackageVersion** | **string** | Vendor package version | 
 **RebootRequired** | **bool** | Indicates if a reboot is required for this binary | 
 **UpdateSeverity** | **string** | Severity of the firmware update | 
-**VendorSupportedDevices** | **map[string]interface{}** | Vendor specific record for supported devices | 
-**VendorSupportedSystems** | **[]map[string]interface{}** | Vendor specific records for supported systems | 
+**VendorSupportedDevices** | [**[]VendorSupportedDevice**](VendorSupportedDevice.md) |  | 
+**VendorSupportedSystems** | [**[]ServerFirmwareBinaryVendorSupportedSystems**](ServerFirmwareBinaryVendorSupportedSystems.md) |  | 
 **ComponentClass** | Pointer to [**NullableServerComponentClass**](ServerComponentClass.md) | Component class the binary is for, null for binaries that match regardless of class | [optional] 
 **ComponentModel** | Pointer to **NullableString** | Model of the device the binary is for | [optional] 
 **Prerequisites** | Pointer to [**[]FirmwarePrerequisite**](FirmwarePrerequisite.md) | Versions other components of the server must already have before this binary can be installed | [optional] 
@@ -31,7 +31,7 @@ Name | Type | Description | Notes
 
 ### NewFirmwareBinaryResponse
 
-`func NewFirmwareBinaryResponse(id int64, catalogId int64, vendorDownloadUrl string, name string, packageVersion string, rebootRequired bool, updateSeverity string, vendorSupportedDevices map[string]interface{}, vendorSupportedSystems []map[string]interface{}, isBundle bool, createdTimestamp time.Time, ) *FirmwareBinaryResponse`
+`func NewFirmwareBinaryResponse(id int64, catalogId int64, vendorDownloadUrl string, name string, packageVersion string, rebootRequired bool, updateSeverity string, vendorSupportedDevices []VendorSupportedDevice, vendorSupportedSystems []ServerFirmwareBinaryVendorSupportedSystems, isBundle bool, createdTimestamp time.Time, ) *FirmwareBinaryResponse`
 
 NewFirmwareBinaryResponse instantiates a new FirmwareBinaryResponse object
 This constructor will assign default values to properties that have it defined,
@@ -288,40 +288,40 @@ SetUpdateSeverity sets UpdateSeverity field to given value.
 
 ### GetVendorSupportedDevices
 
-`func (o *FirmwareBinaryResponse) GetVendorSupportedDevices() map[string]interface{}`
+`func (o *FirmwareBinaryResponse) GetVendorSupportedDevices() []VendorSupportedDevice`
 
 GetVendorSupportedDevices returns the VendorSupportedDevices field if non-nil, zero value otherwise.
 
 ### GetVendorSupportedDevicesOk
 
-`func (o *FirmwareBinaryResponse) GetVendorSupportedDevicesOk() (*map[string]interface{}, bool)`
+`func (o *FirmwareBinaryResponse) GetVendorSupportedDevicesOk() (*[]VendorSupportedDevice, bool)`
 
 GetVendorSupportedDevicesOk returns a tuple with the VendorSupportedDevices field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVendorSupportedDevices
 
-`func (o *FirmwareBinaryResponse) SetVendorSupportedDevices(v map[string]interface{})`
+`func (o *FirmwareBinaryResponse) SetVendorSupportedDevices(v []VendorSupportedDevice)`
 
 SetVendorSupportedDevices sets VendorSupportedDevices field to given value.
 
 
 ### GetVendorSupportedSystems
 
-`func (o *FirmwareBinaryResponse) GetVendorSupportedSystems() []map[string]interface{}`
+`func (o *FirmwareBinaryResponse) GetVendorSupportedSystems() []ServerFirmwareBinaryVendorSupportedSystems`
 
 GetVendorSupportedSystems returns the VendorSupportedSystems field if non-nil, zero value otherwise.
 
 ### GetVendorSupportedSystemsOk
 
-`func (o *FirmwareBinaryResponse) GetVendorSupportedSystemsOk() (*[]map[string]interface{}, bool)`
+`func (o *FirmwareBinaryResponse) GetVendorSupportedSystemsOk() (*[]ServerFirmwareBinaryVendorSupportedSystems, bool)`
 
 GetVendorSupportedSystemsOk returns a tuple with the VendorSupportedSystems field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVendorSupportedSystems
 
-`func (o *FirmwareBinaryResponse) SetVendorSupportedSystems(v []map[string]interface{})`
+`func (o *FirmwareBinaryResponse) SetVendorSupportedSystems(v []ServerFirmwareBinaryVendorSupportedSystems)`
 
 SetVendorSupportedSystems sets VendorSupportedSystems field to given value.
 

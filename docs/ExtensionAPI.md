@@ -580,7 +580,7 @@ Name | Type | Description  | Notes
 
 ## GetExtensionSiteCredentials
 
-> map[string]string GetExtensionSiteCredentials(ctx, extensionId, siteId).Execute()
+> map[string]*string GetExtensionSiteCredentials(ctx, extensionId, siteId).Execute()
 
 Get Extension Site Config credentials
 
@@ -609,7 +609,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ExtensionAPI.GetExtensionSiteCredentials``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetExtensionSiteCredentials`: map[string]string
+	// response from `GetExtensionSiteCredentials`: map[string]*string
 	fmt.Fprintf(os.Stdout, "Response from `ExtensionAPI.GetExtensionSiteCredentials`: %v\n", resp)
 }
 ```
@@ -635,7 +635,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]string**
+**map[string]*string**
 
 ### Authorization
 
