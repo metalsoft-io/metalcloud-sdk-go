@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **GatewayApi** | Pointer to [**GatewayConfiguration**](GatewayConfiguration.md) |  | [optional] 
 **ImageBuilder** | Pointer to [**ImageBuilderConfiguration**](ImageBuilderConfiguration.md) |  | [optional] 
 **Inventory** | Pointer to [**InventoryConfiguration**](InventoryConfiguration.md) |  | [optional] 
+**Orchestrator** | Pointer to [**OrchestratorConfiguration**](OrchestratorConfiguration.md) |  | [optional] 
 
 ## Methods
 
@@ -205,6 +206,31 @@ SetInventory sets Inventory field to given value.
 `func (o *Configurations) HasInventory() bool`
 
 HasInventory returns a boolean if a field has been set.
+
+### GetOrchestrator
+
+`func (o *Configurations) GetOrchestrator() OrchestratorConfiguration`
+
+GetOrchestrator returns the Orchestrator field if non-nil, zero value otherwise.
+
+### GetOrchestratorOk
+
+`func (o *Configurations) GetOrchestratorOk() (*OrchestratorConfiguration, bool)`
+
+GetOrchestratorOk returns a tuple with the Orchestrator field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOrchestrator
+
+`func (o *Configurations) SetOrchestrator(v OrchestratorConfiguration)`
+
+SetOrchestrator sets Orchestrator field to given value.
+
+### HasOrchestrator
+
+`func (o *Configurations) HasOrchestrator() bool`
+
+HasOrchestrator returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

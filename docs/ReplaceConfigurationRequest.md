@@ -41,6 +41,7 @@ Name | Type | Description | Notes
 **ImageDownloadHttpProxy** | Pointer to **string** | Proxy for http:// image/asset downloads (e.g. http://proxy.example.com:8888). Empty or omitted means no proxy (direct download). | [optional] 
 **ImageDownloadHttpsProxy** | Pointer to **string** | Proxy for https:// image/asset downloads (e.g. http://proxy.example.com:8888). Empty or omitted means no proxy (direct download). | [optional] 
 **FirmwareComponentClassification** | Pointer to [**FirmwareComponentClassificationConfiguration**](FirmwareComponentClassificationConfiguration.md) | Rules that classify the firmware components reported by server BMCs (GPU, HGX tray, BIOS, ...). | [optional] 
+**RemoteWrite** | Pointer to [**RemoteWriteConfiguration**](RemoteWriteConfiguration.md) |  | [optional] 
 
 ## Methods
 
@@ -970,6 +971,31 @@ SetFirmwareComponentClassification sets FirmwareComponentClassification field to
 `func (o *ReplaceConfigurationRequest) HasFirmwareComponentClassification() bool`
 
 HasFirmwareComponentClassification returns a boolean if a field has been set.
+
+### GetRemoteWrite
+
+`func (o *ReplaceConfigurationRequest) GetRemoteWrite() RemoteWriteConfiguration`
+
+GetRemoteWrite returns the RemoteWrite field if non-nil, zero value otherwise.
+
+### GetRemoteWriteOk
+
+`func (o *ReplaceConfigurationRequest) GetRemoteWriteOk() (*RemoteWriteConfiguration, bool)`
+
+GetRemoteWriteOk returns a tuple with the RemoteWrite field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRemoteWrite
+
+`func (o *ReplaceConfigurationRequest) SetRemoteWrite(v RemoteWriteConfiguration)`
+
+SetRemoteWrite sets RemoteWrite field to given value.
+
+### HasRemoteWrite
+
+`func (o *ReplaceConfigurationRequest) HasRemoteWrite() bool`
+
+HasRemoteWrite returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -27,6 +27,7 @@ type Configurations struct {
 	GatewayApi *GatewayConfiguration `json:"gateway-api,omitempty"`
 	ImageBuilder *ImageBuilderConfiguration `json:"image-builder,omitempty"`
 	Inventory *InventoryConfiguration `json:"inventory,omitempty"`
+	Orchestrator *OrchestratorConfiguration `json:"orchestrator,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -273,6 +274,38 @@ func (o *Configurations) SetInventory(v InventoryConfiguration) {
 	o.Inventory = &v
 }
 
+// GetOrchestrator returns the Orchestrator field value if set, zero value otherwise.
+func (o *Configurations) GetOrchestrator() OrchestratorConfiguration {
+	if o == nil || IsNil(o.Orchestrator) {
+		var ret OrchestratorConfiguration
+		return ret
+	}
+	return *o.Orchestrator
+}
+
+// GetOrchestratorOk returns a tuple with the Orchestrator field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Configurations) GetOrchestratorOk() (*OrchestratorConfiguration, bool) {
+	if o == nil || IsNil(o.Orchestrator) {
+		return nil, false
+	}
+	return o.Orchestrator, true
+}
+
+// HasOrchestrator returns a boolean if a field has been set.
+func (o *Configurations) HasOrchestrator() bool {
+	if o != nil && !IsNil(o.Orchestrator) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrchestrator gets a reference to the given OrchestratorConfiguration and assigns it to the Orchestrator field.
+func (o *Configurations) SetOrchestrator(v OrchestratorConfiguration) {
+	o.Orchestrator = &v
+}
+
 func (o Configurations) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -304,6 +337,9 @@ func (o Configurations) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Inventory) {
 		toSerialize["inventory"] = o.Inventory
 	}
+	if !IsNil(o.Orchestrator) {
+		toSerialize["orchestrator"] = o.Orchestrator
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -333,6 +369,7 @@ func (o *Configurations) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "gateway-api")
 		delete(additionalProperties, "image-builder")
 		delete(additionalProperties, "inventory")
+		delete(additionalProperties, "orchestrator")
 		o.AdditionalProperties = additionalProperties
 	}
 

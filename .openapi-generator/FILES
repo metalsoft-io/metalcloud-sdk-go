@@ -789,6 +789,7 @@ docs/OSTemplatePaginatedList.md
 docs/OSTemplateUpdate.md
 docs/Oidc.md
 docs/OidcProfileMapping.md
+docs/OrchestratorConfiguration.md
 docs/PaginatedIpList.md
 docs/PaginatedIpRangeList.md
 docs/PaginatedIpv4SubnetAllocationStrategy.md
@@ -863,6 +864,7 @@ docs/RegisterProductionServerSettings.md
 docs/RegisterServerResponse.md
 docs/RegisterStorageResponse.md
 docs/RemoteConsoleInfo.md
+docs/RemoteWriteConfiguration.md
 docs/RenderApplicableDeviceConfigurationTemplateProfiles.md
 docs/RenderDeviceConfigurationTemplate.md
 docs/RenderDeviceConfigurationTemplateProfile.md
@@ -1974,6 +1976,7 @@ model_notification_configuration.go
 model_nvidia_component_filter.go
 model_oidc.go
 model_oidc_profile_mapping.go
+model_orchestrator_configuration.go
 model_os_template.go
 model_os_template_create.go
 model_os_template_device.go
@@ -2056,6 +2059,7 @@ model_register_production_server_settings.go
 model_register_server_response.go
 model_register_storage_response.go
 model_remote_console_info.go
+model_remote_write_configuration.go
 model_render_applicable_device_configuration_template_profiles.go
 model_render_device_configuration_template.go
 model_render_device_configuration_template_profile.go

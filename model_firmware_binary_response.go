@@ -44,10 +44,8 @@ type FirmwareBinaryResponse struct {
 	RebootRequired bool `json:"rebootRequired"`
 	// Severity of the firmware update
 	UpdateSeverity string `json:"updateSeverity"`
-	// Vendor specific record for supported devices
-	VendorSupportedDevices map[string]interface{} `json:"vendorSupportedDevices"`
-	// Vendor specific records for supported systems
-	VendorSupportedSystems []map[string]interface{} `json:"vendorSupportedSystems"`
+	VendorSupportedDevices []VendorSupportedDevice `json:"vendorSupportedDevices"`
+	VendorSupportedSystems []ServerFirmwareBinaryVendorSupportedSystems `json:"vendorSupportedSystems"`
 	// Component class the binary is for, null for binaries that match regardless of class
 	ComponentClass NullableServerComponentClass `json:"componentClass,omitempty"`
 	// Model of the device the binary is for
@@ -75,7 +73,7 @@ type _FirmwareBinaryResponse FirmwareBinaryResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFirmwareBinaryResponse(id int64, catalogId int64, vendorDownloadUrl string, name string, packageVersion string, rebootRequired bool, updateSeverity string, vendorSupportedDevices map[string]interface{}, vendorSupportedSystems []map[string]interface{}, isBundle bool, createdTimestamp time.Time) *FirmwareBinaryResponse {
+func NewFirmwareBinaryResponse(id int64, catalogId int64, vendorDownloadUrl string, name string, packageVersion string, rebootRequired bool, updateSeverity string, vendorSupportedDevices []VendorSupportedDevice, vendorSupportedSystems []ServerFirmwareBinaryVendorSupportedSystems, isBundle bool, createdTimestamp time.Time) *FirmwareBinaryResponse {
 	this := FirmwareBinaryResponse{}
 	this.Id = id
 	this.CatalogId = catalogId
@@ -396,9 +394,9 @@ func (o *FirmwareBinaryResponse) SetUpdateSeverity(v string) {
 }
 
 // GetVendorSupportedDevices returns the VendorSupportedDevices field value
-func (o *FirmwareBinaryResponse) GetVendorSupportedDevices() map[string]interface{} {
+func (o *FirmwareBinaryResponse) GetVendorSupportedDevices() []VendorSupportedDevice {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret []VendorSupportedDevice
 		return ret
 	}
 
@@ -407,22 +405,22 @@ func (o *FirmwareBinaryResponse) GetVendorSupportedDevices() map[string]interfac
 
 // GetVendorSupportedDevicesOk returns a tuple with the VendorSupportedDevices field value
 // and a boolean to check if the value has been set.
-func (o *FirmwareBinaryResponse) GetVendorSupportedDevicesOk() (map[string]interface{}, bool) {
+func (o *FirmwareBinaryResponse) GetVendorSupportedDevicesOk() ([]VendorSupportedDevice, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.VendorSupportedDevices, true
 }
 
 // SetVendorSupportedDevices sets field value
-func (o *FirmwareBinaryResponse) SetVendorSupportedDevices(v map[string]interface{}) {
+func (o *FirmwareBinaryResponse) SetVendorSupportedDevices(v []VendorSupportedDevice) {
 	o.VendorSupportedDevices = v
 }
 
 // GetVendorSupportedSystems returns the VendorSupportedSystems field value
-func (o *FirmwareBinaryResponse) GetVendorSupportedSystems() []map[string]interface{} {
+func (o *FirmwareBinaryResponse) GetVendorSupportedSystems() []ServerFirmwareBinaryVendorSupportedSystems {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []ServerFirmwareBinaryVendorSupportedSystems
 		return ret
 	}
 
@@ -431,7 +429,7 @@ func (o *FirmwareBinaryResponse) GetVendorSupportedSystems() []map[string]interf
 
 // GetVendorSupportedSystemsOk returns a tuple with the VendorSupportedSystems field value
 // and a boolean to check if the value has been set.
-func (o *FirmwareBinaryResponse) GetVendorSupportedSystemsOk() ([]map[string]interface{}, bool) {
+func (o *FirmwareBinaryResponse) GetVendorSupportedSystemsOk() ([]ServerFirmwareBinaryVendorSupportedSystems, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -439,7 +437,7 @@ func (o *FirmwareBinaryResponse) GetVendorSupportedSystemsOk() ([]map[string]int
 }
 
 // SetVendorSupportedSystems sets field value
-func (o *FirmwareBinaryResponse) SetVendorSupportedSystems(v []map[string]interface{}) {
+func (o *FirmwareBinaryResponse) SetVendorSupportedSystems(v []ServerFirmwareBinaryVendorSupportedSystems) {
 	o.VendorSupportedSystems = v
 }
 

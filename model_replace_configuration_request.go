@@ -23,6 +23,7 @@ type ReplaceConfigurationRequest struct {
 	ImageBuilderConfiguration *ImageBuilderConfiguration
 	InventoryConfiguration *InventoryConfiguration
 	NotificationConfiguration *NotificationConfiguration
+	OrchestratorConfiguration *OrchestratorConfiguration
 	PlatformConfiguration *PlatformConfiguration
 	TunnelConfiguration *TunnelConfiguration
 }
@@ -59,6 +60,13 @@ func InventoryConfigurationAsReplaceConfigurationRequest(v *InventoryConfigurati
 func NotificationConfigurationAsReplaceConfigurationRequest(v *NotificationConfiguration) ReplaceConfigurationRequest {
 	return ReplaceConfigurationRequest{
 		NotificationConfiguration: v,
+	}
+}
+
+// OrchestratorConfigurationAsReplaceConfigurationRequest is a convenience function that returns OrchestratorConfiguration wrapped in ReplaceConfigurationRequest
+func OrchestratorConfigurationAsReplaceConfigurationRequest(v *OrchestratorConfiguration) ReplaceConfigurationRequest {
+	return ReplaceConfigurationRequest{
+		OrchestratorConfiguration: v,
 	}
 }
 
@@ -146,6 +154,19 @@ func (dst *ReplaceConfigurationRequest) UnmarshalJSON(data []byte) error {
 		dst.NotificationConfiguration = nil
 	}
 
+	// try to unmarshal data into OrchestratorConfiguration
+	err = json.Unmarshal(data, &dst.OrchestratorConfiguration)
+	if err == nil {
+		jsonOrchestratorConfiguration, _ := json.Marshal(dst.OrchestratorConfiguration)
+		if string(jsonOrchestratorConfiguration) == "{}" { // empty struct
+			dst.OrchestratorConfiguration = nil
+		} else {
+			match++
+		}
+	} else {
+		dst.OrchestratorConfiguration = nil
+	}
+
 	// try to unmarshal data into PlatformConfiguration
 	err = json.Unmarshal(data, &dst.PlatformConfiguration)
 	if err == nil {
@@ -179,6 +200,7 @@ func (dst *ReplaceConfigurationRequest) UnmarshalJSON(data []byte) error {
 		dst.ImageBuilderConfiguration = nil
 		dst.InventoryConfiguration = nil
 		dst.NotificationConfiguration = nil
+		dst.OrchestratorConfiguration = nil
 		dst.PlatformConfiguration = nil
 		dst.TunnelConfiguration = nil
 
@@ -210,6 +232,10 @@ func (src ReplaceConfigurationRequest) MarshalJSON() ([]byte, error) {
 
 	if src.NotificationConfiguration != nil {
 		return json.Marshal(&src.NotificationConfiguration)
+	}
+
+	if src.OrchestratorConfiguration != nil {
+		return json.Marshal(&src.OrchestratorConfiguration)
 	}
 
 	if src.PlatformConfiguration != nil {
@@ -248,6 +274,10 @@ func (obj *ReplaceConfigurationRequest) GetActualInstance() (interface{}) {
 		return obj.NotificationConfiguration
 	}
 
+	if obj.OrchestratorConfiguration != nil {
+		return obj.OrchestratorConfiguration
+	}
+
 	if obj.PlatformConfiguration != nil {
 		return obj.PlatformConfiguration
 	}
@@ -280,6 +310,10 @@ func (obj ReplaceConfigurationRequest) GetActualInstanceValue() (interface{}) {
 
 	if obj.NotificationConfiguration != nil {
 		return *obj.NotificationConfiguration
+	}
+
+	if obj.OrchestratorConfiguration != nil {
+		return *obj.OrchestratorConfiguration
 	}
 
 	if obj.PlatformConfiguration != nil {

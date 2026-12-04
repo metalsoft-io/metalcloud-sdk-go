@@ -5951,6 +5951,7 @@ paths:
           - gateway-api
           - image-builder
           - inventory
+          - orchestrator
           type: string
         style: form
       responses:
@@ -5991,6 +5992,7 @@ paths:
           - gateway-api
           - image-builder
           - inventory
+          - orchestrator
           type: string
         style: simple
       requestBody:
@@ -6040,6 +6042,7 @@ paths:
           - gateway-api
           - image-builder
           - inventory
+          - orchestrator
           type: string
         style: simple
       requestBody:
@@ -84317,9 +84320,9 @@ components:
       example:
         configuration: configuration
         executionType: cli
-        createdTimestamp: 2026-12-02T10:18:32.988Z
+        createdTimestamp: 2026-12-03T14:32:12.512Z
         networkDevicePosition: all
-        updatedTimestamp: 2026-12-02T10:18:32.988Z
+        updatedTimestamp: 2026-12-03T14:32:12.512Z
         preparation: preparation
         bgpLinkConfiguration: disabled
         action: add-global-config
@@ -84424,12 +84427,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:32.988Z
+          example: 2026-12-03T14:32:12.512Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:32.988Z
+          example: 2026-12-03T14:32:12.512Z
           format: date-time
           type: string
         links:
@@ -84461,9 +84464,9 @@ components:
         data:
         - configuration: configuration
           executionType: cli
-          createdTimestamp: 2026-12-02T10:18:32.988Z
+          createdTimestamp: 2026-12-03T14:32:12.512Z
           networkDevicePosition: all
-          updatedTimestamp: 2026-12-02T10:18:32.988Z
+          updatedTimestamp: 2026-12-03T14:32:12.512Z
           preparation: preparation
           bgpLinkConfiguration: disabled
           action: add-global-config
@@ -84480,9 +84483,9 @@ components:
           bgpNumbering: numbered
         - configuration: configuration
           executionType: cli
-          createdTimestamp: 2026-12-02T10:18:32.988Z
+          createdTimestamp: 2026-12-03T14:32:12.512Z
           networkDevicePosition: all
-          updatedTimestamp: 2026-12-02T10:18:32.988Z
+          updatedTimestamp: 2026-12-03T14:32:12.512Z
           preparation: preparation
           bgpLinkConfiguration: disabled
           action: add-global-config
@@ -84739,9 +84742,9 @@ components:
         removeNeighbor: removeNeighbor
         removeGlobalConfig: removeGlobalConfig
         executionType: cli
-        createdTimestamp: 2026-12-02T10:18:32.994Z
+        createdTimestamp: 2026-12-03T14:32:12.519Z
         label: label
-        updatedTimestamp: 2026-12-02T10:18:32.994Z
+        updatedTimestamp: 2026-12-03T14:32:12.519Z
         revision: "1"
         addGlobalConfig: addGlobalConfig
         name: name
@@ -84790,12 +84793,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:32.994Z
+          example: 2026-12-03T14:32:12.519Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:32.994Z
+          example: 2026-12-03T14:32:12.519Z
           format: date-time
           type: string
         revision:
@@ -84827,9 +84830,9 @@ components:
         - removeNeighbor: removeNeighbor
           removeGlobalConfig: removeGlobalConfig
           executionType: cli
-          createdTimestamp: 2026-12-02T10:18:32.994Z
+          createdTimestamp: 2026-12-03T14:32:12.519Z
           label: label
-          updatedTimestamp: 2026-12-02T10:18:32.994Z
+          updatedTimestamp: 2026-12-03T14:32:12.519Z
           revision: "1"
           addGlobalConfig: addGlobalConfig
           name: name
@@ -84844,9 +84847,9 @@ components:
         - removeNeighbor: removeNeighbor
           removeGlobalConfig: removeGlobalConfig
           executionType: cli
-          createdTimestamp: 2026-12-02T10:18:32.994Z
+          createdTimestamp: 2026-12-03T14:32:12.519Z
           label: label
-          updatedTimestamp: 2026-12-02T10:18:32.994Z
+          updatedTimestamp: 2026-12-03T14:32:12.519Z
           revision: "1"
           addGlobalConfig: addGlobalConfig
           name: name
@@ -84982,7 +84985,7 @@ components:
         aggregationType: lag
         configuration: configuration
         executionType: cli
-        createdTimestamp: 2026-12-02T10:18:32.992Z
+        createdTimestamp: 2026-12-03T14:32:12.517Z
         action: create
         networkDeviceDriver: cisco_aci51
         links:
@@ -84992,7 +84995,7 @@ components:
           href: /api/v2/path/to/resource
         id: 0
         libraryLabel: libraryLabel
-        updatedTimestamp: 2026-12-02T10:18:32.992Z
+        updatedTimestamp: 2026-12-03T14:32:12.517Z
         preparation: preparation
       properties:
         action:
@@ -85048,12 +85051,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:32.992Z
+          example: 2026-12-03T14:32:12.517Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:32.992Z
+          example: 2026-12-03T14:32:12.517Z
           format: date-time
           type: string
         links:
@@ -85082,7 +85085,7 @@ components:
         - aggregationType: lag
           configuration: configuration
           executionType: cli
-          createdTimestamp: 2026-12-02T10:18:32.992Z
+          createdTimestamp: 2026-12-03T14:32:12.517Z
           action: create
           networkDeviceDriver: cisco_aci51
           links:
@@ -85092,12 +85095,12 @@ components:
             href: /api/v2/path/to/resource
           id: 0
           libraryLabel: libraryLabel
-          updatedTimestamp: 2026-12-02T10:18:32.992Z
+          updatedTimestamp: 2026-12-03T14:32:12.517Z
           preparation: preparation
         - aggregationType: lag
           configuration: configuration
           executionType: cli
-          createdTimestamp: 2026-12-02T10:18:32.992Z
+          createdTimestamp: 2026-12-03T14:32:12.517Z
           action: create
           networkDeviceDriver: cisco_aci51
           links:
@@ -85107,7 +85110,7 @@ components:
             href: /api/v2/path/to/resource
           id: 0
           libraryLabel: libraryLabel
-          updatedTimestamp: 2026-12-02T10:18:32.992Z
+          updatedTimestamp: 2026-12-03T14:32:12.517Z
           preparation: preparation
         meta: ""
         links: ""
@@ -85289,7 +85292,7 @@ components:
     DeviceConfigurationTemplate:
       example:
         executionType: cli
-        createdTimestamp: 2026-12-02T10:18:32.997Z
+        createdTimestamp: 2026-12-03T14:32:12.523Z
         deviceDriver: sonic_enterprise
         description: "Base hostname + interface MTU template, used during fabric deployment."
         customVariablesJson:
@@ -85299,7 +85302,7 @@ components:
           environment: production
           owner: fabric-team
         label: nvidia-spectrum-x-base
-        updatedTimestamp: 2026-12-02T10:18:32.997Z
+        updatedTimestamp: 2026-12-03T14:32:12.523Z
         tags:
         - nvidia
         - spectrum-x
@@ -85373,12 +85376,12 @@ components:
           type: array
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:32.997Z
+          example: 2026-12-03T14:32:12.523Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:32.997Z
+          example: 2026-12-03T14:32:12.523Z
           format: date-time
           type: string
         revision:
@@ -85407,7 +85410,7 @@ components:
       example:
         data:
         - executionType: cli
-          createdTimestamp: 2026-12-02T10:18:32.997Z
+          createdTimestamp: 2026-12-03T14:32:12.523Z
           deviceDriver: sonic_enterprise
           description: "Base hostname + interface MTU template, used during fabric\
             \ deployment."
@@ -85418,7 +85421,7 @@ components:
             environment: production
             owner: fabric-team
           label: nvidia-spectrum-x-base
-          updatedTimestamp: 2026-12-02T10:18:32.997Z
+          updatedTimestamp: 2026-12-03T14:32:12.523Z
           tags:
           - nvidia
           - spectrum-x
@@ -85432,7 +85435,7 @@ components:
             href: /api/v2/path/to/resource
           id: 0
         - executionType: cli
-          createdTimestamp: 2026-12-02T10:18:32.997Z
+          createdTimestamp: 2026-12-03T14:32:12.523Z
           deviceDriver: sonic_enterprise
           description: "Base hostname + interface MTU template, used during fabric\
             \ deployment."
@@ -85443,7 +85446,7 @@ components:
             environment: production
             owner: fabric-team
           label: nvidia-spectrum-x-base
-          updatedTimestamp: 2026-12-02T10:18:32.997Z
+          updatedTimestamp: 2026-12-03T14:32:12.523Z
           tags:
           - nvidia
           - spectrum-x
@@ -85725,12 +85728,12 @@ components:
         variables:
           mtu_override: 9000
         updatedBy: 42
-        createdTimestamp: 2026-12-02T10:18:33.002Z
+        createdTimestamp: 2026-12-03T14:32:12.529Z
         annotations:
           environment: production
           owner: fabric-team
         priority: 100
-        updatedTimestamp: 2026-12-02T10:18:33.002Z
+        updatedTimestamp: 2026-12-03T14:32:12.529Z
         tags:
         - canary
         - fabric-team
@@ -85831,12 +85834,12 @@ components:
           type: array
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:33.002Z
+          example: 2026-12-03T14:32:12.529Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:33.002Z
+          example: 2026-12-03T14:32:12.529Z
           format: date-time
           type: string
         revision:
@@ -85877,12 +85880,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-02T10:18:33.002Z
+          createdTimestamp: 2026-12-03T14:32:12.529Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-02T10:18:33.002Z
+          updatedTimestamp: 2026-12-03T14:32:12.529Z
           tags:
           - canary
           - fabric-team
@@ -85903,12 +85906,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-02T10:18:33.002Z
+          createdTimestamp: 2026-12-03T14:32:12.529Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-02T10:18:33.002Z
+          updatedTimestamp: 2026-12-03T14:32:12.529Z
           tags:
           - canary
           - fabric-team
@@ -86084,12 +86087,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-02T10:18:33.002Z
+          createdTimestamp: 2026-12-03T14:32:12.529Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-02T10:18:33.002Z
+          updatedTimestamp: 2026-12-03T14:32:12.529Z
           tags:
           - canary
           - fabric-team
@@ -86110,12 +86113,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-02T10:18:33.002Z
+          createdTimestamp: 2026-12-03T14:32:12.529Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-02T10:18:33.002Z
+          updatedTimestamp: 2026-12-03T14:32:12.529Z
           tags:
           - canary
           - fabric-team
@@ -86204,12 +86207,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-02T10:18:33.002Z
+          createdTimestamp: 2026-12-03T14:32:12.529Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-02T10:18:33.002Z
+          updatedTimestamp: 2026-12-03T14:32:12.529Z
           tags:
           - canary
           - fabric-team
@@ -86230,12 +86233,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-02T10:18:33.002Z
+          createdTimestamp: 2026-12-03T14:32:12.529Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-02T10:18:33.002Z
+          updatedTimestamp: 2026-12-03T14:32:12.529Z
           tags:
           - canary
           - fabric-team
@@ -86257,12 +86260,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-02T10:18:33.002Z
+          createdTimestamp: 2026-12-03T14:32:12.529Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-02T10:18:33.002Z
+          updatedTimestamp: 2026-12-03T14:32:12.529Z
           tags:
           - canary
           - fabric-team
@@ -86283,12 +86286,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-02T10:18:33.002Z
+          createdTimestamp: 2026-12-03T14:32:12.529Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-02T10:18:33.002Z
+          updatedTimestamp: 2026-12-03T14:32:12.529Z
           tags:
           - canary
           - fabric-team
@@ -87968,6 +87971,69 @@ components:
           description: "Rules that classify the firmware components reported by server\
             \ BMCs (GPU, HGX tray, BIOS, ...)."
       type: object
+    RemoteWriteConfiguration:
+      example:
+        bearerToken: bearerToken
+        basicAuthUsername: basicAuthUsername
+        basicAuthPassword: basicAuthPassword
+        authType: none
+        tlsCa: tlsCa
+        enabled: true
+        url: url
+      properties:
+        enabled:
+          description: Send out-of-band server metrics to the remote-write endpoint
+          type: boolean
+        url:
+          description: "Prometheus remote-write URL, e.g. https://prometheus.example.com/api/v1/write"
+          type: string
+        authType:
+          description: How the requests authenticate
+          enum:
+          - none
+          - basic
+          - bearer
+          type: string
+        basicAuthUsername:
+          description: Basic auth user name (authType basic)
+          type: string
+        basicAuthPassword:
+          description: "Basic auth password (authType basic; write-only, never returned\
+            \ by the API)"
+          type: string
+          writeOnly: true
+        bearerToken:
+          description: "Bearer token (authType bearer; write-only, never returned\
+            \ by the API)"
+          type: string
+          writeOnly: true
+        tlsCa:
+          description: PEM contents of the CA that signed the receiver certificate
+            (https URLs only)
+          type: string
+      required:
+      - authType
+      - basicAuthPassword
+      - basicAuthUsername
+      - bearerToken
+      - enabled
+      - tlsCa
+      - url
+      type: object
+    OrchestratorConfiguration:
+      example:
+        remoteWrite:
+          bearerToken: bearerToken
+          basicAuthUsername: basicAuthUsername
+          basicAuthPassword: basicAuthPassword
+          authType: none
+          tlsCa: tlsCa
+          enabled: true
+          url: url
+      properties:
+        remoteWrite:
+          $ref: "#/components/schemas/RemoteWriteConfiguration"
+      type: object
     Configurations:
       example:
         notification:
@@ -88028,6 +88094,15 @@ components:
           network_device_monitoring_agent_diagnostics_enabled: true
           syslog_buffer_max_unique: 6.027456183070403
           eventRetention: ""
+        orchestrator:
+          remoteWrite:
+            bearerToken: bearerToken
+            basicAuthUsername: basicAuthUsername
+            basicAuthPassword: basicAuthPassword
+            authType: none
+            tlsCa: tlsCa
+            enabled: true
+            url: url
         image-builder:
           imageDownloadHttpsProxy: imageDownloadHttpsProxy
           imageDownloadHttpProxy: imageDownloadHttpProxy
@@ -88071,6 +88146,8 @@ components:
           $ref: "#/components/schemas/ImageBuilderConfiguration"
         inventory:
           $ref: "#/components/schemas/InventoryConfiguration"
+        orchestrator:
+          $ref: "#/components/schemas/OrchestratorConfiguration"
       type: object
     CustomIso:
       example:
@@ -102457,6 +102534,14 @@ components:
       type: object
     VendorSupportedDevice:
       properties:
+        id:
+          description: "Vendor device id of the device, e.g. Dell device id"
+          example: SYS-821GE-TNHR
+          type: string
+        model:
+          description: "Model name of the device, e.g. R240 (Dell)"
+          example: R240
+          type: string
         pci:
           allOf:
           - $ref: "#/components/schemas/PciIds"
@@ -102465,6 +102550,9 @@ components:
           description: HPE device class UUID of the package
           example: aa148d2e-6e09-453e-bc6f-63baa5f5ccc4
           type: string
+      required:
+      - id
+      - model
       type: object
     ServerFirmwareBinaryVendorSupportedSystems:
       properties:
@@ -103886,18 +103974,23 @@ components:
           example: critical
           type: string
         vendorSupportedDevices:
-          description: Vendor specific record for supported devices
           example:
-            deviceType: NIC
-            model: Intel X710
-          type: object
-        vendorSupportedSystems:
-          description: Vendor specific records for supported systems
-          example:
-          - systemType: Server
-            model: Dell R740
+          - id: "123121"
+            model: R240
+          - id: "123122"
+            model: R740
           items:
-            type: object
+            $ref: "#/components/schemas/VendorSupportedDevice"
+          title: Vendor specific record for supported devices
+          type: array
+        vendorSupportedSystems:
+          example:
+          - id: PowerEdge
+          - id: ThinkSystem
+          - id: ProLiant
+          items:
+            $ref: "#/components/schemas/ServerFirmwareBinaryVendorSupportedSystems"
+          title: Vendor specific records for supported systems
           type: array
         componentClass:
           allOf:
@@ -118037,11 +118130,11 @@ components:
       type: object
     NetworkDeviceDriftHistory:
       example:
-        acknowledgeTimestamp: 2026-12-02T10:18:32.844Z
+        acknowledgeTimestamp: 2026-12-03T14:32:12.323Z
         snapshotId: snapshotId
         configurationDrift: configurationDrift
         networkDeviceId: 6
-        createdTimestamp: 2026-12-02T10:18:32.844Z
+        createdTimestamp: 2026-12-03T14:32:12.323Z
         acknowledgedBy: 1
         links:
         - rel: self
@@ -118067,7 +118160,7 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:32.844Z
+          example: 2026-12-03T14:32:12.323Z
           format: date-time
           type: string
         acknowledgedBy:
@@ -118076,7 +118169,7 @@ components:
           type: integer
         acknowledgeTimestamp:
           description: Timestamp when the drift was acknowledge by an admin
-          example: 2026-12-02T10:18:32.844Z
+          example: 2026-12-03T14:32:12.323Z
           format: date-time
           type: string
         links:
@@ -118094,11 +118187,11 @@ components:
     NetworkDeviceDriftHistoryPaginatedList:
       example:
         data:
-        - acknowledgeTimestamp: 2026-12-02T10:18:32.844Z
+        - acknowledgeTimestamp: 2026-12-03T14:32:12.323Z
           snapshotId: snapshotId
           configurationDrift: configurationDrift
           networkDeviceId: 6
-          createdTimestamp: 2026-12-02T10:18:32.844Z
+          createdTimestamp: 2026-12-03T14:32:12.323Z
           acknowledgedBy: 1
           links:
           - rel: self
@@ -118106,11 +118199,11 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 0
-        - acknowledgeTimestamp: 2026-12-02T10:18:32.844Z
+        - acknowledgeTimestamp: 2026-12-03T14:32:12.323Z
           snapshotId: snapshotId
           configurationDrift: configurationDrift
           networkDeviceId: 6
-          createdTimestamp: 2026-12-02T10:18:32.844Z
+          createdTimestamp: 2026-12-03T14:32:12.323Z
           acknowledgedBy: 1
           links:
           - rel: self
@@ -118864,7 +118957,7 @@ components:
       type: object
     NetworkEndpointGroup:
       example:
-        createdTimestamp: 2026-12-02T10:18:33.138Z
+        createdTimestamp: 2026-12-03T14:32:12.719Z
         name: Default Network Endpoint Group
         siteId: 0
         links:
@@ -118873,7 +118966,7 @@ components:
         - rel: self
           href: /api/v2/path/to/resource
         id: "1"
-        updatedTimestamp: 2026-12-02T10:18:33.138Z
+        updatedTimestamp: 2026-12-03T14:32:12.719Z
         revision: "1"
       properties:
         siteId:
@@ -118890,12 +118983,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:33.138Z
+          example: 2026-12-03T14:32:12.719Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:33.138Z
+          example: 2026-12-03T14:32:12.719Z
           format: date-time
           type: string
         links:
@@ -118917,7 +119010,7 @@ components:
     NetworkEndpointGroupPaginatedList:
       example:
         data:
-        - createdTimestamp: 2026-12-02T10:18:33.138Z
+        - createdTimestamp: 2026-12-03T14:32:12.719Z
           name: Default Network Endpoint Group
           siteId: 0
           links:
@@ -118926,9 +119019,9 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: "1"
-          updatedTimestamp: 2026-12-02T10:18:33.138Z
+          updatedTimestamp: 2026-12-03T14:32:12.719Z
           revision: "1"
-        - createdTimestamp: 2026-12-02T10:18:33.138Z
+        - createdTimestamp: 2026-12-03T14:32:12.719Z
           name: Default Network Endpoint Group
           siteId: 0
           links:
@@ -118937,7 +119030,7 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: "1"
-          updatedTimestamp: 2026-12-02T10:18:33.138Z
+          updatedTimestamp: 2026-12-03T14:32:12.719Z
           revision: "1"
         meta: ""
         links: ""
@@ -119568,7 +119661,7 @@ components:
     NetworkFabric:
       example:
         transportId: 123
-        createdTimestamp: 2026-12-02T10:18:32.966Z
+        createdTimestamp: 2026-12-03T14:32:12.487Z
         externalId: DC1-VXLAN
         description: This network fabric is used for corporate office connectivity.
         fabricConfiguration:
@@ -119611,7 +119704,7 @@ components:
           configurationPreview: configurationPreview
           networkDeviceConfigurationTemplateType: link_aggregation
           networkFabricLinkId: 101
-        updatedTimestamp: 2026-12-02T10:18:32.966Z
+        updatedTimestamp: 2026-12-03T14:32:12.487Z
         deployId: 123
         customVariables: "{}"
         revision: "1"
@@ -119854,12 +119947,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:32.966Z
+          example: 2026-12-03T14:32:12.487Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:32.966Z
+          example: 2026-12-03T14:32:12.487Z
           format: date-time
           type: string
         links:
@@ -119914,7 +120007,7 @@ components:
       example:
         data:
         - transportId: 123
-          createdTimestamp: 2026-12-02T10:18:32.966Z
+          createdTimestamp: 2026-12-03T14:32:12.487Z
           externalId: DC1-VXLAN
           description: This network fabric is used for corporate office connectivity.
           fabricConfiguration:
@@ -119957,7 +120050,7 @@ components:
             configurationPreview: configurationPreview
             networkDeviceConfigurationTemplateType: link_aggregation
             networkFabricLinkId: 101
-          updatedTimestamp: 2026-12-02T10:18:32.966Z
+          updatedTimestamp: 2026-12-03T14:32:12.487Z
           deployId: 123
           customVariables: "{}"
           revision: "1"
@@ -120170,7 +120263,7 @@ components:
           id: "1"
           status: draft
         - transportId: 123
-          createdTimestamp: 2026-12-02T10:18:32.966Z
+          createdTimestamp: 2026-12-03T14:32:12.487Z
           externalId: DC1-VXLAN
           description: This network fabric is used for corporate office connectivity.
           fabricConfiguration:
@@ -120213,7 +120306,7 @@ components:
             configurationPreview: configurationPreview
             networkDeviceConfigurationTemplateType: link_aggregation
             networkFabricLinkId: 101
-          updatedTimestamp: 2026-12-02T10:18:32.966Z
+          updatedTimestamp: 2026-12-03T14:32:12.487Z
           deployId: 123
           customVariables: "{}"
           revision: "1"
@@ -120539,7 +120632,7 @@ components:
       example:
         interconnectType: dci-evpn
         transportId: 65534
-        createdTimestamp: 2026-12-02T10:18:33.15Z
+        createdTimestamp: 2026-12-03T14:32:12.737Z
         description: Data center interconnect using EVPN
         label: dci-evpn-interconnect-01
         deployPreview:
@@ -120579,7 +120672,7 @@ components:
           - neighborTemplateActivate
           fullConfiguration: true
           networkInterconnectId: 101
-        updatedTimestamp: 2026-12-02T10:18:33.15Z
+        updatedTimestamp: 2026-12-03T14:32:12.737Z
         deployId: 123
         revision: "1"
         name: Primary DCI EVPN Interconnect
@@ -120637,12 +120730,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:33.15Z
+          example: 2026-12-03T14:32:12.737Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:33.15Z
+          example: 2026-12-03T14:32:12.737Z
           format: date-time
           type: string
         links:
@@ -120682,7 +120775,7 @@ components:
         data:
         - interconnectType: dci-evpn
           transportId: 65534
-          createdTimestamp: 2026-12-02T10:18:33.15Z
+          createdTimestamp: 2026-12-03T14:32:12.737Z
           description: Data center interconnect using EVPN
           label: dci-evpn-interconnect-01
           deployPreview:
@@ -120722,7 +120815,7 @@ components:
             - neighborTemplateActivate
             fullConfiguration: true
             networkInterconnectId: 101
-          updatedTimestamp: 2026-12-02T10:18:33.15Z
+          updatedTimestamp: 2026-12-03T14:32:12.737Z
           deployId: 123
           revision: "1"
           name: Primary DCI EVPN Interconnect
@@ -120736,7 +120829,7 @@ components:
           status: draft
         - interconnectType: dci-evpn
           transportId: 65534
-          createdTimestamp: 2026-12-02T10:18:33.15Z
+          createdTimestamp: 2026-12-03T14:32:12.737Z
           description: Data center interconnect using EVPN
           label: dci-evpn-interconnect-01
           deployPreview:
@@ -120776,7 +120869,7 @@ components:
             - neighborTemplateActivate
             fullConfiguration: true
             networkInterconnectId: 101
-          updatedTimestamp: 2026-12-02T10:18:33.15Z
+          updatedTimestamp: 2026-12-03T14:32:12.737Z
           deployId: 123
           revision: "1"
           name: Primary DCI EVPN Interconnect
@@ -120820,7 +120913,7 @@ components:
       example:
         interconnectId: 2
         fabricId: 2
-        createdTimestamp: 2026-12-02T10:18:33.153Z
+        createdTimestamp: 2026-12-03T14:32:12.741Z
         networkEquipmentId: 1
         links:
         - rel: self
@@ -120828,7 +120921,7 @@ components:
         - rel: self
           href: /api/v2/path/to/resource
         id: 1
-        updatedTimestamp: 2026-12-02T10:18:33.153Z
+        updatedTimestamp: 2026-12-03T14:32:12.741Z
         revision: "1"
         status: active
       properties:
@@ -120838,12 +120931,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:33.153Z
+          example: 2026-12-03T14:32:12.741Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:33.153Z
+          example: 2026-12-03T14:32:12.741Z
           format: date-time
           type: string
         links:
@@ -121254,7 +121347,7 @@ components:
         data:
         - interconnectId: 2
           fabricId: 2
-          createdTimestamp: 2026-12-02T10:18:33.153Z
+          createdTimestamp: 2026-12-03T14:32:12.741Z
           networkEquipmentId: 1
           links:
           - rel: self
@@ -121262,12 +121355,12 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 1
-          updatedTimestamp: 2026-12-02T10:18:33.153Z
+          updatedTimestamp: 2026-12-03T14:32:12.741Z
           revision: "1"
           status: active
         - interconnectId: 2
           fabricId: 2
-          createdTimestamp: 2026-12-02T10:18:33.153Z
+          createdTimestamp: 2026-12-03T14:32:12.741Z
           networkEquipmentId: 1
           links:
           - rel: self
@@ -121275,7 +121368,7 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 1
-          updatedTimestamp: 2026-12-02T10:18:33.153Z
+          updatedTimestamp: 2026-12-03T14:32:12.741Z
           revision: "1"
           status: active
         meta: ""
@@ -121324,7 +121417,7 @@ components:
       example:
         data:
         - transportId: 123
-          createdTimestamp: 2026-12-02T10:18:32.966Z
+          createdTimestamp: 2026-12-03T14:32:12.487Z
           externalId: DC1-VXLAN
           description: This network fabric is used for corporate office connectivity.
           fabricConfiguration:
@@ -121367,7 +121460,7 @@ components:
             configurationPreview: configurationPreview
             networkDeviceConfigurationTemplateType: link_aggregation
             networkFabricLinkId: 101
-          updatedTimestamp: 2026-12-02T10:18:32.966Z
+          updatedTimestamp: 2026-12-03T14:32:12.487Z
           deployId: 123
           customVariables: "{}"
           revision: "1"
@@ -121580,7 +121673,7 @@ components:
           id: "1"
           status: draft
         - transportId: 123
-          createdTimestamp: 2026-12-02T10:18:32.966Z
+          createdTimestamp: 2026-12-03T14:32:12.487Z
           externalId: DC1-VXLAN
           description: This network fabric is used for corporate office connectivity.
           fabricConfiguration:
@@ -121623,7 +121716,7 @@ components:
             configurationPreview: configurationPreview
             networkDeviceConfigurationTemplateType: link_aggregation
             networkFabricLinkId: 101
-          updatedTimestamp: 2026-12-02T10:18:32.966Z
+          updatedTimestamp: 2026-12-03T14:32:12.487Z
           deployId: 123
           customVariables: "{}"
           revision: "1"
@@ -122057,8 +122150,8 @@ components:
       type: object
     NetworkFabricBGPSession:
       example:
-        createdTimestamp: 2026-12-02T10:18:32.971Z
-        updatedTimestamp: 2026-12-02T10:18:32.971Z
+        createdTimestamp: 2026-12-03T14:32:12.493Z
+        updatedTimestamp: 2026-12-03T14:32:12.493Z
         customVariables: "{}"
         revision: "1"
         networkFabricLinkAggregationId: 1
@@ -122079,12 +122172,12 @@ components:
       properties:
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:32.971Z
+          example: 2026-12-03T14:32:12.493Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:32.971Z
+          example: 2026-12-03T14:32:12.493Z
           format: date-time
           type: string
         revision:
@@ -122169,12 +122262,12 @@ components:
       type: object
     NetworkFabricLinkAggregation:
       example:
-        createdTimestamp: 2026-12-02T10:18:32.985Z
+        createdTimestamp: 2026-12-03T14:32:12.501Z
         networkFabricLinks:
         - networkDeviceBInterfaceId: 2
-          createdTimestamp: 2026-12-02T10:18:32.973Z
+          createdTimestamp: 2026-12-03T14:32:12.496Z
           source: lldp
-          updatedTimestamp: 2026-12-02T10:18:32.974Z
+          updatedTimestamp: 2026-12-03T14:32:12.496Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkAggregationId: 1
@@ -122195,9 +122288,9 @@ components:
           config: ""
           status: draft
         - networkDeviceBInterfaceId: 2
-          createdTimestamp: 2026-12-02T10:18:32.973Z
+          createdTimestamp: 2026-12-03T14:32:12.496Z
           source: lldp
-          updatedTimestamp: 2026-12-02T10:18:32.974Z
+          updatedTimestamp: 2026-12-03T14:32:12.496Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkAggregationId: 1
@@ -122219,7 +122312,7 @@ components:
           status: draft
         mlagDomainIdentifier: MLAG-Domain-1 or 123
         type: lag
-        updatedTimestamp: 2026-12-02T10:18:32.985Z
+        updatedTimestamp: 2026-12-03T14:32:12.501Z
         customVariables: "{}"
         revision: "1"
         networkFabricLinkConfigs:
@@ -122247,12 +122340,12 @@ components:
       properties:
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:32.985Z
+          example: 2026-12-03T14:32:12.501Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:32.985Z
+          example: 2026-12-03T14:32:12.501Z
           format: date-time
           type: string
         revision:
@@ -122374,9 +122467,9 @@ components:
     NetworkFabricLink:
       example:
         networkDeviceBInterfaceId: 2
-        createdTimestamp: 2026-12-02T10:18:32.973Z
+        createdTimestamp: 2026-12-03T14:32:12.496Z
         source: lldp
-        updatedTimestamp: 2026-12-02T10:18:32.974Z
+        updatedTimestamp: 2026-12-03T14:32:12.496Z
         customVariables: "{}"
         revision: "1"
         networkFabricLinkAggregationId: 1
@@ -122399,12 +122492,12 @@ components:
       properties:
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:32.973Z
+          example: 2026-12-03T14:32:12.496Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:32.974Z
+          example: 2026-12-03T14:32:12.496Z
           format: date-time
           type: string
         revision:
@@ -122511,9 +122604,9 @@ components:
       example:
         data:
         - networkDeviceBInterfaceId: 2
-          createdTimestamp: 2026-12-02T10:18:32.973Z
+          createdTimestamp: 2026-12-03T14:32:12.496Z
           source: lldp
-          updatedTimestamp: 2026-12-02T10:18:32.974Z
+          updatedTimestamp: 2026-12-03T14:32:12.496Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkAggregationId: 1
@@ -122534,9 +122627,9 @@ components:
           config: ""
           status: draft
         - networkDeviceBInterfaceId: 2
-          createdTimestamp: 2026-12-02T10:18:32.973Z
+          createdTimestamp: 2026-12-03T14:32:12.496Z
           source: lldp
-          updatedTimestamp: 2026-12-02T10:18:32.974Z
+          updatedTimestamp: 2026-12-03T14:32:12.496Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkAggregationId: 1
@@ -122645,12 +122738,12 @@ components:
     NetworkFabricLinkAggregationPaginatedList:
       example:
         data:
-        - createdTimestamp: 2026-12-02T10:18:32.985Z
+        - createdTimestamp: 2026-12-03T14:32:12.501Z
           networkFabricLinks:
           - networkDeviceBInterfaceId: 2
-            createdTimestamp: 2026-12-02T10:18:32.973Z
+            createdTimestamp: 2026-12-03T14:32:12.496Z
             source: lldp
-            updatedTimestamp: 2026-12-02T10:18:32.974Z
+            updatedTimestamp: 2026-12-03T14:32:12.496Z
             customVariables: "{}"
             revision: "1"
             networkFabricLinkAggregationId: 1
@@ -122671,9 +122764,9 @@ components:
             config: ""
             status: draft
           - networkDeviceBInterfaceId: 2
-            createdTimestamp: 2026-12-02T10:18:32.973Z
+            createdTimestamp: 2026-12-03T14:32:12.496Z
             source: lldp
-            updatedTimestamp: 2026-12-02T10:18:32.974Z
+            updatedTimestamp: 2026-12-03T14:32:12.496Z
             customVariables: "{}"
             revision: "1"
             networkFabricLinkAggregationId: 1
@@ -122695,7 +122788,7 @@ components:
             status: draft
           mlagDomainIdentifier: MLAG-Domain-1 or 123
           type: lag
-          updatedTimestamp: 2026-12-02T10:18:32.985Z
+          updatedTimestamp: 2026-12-03T14:32:12.501Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkConfigs:
@@ -122720,12 +122813,12 @@ components:
             href: /api/v2/path/to/resource
           id: 1
           status: draft
-        - createdTimestamp: 2026-12-02T10:18:32.985Z
+        - createdTimestamp: 2026-12-03T14:32:12.501Z
           networkFabricLinks:
           - networkDeviceBInterfaceId: 2
-            createdTimestamp: 2026-12-02T10:18:32.973Z
+            createdTimestamp: 2026-12-03T14:32:12.496Z
             source: lldp
-            updatedTimestamp: 2026-12-02T10:18:32.974Z
+            updatedTimestamp: 2026-12-03T14:32:12.496Z
             customVariables: "{}"
             revision: "1"
             networkFabricLinkAggregationId: 1
@@ -122746,9 +122839,9 @@ components:
             config: ""
             status: draft
           - networkDeviceBInterfaceId: 2
-            createdTimestamp: 2026-12-02T10:18:32.973Z
+            createdTimestamp: 2026-12-03T14:32:12.496Z
             source: lldp
-            updatedTimestamp: 2026-12-02T10:18:32.974Z
+            updatedTimestamp: 2026-12-03T14:32:12.496Z
             customVariables: "{}"
             revision: "1"
             networkFabricLinkAggregationId: 1
@@ -122770,7 +122863,7 @@ components:
             status: draft
           mlagDomainIdentifier: MLAG-Domain-1 or 123
           type: lag
-          updatedTimestamp: 2026-12-02T10:18:32.985Z
+          updatedTimestamp: 2026-12-03T14:32:12.501Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkConfigs:
@@ -122896,8 +122989,8 @@ components:
     NetworkFabricBGPSessionPaginatedList:
       example:
         data:
-        - createdTimestamp: 2026-12-02T10:18:32.971Z
-          updatedTimestamp: 2026-12-02T10:18:32.971Z
+        - createdTimestamp: 2026-12-03T14:32:12.493Z
+          updatedTimestamp: 2026-12-03T14:32:12.493Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkAggregationId: 1
@@ -122915,8 +123008,8 @@ components:
           bgpNumbering: inherited
           networkFabricLinkId: 1
           status: draft
-        - createdTimestamp: 2026-12-02T10:18:32.971Z
-          updatedTimestamp: 2026-12-02T10:18:32.971Z
+        - createdTimestamp: 2026-12-03T14:32:12.493Z
+          updatedTimestamp: 2026-12-03T14:32:12.493Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkAggregationId: 1
@@ -128309,7 +128402,7 @@ components:
       example:
         settings: ""
         isDefault: true
-        createdTimestamp: 2026-12-02T10:18:33.808Z
+        createdTimestamp: 2026-12-03T14:32:13.332Z
         name: name
         links:
         - rel: self
@@ -128317,17 +128410,17 @@ components:
         - rel: self
           href: /api/v2/path/to/resource
         id: 0
-        updatedTimestamp: 2026-12-02T10:18:33.808Z
+        updatedTimestamp: 2026-12-03T14:32:13.332Z
         revision: "1"
       properties:
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:33.808Z
+          example: 2026-12-03T14:32:13.332Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:33.808Z
+          example: 2026-12-03T14:32:13.332Z
           format: date-time
           type: string
         revision:
@@ -128368,7 +128461,7 @@ components:
         data:
         - settings: ""
           isDefault: true
-          createdTimestamp: 2026-12-02T10:18:33.808Z
+          createdTimestamp: 2026-12-03T14:32:13.332Z
           name: name
           links:
           - rel: self
@@ -128376,11 +128469,11 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 0
-          updatedTimestamp: 2026-12-02T10:18:33.808Z
+          updatedTimestamp: 2026-12-03T14:32:13.332Z
           revision: "1"
         - settings: ""
           isDefault: true
-          createdTimestamp: 2026-12-02T10:18:33.808Z
+          createdTimestamp: 2026-12-03T14:32:13.332Z
           name: name
           links:
           - rel: self
@@ -128388,7 +128481,7 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 0
-          updatedTimestamp: 2026-12-02T10:18:33.808Z
+          updatedTimestamp: 2026-12-03T14:32:13.332Z
           revision: "1"
         meta: ""
         links: ""
@@ -130539,10 +130632,10 @@ components:
         logicalNetworkId: logicalNetworkId
         sourceAddress: 192.168.1.0/24
         destinationAddress: 192.168.1.0/24
-        createdTimestamp: 2026-12-02T10:18:33.143Z
+        createdTimestamp: 2026-12-03T14:32:12.726Z
         destinationMac: 00:11:22:33:44:55
         enforcementPoint: svi
-        updatedTimestamp: 2026-12-02T10:18:33.143Z
+        updatedTimestamp: 2026-12-03T14:32:12.726Z
         sourceMac: 00:11:22:33:44:55
         sequence: 1
         endpointGroupId: endpointGroupId
@@ -130616,12 +130709,12 @@ components:
           example: svi
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:33.143Z
+          example: 2026-12-03T14:32:12.726Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:33.143Z
+          example: 2026-12-03T14:32:12.726Z
           format: date-time
           type: string
         links:
@@ -135998,10 +136091,10 @@ components:
       type: object
     ServerDriftHistory:
       example:
-        acknowledgeTimestamp: 2026-12-02T10:18:32.882Z
+        acknowledgeTimestamp: 2026-12-03T14:32:12.383Z
         snapshotId: snapshotId
         configurationDrift: configurationDrift
-        createdTimestamp: 2026-12-02T10:18:32.882Z
+        createdTimestamp: 2026-12-03T14:32:12.383Z
         acknowledgedBy: 1
         links:
         - rel: self
@@ -136030,7 +136123,7 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:32.882Z
+          example: 2026-12-03T14:32:12.383Z
           format: date-time
           type: string
         acknowledgedBy:
@@ -136039,7 +136132,7 @@ components:
           type: integer
         acknowledgeTimestamp:
           description: Timestamp when the drift was acknowledge by an admin
-          example: 2026-12-02T10:18:32.882Z
+          example: 2026-12-03T14:32:12.383Z
           format: date-time
           type: string
         links:
@@ -136057,10 +136150,10 @@ components:
     ServerDriftHistoryPaginatedList:
       example:
         data:
-        - acknowledgeTimestamp: 2026-12-02T10:18:32.882Z
+        - acknowledgeTimestamp: 2026-12-03T14:32:12.383Z
           snapshotId: snapshotId
           configurationDrift: configurationDrift
-          createdTimestamp: 2026-12-02T10:18:32.882Z
+          createdTimestamp: 2026-12-03T14:32:12.383Z
           acknowledgedBy: 1
           links:
           - rel: self
@@ -136069,10 +136162,10 @@ components:
             href: /api/v2/path/to/resource
           id: 0
           serverId: 6
-        - acknowledgeTimestamp: 2026-12-02T10:18:32.882Z
+        - acknowledgeTimestamp: 2026-12-03T14:32:12.383Z
           snapshotId: snapshotId
           configurationDrift: configurationDrift
-          createdTimestamp: 2026-12-02T10:18:32.882Z
+          createdTimestamp: 2026-12-03T14:32:12.383Z
           acknowledgedBy: 1
           links:
           - rel: self
@@ -138145,7 +138238,7 @@ components:
         macAddress: 00:1A:2B:3C:4D:5E
         networkDeviceId: 12
         networkDeviceInterfaceId: 1
-        createdTimestamp: 2026-12-02T10:18:33.133Z
+        createdTimestamp: 2026-12-03T14:32:12.712Z
         networkDeviceInterfaceName: eth0
         links:
         - rel: self
@@ -138153,7 +138246,7 @@ components:
         - rel: self
           href: /api/v2/path/to/resource
         id: 1
-        updatedTimestamp: 2026-12-02T10:18:33.133Z
+        updatedTimestamp: 2026-12-03T14:32:12.712Z
         revision: "1"
       properties:
         id:
@@ -138185,12 +138278,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:33.133Z
+          example: 2026-12-03T14:32:12.712Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:33.133Z
+          example: 2026-12-03T14:32:12.712Z
           format: date-time
           type: string
         links:
@@ -138238,7 +138331,7 @@ components:
       type: object
     Endpoint:
       example:
-        createdTimestamp: 2026-12-02T10:18:33.136Z
+        createdTimestamp: 2026-12-03T14:32:12.715Z
         name: Server 1
         externalId: ext-12345
         siteId: 0
@@ -138249,7 +138342,7 @@ components:
           href: /api/v2/path/to/resource
         id: "1"
         label: lan-finance-1
-        updatedTimestamp: 2026-12-02T10:18:33.136Z
+        updatedTimestamp: 2026-12-03T14:32:12.716Z
         revision: "1"
         allocationInfo: ""
       properties:
@@ -138284,12 +138377,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-02T10:18:33.136Z
+          example: 2026-12-03T14:32:12.715Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-02T10:18:33.136Z
+          example: 2026-12-03T14:32:12.716Z
           format: date-time
           type: string
         allocationInfo:
@@ -138313,7 +138406,7 @@ components:
     EndpointPaginatedList:
       example:
         data:
-        - createdTimestamp: 2026-12-02T10:18:33.136Z
+        - createdTimestamp: 2026-12-03T14:32:12.715Z
           name: Server 1
           externalId: ext-12345
           siteId: 0
@@ -138324,10 +138417,10 @@ components:
             href: /api/v2/path/to/resource
           id: "1"
           label: lan-finance-1
-          updatedTimestamp: 2026-12-02T10:18:33.136Z
+          updatedTimestamp: 2026-12-03T14:32:12.716Z
           revision: "1"
           allocationInfo: ""
-        - createdTimestamp: 2026-12-02T10:18:33.136Z
+        - createdTimestamp: 2026-12-03T14:32:12.715Z
           name: Server 1
           externalId: ext-12345
           siteId: 0
@@ -138338,7 +138431,7 @@ components:
             href: /api/v2/path/to/resource
           id: "1"
           label: lan-finance-1
-          updatedTimestamp: 2026-12-02T10:18:33.136Z
+          updatedTimestamp: 2026-12-03T14:32:12.716Z
           revision: "1"
           allocationInfo: ""
         meta: ""
@@ -138553,7 +138646,7 @@ components:
         - macAddress: 00:1A:2B:3C:4D:5E
           networkDeviceId: 12
           networkDeviceInterfaceId: 1
-          createdTimestamp: 2026-12-02T10:18:33.133Z
+          createdTimestamp: 2026-12-03T14:32:12.712Z
           networkDeviceInterfaceName: eth0
           links:
           - rel: self
@@ -138561,12 +138654,12 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 1
-          updatedTimestamp: 2026-12-02T10:18:33.133Z
+          updatedTimestamp: 2026-12-03T14:32:12.712Z
           revision: "1"
         - macAddress: 00:1A:2B:3C:4D:5E
           networkDeviceId: 12
           networkDeviceInterfaceId: 1
-          createdTimestamp: 2026-12-02T10:18:33.133Z
+          createdTimestamp: 2026-12-03T14:32:12.712Z
           networkDeviceInterfaceName: eth0
           links:
           - rel: self
@@ -138574,7 +138667,7 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 1
-          updatedTimestamp: 2026-12-02T10:18:33.133Z
+          updatedTimestamp: 2026-12-03T14:32:12.712Z
           revision: "1"
         meta: ""
         links: ""
@@ -153885,6 +153978,7 @@ components:
       - $ref: "#/components/schemas/GatewayConfiguration"
       - $ref: "#/components/schemas/ImageBuilderConfiguration"
       - $ref: "#/components/schemas/InventoryConfiguration"
+      - $ref: "#/components/schemas/OrchestratorConfiguration"
     CreateVlanAllocationStrategy:
       discriminator:
         mapping:

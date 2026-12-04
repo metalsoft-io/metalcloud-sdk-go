@@ -13,6 +13,7 @@ package sdk
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the VendorSupportedDevice type satisfies the MappedNullable interface at compile time
@@ -20,6 +21,10 @@ var _ MappedNullable = &VendorSupportedDevice{}
 
 // VendorSupportedDevice struct for VendorSupportedDevice
 type VendorSupportedDevice struct {
+	// Vendor device id of the device, e.g. Dell device id
+	Id string `json:"id"`
+	// Model name of the device, e.g. R240 (Dell)
+	Model string `json:"model"`
 	// PCI ids of the device (Dell PCIInfo, HPE PCI target)
 	Pci *PciIds `json:"pci,omitempty"`
 	// HPE device class UUID of the package
@@ -33,8 +38,10 @@ type _VendorSupportedDevice VendorSupportedDevice
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVendorSupportedDevice() *VendorSupportedDevice {
+func NewVendorSupportedDevice(id string, model string) *VendorSupportedDevice {
 	this := VendorSupportedDevice{}
+	this.Id = id
+	this.Model = model
 	return &this
 }
 
@@ -44,6 +51,54 @@ func NewVendorSupportedDevice() *VendorSupportedDevice {
 func NewVendorSupportedDeviceWithDefaults() *VendorSupportedDevice {
 	this := VendorSupportedDevice{}
 	return &this
+}
+
+// GetId returns the Id field value
+func (o *VendorSupportedDevice) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *VendorSupportedDevice) GetIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *VendorSupportedDevice) SetId(v string) {
+	o.Id = v
+}
+
+// GetModel returns the Model field value
+func (o *VendorSupportedDevice) GetModel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Model
+}
+
+// GetModelOk returns a tuple with the Model field value
+// and a boolean to check if the value has been set.
+func (o *VendorSupportedDevice) GetModelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Model, true
+}
+
+// SetModel sets field value
+func (o *VendorSupportedDevice) SetModel(v string) {
+	o.Model = v
 }
 
 // GetPci returns the Pci field value if set, zero value otherwise.
@@ -120,6 +175,8 @@ func (o VendorSupportedDevice) MarshalJSON() ([]byte, error) {
 
 func (o VendorSupportedDevice) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["id"] = o.Id
+	toSerialize["model"] = o.Model
 	if !IsNil(o.Pci) {
 		toSerialize["pci"] = o.Pci
 	}
@@ -135,6 +192,28 @@ func (o VendorSupportedDevice) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *VendorSupportedDevice) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"id",
+		"model",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varVendorSupportedDevice := _VendorSupportedDevice{}
 
 	err = json.Unmarshal(data, &varVendorSupportedDevice)
@@ -148,6 +227,8 @@ func (o *VendorSupportedDevice) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "model")
 		delete(additionalProperties, "pci")
 		delete(additionalProperties, "deviceClass")
 		o.AdditionalProperties = additionalProperties

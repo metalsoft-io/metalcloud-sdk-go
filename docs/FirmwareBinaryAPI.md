@@ -33,7 +33,7 @@ import (
 )
 
 func main() {
-	createFirmwareBinary := *openapiclient.NewCreateFirmwareBinary(int64(46), "https://downloads.dell.com/xxxxx", "Test", true, "critical", []openapiclient.VendorSupportedDevice{*openapiclient.NewVendorSupportedDevice()}, []openapiclient.ServerFirmwareBinaryVendorSupportedSystems{*openapiclient.NewServerFirmwareBinaryVendorSupportedSystems()}) // CreateFirmwareBinary | 
+	createFirmwareBinary := *openapiclient.NewCreateFirmwareBinary(int64(46), "https://downloads.dell.com/xxxxx", "Test", true, "critical", []openapiclient.VendorSupportedDevice{*openapiclient.NewVendorSupportedDevice("SYS-821GE-TNHR", "R240")}, []openapiclient.ServerFirmwareBinaryVendorSupportedSystems{*openapiclient.NewServerFirmwareBinaryVendorSupportedSystems()}) // CreateFirmwareBinary | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -336,7 +336,7 @@ import (
 
 func main() {
 	firmwareBinaryId := int64(789) // int64 | The firmware binary id
-	createFirmwareBinary := *openapiclient.NewCreateFirmwareBinary(int64(46), "https://downloads.dell.com/xxxxx", "Test", true, "critical", []openapiclient.VendorSupportedDevice{*openapiclient.NewVendorSupportedDevice()}, []openapiclient.ServerFirmwareBinaryVendorSupportedSystems{*openapiclient.NewServerFirmwareBinaryVendorSupportedSystems()}) // CreateFirmwareBinary | 
+	createFirmwareBinary := *openapiclient.NewCreateFirmwareBinary(int64(46), "https://downloads.dell.com/xxxxx", "Test", true, "critical", []openapiclient.VendorSupportedDevice{*openapiclient.NewVendorSupportedDevice("SYS-821GE-TNHR", "R240")}, []openapiclient.ServerFirmwareBinaryVendorSupportedSystems{*openapiclient.NewServerFirmwareBinaryVendorSupportedSystems()}) // CreateFirmwareBinary | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
