@@ -483,6 +483,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/DhcpReservationPaginatedList"
           description: The list of DHCP reservations
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -1029,6 +1031,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/AccountPaginatedList"
           description: The list of accounts
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -1687,6 +1691,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/UserPaginatedList"
           description: The list of all users for the specified account
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -6286,6 +6292,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/CustomIsoPaginatedList"
           description: Retrieves a list of Custom Isos.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -6870,6 +6878,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/DeviceAuthProviderPaginatedList"
           description: Returns a paginated list of device auth providers.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -7399,6 +7409,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/DNSRecordSetPaginatedList"
           description: Returns list of DNS RecordSets
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -7726,6 +7738,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/DNSZonePaginatedList"
           description: Returns a list of all DNS Zones
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -8230,6 +8244,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/DNSRecordSetPaginatedList"
           description: Returns a list of DNS RecordSets in the DNS zone
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -8446,6 +8462,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/EmailTemplateList"
           description: Retrieves a list of Email Templates.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -9013,6 +9031,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/EventPaginatedList"
           description: Retrieves a list of Events.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -9225,6 +9245,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/SystemMonitorList"
           description: ""
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -9468,6 +9490,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/SystemMonitorAlertList"
           description: ""
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -9953,6 +9977,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ExtensionInstancePaginatedList"
           description: The list of extension instances
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -10305,6 +10331,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ExtensionPaginatedList"
           description: The list of the available extensions
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -12128,6 +12156,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/FirmwareBaselinePaginatedList"
           description: The list of Firmware Baselines
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -12931,6 +12961,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/FirmwareBinaryPaginatedList"
           description: The list of Firmware Binaries
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -13642,6 +13674,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/FirmwareCatalogPaginatedList"
           description: The list of Firmware Catalogs
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -14211,6 +14245,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/InfrastructurePaginatedList"
           description: Returns list of all infrastructures
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -15130,6 +15166,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ServerInstanceGroupPaginatedList"
           description: The list of Server Instance Groups
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -15602,6 +15640,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ServerInstancePaginatedList"
           description: The list of Server Instances
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -16011,6 +16051,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/EndpointInstanceGroupPaginatedList"
           description: The list of Endpoint Instance Groups
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -16375,6 +16417,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/EndpointInstancePaginatedList"
           description: The list of Endpoint Instances
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -19803,6 +19847,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedLogicalNetworkProfileList"
           description: Retrieves a list of Logical Network Profiles.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -20147,6 +20193,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedVlanAllocationStrategy"
           description: Retrieves a list of Vlan allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -20533,6 +20581,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedVniAllocationStrategy"
           description: Retrieves a list of Vni allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -20919,6 +20969,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedPkeyAllocationStrategy"
           description: Retrieves a list of Pkey allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -21305,6 +21357,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedIpv4SubnetAllocationStrategy"
           description: Retrieves a list of Ipv4 Subnet allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -21691,6 +21745,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedIpv6SubnetAllocationStrategy"
           description: Retrieves a list of Ipv6 Subnet allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -22077,6 +22133,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedZoneAllocationStrategy"
           description: Retrieves a list of Zone allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -22685,6 +22743,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedLogicalNetworkList"
           description: Retrieves a list of Logical Networks.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -23319,6 +23379,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ExternalConnectionPaginatedList"
           description: The list of external connections
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -23593,6 +23655,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ExternalConnectionLogicalNetworkPaginatedList"
           description: The list of external connection logical networks
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -24103,6 +24167,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/LogicalNetworkInterconnectPaginatedList"
           description: The list of logical network interconnects
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -24291,6 +24357,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedVlanAllocationStrategy"
           description: Retrieves a list of Vlan allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -24683,6 +24751,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedVniAllocationStrategy"
           description: Retrieves a list of Vni allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -25075,6 +25145,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedPkeyAllocationStrategy"
           description: Retrieves a list of Pkey allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -25467,6 +25539,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedIpv4SubnetAllocationStrategy"
           description: Retrieves a list of Ipv4 Subnet allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -25859,6 +25933,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedIpv6SubnetAllocationStrategy"
           description: Retrieves a list of Ipv6 Subnet allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -26251,6 +26327,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedZoneAllocationStrategy"
           description: Retrieves a list of Zone allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -26918,6 +26996,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/LogicalNetworkInterconnectPaginatedList"
           description: Returns list of all logical network interconnects with pagination
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -27477,6 +27557,8 @@ paths:
                 $ref: "#/components/schemas/LogicalNetworkInterconnectLogicalNetworkPaginatedList"
           description: Returns list of all logical network links in the logical network
             interconnect
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -27833,6 +27915,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/NetworkDeviceVendorsPaginatedList"
           description: Returns paginated Network Device Vendors
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -29339,6 +29423,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/NetworkDevicePaginatedList"
           description: Returns paginated Network Devices
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -29762,6 +29848,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/NetworkDeviceInterfaceVirtualFunctionsPaginatedList"
           description: Paginated list of virtual functions
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -30740,6 +30828,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/NetworkDeviceInterfacesPaginatedList"
           description: Paginated list of ports
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -31117,6 +31207,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/NetworkDeviceInterfaceVirtualFunctionsPaginatedList"
           description: Paginated list of virtual functions
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -31914,6 +32006,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/NetworkDeviceDriftHistoryPaginatedList"
           description: Paginated list of drift history
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -33171,6 +33265,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/NetworkDeviceControllerPaginatedList"
           description: Returns paginated Network Device Controllers
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -33768,6 +33864,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/NetworkEndpointGroupPaginatedList"
           description: List of all network endpoint groups
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -34507,6 +34605,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/NetworkFabricInterconnectPaginatedList"
           description: Returns list of all network fabric interconnects with pagination
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -35317,6 +35417,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/NetworkFabricInterconnectLinksPaginatedList"
           description: Returns list of all network fabric links in the interconnect
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -35934,6 +36036,8 @@ paths:
                 $ref: "#/components/schemas/NetworkFabricPaginatedList"
           description: Returns list of available network fabrics that can be added
             to this interconnect
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -36359,6 +36463,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/NetworkFabricPaginatedList"
           description: List of all network fabrics
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -37567,6 +37673,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/NetworkDevicePaginatedList"
           description: Returns paginated Network Devices associated to the fabric.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -38116,6 +38224,8 @@ paths:
                 $ref: "#/components/schemas/NetworkFabricLinkPaginatedList"
           description: Returns paginated Network Fabric Links associated with the
             fabric.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -38557,6 +38667,8 @@ paths:
                 $ref: "#/components/schemas/NetworkFabricLinkAggregationPaginatedList"
           description: Returns paginated Network Fabric Link Aggregations associated
             with the fabric.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -39100,6 +39212,8 @@ paths:
                 $ref: "#/components/schemas/NetworkFabricBGPSessionPaginatedList"
           description: Returns paginated Network Fabric BGP Sessions associated with
             the fabric.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -39654,6 +39768,8 @@ paths:
                 $ref: "#/components/schemas/NetworkFabricInterconnectPaginatedList"
           description: Returns paginated network fabric interconnects associated with
             the network fabric.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -41292,6 +41408,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/QuotaProfilePaginatedList"
           description: The list of quota profiles
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -41584,6 +41702,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PermissionPaginatedList"
           description: The list of permissions
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -41826,6 +41946,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/RolePaginatedList"
           description: The list of roles
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -42318,6 +42440,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ResourcePoolPaginatedList"
           description: Returns list of all Resource Pools
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -43194,6 +43318,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedRouteDomainList"
           description: Retrieves a list of Route Domains.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -43660,6 +43786,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedVlanAllocationStrategy"
           description: Retrieves a list of L3 Vlan allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -44052,6 +44180,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedVniAllocationStrategy"
           description: Retrieves a list of L3 Vni allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -44444,6 +44574,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedVrfAllocationStrategy"
           description: Retrieves a list of Vrf allocation strategies.
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -47628,6 +47760,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ServerInstancePaginatedList"
           description: The list of Server Instances
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -47920,6 +48054,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ServerInstanceGroupInterfacePaginatedList"
           description: The interfaces of the specified Server Instance Group
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -48607,6 +48743,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ServerInstancePaginatedList"
           description: The list of Server Instances
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -49177,6 +49315,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ServerInstanceInterfacePaginatedList"
           description: The interfaces of the specified Server Instance
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -50443,13 +50583,13 @@ paths:
           type: array
         style: form
       - description: |-
-          Filter by instance.infrastructure.infrastructureId query param.
+          Filter by instance.infrastructureId query param.
 
-          **Format:** filter.instance.infrastructure.infrastructureId={$not}:OPERATION:VALUE
+          **Format:** filter.instance.infrastructureId={$not}:OPERATION:VALUE
 
 
 
-          **Example:** filter.instance.infrastructure.infrastructureId=$eq:John Doe
+          **Example:** filter.instance.infrastructureId=$eq:John Doe
 
           **Available Operations**
           - $eq
@@ -50459,7 +50599,7 @@ paths:
           - $or
         explode: true
         in: query
-        name: filter.instance.infrastructure.infrastructureId
+        name: filter.instance.infrastructureId
         required: false
         schema:
           items:
@@ -53002,10 +53142,12 @@ paths:
 
 
 
-          **Example:** filter.siteId=$eq:John Doe
+          **Example:** filter.siteId=$eq:John Doe&filter.siteId=$in:John Doe
 
           **Available Operations**
           - $eq
+
+          - $in
 
           - $and
 
@@ -53258,6 +53400,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/EndpointPaginatedList"
           description: The list of endpoints
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -53833,6 +53977,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/EndpointInterfacePaginatedList"
           description: The list of endpoint interfaces
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -54591,6 +54737,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/EndpointInstancePaginatedList"
           description: The list of Endpoint Instances
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -55125,6 +55273,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/EndpointInstancePaginatedList"
           description: The list of Endpoint Instances
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -56046,6 +56196,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ExternalConnectionPaginatedList"
           description: The list of external connections
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -56591,6 +56743,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ExternalConnectionInterfacePaginatedList"
           description: The list of externalConnection interfaces
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -57104,6 +57258,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ExternalConnectionLogicalNetworkPaginatedList"
           description: Returns list of all external connection logical networks
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -57535,6 +57691,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ExternalSystemPaginatedList"
           description: The list of external systems
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -62767,6 +62925,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/SubnetPaginatedList"
           description: The list of Subnets
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -63240,6 +63400,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedIpList"
           description: The list of Subnet IPs
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -63522,6 +63684,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaginatedIpRangeList"
           description: The list of Subnet IP Ranges
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -64537,6 +64701,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/TemplateAssetPaginatedList"
           description: The list of the available template assets
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -65741,6 +65907,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/UserPaginatedList"
           description: The list of users
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -68102,6 +68270,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/VMInstancePaginatedList"
           description: Returns list of all VM Instances on the infrastructure
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -69109,6 +69279,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/VMInstanceGroupPaginatedList"
           description: Returns list of all VM Instance Groups on the infrastructure
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -70165,6 +70337,8 @@ paths:
                 $ref: "#/components/schemas/VMInstanceGroupInterfacePaginatedList"
           description: Returns list of all VM Instance Group Interfaces on the VM
             Instance Group
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -77258,6 +77432,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ContainerInstancePaginatedList"
           description: Returns list of all Container Instances on the infrastructure
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -78268,6 +78444,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ContainerInstanceGroupPaginatedList"
           description: Returns list of all Container Instance Groups on the infrastructure
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -79328,6 +79506,8 @@ paths:
                 $ref: "#/components/schemas/ContainerInstanceGroupInterfacePaginatedList"
           description: Returns list of all Container Instance Group Interfaces on
             the Container Instance Group
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -81023,6 +81203,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/VariablePaginatedList"
           description: Returns a list of all variables
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -81343,6 +81525,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/SecretPaginatedList"
           description: Returns a list of all secrets
+        "400":
+          description: Bad request
         "401":
           description: Unauthorized
         "403":
@@ -84320,9 +84504,9 @@ components:
       example:
         configuration: configuration
         executionType: cli
-        createdTimestamp: 2026-12-03T14:32:12.512Z
+        createdTimestamp: 2026-12-14T09:43:53.375Z
         networkDevicePosition: all
-        updatedTimestamp: 2026-12-03T14:32:12.512Z
+        updatedTimestamp: 2026-12-14T09:43:53.375Z
         preparation: preparation
         bgpLinkConfiguration: disabled
         action: add-global-config
@@ -84427,12 +84611,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.512Z
+          example: 2026-12-14T09:43:53.375Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.512Z
+          example: 2026-12-14T09:43:53.375Z
           format: date-time
           type: string
         links:
@@ -84464,9 +84648,9 @@ components:
         data:
         - configuration: configuration
           executionType: cli
-          createdTimestamp: 2026-12-03T14:32:12.512Z
+          createdTimestamp: 2026-12-14T09:43:53.375Z
           networkDevicePosition: all
-          updatedTimestamp: 2026-12-03T14:32:12.512Z
+          updatedTimestamp: 2026-12-14T09:43:53.375Z
           preparation: preparation
           bgpLinkConfiguration: disabled
           action: add-global-config
@@ -84483,9 +84667,9 @@ components:
           bgpNumbering: numbered
         - configuration: configuration
           executionType: cli
-          createdTimestamp: 2026-12-03T14:32:12.512Z
+          createdTimestamp: 2026-12-14T09:43:53.375Z
           networkDevicePosition: all
-          updatedTimestamp: 2026-12-03T14:32:12.512Z
+          updatedTimestamp: 2026-12-14T09:43:53.375Z
           preparation: preparation
           bgpLinkConfiguration: disabled
           action: add-global-config
@@ -84742,9 +84926,9 @@ components:
         removeNeighbor: removeNeighbor
         removeGlobalConfig: removeGlobalConfig
         executionType: cli
-        createdTimestamp: 2026-12-03T14:32:12.519Z
+        createdTimestamp: 2026-12-14T09:43:53.381Z
         label: label
-        updatedTimestamp: 2026-12-03T14:32:12.519Z
+        updatedTimestamp: 2026-12-14T09:43:53.381Z
         revision: "1"
         addGlobalConfig: addGlobalConfig
         name: name
@@ -84793,12 +84977,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.519Z
+          example: 2026-12-14T09:43:53.381Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.519Z
+          example: 2026-12-14T09:43:53.381Z
           format: date-time
           type: string
         revision:
@@ -84830,9 +85014,9 @@ components:
         - removeNeighbor: removeNeighbor
           removeGlobalConfig: removeGlobalConfig
           executionType: cli
-          createdTimestamp: 2026-12-03T14:32:12.519Z
+          createdTimestamp: 2026-12-14T09:43:53.381Z
           label: label
-          updatedTimestamp: 2026-12-03T14:32:12.519Z
+          updatedTimestamp: 2026-12-14T09:43:53.381Z
           revision: "1"
           addGlobalConfig: addGlobalConfig
           name: name
@@ -84847,9 +85031,9 @@ components:
         - removeNeighbor: removeNeighbor
           removeGlobalConfig: removeGlobalConfig
           executionType: cli
-          createdTimestamp: 2026-12-03T14:32:12.519Z
+          createdTimestamp: 2026-12-14T09:43:53.381Z
           label: label
-          updatedTimestamp: 2026-12-03T14:32:12.519Z
+          updatedTimestamp: 2026-12-14T09:43:53.381Z
           revision: "1"
           addGlobalConfig: addGlobalConfig
           name: name
@@ -84985,7 +85169,7 @@ components:
         aggregationType: lag
         configuration: configuration
         executionType: cli
-        createdTimestamp: 2026-12-03T14:32:12.517Z
+        createdTimestamp: 2026-12-14T09:43:53.379Z
         action: create
         networkDeviceDriver: cisco_aci51
         links:
@@ -84995,7 +85179,7 @@ components:
           href: /api/v2/path/to/resource
         id: 0
         libraryLabel: libraryLabel
-        updatedTimestamp: 2026-12-03T14:32:12.517Z
+        updatedTimestamp: 2026-12-14T09:43:53.379Z
         preparation: preparation
       properties:
         action:
@@ -85051,12 +85235,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.517Z
+          example: 2026-12-14T09:43:53.379Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.517Z
+          example: 2026-12-14T09:43:53.379Z
           format: date-time
           type: string
         links:
@@ -85085,7 +85269,7 @@ components:
         - aggregationType: lag
           configuration: configuration
           executionType: cli
-          createdTimestamp: 2026-12-03T14:32:12.517Z
+          createdTimestamp: 2026-12-14T09:43:53.379Z
           action: create
           networkDeviceDriver: cisco_aci51
           links:
@@ -85095,12 +85279,12 @@ components:
             href: /api/v2/path/to/resource
           id: 0
           libraryLabel: libraryLabel
-          updatedTimestamp: 2026-12-03T14:32:12.517Z
+          updatedTimestamp: 2026-12-14T09:43:53.379Z
           preparation: preparation
         - aggregationType: lag
           configuration: configuration
           executionType: cli
-          createdTimestamp: 2026-12-03T14:32:12.517Z
+          createdTimestamp: 2026-12-14T09:43:53.379Z
           action: create
           networkDeviceDriver: cisco_aci51
           links:
@@ -85110,7 +85294,7 @@ components:
             href: /api/v2/path/to/resource
           id: 0
           libraryLabel: libraryLabel
-          updatedTimestamp: 2026-12-03T14:32:12.517Z
+          updatedTimestamp: 2026-12-14T09:43:53.379Z
           preparation: preparation
         meta: ""
         links: ""
@@ -85292,7 +85476,7 @@ components:
     DeviceConfigurationTemplate:
       example:
         executionType: cli
-        createdTimestamp: 2026-12-03T14:32:12.523Z
+        createdTimestamp: 2026-12-14T09:43:53.385Z
         deviceDriver: sonic_enterprise
         description: "Base hostname + interface MTU template, used during fabric deployment."
         customVariablesJson:
@@ -85302,7 +85486,7 @@ components:
           environment: production
           owner: fabric-team
         label: nvidia-spectrum-x-base
-        updatedTimestamp: 2026-12-03T14:32:12.523Z
+        updatedTimestamp: 2026-12-14T09:43:53.385Z
         tags:
         - nvidia
         - spectrum-x
@@ -85376,12 +85560,12 @@ components:
           type: array
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.523Z
+          example: 2026-12-14T09:43:53.385Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.523Z
+          example: 2026-12-14T09:43:53.385Z
           format: date-time
           type: string
         revision:
@@ -85410,7 +85594,7 @@ components:
       example:
         data:
         - executionType: cli
-          createdTimestamp: 2026-12-03T14:32:12.523Z
+          createdTimestamp: 2026-12-14T09:43:53.385Z
           deviceDriver: sonic_enterprise
           description: "Base hostname + interface MTU template, used during fabric\
             \ deployment."
@@ -85421,7 +85605,7 @@ components:
             environment: production
             owner: fabric-team
           label: nvidia-spectrum-x-base
-          updatedTimestamp: 2026-12-03T14:32:12.523Z
+          updatedTimestamp: 2026-12-14T09:43:53.385Z
           tags:
           - nvidia
           - spectrum-x
@@ -85435,7 +85619,7 @@ components:
             href: /api/v2/path/to/resource
           id: 0
         - executionType: cli
-          createdTimestamp: 2026-12-03T14:32:12.523Z
+          createdTimestamp: 2026-12-14T09:43:53.385Z
           deviceDriver: sonic_enterprise
           description: "Base hostname + interface MTU template, used during fabric\
             \ deployment."
@@ -85446,7 +85630,7 @@ components:
             environment: production
             owner: fabric-team
           label: nvidia-spectrum-x-base
-          updatedTimestamp: 2026-12-03T14:32:12.523Z
+          updatedTimestamp: 2026-12-14T09:43:53.385Z
           tags:
           - nvidia
           - spectrum-x
@@ -85728,12 +85912,12 @@ components:
         variables:
           mtu_override: 9000
         updatedBy: 42
-        createdTimestamp: 2026-12-03T14:32:12.529Z
+        createdTimestamp: 2026-12-14T09:43:53.39Z
         annotations:
           environment: production
           owner: fabric-team
         priority: 100
-        updatedTimestamp: 2026-12-03T14:32:12.529Z
+        updatedTimestamp: 2026-12-14T09:43:53.39Z
         tags:
         - canary
         - fabric-team
@@ -85834,12 +86018,12 @@ components:
           type: array
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.529Z
+          example: 2026-12-14T09:43:53.39Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.529Z
+          example: 2026-12-14T09:43:53.39Z
           format: date-time
           type: string
         revision:
@@ -85880,12 +86064,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-03T14:32:12.529Z
+          createdTimestamp: 2026-12-14T09:43:53.39Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-03T14:32:12.529Z
+          updatedTimestamp: 2026-12-14T09:43:53.39Z
           tags:
           - canary
           - fabric-team
@@ -85906,12 +86090,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-03T14:32:12.529Z
+          createdTimestamp: 2026-12-14T09:43:53.39Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-03T14:32:12.529Z
+          updatedTimestamp: 2026-12-14T09:43:53.39Z
           tags:
           - canary
           - fabric-team
@@ -86087,12 +86271,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-03T14:32:12.529Z
+          createdTimestamp: 2026-12-14T09:43:53.39Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-03T14:32:12.529Z
+          updatedTimestamp: 2026-12-14T09:43:53.39Z
           tags:
           - canary
           - fabric-team
@@ -86113,12 +86297,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-03T14:32:12.529Z
+          createdTimestamp: 2026-12-14T09:43:53.39Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-03T14:32:12.529Z
+          updatedTimestamp: 2026-12-14T09:43:53.39Z
           tags:
           - canary
           - fabric-team
@@ -86207,12 +86391,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-03T14:32:12.529Z
+          createdTimestamp: 2026-12-14T09:43:53.39Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-03T14:32:12.529Z
+          updatedTimestamp: 2026-12-14T09:43:53.39Z
           tags:
           - canary
           - fabric-team
@@ -86233,12 +86417,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-03T14:32:12.529Z
+          createdTimestamp: 2026-12-14T09:43:53.39Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-03T14:32:12.529Z
+          updatedTimestamp: 2026-12-14T09:43:53.39Z
           tags:
           - canary
           - fabric-team
@@ -86260,12 +86444,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-03T14:32:12.529Z
+          createdTimestamp: 2026-12-14T09:43:53.39Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-03T14:32:12.529Z
+          updatedTimestamp: 2026-12-14T09:43:53.39Z
           tags:
           - canary
           - fabric-team
@@ -86286,12 +86470,12 @@ components:
         - variables:
             mtu_override: 9000
           updatedBy: 42
-          createdTimestamp: 2026-12-03T14:32:12.529Z
+          createdTimestamp: 2026-12-14T09:43:53.39Z
           annotations:
             environment: production
             owner: fabric-team
           priority: 100
-          updatedTimestamp: 2026-12-03T14:32:12.529Z
+          updatedTimestamp: 2026-12-14T09:43:53.39Z
           tags:
           - canary
           - fabric-team
@@ -91129,6 +91313,60 @@ components:
             $ref: "#/components/schemas/ExtensionVariable"
           type: array
       type: object
+    NetworkDeviceInterconnectTemplateRecordSet:
+      properties:
+        local_id:
+          description: The database id of the local network equipment.
+          format: int64
+          type: integer
+        remote_id:
+          description: The database id of the remote network equipment.
+          format: int64
+          type: integer
+        local_asn:
+          description: The BGP ASN assigned for the local network equipment.
+          example: 65001
+          format: int64
+          maximum: 4294967294
+          minimum: 1
+          type: integer
+        remote_asn:
+          description: The BGP ASN assigned for the remote network equipment.
+          example: 65002
+          format: int64
+          maximum: 4294967294
+          minimum: 1
+          type: integer
+        local_loopback_ipv4:
+          description: The loopback IPv4 address of the local network equipment.
+          type: string
+        remote_loopback_ipv4:
+          description: The loopback IPv4 address of the remote network equipment.
+          type: string
+        local_vtep_ipv4:
+          description: The VTEP IPv4 address of the local network equipment.
+          type: string
+        remote_vtep_ipv4:
+          description: The VTEP IPv4 address of the remote network equipment.
+          type: string
+        local_vtep_external_ipv4:
+          description: The external VTEP IPv4 address of the local network equipment.
+          type: string
+        remote_vtep_external_ipv4:
+          description: The external VTEP IPv4 address of the remote network equipment.
+          type: string
+      required:
+      - local_asn
+      - local_id
+      - local_loopback_ipv4
+      - local_vtep_external_ipv4
+      - local_vtep_ipv4
+      - remote_asn
+      - remote_id
+      - remote_loopback_ipv4
+      - remote_vtep_external_ipv4
+      - remote_vtep_ipv4
+      type: object
     ServerMetricsInfo:
       example:
         UpperThresholdFatal: 1.4894159098541704
@@ -91214,18 +91452,21 @@ components:
           enum:
           - success
           - failed
+          - not_supported
           - unknown
           type: string
         raidControllersReset:
           enum:
           - success
           - failed
+          - not_supported
           - unknown
           type: string
         dpuRegistered:
           enum:
           - success
           - failed
+          - not_supported
           - unknown
           type: string
         interfacesPreservedFromPreviousRegistration:
@@ -91235,6 +91476,7 @@ components:
           enum:
           - success
           - failed
+          - not_supported
           - unknown
           type: string
         reasonsForFailure:
@@ -93040,60 +93282,6 @@ components:
       - local_switch_role
       - remote_switch_role
       type: object
-    NetworkDeviceInterconnectTemplateRecordSet:
-      properties:
-        local_id:
-          description: The database id of the local network equipment.
-          format: int64
-          type: integer
-        remote_id:
-          description: The database id of the remote network equipment.
-          format: int64
-          type: integer
-        local_asn:
-          description: The BGP ASN assigned for the local network equipment.
-          example: 65001
-          format: int64
-          maximum: 4294967294
-          minimum: 1
-          type: integer
-        remote_asn:
-          description: The BGP ASN assigned for the remote network equipment.
-          example: 65002
-          format: int64
-          maximum: 4294967294
-          minimum: 1
-          type: integer
-        local_loopback_ipv4:
-          description: The loopback IPv4 address of the local network equipment.
-          type: string
-        remote_loopback_ipv4:
-          description: The loopback IPv4 address of the remote network equipment.
-          type: string
-        local_vtep_ipv4:
-          description: The VTEP IPv4 address of the local network equipment.
-          type: string
-        remote_vtep_ipv4:
-          description: The VTEP IPv4 address of the remote network equipment.
-          type: string
-        local_vtep_external_ipv4:
-          description: The external VTEP IPv4 address of the local network equipment.
-          type: string
-        remote_vtep_external_ipv4:
-          description: The external VTEP IPv4 address of the remote network equipment.
-          type: string
-      required:
-      - local_asn
-      - local_id
-      - local_loopback_ipv4
-      - local_vtep_external_ipv4
-      - local_vtep_ipv4
-      - remote_asn
-      - remote_id
-      - remote_loopback_ipv4
-      - remote_vtep_external_ipv4
-      - remote_vtep_ipv4
-      type: object
     ExtensionInstanceRecordSet:
       properties: {}
       type: object
@@ -93379,9 +93567,10 @@ components:
           - $ref: "#/components/schemas/NetworkDeviceBGPConfigurationTemplateRecordSet"
           description: The Network Device BGP Configuration Template record set.
         networkDeviceInterconnectTemplateRecordSet:
-          allOf:
-          - $ref: "#/components/schemas/NetworkDeviceInterconnectTemplateRecordSet"
+          additionalProperties:
+            $ref: "#/components/schemas/NetworkDeviceInterconnectTemplateRecordSet"
           description: The Network Device Interconnect Template record set.
+          type: object
         serverInstanceGroupDNSRecordSet:
           description: The Instance Array DNS record set
           type: object
@@ -118130,11 +118319,11 @@ components:
       type: object
     NetworkDeviceDriftHistory:
       example:
-        acknowledgeTimestamp: 2026-12-03T14:32:12.323Z
+        acknowledgeTimestamp: 2026-12-14T09:43:53.221Z
         snapshotId: snapshotId
         configurationDrift: configurationDrift
         networkDeviceId: 6
-        createdTimestamp: 2026-12-03T14:32:12.323Z
+        createdTimestamp: 2026-12-14T09:43:53.22Z
         acknowledgedBy: 1
         links:
         - rel: self
@@ -118160,7 +118349,7 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.323Z
+          example: 2026-12-14T09:43:53.22Z
           format: date-time
           type: string
         acknowledgedBy:
@@ -118169,7 +118358,7 @@ components:
           type: integer
         acknowledgeTimestamp:
           description: Timestamp when the drift was acknowledge by an admin
-          example: 2026-12-03T14:32:12.323Z
+          example: 2026-12-14T09:43:53.221Z
           format: date-time
           type: string
         links:
@@ -118187,11 +118376,11 @@ components:
     NetworkDeviceDriftHistoryPaginatedList:
       example:
         data:
-        - acknowledgeTimestamp: 2026-12-03T14:32:12.323Z
+        - acknowledgeTimestamp: 2026-12-14T09:43:53.221Z
           snapshotId: snapshotId
           configurationDrift: configurationDrift
           networkDeviceId: 6
-          createdTimestamp: 2026-12-03T14:32:12.323Z
+          createdTimestamp: 2026-12-14T09:43:53.22Z
           acknowledgedBy: 1
           links:
           - rel: self
@@ -118199,11 +118388,11 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 0
-        - acknowledgeTimestamp: 2026-12-03T14:32:12.323Z
+        - acknowledgeTimestamp: 2026-12-14T09:43:53.221Z
           snapshotId: snapshotId
           configurationDrift: configurationDrift
           networkDeviceId: 6
-          createdTimestamp: 2026-12-03T14:32:12.323Z
+          createdTimestamp: 2026-12-14T09:43:53.22Z
           acknowledgedBy: 1
           links:
           - rel: self
@@ -118957,7 +119146,7 @@ components:
       type: object
     NetworkEndpointGroup:
       example:
-        createdTimestamp: 2026-12-03T14:32:12.719Z
+        createdTimestamp: 2026-12-14T09:43:53.546Z
         name: Default Network Endpoint Group
         siteId: 0
         links:
@@ -118966,7 +119155,7 @@ components:
         - rel: self
           href: /api/v2/path/to/resource
         id: "1"
-        updatedTimestamp: 2026-12-03T14:32:12.719Z
+        updatedTimestamp: 2026-12-14T09:43:53.546Z
         revision: "1"
       properties:
         siteId:
@@ -118983,12 +119172,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.719Z
+          example: 2026-12-14T09:43:53.546Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.719Z
+          example: 2026-12-14T09:43:53.546Z
           format: date-time
           type: string
         links:
@@ -119010,7 +119199,7 @@ components:
     NetworkEndpointGroupPaginatedList:
       example:
         data:
-        - createdTimestamp: 2026-12-03T14:32:12.719Z
+        - createdTimestamp: 2026-12-14T09:43:53.546Z
           name: Default Network Endpoint Group
           siteId: 0
           links:
@@ -119019,9 +119208,9 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: "1"
-          updatedTimestamp: 2026-12-03T14:32:12.719Z
+          updatedTimestamp: 2026-12-14T09:43:53.546Z
           revision: "1"
-        - createdTimestamp: 2026-12-03T14:32:12.719Z
+        - createdTimestamp: 2026-12-14T09:43:53.546Z
           name: Default Network Endpoint Group
           siteId: 0
           links:
@@ -119030,7 +119219,7 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: "1"
-          updatedTimestamp: 2026-12-03T14:32:12.719Z
+          updatedTimestamp: 2026-12-14T09:43:53.546Z
           revision: "1"
         meta: ""
         links: ""
@@ -119661,7 +119850,7 @@ components:
     NetworkFabric:
       example:
         transportId: 123
-        createdTimestamp: 2026-12-03T14:32:12.487Z
+        createdTimestamp: 2026-12-14T09:43:53.35Z
         externalId: DC1-VXLAN
         description: This network fabric is used for corporate office connectivity.
         fabricConfiguration:
@@ -119704,7 +119893,7 @@ components:
           configurationPreview: configurationPreview
           networkDeviceConfigurationTemplateType: link_aggregation
           networkFabricLinkId: 101
-        updatedTimestamp: 2026-12-03T14:32:12.487Z
+        updatedTimestamp: 2026-12-14T09:43:53.35Z
         deployId: 123
         customVariables: "{}"
         revision: "1"
@@ -119947,12 +120136,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.487Z
+          example: 2026-12-14T09:43:53.35Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.487Z
+          example: 2026-12-14T09:43:53.35Z
           format: date-time
           type: string
         links:
@@ -120007,7 +120196,7 @@ components:
       example:
         data:
         - transportId: 123
-          createdTimestamp: 2026-12-03T14:32:12.487Z
+          createdTimestamp: 2026-12-14T09:43:53.35Z
           externalId: DC1-VXLAN
           description: This network fabric is used for corporate office connectivity.
           fabricConfiguration:
@@ -120050,7 +120239,7 @@ components:
             configurationPreview: configurationPreview
             networkDeviceConfigurationTemplateType: link_aggregation
             networkFabricLinkId: 101
-          updatedTimestamp: 2026-12-03T14:32:12.487Z
+          updatedTimestamp: 2026-12-14T09:43:53.35Z
           deployId: 123
           customVariables: "{}"
           revision: "1"
@@ -120263,7 +120452,7 @@ components:
           id: "1"
           status: draft
         - transportId: 123
-          createdTimestamp: 2026-12-03T14:32:12.487Z
+          createdTimestamp: 2026-12-14T09:43:53.35Z
           externalId: DC1-VXLAN
           description: This network fabric is used for corporate office connectivity.
           fabricConfiguration:
@@ -120306,7 +120495,7 @@ components:
             configurationPreview: configurationPreview
             networkDeviceConfigurationTemplateType: link_aggregation
             networkFabricLinkId: 101
-          updatedTimestamp: 2026-12-03T14:32:12.487Z
+          updatedTimestamp: 2026-12-14T09:43:53.35Z
           deployId: 123
           customVariables: "{}"
           revision: "1"
@@ -120632,7 +120821,7 @@ components:
       example:
         interconnectType: dci-evpn
         transportId: 65534
-        createdTimestamp: 2026-12-03T14:32:12.737Z
+        createdTimestamp: 2026-12-14T09:43:53.559Z
         description: Data center interconnect using EVPN
         label: dci-evpn-interconnect-01
         deployPreview:
@@ -120672,7 +120861,7 @@ components:
           - neighborTemplateActivate
           fullConfiguration: true
           networkInterconnectId: 101
-        updatedTimestamp: 2026-12-03T14:32:12.737Z
+        updatedTimestamp: 2026-12-14T09:43:53.559Z
         deployId: 123
         revision: "1"
         name: Primary DCI EVPN Interconnect
@@ -120730,12 +120919,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.737Z
+          example: 2026-12-14T09:43:53.559Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.737Z
+          example: 2026-12-14T09:43:53.559Z
           format: date-time
           type: string
         links:
@@ -120775,7 +120964,7 @@ components:
         data:
         - interconnectType: dci-evpn
           transportId: 65534
-          createdTimestamp: 2026-12-03T14:32:12.737Z
+          createdTimestamp: 2026-12-14T09:43:53.559Z
           description: Data center interconnect using EVPN
           label: dci-evpn-interconnect-01
           deployPreview:
@@ -120815,7 +121004,7 @@ components:
             - neighborTemplateActivate
             fullConfiguration: true
             networkInterconnectId: 101
-          updatedTimestamp: 2026-12-03T14:32:12.737Z
+          updatedTimestamp: 2026-12-14T09:43:53.559Z
           deployId: 123
           revision: "1"
           name: Primary DCI EVPN Interconnect
@@ -120829,7 +121018,7 @@ components:
           status: draft
         - interconnectType: dci-evpn
           transportId: 65534
-          createdTimestamp: 2026-12-03T14:32:12.737Z
+          createdTimestamp: 2026-12-14T09:43:53.559Z
           description: Data center interconnect using EVPN
           label: dci-evpn-interconnect-01
           deployPreview:
@@ -120869,7 +121058,7 @@ components:
             - neighborTemplateActivate
             fullConfiguration: true
             networkInterconnectId: 101
-          updatedTimestamp: 2026-12-03T14:32:12.737Z
+          updatedTimestamp: 2026-12-14T09:43:53.559Z
           deployId: 123
           revision: "1"
           name: Primary DCI EVPN Interconnect
@@ -120913,7 +121102,7 @@ components:
       example:
         interconnectId: 2
         fabricId: 2
-        createdTimestamp: 2026-12-03T14:32:12.741Z
+        createdTimestamp: 2026-12-14T09:43:53.562Z
         networkEquipmentId: 1
         links:
         - rel: self
@@ -120921,7 +121110,7 @@ components:
         - rel: self
           href: /api/v2/path/to/resource
         id: 1
-        updatedTimestamp: 2026-12-03T14:32:12.741Z
+        updatedTimestamp: 2026-12-14T09:43:53.562Z
         revision: "1"
         status: active
       properties:
@@ -120931,12 +121120,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.741Z
+          example: 2026-12-14T09:43:53.562Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.741Z
+          example: 2026-12-14T09:43:53.562Z
           format: date-time
           type: string
         links:
@@ -121347,7 +121536,7 @@ components:
         data:
         - interconnectId: 2
           fabricId: 2
-          createdTimestamp: 2026-12-03T14:32:12.741Z
+          createdTimestamp: 2026-12-14T09:43:53.562Z
           networkEquipmentId: 1
           links:
           - rel: self
@@ -121355,12 +121544,12 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 1
-          updatedTimestamp: 2026-12-03T14:32:12.741Z
+          updatedTimestamp: 2026-12-14T09:43:53.562Z
           revision: "1"
           status: active
         - interconnectId: 2
           fabricId: 2
-          createdTimestamp: 2026-12-03T14:32:12.741Z
+          createdTimestamp: 2026-12-14T09:43:53.562Z
           networkEquipmentId: 1
           links:
           - rel: self
@@ -121368,7 +121557,7 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 1
-          updatedTimestamp: 2026-12-03T14:32:12.741Z
+          updatedTimestamp: 2026-12-14T09:43:53.562Z
           revision: "1"
           status: active
         meta: ""
@@ -121417,7 +121606,7 @@ components:
       example:
         data:
         - transportId: 123
-          createdTimestamp: 2026-12-03T14:32:12.487Z
+          createdTimestamp: 2026-12-14T09:43:53.35Z
           externalId: DC1-VXLAN
           description: This network fabric is used for corporate office connectivity.
           fabricConfiguration:
@@ -121460,7 +121649,7 @@ components:
             configurationPreview: configurationPreview
             networkDeviceConfigurationTemplateType: link_aggregation
             networkFabricLinkId: 101
-          updatedTimestamp: 2026-12-03T14:32:12.487Z
+          updatedTimestamp: 2026-12-14T09:43:53.35Z
           deployId: 123
           customVariables: "{}"
           revision: "1"
@@ -121673,7 +121862,7 @@ components:
           id: "1"
           status: draft
         - transportId: 123
-          createdTimestamp: 2026-12-03T14:32:12.487Z
+          createdTimestamp: 2026-12-14T09:43:53.35Z
           externalId: DC1-VXLAN
           description: This network fabric is used for corporate office connectivity.
           fabricConfiguration:
@@ -121716,7 +121905,7 @@ components:
             configurationPreview: configurationPreview
             networkDeviceConfigurationTemplateType: link_aggregation
             networkFabricLinkId: 101
-          updatedTimestamp: 2026-12-03T14:32:12.487Z
+          updatedTimestamp: 2026-12-14T09:43:53.35Z
           deployId: 123
           customVariables: "{}"
           revision: "1"
@@ -122150,8 +122339,8 @@ components:
       type: object
     NetworkFabricBGPSession:
       example:
-        createdTimestamp: 2026-12-03T14:32:12.493Z
-        updatedTimestamp: 2026-12-03T14:32:12.493Z
+        createdTimestamp: 2026-12-14T09:43:53.355Z
+        updatedTimestamp: 2026-12-14T09:43:53.355Z
         customVariables: "{}"
         revision: "1"
         networkFabricLinkAggregationId: 1
@@ -122172,12 +122361,12 @@ components:
       properties:
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.493Z
+          example: 2026-12-14T09:43:53.355Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.493Z
+          example: 2026-12-14T09:43:53.355Z
           format: date-time
           type: string
         revision:
@@ -122262,12 +122451,12 @@ components:
       type: object
     NetworkFabricLinkAggregation:
       example:
-        createdTimestamp: 2026-12-03T14:32:12.501Z
+        createdTimestamp: 2026-12-14T09:43:53.371Z
         networkFabricLinks:
         - networkDeviceBInterfaceId: 2
-          createdTimestamp: 2026-12-03T14:32:12.496Z
+          createdTimestamp: 2026-12-14T09:43:53.358Z
           source: lldp
-          updatedTimestamp: 2026-12-03T14:32:12.496Z
+          updatedTimestamp: 2026-12-14T09:43:53.358Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkAggregationId: 1
@@ -122288,9 +122477,9 @@ components:
           config: ""
           status: draft
         - networkDeviceBInterfaceId: 2
-          createdTimestamp: 2026-12-03T14:32:12.496Z
+          createdTimestamp: 2026-12-14T09:43:53.358Z
           source: lldp
-          updatedTimestamp: 2026-12-03T14:32:12.496Z
+          updatedTimestamp: 2026-12-14T09:43:53.358Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkAggregationId: 1
@@ -122312,7 +122501,7 @@ components:
           status: draft
         mlagDomainIdentifier: MLAG-Domain-1 or 123
         type: lag
-        updatedTimestamp: 2026-12-03T14:32:12.501Z
+        updatedTimestamp: 2026-12-14T09:43:53.371Z
         customVariables: "{}"
         revision: "1"
         networkFabricLinkConfigs:
@@ -122340,12 +122529,12 @@ components:
       properties:
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.501Z
+          example: 2026-12-14T09:43:53.371Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.501Z
+          example: 2026-12-14T09:43:53.371Z
           format: date-time
           type: string
         revision:
@@ -122467,9 +122656,9 @@ components:
     NetworkFabricLink:
       example:
         networkDeviceBInterfaceId: 2
-        createdTimestamp: 2026-12-03T14:32:12.496Z
+        createdTimestamp: 2026-12-14T09:43:53.358Z
         source: lldp
-        updatedTimestamp: 2026-12-03T14:32:12.496Z
+        updatedTimestamp: 2026-12-14T09:43:53.358Z
         customVariables: "{}"
         revision: "1"
         networkFabricLinkAggregationId: 1
@@ -122492,12 +122681,12 @@ components:
       properties:
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.496Z
+          example: 2026-12-14T09:43:53.358Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.496Z
+          example: 2026-12-14T09:43:53.358Z
           format: date-time
           type: string
         revision:
@@ -122604,9 +122793,9 @@ components:
       example:
         data:
         - networkDeviceBInterfaceId: 2
-          createdTimestamp: 2026-12-03T14:32:12.496Z
+          createdTimestamp: 2026-12-14T09:43:53.358Z
           source: lldp
-          updatedTimestamp: 2026-12-03T14:32:12.496Z
+          updatedTimestamp: 2026-12-14T09:43:53.358Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkAggregationId: 1
@@ -122627,9 +122816,9 @@ components:
           config: ""
           status: draft
         - networkDeviceBInterfaceId: 2
-          createdTimestamp: 2026-12-03T14:32:12.496Z
+          createdTimestamp: 2026-12-14T09:43:53.358Z
           source: lldp
-          updatedTimestamp: 2026-12-03T14:32:12.496Z
+          updatedTimestamp: 2026-12-14T09:43:53.358Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkAggregationId: 1
@@ -122738,12 +122927,12 @@ components:
     NetworkFabricLinkAggregationPaginatedList:
       example:
         data:
-        - createdTimestamp: 2026-12-03T14:32:12.501Z
+        - createdTimestamp: 2026-12-14T09:43:53.371Z
           networkFabricLinks:
           - networkDeviceBInterfaceId: 2
-            createdTimestamp: 2026-12-03T14:32:12.496Z
+            createdTimestamp: 2026-12-14T09:43:53.358Z
             source: lldp
-            updatedTimestamp: 2026-12-03T14:32:12.496Z
+            updatedTimestamp: 2026-12-14T09:43:53.358Z
             customVariables: "{}"
             revision: "1"
             networkFabricLinkAggregationId: 1
@@ -122764,9 +122953,9 @@ components:
             config: ""
             status: draft
           - networkDeviceBInterfaceId: 2
-            createdTimestamp: 2026-12-03T14:32:12.496Z
+            createdTimestamp: 2026-12-14T09:43:53.358Z
             source: lldp
-            updatedTimestamp: 2026-12-03T14:32:12.496Z
+            updatedTimestamp: 2026-12-14T09:43:53.358Z
             customVariables: "{}"
             revision: "1"
             networkFabricLinkAggregationId: 1
@@ -122788,7 +122977,7 @@ components:
             status: draft
           mlagDomainIdentifier: MLAG-Domain-1 or 123
           type: lag
-          updatedTimestamp: 2026-12-03T14:32:12.501Z
+          updatedTimestamp: 2026-12-14T09:43:53.371Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkConfigs:
@@ -122813,12 +123002,12 @@ components:
             href: /api/v2/path/to/resource
           id: 1
           status: draft
-        - createdTimestamp: 2026-12-03T14:32:12.501Z
+        - createdTimestamp: 2026-12-14T09:43:53.371Z
           networkFabricLinks:
           - networkDeviceBInterfaceId: 2
-            createdTimestamp: 2026-12-03T14:32:12.496Z
+            createdTimestamp: 2026-12-14T09:43:53.358Z
             source: lldp
-            updatedTimestamp: 2026-12-03T14:32:12.496Z
+            updatedTimestamp: 2026-12-14T09:43:53.358Z
             customVariables: "{}"
             revision: "1"
             networkFabricLinkAggregationId: 1
@@ -122839,9 +123028,9 @@ components:
             config: ""
             status: draft
           - networkDeviceBInterfaceId: 2
-            createdTimestamp: 2026-12-03T14:32:12.496Z
+            createdTimestamp: 2026-12-14T09:43:53.358Z
             source: lldp
-            updatedTimestamp: 2026-12-03T14:32:12.496Z
+            updatedTimestamp: 2026-12-14T09:43:53.358Z
             customVariables: "{}"
             revision: "1"
             networkFabricLinkAggregationId: 1
@@ -122863,7 +123052,7 @@ components:
             status: draft
           mlagDomainIdentifier: MLAG-Domain-1 or 123
           type: lag
-          updatedTimestamp: 2026-12-03T14:32:12.501Z
+          updatedTimestamp: 2026-12-14T09:43:53.371Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkConfigs:
@@ -122989,8 +123178,8 @@ components:
     NetworkFabricBGPSessionPaginatedList:
       example:
         data:
-        - createdTimestamp: 2026-12-03T14:32:12.493Z
-          updatedTimestamp: 2026-12-03T14:32:12.493Z
+        - createdTimestamp: 2026-12-14T09:43:53.355Z
+          updatedTimestamp: 2026-12-14T09:43:53.355Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkAggregationId: 1
@@ -123008,8 +123197,8 @@ components:
           bgpNumbering: inherited
           networkFabricLinkId: 1
           status: draft
-        - createdTimestamp: 2026-12-03T14:32:12.493Z
-          updatedTimestamp: 2026-12-03T14:32:12.493Z
+        - createdTimestamp: 2026-12-14T09:43:53.355Z
+          updatedTimestamp: 2026-12-14T09:43:53.355Z
           customVariables: "{}"
           revision: "1"
           networkFabricLinkAggregationId: 1
@@ -128402,7 +128591,7 @@ components:
       example:
         settings: ""
         isDefault: true
-        createdTimestamp: 2026-12-03T14:32:13.332Z
+        createdTimestamp: 2026-12-14T09:43:54.094Z
         name: name
         links:
         - rel: self
@@ -128410,17 +128599,17 @@ components:
         - rel: self
           href: /api/v2/path/to/resource
         id: 0
-        updatedTimestamp: 2026-12-03T14:32:13.332Z
+        updatedTimestamp: 2026-12-14T09:43:54.094Z
         revision: "1"
       properties:
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:13.332Z
+          example: 2026-12-14T09:43:54.094Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:13.332Z
+          example: 2026-12-14T09:43:54.094Z
           format: date-time
           type: string
         revision:
@@ -128461,7 +128650,7 @@ components:
         data:
         - settings: ""
           isDefault: true
-          createdTimestamp: 2026-12-03T14:32:13.332Z
+          createdTimestamp: 2026-12-14T09:43:54.094Z
           name: name
           links:
           - rel: self
@@ -128469,11 +128658,11 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 0
-          updatedTimestamp: 2026-12-03T14:32:13.332Z
+          updatedTimestamp: 2026-12-14T09:43:54.094Z
           revision: "1"
         - settings: ""
           isDefault: true
-          createdTimestamp: 2026-12-03T14:32:13.332Z
+          createdTimestamp: 2026-12-14T09:43:54.094Z
           name: name
           links:
           - rel: self
@@ -128481,7 +128670,7 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 0
-          updatedTimestamp: 2026-12-03T14:32:13.332Z
+          updatedTimestamp: 2026-12-14T09:43:54.094Z
           revision: "1"
         meta: ""
         links: ""
@@ -130632,10 +130821,10 @@ components:
         logicalNetworkId: logicalNetworkId
         sourceAddress: 192.168.1.0/24
         destinationAddress: 192.168.1.0/24
-        createdTimestamp: 2026-12-03T14:32:12.726Z
+        createdTimestamp: 2026-12-14T09:43:53.551Z
         destinationMac: 00:11:22:33:44:55
         enforcementPoint: svi
-        updatedTimestamp: 2026-12-03T14:32:12.726Z
+        updatedTimestamp: 2026-12-14T09:43:53.551Z
         sourceMac: 00:11:22:33:44:55
         sequence: 1
         endpointGroupId: endpointGroupId
@@ -130709,12 +130898,12 @@ components:
           example: svi
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.726Z
+          example: 2026-12-14T09:43:53.551Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.726Z
+          example: 2026-12-14T09:43:53.551Z
           format: date-time
           type: string
         links:
@@ -136091,10 +136280,10 @@ components:
       type: object
     ServerDriftHistory:
       example:
-        acknowledgeTimestamp: 2026-12-03T14:32:12.383Z
+        acknowledgeTimestamp: 2026-12-14T09:43:53.26Z
         snapshotId: snapshotId
         configurationDrift: configurationDrift
-        createdTimestamp: 2026-12-03T14:32:12.383Z
+        createdTimestamp: 2026-12-14T09:43:53.26Z
         acknowledgedBy: 1
         links:
         - rel: self
@@ -136123,7 +136312,7 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.383Z
+          example: 2026-12-14T09:43:53.26Z
           format: date-time
           type: string
         acknowledgedBy:
@@ -136132,7 +136321,7 @@ components:
           type: integer
         acknowledgeTimestamp:
           description: Timestamp when the drift was acknowledge by an admin
-          example: 2026-12-03T14:32:12.383Z
+          example: 2026-12-14T09:43:53.26Z
           format: date-time
           type: string
         links:
@@ -136150,10 +136339,10 @@ components:
     ServerDriftHistoryPaginatedList:
       example:
         data:
-        - acknowledgeTimestamp: 2026-12-03T14:32:12.383Z
+        - acknowledgeTimestamp: 2026-12-14T09:43:53.26Z
           snapshotId: snapshotId
           configurationDrift: configurationDrift
-          createdTimestamp: 2026-12-03T14:32:12.383Z
+          createdTimestamp: 2026-12-14T09:43:53.26Z
           acknowledgedBy: 1
           links:
           - rel: self
@@ -136162,10 +136351,10 @@ components:
             href: /api/v2/path/to/resource
           id: 0
           serverId: 6
-        - acknowledgeTimestamp: 2026-12-03T14:32:12.383Z
+        - acknowledgeTimestamp: 2026-12-14T09:43:53.26Z
           snapshotId: snapshotId
           configurationDrift: configurationDrift
-          createdTimestamp: 2026-12-03T14:32:12.383Z
+          createdTimestamp: 2026-12-14T09:43:53.26Z
           acknowledgedBy: 1
           links:
           - rel: self
@@ -138238,7 +138427,7 @@ components:
         macAddress: 00:1A:2B:3C:4D:5E
         networkDeviceId: 12
         networkDeviceInterfaceId: 1
-        createdTimestamp: 2026-12-03T14:32:12.712Z
+        createdTimestamp: 2026-12-14T09:43:53.541Z
         networkDeviceInterfaceName: eth0
         links:
         - rel: self
@@ -138246,7 +138435,7 @@ components:
         - rel: self
           href: /api/v2/path/to/resource
         id: 1
-        updatedTimestamp: 2026-12-03T14:32:12.712Z
+        updatedTimestamp: 2026-12-14T09:43:53.541Z
         revision: "1"
       properties:
         id:
@@ -138278,12 +138467,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.712Z
+          example: 2026-12-14T09:43:53.541Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.712Z
+          example: 2026-12-14T09:43:53.541Z
           format: date-time
           type: string
         links:
@@ -138331,7 +138520,7 @@ components:
       type: object
     Endpoint:
       example:
-        createdTimestamp: 2026-12-03T14:32:12.715Z
+        createdTimestamp: 2026-12-14T09:43:53.544Z
         name: Server 1
         externalId: ext-12345
         siteId: 0
@@ -138342,7 +138531,7 @@ components:
           href: /api/v2/path/to/resource
         id: "1"
         label: lan-finance-1
-        updatedTimestamp: 2026-12-03T14:32:12.716Z
+        updatedTimestamp: 2026-12-14T09:43:53.544Z
         revision: "1"
         allocationInfo: ""
       properties:
@@ -138377,12 +138566,12 @@ components:
           type: string
         createdTimestamp:
           description: Entity creation timestamp
-          example: 2026-12-03T14:32:12.715Z
+          example: 2026-12-14T09:43:53.544Z
           format: date-time
           type: string
         updatedTimestamp:
           description: Entity last update timestamp
-          example: 2026-12-03T14:32:12.716Z
+          example: 2026-12-14T09:43:53.544Z
           format: date-time
           type: string
         allocationInfo:
@@ -138406,7 +138595,7 @@ components:
     EndpointPaginatedList:
       example:
         data:
-        - createdTimestamp: 2026-12-03T14:32:12.715Z
+        - createdTimestamp: 2026-12-14T09:43:53.544Z
           name: Server 1
           externalId: ext-12345
           siteId: 0
@@ -138417,10 +138606,10 @@ components:
             href: /api/v2/path/to/resource
           id: "1"
           label: lan-finance-1
-          updatedTimestamp: 2026-12-03T14:32:12.716Z
+          updatedTimestamp: 2026-12-14T09:43:53.544Z
           revision: "1"
           allocationInfo: ""
-        - createdTimestamp: 2026-12-03T14:32:12.715Z
+        - createdTimestamp: 2026-12-14T09:43:53.544Z
           name: Server 1
           externalId: ext-12345
           siteId: 0
@@ -138431,7 +138620,7 @@ components:
             href: /api/v2/path/to/resource
           id: "1"
           label: lan-finance-1
-          updatedTimestamp: 2026-12-03T14:32:12.716Z
+          updatedTimestamp: 2026-12-14T09:43:53.544Z
           revision: "1"
           allocationInfo: ""
         meta: ""
@@ -138646,7 +138835,7 @@ components:
         - macAddress: 00:1A:2B:3C:4D:5E
           networkDeviceId: 12
           networkDeviceInterfaceId: 1
-          createdTimestamp: 2026-12-03T14:32:12.712Z
+          createdTimestamp: 2026-12-14T09:43:53.541Z
           networkDeviceInterfaceName: eth0
           links:
           - rel: self
@@ -138654,12 +138843,12 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 1
-          updatedTimestamp: 2026-12-03T14:32:12.712Z
+          updatedTimestamp: 2026-12-14T09:43:53.541Z
           revision: "1"
         - macAddress: 00:1A:2B:3C:4D:5E
           networkDeviceId: 12
           networkDeviceInterfaceId: 1
-          createdTimestamp: 2026-12-03T14:32:12.712Z
+          createdTimestamp: 2026-12-14T09:43:53.541Z
           networkDeviceInterfaceName: eth0
           links:
           - rel: self
@@ -138667,7 +138856,7 @@ components:
           - rel: self
             href: /api/v2/path/to/resource
           id: 1
-          updatedTimestamp: 2026-12-03T14:32:12.712Z
+          updatedTimestamp: 2026-12-14T09:43:53.541Z
           revision: "1"
         meta: ""
         links: ""

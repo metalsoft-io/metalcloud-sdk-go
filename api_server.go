@@ -1990,7 +1990,7 @@ type ServerAPIGetServersRequest struct {
 	filterHealthMonitoringEnabled *[]string
 	filterFirmwareScheduledUpgradesEnabled *[]string
 	filterTags *[]string
-	filterInstanceInfrastructureInfrastructureId *[]string
+	filterInstanceInfrastructureId *[]string
 	filterInstanceInfrastructureUserIdOwner *[]string
 	sortBy *[]string
 	search *string
@@ -2141,9 +2141,9 @@ func (r ServerAPIGetServersRequest) FilterTags(filterTags []string) ServerAPIGet
 	return r
 }
 
-// Filter by instance.infrastructure.infrastructureId query param.  **Format:** filter.instance.infrastructure.infrastructureId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.instance.infrastructure.infrastructureId&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
-func (r ServerAPIGetServersRequest) FilterInstanceInfrastructureInfrastructureId(filterInstanceInfrastructureInfrastructureId []string) ServerAPIGetServersRequest {
-	r.filterInstanceInfrastructureInfrastructureId = &filterInstanceInfrastructureInfrastructureId
+// Filter by instance.infrastructureId query param.  **Format:** filter.instance.infrastructureId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.instance.infrastructureId&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+func (r ServerAPIGetServersRequest) FilterInstanceInfrastructureId(filterInstanceInfrastructureId []string) ServerAPIGetServersRequest {
+	r.filterInstanceInfrastructureId = &filterInstanceInfrastructureId
 	return r
 }
 
@@ -2459,15 +2459,15 @@ func (a *ServerAPIService) GetServersExecute(r ServerAPIGetServersRequest) (*Ser
 			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.tags", t, "form", "multi")
 		}
 	}
-	if r.filterInstanceInfrastructureInfrastructureId != nil {
-		t := *r.filterInstanceInfrastructureInfrastructureId
+	if r.filterInstanceInfrastructureId != nil {
+		t := *r.filterInstanceInfrastructureId
 		if reflect.TypeOf(t).Kind() == reflect.Slice {
 			s := reflect.ValueOf(t)
 			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.instance.infrastructure.infrastructureId", s.Index(i).Interface(), "form", "multi")
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filter.instance.infrastructureId", s.Index(i).Interface(), "form", "multi")
 			}
 		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.instance.infrastructure.infrastructureId", t, "form", "multi")
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filter.instance.infrastructureId", t, "form", "multi")
 		}
 	}
 	if r.filterInstanceInfrastructureUserIdOwner != nil {

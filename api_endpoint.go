@@ -1044,7 +1044,7 @@ func (r EndpointAPIGetEndpointsRequest) FilterId(filterId []string) EndpointAPIG
 	return r
 }
 
-// Filter by siteId query param.  **Format:** filter.siteId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.siteId&#x3D;$eq:John Doe  **Available Operations** - $eq  - $and  - $or
+// Filter by siteId query param.  **Format:** filter.siteId&#x3D;{$not}:OPERATION:VALUE    **Example:** filter.siteId&#x3D;$eq:John Doe&amp;filter.siteId&#x3D;$in:John Doe  **Available Operations** - $eq  - $in  - $and  - $or
 func (r EndpointAPIGetEndpointsRequest) FilterSiteId(filterSiteId []string) EndpointAPIGetEndpointsRequest {
 	r.filterSiteId = &filterSiteId
 	return r

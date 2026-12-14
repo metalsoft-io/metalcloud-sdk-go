@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **NetworkDevice** | Pointer to [**NetworkDevice**](NetworkDevice.md) | The network device. | [optional] 
 **NetworkDeviceLinkAggregationConfigurationTemplateRecordSet** | Pointer to [**NetworkDeviceLinkAggregationConfigurationTemplateRecordSet**](NetworkDeviceLinkAggregationConfigurationTemplateRecordSet.md) | The Network Device Link Aggregation Configuration Template record set. | [optional] 
 **NetworkDeviceBGPConfigurationTemplateRecordSet** | Pointer to [**NetworkDeviceBGPConfigurationTemplateRecordSet**](NetworkDeviceBGPConfigurationTemplateRecordSet.md) | The Network Device BGP Configuration Template record set. | [optional] 
-**NetworkDeviceInterconnectTemplateRecordSet** | Pointer to [**NetworkDeviceInterconnectTemplateRecordSet**](NetworkDeviceInterconnectTemplateRecordSet.md) | The Network Device Interconnect Template record set. | [optional] 
+**NetworkDeviceInterconnectTemplateRecordSet** | Pointer to [**map[string]NetworkDeviceInterconnectTemplateRecordSet**](NetworkDeviceInterconnectTemplateRecordSet.md) | The Network Device Interconnect Template record set. | [optional] 
 **ServerInstanceGroupDNSRecordSet** | Pointer to **map[string]interface{}** | The Instance Array DNS record set | [optional] 
 **ServerInstanceDNSRecordSet** | Pointer to **map[string]interface{}** | The Instance DNS record set | [optional] 
 **ClusterDNSRecordSet** | Pointer to **map[string]interface{}** | The Cluster DNS record set | [optional] 
@@ -142,20 +142,20 @@ HasNetworkDeviceBGPConfigurationTemplateRecordSet returns a boolean if a field h
 
 ### GetNetworkDeviceInterconnectTemplateRecordSet
 
-`func (o *RecordSet) GetNetworkDeviceInterconnectTemplateRecordSet() NetworkDeviceInterconnectTemplateRecordSet`
+`func (o *RecordSet) GetNetworkDeviceInterconnectTemplateRecordSet() map[string]NetworkDeviceInterconnectTemplateRecordSet`
 
 GetNetworkDeviceInterconnectTemplateRecordSet returns the NetworkDeviceInterconnectTemplateRecordSet field if non-nil, zero value otherwise.
 
 ### GetNetworkDeviceInterconnectTemplateRecordSetOk
 
-`func (o *RecordSet) GetNetworkDeviceInterconnectTemplateRecordSetOk() (*NetworkDeviceInterconnectTemplateRecordSet, bool)`
+`func (o *RecordSet) GetNetworkDeviceInterconnectTemplateRecordSetOk() (*map[string]NetworkDeviceInterconnectTemplateRecordSet, bool)`
 
 GetNetworkDeviceInterconnectTemplateRecordSetOk returns a tuple with the NetworkDeviceInterconnectTemplateRecordSet field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNetworkDeviceInterconnectTemplateRecordSet
 
-`func (o *RecordSet) SetNetworkDeviceInterconnectTemplateRecordSet(v NetworkDeviceInterconnectTemplateRecordSet)`
+`func (o *RecordSet) SetNetworkDeviceInterconnectTemplateRecordSet(v map[string]NetworkDeviceInterconnectTemplateRecordSet)`
 
 SetNetworkDeviceInterconnectTemplateRecordSet sets NetworkDeviceInterconnectTemplateRecordSet field to given value.
 

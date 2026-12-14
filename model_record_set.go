@@ -29,7 +29,7 @@ type RecordSet struct {
 	// The Network Device BGP Configuration Template record set.
 	NetworkDeviceBGPConfigurationTemplateRecordSet *NetworkDeviceBGPConfigurationTemplateRecordSet `json:"networkDeviceBGPConfigurationTemplateRecordSet,omitempty"`
 	// The Network Device Interconnect Template record set.
-	NetworkDeviceInterconnectTemplateRecordSet *NetworkDeviceInterconnectTemplateRecordSet `json:"networkDeviceInterconnectTemplateRecordSet,omitempty"`
+	NetworkDeviceInterconnectTemplateRecordSet *map[string]NetworkDeviceInterconnectTemplateRecordSet `json:"networkDeviceInterconnectTemplateRecordSet,omitempty"`
 	// The Instance Array DNS record set
 	ServerInstanceGroupDNSRecordSet map[string]interface{} `json:"serverInstanceGroupDNSRecordSet,omitempty"`
 	// The Instance DNS record set
@@ -203,9 +203,9 @@ func (o *RecordSet) SetNetworkDeviceBGPConfigurationTemplateRecordSet(v NetworkD
 }
 
 // GetNetworkDeviceInterconnectTemplateRecordSet returns the NetworkDeviceInterconnectTemplateRecordSet field value if set, zero value otherwise.
-func (o *RecordSet) GetNetworkDeviceInterconnectTemplateRecordSet() NetworkDeviceInterconnectTemplateRecordSet {
+func (o *RecordSet) GetNetworkDeviceInterconnectTemplateRecordSet() map[string]NetworkDeviceInterconnectTemplateRecordSet {
 	if o == nil || IsNil(o.NetworkDeviceInterconnectTemplateRecordSet) {
-		var ret NetworkDeviceInterconnectTemplateRecordSet
+		var ret map[string]NetworkDeviceInterconnectTemplateRecordSet
 		return ret
 	}
 	return *o.NetworkDeviceInterconnectTemplateRecordSet
@@ -213,7 +213,7 @@ func (o *RecordSet) GetNetworkDeviceInterconnectTemplateRecordSet() NetworkDevic
 
 // GetNetworkDeviceInterconnectTemplateRecordSetOk returns a tuple with the NetworkDeviceInterconnectTemplateRecordSet field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RecordSet) GetNetworkDeviceInterconnectTemplateRecordSetOk() (*NetworkDeviceInterconnectTemplateRecordSet, bool) {
+func (o *RecordSet) GetNetworkDeviceInterconnectTemplateRecordSetOk() (*map[string]NetworkDeviceInterconnectTemplateRecordSet, bool) {
 	if o == nil || IsNil(o.NetworkDeviceInterconnectTemplateRecordSet) {
 		return nil, false
 	}
@@ -229,8 +229,8 @@ func (o *RecordSet) HasNetworkDeviceInterconnectTemplateRecordSet() bool {
 	return false
 }
 
-// SetNetworkDeviceInterconnectTemplateRecordSet gets a reference to the given NetworkDeviceInterconnectTemplateRecordSet and assigns it to the NetworkDeviceInterconnectTemplateRecordSet field.
-func (o *RecordSet) SetNetworkDeviceInterconnectTemplateRecordSet(v NetworkDeviceInterconnectTemplateRecordSet) {
+// SetNetworkDeviceInterconnectTemplateRecordSet gets a reference to the given map[string]NetworkDeviceInterconnectTemplateRecordSet and assigns it to the NetworkDeviceInterconnectTemplateRecordSet field.
+func (o *RecordSet) SetNetworkDeviceInterconnectTemplateRecordSet(v map[string]NetworkDeviceInterconnectTemplateRecordSet) {
 	o.NetworkDeviceInterconnectTemplateRecordSet = &v
 }
 
